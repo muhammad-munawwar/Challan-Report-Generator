@@ -1,0 +1,334 @@
+const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const XLSX = require('xlsx');
+
+app.commandLine.appendSwitch('disable-gpu-cache');
+app.commandLine.appendSwitch('no-sandbox');
+
+let mainWindow;
+
+// Database file path (in app root directory for true USB / PC portability)
+const basePath = app.isPackaged ? path.dirname(process.execPath) : __dirname;
+const dataDir = path.join(basePath, 'data');
+const dbFilePath = path.join(dataDir, 'database.json');
+
+function ensureDatabase() {
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+  if (!fs.existsSync(dbFilePath)) {
+    const defaultData = {
+      settings: {
+        companyName: "M.P. TEXTILE INDUSTRY",
+        subtitle: "SERVING THE TEXTILE INDUSTRY SINCE 1945",
+        documentTitle: "DELIVERY CHALLAN / GATE PASS",
+        address: "Plot # 20 Sector 12 - B Industrial area Karachi Pakistan",
+        phone: "021-36993159 / 36991224",
+        defaultPreparedBy: "Muhammad Munawwar",
+        nextSerial: "0710"
+      },
+      customers: ["Adil Bhai", "Billal Bhai", "Acer Bhai", "SS", "N-I PRINTER", "Sail Imperx"],
+      challans: []
+    };
+    fs.writeFileSync(dbFilePath, JSON.stringify(defaultData, null, 2), 'utf-8');
+  }
+}
+
+function readDatabase() {
+  try {
+    ensureDatabase();
+    const raw = fs.readFileSync(dbFilePath, 'utf-8');
+    const db = JSON.parse(raw);
+    if (!db.suppliers) {
+      db.suppliers = ["Crown Inks & Chemicals", "Pak Paper Mart", "Al-Madina Fabrics", "Karachi Screen Supplies"];
+    }
+    if (!db.supplierEntries) {
+      db.supplierEntries = [];
+    }
+    return db;
+  } catch (err) {
+    console.error('Error reading database:', err);
+    return { settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] };
+  }
+}
+
+function writeDatabase(data) {
+  try {
+    ensureDatabase();
+    fs.writeFileSync(dbFilePath, JSON.stringify(data, null, 2), 'utf-8');
+    return true;
+  } catch (err) {
+    console.error('Error writing database:', err);
+    return false;
+  }
+}
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 1360,
+    height: 900,
+    minWidth: 1050,
+    minHeight: 700,
+    title: "Delivery Challan & Gate Pass Management System",
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: false,
+      contextIsolation: true
+    },
+    autoHideMenuBar: false
+  });
+
+  mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
+
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+}
+
+app.whenReady().then(() => {
+  ensureDatabase();
+  createWindow();
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
+
+// IPC handlers
+ipcMain.handle('db:get-all', async () => {
+  return readDatabase();
+});
+
+ipcMain.handle('db:save-challan', async (event, challanData) => {
+  const db = readDatabase();
+  
+  const existingIndex = db.challans.findIndex(c => c.id === challanData.id);
+  if (existingIndex >= 0) {
+    db.challans[existingIndex] = { ...db.challans[existingIndex], ...challanData, updatedAt: new Date().toISOString() };
+  } else {
+    if (!challanData.id) {
+      challanData.id = 'ch_' + Date.now();
+    }
+    challanData.createdAt = challanData.createdAt || new Date().toISOString();
+    db.challans.unshift(challanData);
+  }
+
+  // Add customer to list if new
+  if (challanData.customer && challanData.customer.trim()) {
+    const custName = challanData.customer.trim();
+    if (!db.customers.includes(custName)) {
+      db.customers.push(custName);
+      db.customers.sort();
+    }
+  }
+
+  // Update nextSerial if the user entered a numeric serial number
+  if (challanData.serialNo) {
+    const num = parseInt(challanData.serialNo, 10);
+    if (!isNaN(num)) {
+      const nextNum = (num + 1).toString().padStart(challanData.serialNo.length, '0');
+      db.settings.nextSerial = nextNum;
+    }
+  }
+
+  writeDatabase(db);
+  return { success: true, challan: challanData, nextSerial: db.settings.nextSerial };
+});
+
+ipcMain.handle('db:delete-challan', async (event, id) => {
+  const db = readDatabase();
+  db.challans = db.challans.filter(c => c.id !== id);
+  writeDatabase(db);
+  return { success: true };
+});
+
+ipcMain.handle('db:save-settings', async (event, newSettings) => {
+  const db = readDatabase();
+  db.settings = { ...db.settings, ...newSettings };
+  writeDatabase(db);
+  return { success: true, settings: db.settings };
+});
+
+ipcMain.handle('db:add-customer', async (event, customerName) => {
+  const db = readDatabase();
+  const name = (customerName || '').trim();
+  if (name && !db.customers.includes(name)) {
+    db.customers.push(name);
+    db.customers.sort();
+    writeDatabase(db);
+  }
+  return { success: true, customers: db.customers };
+});
+
+ipcMain.handle('db:delete-customer', async (event, customerName) => {
+  const db = readDatabase();
+  db.customers = db.customers.filter(c => c !== customerName);
+  writeDatabase(db);
+  return { success: true, customers: db.customers };
+});
+
+ipcMain.handle('db:save-supplier-entry', async (event, entry) => {
+  const db = readDatabase();
+  const existingIdx = db.supplierEntries.findIndex(e => e.id === entry.id);
+  if (existingIdx >= 0) {
+    db.supplierEntries[existingIdx] = { ...db.supplierEntries[existingIdx], ...entry, updatedAt: new Date().toISOString() };
+  } else {
+    if (!entry.id) {
+      entry.id = 'sup_' + Date.now();
+    }
+    entry.createdAt = entry.createdAt || new Date().toISOString();
+    db.supplierEntries.unshift(entry);
+  }
+
+  if (entry.supplierName && entry.supplierName.trim()) {
+    const sName = entry.supplierName.trim();
+    if (!db.suppliers.includes(sName)) {
+      db.suppliers.push(sName);
+      db.suppliers.sort();
+    }
+  }
+
+  writeDatabase(db);
+  return { success: true, entry };
+});
+
+ipcMain.handle('db:delete-supplier-entry', async (event, id) => {
+  const db = readDatabase();
+  db.supplierEntries = db.supplierEntries.filter(e => e.id !== id);
+  writeDatabase(db);
+  return { success: true };
+});
+
+ipcMain.handle('db:add-supplier', async (event, name) => {
+  const db = readDatabase();
+  const sName = (name || '').trim();
+  if (sName && !db.suppliers.includes(sName)) {
+    db.suppliers.push(sName);
+    db.suppliers.sort();
+    writeDatabase(db);
+  }
+  return { success: true, suppliers: db.suppliers };
+});
+
+ipcMain.handle('db:delete-supplier', async (event, name) => {
+  const db = readDatabase();
+  db.suppliers = db.suppliers.filter(s => s !== name);
+  writeDatabase(db);
+  return { success: true, suppliers: db.suppliers };
+});
+
+ipcMain.handle('export:excel', async (event, { title, rows }) => {
+  const { filePath } = await dialog.showSaveDialog(mainWindow, {
+    title: 'Export Report to Excel',
+    defaultPath: `Challan_Report_${new Date().toISOString().split('T')[0]}.xlsx`,
+    filters: [{ name: 'Excel Workbook', extensions: ['xlsx'] }]
+  });
+
+  if (!filePath) return { canceled: true };
+
+  try {
+    const worksheet = XLSX.utils.json_to_sheet(rows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
+    XLSX.writeFile(workbook, filePath);
+    return { success: true, filePath };
+  } catch (err) {
+    console.error('Error exporting excel:', err);
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('export:pdf', async (event, options) => {
+  const defaultFileName = (options && options.fileName)
+    ? options.fileName
+    : `Challan_Report_${new Date().toISOString().split('T')[0]}.pdf`;
+
+  const { filePath } = await dialog.showSaveDialog(mainWindow, {
+    title: 'Save Report as PDF',
+    defaultPath: defaultFileName,
+    filters: [{ name: 'PDF Document', extensions: ['pdf'] }]
+  });
+
+  if (!filePath) return { canceled: true };
+
+  try {
+    const isLandscape = options && options.landscape !== undefined ? options.landscape : true;
+    const data = await mainWindow.webContents.printToPDF({
+      landscape: isLandscape,
+      displayHeaderFooter: false,
+      printBackground: true,
+      pageSize: 'A4',
+      margins: {
+        marginType: 'none'
+      }
+    });
+
+    fs.writeFileSync(filePath, data);
+    return { success: true, filePath };
+  } catch (err) {
+    console.error('Error generating PDF:', err);
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('dialog:save-backup', async () => {
+  const db = readDatabase();
+  const { filePath } = await dialog.showSaveDialog(mainWindow, {
+    title: 'Backup Database',
+    defaultPath: `Challan_Database_Backup_${new Date().toISOString().split('T')[0]}.json`,
+    filters: [{ name: 'JSON Backup', extensions: ['json'] }]
+  });
+
+  if (!filePath) return { canceled: true };
+
+  try {
+    fs.writeFileSync(filePath, JSON.stringify(db, null, 2), 'utf-8');
+    return { success: true, filePath };
+  } catch (err) {
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('dialog:restore-backup', async () => {
+  const { filePaths } = await dialog.showOpenDialog(mainWindow, {
+    title: 'Restore Database',
+    filters: [{ name: 'JSON Backup', extensions: ['json'] }],
+    properties: ['openFile']
+  });
+
+  if (!filePaths || filePaths.length === 0) return { canceled: true };
+
+  try {
+    const raw = fs.readFileSync(filePaths[0], 'utf-8');
+    const parsed = JSON.parse(raw);
+    if (!parsed.challans || !Array.isArray(parsed.challans)) {
+      throw new Error('Invalid backup file format');
+    }
+    writeDatabase(parsed);
+    return { success: true };
+  } catch (err) {
+    return { error: err.message };
+  }
+});
+
+ipcMain.on('print:window', (event, options) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  if (win) {
+    win.webContents.print({
+      silent: false,
+      printBackground: true,
+      pageSize: 'A4',
+      landscape: options && options.landscape !== undefined ? options.landscape : true,
+      margins: {
+        marginType: 'none'
+      }
+    });
+  }
+});

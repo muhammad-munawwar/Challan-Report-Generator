@@ -1,0 +1,27 @@
+{
+  "name": "challan-report-generator",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "build:ui": "esbuild src/react/App.jsx --bundle --outfile=src/bundle.js --loader:.js=jsx --loader:.jsx=jsx",
+    "prestart": "npm run build:ui",
+    "start": "electron .",
+    "package": "npm run build:ui && electron-packager . \"Challan Manager\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=sample_challans --ignore=src/react",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^44.5.1",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "lucide-react": "^1.49.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "xlsx": "^0.18.5"
+  }
+}
