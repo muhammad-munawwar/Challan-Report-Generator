@@ -5,10 +5,14 @@ import {
   RotateCcw,
   Package,
   Coins,
-  Users
+  Users,
+  Search
 } from 'lucide-react';
 import { Button } from './ui/Button';
 import { Select } from './ui/Select';
+import { Card, CardHeader, CardTitle, CardContent } from './ui/Card';
+import { Badge } from './ui/Badge';
+import { Label } from './ui/Label';
 import ReportPrintPreview from './ReportPrintPreview';
 
 export default function Reports({
@@ -21,6 +25,7 @@ export default function Reports({
   onPreviewToggle
 }) {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [search, setSearch] = useState('');
 
   const handleOpenPreview = () => {
     setIsPreviewOpen(true);
@@ -31,6 +36,7 @@ export default function Reports({
     setIsPreviewOpen(false);
     if (onPreviewToggle) onPreviewToggle(false);
   };
+
   const [datePreset, setDatePreset] = useState('all');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
@@ -90,12 +96,25 @@ export default function Reports({
 
   const filteredChallans = useMemo(() => {
     return challans.filter(c => {
+      if (search.trim()) {
+        const q = search.toLowerCase();
+        const match =
+          (c.serialNo || '').toLowerCase().includes(q) ||
+          (c.challanNo || '').toLowerCase().includes(q) ||
+          (c.customer || '').toLowerCase().includes(q) ||
+          (c.item || '').toLowerCase().includes(q) ||
+          (c.styleNo || '').toLowerCase().includes(q) ||
+          (c.design || '').toLowerCase().includes(q) ||
+          (c.quantityDetails || '').toLowerCase().includes(q) ||
+          (c.remarks || '').toLowerCase().includes(q);
+        if (!match) return false;
+      }
       if (selectedCustomer && c.customer !== selectedCustomer) return false;
       if (processFilter && c.processType !== processFilter) return false;
       if (!isDateInRange(c.date)) return false;
       return true;
     });
-  }, [challans, selectedCustomer, processFilter, datePreset, fromDate, toDate]);
+  }, [challans, search, selectedCustomer, processFilter, datePreset, fromDate, toDate]);
 
   const { totalQty, totalAmount, activePartiesCount } = useMemo(() => {
     let q = 0;
@@ -130,7 +149,7 @@ export default function Reports({
     { value: 'Other / Sticker / Return', label: 'Other / Sticker' }
   ];
 
-  // If user clicked the single Print button, render the dedicated A4 print preview page
+  // If user clicked Print, render dedicated A4 landscape print preview
   if (isPreviewOpen) {
     return (
       <ReportPrintPreview
@@ -147,50 +166,60 @@ export default function Reports({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Stat Summary Cards */}
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-info">
-            <h4>Total Delivery Slips</h4>
-            <div className="stat-number">{formatNumber(filteredChallans.length)}</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="border border-border p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Total Slips</p>
+            <p className="text-2xl font-bold text-foreground mt-1">{formatNumber(filteredChallans.length)}</p>
           </div>
-          <div className="stat-icon blue"><FileText size={20} /></div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-info">
-            <h4>Total Quantity Delivered</h4>
-            <div className="stat-number">{formatNumber(totalQty)}</div>
+          <div className="h-10 w-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center">
+            <FileText size={20} />
           </div>
-          <div className="stat-icon green"><Package size={20} /></div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-info">
-            <h4>Total Amount (Rs.)</h4>
-            <div className="stat-number">Rs. {formatNumber(totalAmount)}</div>
+        </Card>
+
+        <Card className="border border-border p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Total Quantity</p>
+            <p className="text-2xl font-bold text-foreground mt-1">{formatNumber(totalQty)}</p>
           </div>
-          <div className="stat-icon orange"><Coins size={20} /></div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-info">
-            <h4>Active Parties</h4>
-            <div className="stat-number">{activePartiesCount}</div>
+          <div className="h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center">
+            <Package size={20} />
           </div>
-          <div className="stat-icon purple"><Users size={20} /></div>
-        </div>
+        </Card>
+
+        <Card className="border border-border p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Total Amount</p>
+            <p className="text-2xl font-bold font-mono text-emerald-600 mt-1">Rs. {formatNumber(totalAmount)}</p>
+          </div>
+          <div className="h-10 w-10 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center">
+            <Coins size={20} />
+          </div>
+        </Card>
+
+        <Card className="border border-border p-4 flex items-center justify-between shadow-xs">
+          <div>
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Active Parties</p>
+            <p className="text-2xl font-bold text-foreground mt-1">{activePartiesCount}</p>
+          </div>
+          <div className="h-10 w-10 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center">
+            <Users size={20} />
+          </div>
+        </Card>
       </div>
 
-      {/* Filter Control Box */}
-      <div className="card-ui">
-        <div className="card-header-ui">
-          <span className="card-title-ui">
-            Filter Reports & Statements
-          </span>
-          <div style={{ display: 'flex', gap: '8px' }}>
+      {/* Filter Controls Card */}
+      <Card className="border border-border shadow-xs">
+        <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
+          <CardTitle className="text-base font-bold text-foreground">Filter Reports & Statements</CardTitle>
+          <div className="flex items-center gap-2">
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               onClick={() => {
+                setSearch('');
                 onSelectCustomer('');
                 setDatePreset('all');
                 setFromDate('');
@@ -199,9 +228,8 @@ export default function Reports({
               }}
             >
               <RotateCcw size={13} />
-              <span>Clear</span>
+              <span>Reset</span>
             </Button>
-            {/* Single Print Button as requested: directs to exact preview page */}
             <Button
               variant="default"
               size="sm"
@@ -209,17 +237,27 @@ export default function Reports({
               disabled={filteredChallans.length === 0}
             >
               <Printer size={14} />
-              <span>Print</span>
+              <span>Print Preview</span>
             </Button>
           </div>
-        </div>
+        </CardHeader>
 
-        <div className="card-content-ui">
-          <div className="form-grid">
-            <div className="form-group col-span-2">
-              <label className="label-ui" htmlFor="report-customer-select">
-                Filter by Customer / Party
-              </label>
+        <CardContent className="pt-4 space-y-3.5">
+          {/* Keyword Search Input */}
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={15} />
+            <input
+              type="text"
+              placeholder="Search reports by Challan #, Serial #, Customer, Style, Design, Item, Remarks..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="md:col-span-2">
+              <Label htmlFor="report-customer-select">Filter by Customer / Party</Label>
               <Select
                 id="report-customer-select"
                 options={customerSelectOptions}
@@ -229,10 +267,8 @@ export default function Reports({
               />
             </div>
 
-            <div className="form-group">
-              <label className="label-ui" htmlFor="report-date-preset">
-                Date Range Preset
-              </label>
+            <div>
+              <Label htmlFor="report-date-preset">Date Range Preset</Label>
               <Select
                 id="report-date-preset"
                 options={datePresetOptions}
@@ -242,39 +278,8 @@ export default function Reports({
               />
             </div>
 
-            {datePreset === 'custom' && (
-              <>
-                <div className="form-group">
-                  <label className="label-ui" htmlFor="report-from-date">
-                    From Date
-                  </label>
-                  <input
-                    type="date"
-                    id="report-from-date"
-                    className="input-ui"
-                    value={fromDate}
-                    onChange={(e) => setFromDate(e.target.value)}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="label-ui" htmlFor="report-to-date">
-                    To Date
-                  </label>
-                  <input
-                    type="date"
-                    id="report-to-date"
-                    className="input-ui"
-                    value={toDate}
-                    onChange={(e) => setToDate(e.target.value)}
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="form-group">
-              <label className="label-ui" htmlFor="report-process-select">
-                Printing Type
-              </label>
+            <div>
+              <Label htmlFor="report-process-select">Printing Type</Label>
               <Select
                 id="report-process-select"
                 options={processOptions}
@@ -283,128 +288,144 @@ export default function Reports({
                 placeholder="All Printing Types"
               />
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Customer Header Banner Display */}
-      <div
-        id="report-header-banner"
-        style={{
-          background: '#ffffff',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-md)',
-          padding: '14px 18px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center'
-        }}
-      >
-        <div>
-          <div style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-muted)' }}>
-            Customer Statement
+            {datePreset === 'custom' && (
+              <>
+                <div>
+                  <Label htmlFor="report-from-date">From Date</Label>
+                  <input
+                    type="date"
+                    id="report-from-date"
+                    className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    value={fromDate}
+                    onChange={(e) => setFromDate(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="report-to-date">To Date</Label>
+                  <input
+                    type="date"
+                    id="report-to-date"
+                    className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    value={toDate}
+                    onChange={(e) => setToDate(e.target.value)}
+                  />
+                </div>
+              </>
+            )}
           </div>
-          <div style={{ fontSize: '17px', fontWeight: 800, color: '#0f172a' }}>
-            {selectedCustomer ? selectedCustomer : 'All Customers (Consolidated Statement)'}
-          </div>
-        </div>
-        <div style={{ textAlign: 'right', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <div>
-            Period: <strong style={{ color: 'var(--text-main)' }}>
-              {datePreset === 'all' ? 'All Recorded Dates' : datePreset}
-            </strong>
-          </div>
-          <div style={{ marginTop: '2px' }}>Print Layout: <span className="badge-tag">Landscape A4</span></div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
-      {/* Filtered Report Table (Landscape Scrollable) */}
-      <div className="data-table-container">
-        <table className="data-table" id="report-table">
-          <thead>
-            <tr>
-              <th style={{ width: '35px' }}>#</th>
-              <th style={{ width: '85px' }}>Date</th>
-              <th style={{ width: '75px' }}>Serial #</th>
-              <th style={{ width: '75px' }}>Challan #</th>
-              <th style={{ width: '130px' }}>Customer</th>
-              <th style={{ width: '100px' }}>Item</th>
-              <th style={{ width: '80px' }}>Style #</th>
-              <th style={{ width: '110px' }}>Design</th>
-              <th style={{ width: '120px' }}>Printing Type</th>
-              <th className="col-qty-wide">Quantity & Breakdown</th>
-              <th style={{ width: '95px', textAlign: 'right' }}>Amount (Rs.)</th>
-              <th style={{ width: '110px' }}>Remarks</th>
-              <th style={{ width: '60px', textAlign: 'center' }}>Slip</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredChallans.length === 0 ? (
-              <tr>
-                <td colSpan={13} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
-                  No delivery records match the selected filters.
-                </td>
+      {/* Report Data Table Card */}
+      <Card className="shadow-xs border border-border overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-border bg-muted/50 text-muted-foreground font-semibold">
+                <th className="py-2.5 px-3 w-10 text-center">#</th>
+                <th className="py-2.5 px-3 w-20">Date</th>
+                <th className="py-2.5 px-3 w-20">Serial #</th>
+                <th className="py-2.5 px-3 w-20">Challan #</th>
+                <th className="py-2.5 px-3 min-w-[130px]">Customer</th>
+                <th className="py-2.5 px-3 w-24">Item</th>
+                <th className="py-2.5 px-3 w-20 font-mono">Style #</th>
+                <th className="py-2.5 px-3 min-w-[110px]">Design</th>
+                <th className="py-2.5 px-3 min-w-[120px]">Printing Type</th>
+                <th className="py-2.5 px-3 min-w-[220px]">Quantity & Breakdown</th>
+                <th className="py-2.5 px-3 w-24 text-right">Amount</th>
+                <th className="py-2.5 px-3 min-w-[120px]">Remarks</th>
+                <th className="py-2.5 px-3 w-16 text-center">Slip</th>
               </tr>
-            ) : (
-              filteredChallans.map((c, idx) => (
-                <tr key={c.id}>
-                  <td style={{ textAlign: 'center', color: '#64748b' }}>{idx + 1}</td>
-                  <td className="font-medium text-slate-700">{formatDateDisplay(c.date)}</td>
-                  <td><span className="badge-serial">{c.serialNo || '-'}</span></td>
-                  <td className="font-medium text-slate-700">{c.challanNo || '-'}</td>
-                  <td><strong className="font-semibold text-slate-800">{c.customer || '-'}</strong></td>
-                  <td className="text-slate-700">{c.item || '-'}</td>
-                  <td className="font-mono text-xs text-slate-700">{c.styleNo || '-'}</td>
-                  <td className="font-medium text-slate-800">{c.design || '-'}</td>
-                  <td>
-                    <span className="badge-tag">
-                      {c.processType === 'Other / Sticker / Return' && c.otherProcess
-                        ? `Other (${c.otherProcess})`
-                        : (c.processType || '-')}
-                    </span>
-                  </td>
-                  <td className="col-qty-wide">
-                    <div className="text-slate-800">{c.quantityDetails || ''}</div>
-                    <div className="text-xs font-semibold text-slate-700 mt-1">
-                      Total: {formatNumber(c.totalQuantity)} {c.quantityUnit || 'Pcs'}
-                    </div>
-                  </td>
-                  <td style={{ textAlign: 'right' }} className="font-semibold text-slate-800 font-mono">
-                    {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
-                  </td>
-                  <td style={{ fontSize: '12px' }} className="text-slate-500" title={c.remarks || ''}>
-                    {c.remarks || '-'}
-                  </td>
-                  <td style={{ textAlign: 'center' }}>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onViewSlip(c)}
-                      title="Print Slip"
-                    >
-                      <Printer size={13} />
-                    </Button>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {filteredChallans.length === 0 ? (
+                <tr>
+                  <td colSpan={13} className="py-12 text-center text-muted-foreground">
+                    <FileText className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
+                    No delivery records match the selected filters.
                   </td>
                 </tr>
-              ))
+              ) : (
+                filteredChallans.map((c, idx) => (
+                  <tr key={c.id} className="hover:bg-muted/30 transition-colors">
+                    <td className="py-2.5 px-3 text-center text-muted-foreground font-mono">{idx + 1}</td>
+                    <td className="py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium">
+                      {formatDateDisplay(c.date)}
+                    </td>
+                    <td className="py-2.5 px-3 whitespace-nowrap">
+                      <span className="font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground">
+                        {c.serialNo || '-'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 whitespace-nowrap text-foreground font-medium">
+                      {c.challanNo || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-semibold text-foreground">
+                      {c.customer || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-muted-foreground">
+                      {c.item || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-muted-foreground">
+                      {c.styleNo || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-semibold text-foreground">
+                      {c.design || '-'}
+                    </td>
+                    <td className="py-2.5 px-3">
+                      <Badge variant="secondary" className="font-normal text-[11px]">
+                        {c.processType === 'Other / Sticker / Return' && c.otherProcess
+                          ? `Other (${c.otherProcess})`
+                          : (c.processType || '-')}
+                      </Badge>
+                    </td>
+                    <td className="py-2.5 px-3">
+                      <div className="text-foreground leading-snug">{c.quantityDetails || ''}</div>
+                      <div className="text-[11px] font-bold text-primary mt-0.5">
+                        Total: {formatNumber(c.totalQuantity)} {c.quantityUnit || 'Pcs'}
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600">
+                      {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-muted-foreground text-[11px]" title={c.remarks || ''}>
+                      {c.remarks || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-center">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                        onClick={() => onViewSlip(c)}
+                        title="Print / View Slip"
+                      >
+                        <Printer size={13} />
+                      </Button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+            {filteredChallans.length > 0 && (
+              <tfoot>
+                <tr className="border-t-2 border-border bg-muted/60 font-bold">
+                  <td colSpan={9} className="py-3 px-3 text-right text-xs uppercase tracking-wider text-foreground">
+                    Grand Totals:
+                  </td>
+                  <td className="py-3 px-3 text-xs text-primary font-bold">
+                    Total Qty: {formatNumber(totalQty)}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono text-xs text-emerald-600 font-bold whitespace-nowrap">
+                    Rs. {formatNumber(totalAmount)}
+                  </td>
+                  <td colSpan={2}></td>
+                </tr>
+              </tfoot>
             )}
-          </tbody>
-          <tfoot>
-            <tr style={{ background: '#f8fafc', fontWeight: '700', borderTop: '2px solid #cbd5e1' }}>
-              <td colSpan={9} style={{ textAlign: 'right', padding: '12px 14px', fontSize: '13px', color: '#1e293b' }}>
-                GRAND TOTAL:
-              </td>
-              <td style={{ color: '#1e293b', fontSize: '13px', padding: '12px 14px' }}>
-                Total Qty: {formatNumber(totalQty)}
-              </td>
-              <td style={{ textAlign: 'right', color: '#1e293b', fontSize: '13px', padding: '12px 14px' }} className="font-mono">
-                Rs. {formatNumber(totalAmount)}
-              </td>
-              <td colSpan={2}></td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 }

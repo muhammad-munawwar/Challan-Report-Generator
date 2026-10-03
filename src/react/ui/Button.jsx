@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../lib/utils';
 
 export function Button({
   children,
@@ -10,21 +11,20 @@ export function Button({
   onClick,
   ...props
 }) {
-  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer';
-
   const variants = {
-    default: 'bg-primary text-primary-foreground hover:bg-primary-hover shadow-sm',
-    secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover border border-border',
-    destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive-hover shadow-sm',
-    outline: 'border border-border bg-background hover:bg-muted text-foreground',
-    ghost: 'hover:bg-muted text-foreground',
-    success: 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
+    default: 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm active:scale-[0.98]',
+    secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border shadow-xs active:scale-[0.98]',
+    destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm active:scale-[0.98]',
+    outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground active:scale-[0.98]',
+    ghost: 'hover:bg-accent hover:text-accent-foreground',
+    link: 'text-primary underline-offset-4 hover:underline',
+    success: 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-[0.98]'
   };
 
   const sizes = {
-    sm: 'h-8 px-3 text-xs gap-1.5',
     default: 'h-9 px-4 py-2 text-sm gap-2',
-    lg: 'h-11 px-6 text-base gap-2 font-semibold',
+    sm: 'h-8 rounded-md px-3 text-xs gap-1.5',
+    lg: 'h-11 rounded-md px-8 text-base gap-2 font-medium',
     icon: 'h-9 w-9 p-0'
   };
 
@@ -33,7 +33,12 @@ export function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`btn-ui btn-${variant} btn-size-${size} ${className}`}
+      className={cn(
+        'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer',
+        variants[variant] || variants.default,
+        sizes[size] || sizes.default,
+        className
+      )}
       {...props}
     >
       {children}

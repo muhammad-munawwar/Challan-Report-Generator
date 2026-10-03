@@ -1,49 +1,57 @@
 import React from 'react';
+import { cn } from '../lib/utils';
 
-export function Card({ className = '', children, ...props }) {
+export function Card({ className, ...props }) {
   return (
-    <div className={`card-ui ${className}`} {...props}>
-      {children}
-    </div>
+    <div
+      className={cn(
+        'rounded-xl border bg-card text-card-foreground shadow-sm transition-all',
+        className
+      )}
+      {...props}
+    />
   );
 }
 
-export function CardHeader({ className = '', children, ...props }) {
+export function CardHeader({ className, ...props }) {
   return (
-    <div className={`card-header-ui ${className}`} {...props}>
-      {children}
-    </div>
+    <div
+      className={cn('flex flex-col space-y-1.5 p-5 pb-3', className)}
+      {...props}
+    />
   );
 }
 
-export function CardTitle({ className = '', children, ...props }) {
+export function CardTitle({ className, ...props }) {
   return (
-    <h3 className={`card-title-ui ${className}`} {...props}>
-      {children}
-    </h3>
+    <h3
+      className={cn(
+        'text-base font-semibold leading-none tracking-tight text-foreground',
+        className
+      )}
+      {...props}
+    />
   );
 }
 
-export function CardDescription({ className = '', children, ...props }) {
+export function CardDescription({ className, ...props }) {
   return (
-    <p className={`card-desc-ui ${className}`} {...props}>
-      {children}
-    </p>
+    <p
+      className={cn('text-xs text-muted-foreground', className)}
+      {...props}
+    />
   );
 }
 
-export function CardContent({ className = '', children, ...props }) {
-  return (
-    <div className={`card-content-ui ${className}`} {...props}>
-      {children}
-    </div>
-  );
+export function CardContent({ className, ...props }) {
+  return <div className={cn('p-5 pt-0', className)} {...props} />;
 }
 
-export function CardFooter({ className = '', children, ...props }) {
+export function CardFooter({ className, ...props }) {
   return (
-    <div className={`card-footer-ui ${className}`} {...props}>
-      {children}
-    </div>
+    <div
+      className={cn('flex items-center p-5 pt-0', className)}
+      {...props}
+    />
   );
 }

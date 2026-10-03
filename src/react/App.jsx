@@ -9,7 +9,9 @@ import {
   Settings as SettingsIcon,
   Plus,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Layers,
+  Sparkles
 } from 'lucide-react';
 import NewChallanForm from './NewChallanForm';
 import ChallanList from './ChallanList';
@@ -19,15 +21,51 @@ import Settings from './Settings';
 import SlipModal from './SlipModal';
 import SupplierModule from './Suppliers/SupplierModule';
 import { Button } from './ui/Button';
+import { AlertDialog } from './ui/AlertDialog';
+import { Badge } from './ui/Badge';
+import { cn } from './lib/utils';
 
 function App() {
   const [activeTab, setActiveTab] = useState('new');
-  const [db, setDb] = useState({ settings: {}, customers: [], challans: [] });
+  const [db, setDb] = useState({ settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] });
   const [editingChallan, setEditingChallan] = useState(null);
   const [viewingSlip, setViewingSlip] = useState(null);
   const [selectedCustomerReport, setSelectedCustomerReport] = useState('');
   const [isReportPreviewActive, setIsReportPreviewActive] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Custom Shadcn Confirmation Modal State
+  const [confirmDialog, setConfirmDialog] = useState({
+    isOpen: false,
+    title: '',
+    description: '',
+    confirmText: 'Continue',
+    cancelText: 'Cancel',
+    variant: 'destructive',
+    onConfirm: null
+  });
+
+  const askConfirm = ({
+    title,
+    description,
+    confirmText = 'Continue',
+    cancelText = 'Cancel',
+    variant = 'destructive',
+    onConfirm
+  }) => {
+    setConfirmDialog({
+      isOpen: true,
+      title,
+      description,
+      confirmText,
+      cancelText,
+      variant,
+      onConfirm: async () => {
+        setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+        if (onConfirm) await onConfirm();
+      }
+    });
+  };
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
@@ -71,18 +109,24 @@ function App() {
     }
   };
 
-  const handleDeleteChallan = async (challan) => {
-    if (confirm(`Are you sure you want to delete Challan Serial #${challan.serialNo}?`)) {
-      try {
-        if (window.api && window.api.deleteChallan) {
-          await window.api.deleteChallan(challan.id);
-          showToast(`Challan #${challan.serialNo} deleted!`);
-          await loadData();
+  const handleDeleteChallan = (challan) => {
+    askConfirm({
+      title: 'Delete Delivery Challan',
+      description: `Are you sure you want to permanently delete Challan #${challan.serialNo} for ${challan.customer || 'Party'}? This action cannot be reversed.`,
+      confirmText: 'Delete Challan',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteChallan) {
+            await window.api.deleteChallan(challan.id);
+            showToast(`Challan #${challan.serialNo} deleted!`);
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error deleting challan', 'error');
         }
-      } catch (err) {
-        showToast('Error deleting challan', 'error');
       }
-    }
+    });
   };
 
   const handleSaveSettings = async (newSettings) => {
@@ -109,18 +153,24 @@ function App() {
     }
   };
 
-  const handleDeleteCustomer = async (name) => {
-    if (confirm(`Remove customer "${name}" from list?`)) {
-      try {
-        if (window.api && window.api.deleteCustomer) {
-          await window.api.deleteCustomer(name);
-          showToast(`Customer "${name}" removed!`);
-          await loadData();
+  const handleDeleteCustomer = (name) => {
+    askConfirm({
+      title: 'Remove Customer',
+      description: `Remove customer "${name}" from directory? Existing recorded challans will keep the name.`,
+      confirmText: 'Remove',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteCustomer) {
+            await window.api.deleteCustomer(name);
+            showToast(`Customer "${name}" removed!`);
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error removing customer', 'error');
         }
-      } catch (err) {
-        showToast('Error removing customer', 'error');
       }
-    }
+    });
   };
 
   const handleSaveSupplierEntry = async (entry) => {
@@ -137,18 +187,29 @@ function App() {
     }
   };
 
-  const handleDeleteSupplierEntry = async (entry) => {
-    if (confirm(`Delete inward entry of ${entry.productName} from ${entry.supplierName}?`)) {
-      try {
-        if (window.api && window.api.deleteSupplierEntry) {
-          await window.api.deleteSupplierEntry(entry.id);
-          showToast('Supplier entry deleted!');
-          await loadData();
+  const handleDeleteSupplierEntry = (entry) => {
+    const isPay = entry.entryType === 'payment' || (!entry.productName && entry.paidAmount);
+    const desc = isPay
+      ? `Delete payment entry of Rs. ${entry.paidAmount || entry.totalAmount} for ${entry.supplierName}?`
+      : `Delete inward entry of ${entry.productName || 'maal'} from ${entry.supplierName}?`;
+
+    askConfirm({
+      title: 'Delete Entry',
+      description: desc,
+      confirmText: 'Delete Entry',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteSupplierEntry) {
+            await window.api.deleteSupplierEntry(entry.id);
+            showToast('Entry deleted!');
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error deleting entry', 'error');
         }
-      } catch (err) {
-        showToast('Error deleting entry', 'error');
       }
-    }
+    });
   };
 
   const handleAddSupplier = async (name) => {
@@ -163,18 +224,24 @@ function App() {
     }
   };
 
-  const handleDeleteSupplier = async (name) => {
-    if (confirm(`Remove supplier "${name}" from registered list?`)) {
-      try {
-        if (window.api && window.api.deleteSupplier) {
-          await window.api.deleteSupplier(name);
-          showToast(`Supplier "${name}" removed!`);
-          await loadData();
+  const handleDeleteSupplier = (name) => {
+    askConfirm({
+      title: 'Remove Supplier',
+      description: `Remove supplier "${name}" from registered suppliers list?`,
+      confirmText: 'Remove',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteSupplier) {
+            await window.api.deleteSupplier(name);
+            showToast(`Supplier "${name}" removed!`);
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error removing supplier', 'error');
         }
-      } catch (err) {
-        showToast('Error removing supplier', 'error');
       }
-    }
+    });
   };
 
   const handleBackup = async () => {
@@ -190,132 +257,158 @@ function App() {
     }
   };
 
-  const handleRestore = async () => {
-    if (confirm('Restore database from backup file? Current data will be replaced.')) {
-      try {
-        if (window.api && window.api.importBackup) {
-          const res = await window.api.importBackup();
-          if (res.success) {
-            showToast('Database successfully restored!');
-            await loadData();
+  const handleRestore = () => {
+    askConfirm({
+      title: 'Restore Database Backup',
+      description: 'Are you sure you want to restore from a backup file? Current database records will be replaced.',
+      confirmText: 'Restore Database',
+      variant: 'warning',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.importBackup) {
+            const res = await window.api.importBackup();
+            if (res.success) {
+              showToast('Database successfully restored!');
+              await loadData();
+            }
           }
+        } catch (err) {
+          showToast('Error restoring backup', 'error');
         }
-      } catch (err) {
-        showToast('Error restoring backup', 'error');
       }
-    }
+    });
   };
 
   const titles = {
-    new: { title: 'Delivery Challan / Gate Pass Entry', subtitle: 'Create and record delivery challan slips' },
-    list: { title: 'All Delivery Challans', subtitle: 'Search, filter, view, edit and print recorded slips' },
+    new: { title: 'Delivery Challan / Gate Pass', subtitle: 'Create, print, and record outward dispatch challans' },
+    list: { title: 'All Delivery Challans', subtitle: 'Search, filter, view, edit, and reprint recorded slips' },
     reports: { title: 'Customer Statements & Reports', subtitle: 'Comprehensive statements with amounts and landscape PDF/Print' },
     customers: { title: 'Customer & Party Directory', subtitle: 'Manage customers and view their delivery history' },
-    suppliers: { title: 'Suppliers & Mal Inward Management', subtitle: 'Track supplier purchases, units, payments, and print khata reports' },
+    suppliers: { title: 'Suppliers & Mal Inward Management', subtitle: 'Track purchases, weights/units, payments, and print khata reports' },
     settings: { title: 'Settings & Data Backup', subtitle: 'Company header configuration and local database management' }
   };
 
+  const navItems = [
+    { id: 'new', label: 'New Challan', icon: PlusCircle },
+    { id: 'list', label: 'All Challans', icon: FileText, count: db.challans?.length },
+    { id: 'reports', label: 'Reports & Print', icon: BarChart3 },
+    { id: 'customers', label: 'Customers / Parties', icon: Users, count: db.customers?.length },
+    { id: 'suppliers', label: 'Suppliers & Khata', icon: Truck, count: db.suppliers?.length },
+    { id: 'settings', label: 'Settings & Backup', icon: SettingsIcon }
+  ];
+
   return (
-    <div className="app-container">
+    <div className="flex h-screen w-screen overflow-hidden bg-background">
       {/* Sidebar Navigation */}
-      <aside className="sidebar">
-        <div className="brand-section">
-          <div className="brand-icon">MP</div>
-          <div className="brand-info">
-            <h1>Challan Manager</h1>
-            <p>Textile & Printing System</p>
+      <aside className="no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none">
+        <div className="flex flex-col">
+          {/* Brand Header */}
+          <div className="p-5 border-b border-border flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-primary/20">
+              MP
+            </div>
+            <div>
+              <h1 className="text-sm font-bold text-foreground leading-tight tracking-tight">
+                Challan Manager
+              </h1>
+              <p className="text-[11px] text-muted-foreground font-medium">Textile & Printing</p>
+            </div>
           </div>
+
+          {/* Navigation Links */}
+          <nav className="p-3 space-y-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (item.id === 'new') setEditingChallan(null);
+                    setActiveTab(item.id);
+                    setIsReportPreviewActive(false);
+                  }}
+                  className={cn(
+                    'w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all',
+                    isActive
+                      ? 'bg-primary text-primary-foreground shadow-xs font-bold'
+                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                  )}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon size={16} className={isActive ? 'text-primary-foreground' : 'text-muted-foreground'} />
+                    <span>{item.label}</span>
+                  </div>
+                  {item.count !== undefined && item.count > 0 && (
+                    <span
+                      className={cn(
+                        'text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold',
+                        isActive
+                          ? 'bg-primary-foreground/20 text-primary-foreground'
+                          : 'bg-muted text-muted-foreground'
+                      )}
+                    >
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        <nav className="nav-menu">
-          <div
-            className={`nav-item ${activeTab === 'new' ? 'active' : ''}`}
-            onClick={() => { setEditingChallan(null); setActiveTab('new'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><PlusCircle size={17} /></span>
-            <span>New Challan</span>
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-border flex items-center justify-between bg-muted/20">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-xs font-medium text-muted-foreground">System Ready</span>
           </div>
-
-          <div
-            className={`nav-item ${activeTab === 'list' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('list'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><FileText size={17} /></span>
-            <span>All Challans</span>
-          </div>
-
-          <div
-            className={`nav-item ${activeTab === 'reports' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('reports'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><BarChart3 size={17} /></span>
-            <span>Reports & Statements</span>
-          </div>
-
-          <div
-            className={`nav-item ${activeTab === 'customers' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('customers'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><Users size={17} /></span>
-            <span>Customers / Parties</span>
-          </div>
-
-          <div
-            className={`nav-item ${activeTab === 'suppliers' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('suppliers'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><Truck size={17} /></span>
-            <span>Suppliers & Khata</span>
-          </div>
-
-          <div
-            className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`}
-            onClick={() => { setActiveTab('settings'); setIsReportPreviewActive(false); }}
-          >
-            <span className="icon"><SettingsIcon size={17} /></span>
-            <span>Settings & Backup</span>
-          </div>
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="status-indicator">
-            <span className="status-dot"></span>
-            <span>System Active</span>
-          </div>
-          <span style={{ fontSize: '11px', color: '#64748b' }}>v2.0</span>
+          <Badge variant="outline" className="text-[10px] font-mono">v2.1</Badge>
         </div>
       </aside>
 
-      {/* Main Content View */}
-      <main className="main-content">
+      {/* Main Content Area */}
+      <main className="flex-1 flex flex-col h-screen overflow-y-auto bg-background">
         {!isReportPreviewActive && (
-          <header className="top-header">
-            <div className="page-title-box">
-              <h2>{titles[activeTab]?.title}</h2>
-              <p>{titles[activeTab]?.subtitle}</p>
+          <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4">
+            <div>
+              <h2 className="text-lg font-bold text-foreground tracking-tight">
+                {titles[activeTab]?.title}
+              </h2>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {titles[activeTab]?.subtitle}
+              </p>
             </div>
-            <div className="header-actions">
+            <div className="flex items-center gap-2">
               <Button
-                variant="secondary"
+                variant="outline"
                 size="sm"
-                onClick={() => { setEditingChallan(null); setActiveTab('new'); setIsReportPreviewActive(false); }}
+                onClick={() => {
+                  setEditingChallan(null);
+                  setActiveTab('new');
+                  setIsReportPreviewActive(false);
+                }}
               >
                 <Plus size={14} />
-                <span>New Slip</span>
+                <span>New Challan</span>
               </Button>
               <Button
                 variant="default"
                 size="sm"
-                onClick={() => { setActiveTab('reports'); setIsReportPreviewActive(false); }}
+                onClick={() => {
+                  setActiveTab('reports');
+                  setIsReportPreviewActive(false);
+                }}
               >
                 <BarChart3 size={14} />
-                <span>View Reports</span>
+                <span>Reports</span>
               </Button>
             </div>
           </header>
         )}
 
-        <div className={isReportPreviewActive ? "p-0" : "p-6"}>
+        {/* Page Content View */}
+        <div className={cn('flex-1', isReportPreviewActive ? 'p-0' : 'p-6')}>
           {activeTab === 'new' && (
             <NewChallanForm
               initialChallan={editingChallan}
@@ -408,14 +501,34 @@ function App() {
         />
       )}
 
-      {/* Hidden Container for Landscape Reports Print & PDF */}
-      <div className="printable-report" id="printable-report-area"></div>
+      {/* Custom Shadcn Confirmation Modal */}
+      <AlertDialog
+        isOpen={confirmDialog.isOpen}
+        title={confirmDialog.title}
+        description={confirmDialog.description}
+        confirmText={confirmDialog.confirmText}
+        cancelText={confirmDialog.cancelText}
+        variant={confirmDialog.variant}
+        onConfirm={confirmDialog.onConfirm}
+        onCancel={() => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))}
+      />
 
-      {/* Toast Notification Popup */}
+      {/* Toast Notification */}
       {toast && (
-        <div className="toast-container">
-          <div className={`toast ${toast.type}`}>
-            {toast.type === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
+        <div className="fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-5 duration-200">
+          <div
+            className={cn(
+              'flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg text-xs font-semibold text-white',
+              toast.type === 'success'
+                ? 'bg-slate-900 border-slate-700'
+                : 'bg-destructive border-destructive/80'
+            )}
+          >
+            {toast.type === 'success' ? (
+              <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            ) : (
+              <AlertCircle size={16} className="text-white shrink-0" />
+            )}
             <span>{toast.message}</span>
           </div>
         </div>

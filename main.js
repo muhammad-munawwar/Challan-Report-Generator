@@ -260,6 +260,12 @@ ipcMain.handle('export:pdf', async (event, options) => {
 
   try {
     const isLandscape = options && options.landscape !== undefined ? options.landscape : true;
+
+    // Suppress all scrollbars and freeze preview during export
+    await mainWindow.webContents.executeJavaScript(`
+      document.body.classList.add('exporting-pdf');
+    `).catch(() => {});
+
     const data = await mainWindow.webContents.printToPDF({
       landscape: isLandscape,
       displayHeaderFooter: false,
@@ -270,10 +276,19 @@ ipcMain.handle('export:pdf', async (event, options) => {
       }
     });
 
+    await mainWindow.webContents.executeJavaScript(`
+      document.body.classList.remove('exporting-pdf');
+    `).catch(() => {});
+
     fs.writeFileSync(filePath, data);
     return { success: true, filePath };
   } catch (err) {
     console.error('Error generating PDF:', err);
+    try {
+      await mainWindow.webContents.executeJavaScript(`
+        document.body.classList.remove('exporting-pdf');
+      `).catch(() => {});
+    } catch (_) {}
     return { error: err.message };
   }
 });
@@ -318,9 +333,13 @@ ipcMain.handle('dialog:restore-backup', async () => {
   }
 });
 
-ipcMain.on('print:window', (event, options) => {
+ipcMain.on('print:window', async (event, options) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   if (win) {
+    await win.webContents.executeJavaScript(`
+      document.body.classList.add('exporting-pdf');
+    `).catch(() => {});
+
     win.webContents.print({
       silent: false,
       printBackground: true,
@@ -329,6 +348,10 @@ ipcMain.on('print:window', (event, options) => {
       margins: {
         marginType: 'none'
       }
+    }, () => {
+      win.webContents.executeJavaScript(`
+        document.body.classList.remove('exporting-pdf');
+      `).catch(() => {});
     });
   }
 });

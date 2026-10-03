@@ -1363,7 +1363,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React15 = require_react(), Internals = {
+        var React18 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1381,7 +1381,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React15.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React18.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -3067,7 +3067,7 @@
           node.defaultValue !== "" + value && (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React15.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React18.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -20215,11 +20215,11 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React15 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React18 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
-        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React15.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React18.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -23411,7 +23411,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React15.version;
+          var isomorphicReactPackageVersion = React18.version;
           if ("19.3.0" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.3.0\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -23552,7 +23552,7 @@
   });
 
   // src/react/App.jsx
-  var import_react17 = __toESM(require_react());
+  var import_react20 = __toESM(require_react());
   var import_client = __toESM(require_client());
 
   // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
@@ -23774,8 +23774,20 @@
     return Component;
   }
 
-  // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+  // node_modules/lucide-react/dist/esm/icons/arrow-down-left.mjs
   var __iconData = {
+    name: "arrow-down-left",
+    size: 24,
+    node: [
+      ["path", { d: "M17 7 7 17", key: "15tmo1" }],
+      ["path", { d: "M17 17H7V7", key: "1org7z" }]
+    ]
+  };
+  __iconData.node;
+  var ArrowDownLeft = createLucideIcon(__iconData);
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+  var __iconData2 = {
     name: "arrow-left",
     size: 24,
     node: [
@@ -23783,11 +23795,59 @@
       ["path", { d: "M19 12H5", key: "x3x0zl" }]
     ]
   };
-  __iconData.node;
-  var ArrowLeft = createLucideIcon(__iconData);
+  __iconData2.node;
+  var ArrowLeft = createLucideIcon(__iconData2);
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
+  var __iconData3 = {
+    name: "arrow-up-right",
+    size: 24,
+    node: [
+      ["path", { d: "M7 7h10v10", key: "1tivn9" }],
+      ["path", { d: "M7 17 17 7", key: "1vkiza" }]
+    ]
+  };
+  __iconData3.node;
+  var ArrowUpRight = createLucideIcon(__iconData3);
+
+  // node_modules/lucide-react/dist/esm/icons/building-complex.mjs
+  var __iconData4 = {
+    name: "building-complex",
+    size: 24,
+    node: [
+      ["path", { d: "M10 12h4", key: "a56b0p" }],
+      ["path", { d: "M10 8h4", key: "1sr2af" }],
+      ["path", { d: "M14 21v-3a2 2 0 0 0-4 0v3", key: "1rgiei" }],
+      [
+        "path",
+        {
+          d: "M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2",
+          key: "secmi2"
+        }
+      ],
+      ["path", { d: "M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16", key: "16ra0t" }]
+    ],
+    aliases: ["building-2"]
+  };
+  __iconData4.node;
+  var BuildingComplex = createLucideIcon(__iconData4);
+
+  // node_modules/lucide-react/dist/esm/icons/calendar.mjs
+  var __iconData5 = {
+    name: "calendar",
+    size: 24,
+    node: [
+      ["path", { d: "M8 2v3", key: "1ioesn" }],
+      ["path", { d: "M16 2v3", key: "otl347" }],
+      ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }],
+      ["path", { d: "M3 9h18", key: "1pudct" }]
+    ]
+  };
+  __iconData5.node;
+  var Calendar = createLucideIcon(__iconData5);
 
   // node_modules/lucide-react/dist/esm/icons/chart-column.mjs
-  var __iconData2 = {
+  var __iconData6 = {
     name: "chart-column",
     size: 24,
     node: [
@@ -23798,29 +23858,29 @@
     ],
     aliases: ["bar-chart-3"]
   };
-  __iconData2.node;
-  var ChartColumn = createLucideIcon(__iconData2);
+  __iconData6.node;
+  var ChartColumn = createLucideIcon(__iconData6);
 
   // node_modules/lucide-react/dist/esm/icons/check.mjs
-  var __iconData3 = {
+  var __iconData7 = {
     name: "check",
     size: 24,
     node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
   };
-  __iconData3.node;
-  var Check = createLucideIcon(__iconData3);
+  __iconData7.node;
+  var Check = createLucideIcon(__iconData7);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconData4 = {
+  var __iconData8 = {
     name: "chevron-down",
     size: 24,
     node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
   };
-  __iconData4.node;
-  var ChevronDown = createLucideIcon(__iconData4);
+  __iconData8.node;
+  var ChevronDown = createLucideIcon(__iconData8);
 
   // node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
-  var __iconData5 = {
+  var __iconData9 = {
     name: "circle-alert",
     size: 24,
     node: [
@@ -23830,11 +23890,11 @@
     ],
     aliases: ["alert-circle"]
   };
-  __iconData5.node;
-  var CircleAlert = createLucideIcon(__iconData5);
+  __iconData9.node;
+  var CircleAlert = createLucideIcon(__iconData9);
 
   // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
-  var __iconData6 = {
+  var __iconData10 = {
     name: "circle-check",
     size: 24,
     node: [
@@ -23843,11 +23903,11 @@
     ],
     aliases: ["check-circle-2"]
   };
-  __iconData6.node;
-  var CircleCheck = createLucideIcon(__iconData6);
+  __iconData10.node;
+  var CircleCheck = createLucideIcon(__iconData10);
 
   // node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
-  var __iconData7 = {
+  var __iconData11 = {
     name: "circle-plus",
     size: 24,
     node: [
@@ -23857,11 +23917,25 @@
     ],
     aliases: ["plus-circle"]
   };
-  __iconData7.node;
-  var CirclePlus = createLucideIcon(__iconData7);
+  __iconData11.node;
+  var CirclePlus = createLucideIcon(__iconData11);
+
+  // node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
+  var __iconData12 = {
+    name: "circle-question-mark",
+    size: 24,
+    node: [
+      ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+      ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
+      ["path", { d: "M12 17h.01", key: "p32p05" }]
+    ],
+    aliases: ["help-circle", "circle-help"]
+  };
+  __iconData12.node;
+  var CircleQuestionMark = createLucideIcon(__iconData12);
 
   // node_modules/lucide-react/dist/esm/icons/coins.mjs
-  var __iconData8 = {
+  var __iconData13 = {
     name: "coins",
     size: 24,
     node: [
@@ -23871,11 +23945,11 @@
       ["circle", { cx: "16", cy: "8", r: "6", key: "14bfc9" }]
     ]
   };
-  __iconData8.node;
-  var Coins = createLucideIcon(__iconData8);
+  __iconData13.node;
+  var Coins = createLucideIcon(__iconData13);
 
   // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
-  var __iconData9 = {
+  var __iconData14 = {
     name: "dollar-sign",
     size: 24,
     node: [
@@ -23883,11 +23957,11 @@
       ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
     ]
   };
-  __iconData9.node;
-  var DollarSign = createLucideIcon(__iconData9);
+  __iconData14.node;
+  var DollarSign = createLucideIcon(__iconData14);
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData10 = {
+  var __iconData15 = {
     name: "download",
     size: 24,
     node: [
@@ -23896,11 +23970,11 @@
       ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
     ]
   };
-  __iconData10.node;
-  var Download = createLucideIcon(__iconData10);
+  __iconData15.node;
+  var Download = createLucideIcon(__iconData15);
 
   // node_modules/lucide-react/dist/esm/icons/file-down.mjs
-  var __iconData11 = {
+  var __iconData16 = {
     name: "file-down",
     size: 24,
     node: [
@@ -23916,11 +23990,11 @@
       ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
     ]
   };
-  __iconData11.node;
-  var FileDown = createLucideIcon(__iconData11);
+  __iconData16.node;
+  var FileDown = createLucideIcon(__iconData16);
 
   // node_modules/lucide-react/dist/esm/icons/file-spreadsheet.mjs
-  var __iconData12 = {
+  var __iconData17 = {
     name: "file-spreadsheet",
     size: 24,
     node: [
@@ -23938,11 +24012,11 @@
       ["path", { d: "M14 17h2", key: "10kma7" }]
     ]
   };
-  __iconData12.node;
-  var FileSpreadsheet = createLucideIcon(__iconData12);
+  __iconData17.node;
+  var FileSpreadsheet = createLucideIcon(__iconData17);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData13 = {
+  var __iconData18 = {
     name: "file-text",
     size: 24,
     node: [
@@ -23959,11 +24033,11 @@
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]
   };
-  __iconData13.node;
-  var FileText = createLucideIcon(__iconData13);
+  __iconData18.node;
+  var FileText = createLucideIcon(__iconData18);
 
   // node_modules/lucide-react/dist/esm/icons/package.mjs
-  var __iconData14 = {
+  var __iconData19 = {
     name: "package",
     size: 24,
     node: [
@@ -23979,11 +24053,11 @@
       ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
     ]
   };
-  __iconData14.node;
-  var Package = createLucideIcon(__iconData14);
+  __iconData19.node;
+  var Package = createLucideIcon(__iconData19);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.mjs
-  var __iconData15 = {
+  var __iconData20 = {
     name: "pencil",
     size: 24,
     node: [
@@ -23997,11 +24071,11 @@
       ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
     ]
   };
-  __iconData15.node;
-  var Pencil = createLucideIcon(__iconData15);
+  __iconData20.node;
+  var Pencil = createLucideIcon(__iconData20);
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData16 = {
+  var __iconData21 = {
     name: "plus",
     size: 24,
     node: [
@@ -24009,11 +24083,11 @@
       ["path", { d: "M12 5v14", key: "s699le" }]
     ]
   };
-  __iconData16.node;
-  var Plus = createLucideIcon(__iconData16);
+  __iconData21.node;
+  var Plus = createLucideIcon(__iconData21);
 
   // node_modules/lucide-react/dist/esm/icons/printer.mjs
-  var __iconData17 = {
+  var __iconData22 = {
     name: "printer",
     size: 24,
     node: [
@@ -24028,11 +24102,30 @@
       ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
     ]
   };
-  __iconData17.node;
-  var Printer = createLucideIcon(__iconData17);
+  __iconData22.node;
+  var Printer = createLucideIcon(__iconData22);
+
+  // node_modules/lucide-react/dist/esm/icons/receipt.mjs
+  var __iconData23 = {
+    name: "receipt",
+    size: 24,
+    node: [
+      ["path", { d: "M12 17V7", key: "pyj7ub" }],
+      ["path", { d: "M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8", key: "1elt7d" }],
+      [
+        "path",
+        {
+          d: "M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z",
+          key: "ycz6yz"
+        }
+      ]
+    ]
+  };
+  __iconData23.node;
+  var Receipt = createLucideIcon(__iconData23);
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData18 = {
+  var __iconData24 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24040,11 +24133,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData18.node;
-  var RotateCcw = createLucideIcon(__iconData18);
+  __iconData24.node;
+  var RotateCcw = createLucideIcon(__iconData24);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData19 = {
+  var __iconData25 = {
     name: "save",
     size: 24,
     node: [
@@ -24059,11 +24152,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData19.node;
-  var Save = createLucideIcon(__iconData19);
+  __iconData25.node;
+  var Save = createLucideIcon(__iconData25);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData20 = {
+  var __iconData26 = {
     name: "search",
     size: 24,
     node: [
@@ -24071,11 +24164,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData20.node;
-  var Search = createLucideIcon(__iconData20);
+  __iconData26.node;
+  var Search = createLucideIcon(__iconData26);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData21 = {
+  var __iconData27 = {
     name: "settings",
     size: 24,
     node: [
@@ -24089,11 +24182,29 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData21.node;
-  var Settings = createLucideIcon(__iconData21);
+  __iconData27.node;
+  var Settings = createLucideIcon(__iconData27);
+
+  // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
+  var __iconData28 = {
+    name: "shield-check",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+          key: "oel41y"
+        }
+      ],
+      ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+    ]
+  };
+  __iconData28.node;
+  var ShieldCheck = createLucideIcon(__iconData28);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData22 = {
+  var __iconData29 = {
     name: "trash",
     size: 24,
     node: [
@@ -24105,11 +24216,31 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData22.node;
-  var Trash = createLucideIcon(__iconData22);
+  __iconData29.node;
+  var Trash = createLucideIcon(__iconData29);
+
+  // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
+  var __iconData30 = {
+    name: "triangle-alert",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+          key: "wmoenq"
+        }
+      ],
+      ["path", { d: "M12 9v4", key: "juzpu7" }],
+      ["path", { d: "M12 17h.01", key: "p32p05" }]
+    ],
+    aliases: ["alert-triangle"]
+  };
+  __iconData30.node;
+  var TriangleAlert = createLucideIcon(__iconData30);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData23 = {
+  var __iconData31 = {
     name: "truck",
     size: 24,
     node: [
@@ -24126,11 +24257,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData23.node;
-  var Truck = createLucideIcon(__iconData23);
+  __iconData31.node;
+  var Truck = createLucideIcon(__iconData31);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData24 = {
+  var __iconData32 = {
     name: "upload",
     size: 24,
     node: [
@@ -24139,11 +24270,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData24.node;
-  var Upload = createLucideIcon(__iconData24);
+  __iconData32.node;
+  var Upload = createLucideIcon(__iconData32);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData25 = {
+  var __iconData33 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24153,11 +24284,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData25.node;
-  var UserPlus = createLucideIcon(__iconData25);
+  __iconData33.node;
+  var UserPlus = createLucideIcon(__iconData33);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData26 = {
+  var __iconData34 = {
     name: "users",
     size: 24,
     node: [
@@ -24167,11 +24298,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData26.node;
-  var Users = createLucideIcon(__iconData26);
+  __iconData34.node;
+  var Users = createLucideIcon(__iconData34);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData27 = {
+  var __iconData35 = {
     name: "x",
     size: 24,
     node: [
@@ -24179,25 +24310,3338 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData27.node;
-  var X = createLucideIcon(__iconData27);
+  __iconData35.node;
+  var X = createLucideIcon(__iconData35);
 
   // src/react/NewChallanForm.jsx
-  var import_react9 = __toESM(require_react());
+  var import_react11 = __toESM(require_react());
 
   // src/react/ui/Card.jsx
   var import_react4 = __toESM(require_react());
-  function Card({ className = "", children, ...props }) {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: `card-ui ${className}`, ...props }, children);
+
+  // node_modules/clsx/dist/clsx.mjs
+  function r(e) {
+    var t, f, n = "";
+    if ("string" == typeof e || "number" == typeof e) n += e;
+    else if ("object" == typeof e) if (Array.isArray(e)) {
+      var o = e.length;
+      for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+    } else for (f in e) e[f] && (n && (n += " "), n += f);
+    return n;
   }
-  function CardHeader({ className = "", children, ...props }) {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: `card-header-ui ${className}`, ...props }, children);
+  function clsx() {
+    for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+    return n;
   }
-  function CardTitle({ className = "", children, ...props }) {
-    return /* @__PURE__ */ import_react4.default.createElement("h3", { className: `card-title-ui ${className}`, ...props }, children);
+
+  // node_modules/tailwind-merge/dist/bundle-mjs.mjs
+  var concatArrays = (array1, array2) => {
+    const combinedArray = new Array(array1.length + array2.length);
+    for (let i = 0; i < array1.length; i++) {
+      combinedArray[i] = array1[i];
+    }
+    for (let i = 0; i < array2.length; i++) {
+      combinedArray[array1.length + i] = array2[i];
+    }
+    return combinedArray;
+  };
+  var createClassValidatorObject = (classGroupId, validator) => ({
+    classGroupId,
+    validator
+  });
+  var createClassPartObject = (nextPart = /* @__PURE__ */ new Map(), validators = null, classGroupId) => ({
+    nextPart,
+    validators,
+    classGroupId
+  });
+  var CLASS_PART_SEPARATOR = "-";
+  var EMPTY_CONFLICTS = [];
+  var ARBITRARY_PROPERTY_PREFIX = "arbitrary..";
+  var createClassGroupUtils = (config) => {
+    const classMap = createClassMap(config);
+    const {
+      conflictingClassGroups,
+      conflictingClassGroupModifiers
+    } = config;
+    const getClassGroupId = (className) => {
+      if (className.startsWith("[") && className.endsWith("]")) {
+        return getGroupIdForArbitraryProperty(className);
+      }
+      const classParts = className.split(CLASS_PART_SEPARATOR);
+      const startIndex = classParts[0] === "" && classParts.length > 1 ? 1 : 0;
+      return getGroupRecursive(classParts, startIndex, classMap);
+    };
+    const getConflictingClassGroupIds = (classGroupId, hasPostfixModifier) => {
+      if (hasPostfixModifier) {
+        const modifierConflicts = conflictingClassGroupModifiers[classGroupId];
+        const baseConflicts = conflictingClassGroups[classGroupId];
+        if (modifierConflicts) {
+          if (baseConflicts) {
+            return concatArrays(baseConflicts, modifierConflicts);
+          }
+          return modifierConflicts;
+        }
+        return baseConflicts || EMPTY_CONFLICTS;
+      }
+      return conflictingClassGroups[classGroupId] || EMPTY_CONFLICTS;
+    };
+    return {
+      getClassGroupId,
+      getConflictingClassGroupIds
+    };
+  };
+  var getGroupRecursive = (classParts, startIndex, classPartObject) => {
+    const classPathsLength = classParts.length - startIndex;
+    if (classPathsLength === 0) {
+      return classPartObject.classGroupId;
+    }
+    const currentClassPart = classParts[startIndex];
+    const nextClassPartObject = classPartObject.nextPart.get(currentClassPart);
+    if (nextClassPartObject) {
+      const result = getGroupRecursive(classParts, startIndex + 1, nextClassPartObject);
+      if (result) return result;
+    }
+    const validators = classPartObject.validators;
+    if (validators === null) {
+      return void 0;
+    }
+    const classRest = startIndex === 0 ? classParts.join(CLASS_PART_SEPARATOR) : classParts.slice(startIndex).join(CLASS_PART_SEPARATOR);
+    const validatorsLength = validators.length;
+    for (let i = 0; i < validatorsLength; i++) {
+      const validatorObj = validators[i];
+      if (validatorObj.validator(classRest)) {
+        return validatorObj.classGroupId;
+      }
+    }
+    return void 0;
+  };
+  var getGroupIdForArbitraryProperty = (className) => className.slice(1, -1).indexOf(":") === -1 ? void 0 : (() => {
+    const content = className.slice(1, -1);
+    const colonIndex = content.indexOf(":");
+    const property = content.slice(0, colonIndex);
+    return property ? ARBITRARY_PROPERTY_PREFIX + property : void 0;
+  })();
+  var createClassMap = (config) => {
+    const {
+      theme,
+      classGroups
+    } = config;
+    return processClassGroups(classGroups, theme);
+  };
+  var processClassGroups = (classGroups, theme) => {
+    const classMap = createClassPartObject();
+    for (const classGroupId in classGroups) {
+      const group = classGroups[classGroupId];
+      processClassesRecursively(group, classMap, classGroupId, theme);
+    }
+    return classMap;
+  };
+  var processClassesRecursively = (classGroup, classPartObject, classGroupId, theme) => {
+    const len = classGroup.length;
+    for (let i = 0; i < len; i++) {
+      const classDefinition = classGroup[i];
+      processClassDefinition(classDefinition, classPartObject, classGroupId, theme);
+    }
+  };
+  var processClassDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+    if (typeof classDefinition === "string") {
+      processStringDefinition(classDefinition, classPartObject, classGroupId);
+      return;
+    }
+    if (typeof classDefinition === "function") {
+      processFunctionDefinition(classDefinition, classPartObject, classGroupId, theme);
+      return;
+    }
+    processObjectDefinition(classDefinition, classPartObject, classGroupId, theme);
+  };
+  var processStringDefinition = (classDefinition, classPartObject, classGroupId) => {
+    const classPartObjectToEdit = classDefinition === "" ? classPartObject : getPart(classPartObject, classDefinition);
+    classPartObjectToEdit.classGroupId = classGroupId;
+  };
+  var processFunctionDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+    if (isThemeGetter(classDefinition)) {
+      processClassesRecursively(classDefinition(theme), classPartObject, classGroupId, theme);
+      return;
+    }
+    if (classPartObject.validators === null) {
+      classPartObject.validators = [];
+    }
+    classPartObject.validators.push(createClassValidatorObject(classGroupId, classDefinition));
+  };
+  var processObjectDefinition = (classDefinition, classPartObject, classGroupId, theme) => {
+    const entries = Object.entries(classDefinition);
+    const len = entries.length;
+    for (let i = 0; i < len; i++) {
+      const [key, value] = entries[i];
+      processClassesRecursively(value, getPart(classPartObject, key), classGroupId, theme);
+    }
+  };
+  var getPart = (classPartObject, path) => {
+    let current = classPartObject;
+    const parts = path.split(CLASS_PART_SEPARATOR);
+    const len = parts.length;
+    for (let i = 0; i < len; i++) {
+      const part = parts[i];
+      let next = current.nextPart.get(part);
+      if (!next) {
+        next = createClassPartObject();
+        current.nextPart.set(part, next);
+      }
+      current = next;
+    }
+    return current;
+  };
+  var isThemeGetter = (func) => "isThemeGetter" in func && func.isThemeGetter === true;
+  var createLruCache = (maxCacheSize) => {
+    if (maxCacheSize < 1) {
+      return {
+        get: () => void 0,
+        set: () => {
+        }
+      };
+    }
+    let cacheSize = 0;
+    let cache = /* @__PURE__ */ Object.create(null);
+    let previousCache = /* @__PURE__ */ Object.create(null);
+    const update = (key, value) => {
+      cache[key] = value;
+      cacheSize++;
+      if (cacheSize > maxCacheSize) {
+        cacheSize = 0;
+        previousCache = cache;
+        cache = /* @__PURE__ */ Object.create(null);
+      }
+    };
+    return {
+      get(key) {
+        let value = cache[key];
+        if (value !== void 0) {
+          return value;
+        }
+        if ((value = previousCache[key]) !== void 0) {
+          update(key, value);
+          return value;
+        }
+      },
+      set(key, value) {
+        if (key in cache) {
+          cache[key] = value;
+        } else {
+          update(key, value);
+        }
+      }
+    };
+  };
+  var IMPORTANT_MODIFIER = "!";
+  var MODIFIER_SEPARATOR = ":";
+  var EMPTY_MODIFIERS = [];
+  var createResultObject = (modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition, isExternal) => ({
+    modifiers,
+    hasImportantModifier,
+    baseClassName,
+    maybePostfixModifierPosition,
+    isExternal
+  });
+  var createParseClassName = (config) => {
+    const {
+      prefix,
+      experimentalParseClassName
+    } = config;
+    let parseClassName = (className) => {
+      const modifiers = [];
+      let bracketDepth = 0;
+      let parenDepth = 0;
+      let modifierStart = 0;
+      let postfixModifierPosition;
+      const len = className.length;
+      for (let index = 0; index < len; index++) {
+        const currentCharacter = className[index];
+        if (bracketDepth === 0 && parenDepth === 0) {
+          if (currentCharacter === MODIFIER_SEPARATOR) {
+            modifiers.push(className.slice(modifierStart, index));
+            modifierStart = index + 1;
+            continue;
+          }
+          if (currentCharacter === "/") {
+            postfixModifierPosition = index;
+            continue;
+          }
+        }
+        if (currentCharacter === "[") bracketDepth++;
+        else if (currentCharacter === "]") bracketDepth--;
+        else if (currentCharacter === "(") parenDepth++;
+        else if (currentCharacter === ")") parenDepth--;
+      }
+      const baseClassNameWithImportantModifier = modifiers.length === 0 ? className : className.slice(modifierStart);
+      let baseClassName = baseClassNameWithImportantModifier;
+      let hasImportantModifier = false;
+      if (baseClassNameWithImportantModifier.endsWith(IMPORTANT_MODIFIER)) {
+        baseClassName = baseClassNameWithImportantModifier.slice(0, -1);
+        hasImportantModifier = true;
+      } else if (
+        /**
+         * In Tailwind CSS v3 the important modifier was at the start of the base class name. This is still supported for legacy reasons.
+         * @see https://github.com/dcastil/tailwind-merge/issues/513#issuecomment-2614029864
+         */
+        baseClassNameWithImportantModifier.startsWith(IMPORTANT_MODIFIER)
+      ) {
+        baseClassName = baseClassNameWithImportantModifier.slice(1);
+        hasImportantModifier = true;
+      }
+      const maybePostfixModifierPosition = postfixModifierPosition && postfixModifierPosition > modifierStart ? postfixModifierPosition - modifierStart : void 0;
+      return createResultObject(modifiers, hasImportantModifier, baseClassName, maybePostfixModifierPosition);
+    };
+    if (prefix) {
+      const fullPrefix = prefix + MODIFIER_SEPARATOR;
+      const parseClassNameOriginal = parseClassName;
+      parseClassName = (className) => className.startsWith(fullPrefix) ? parseClassNameOriginal(className.slice(fullPrefix.length)) : createResultObject(EMPTY_MODIFIERS, false, className, void 0, true);
+    }
+    if (experimentalParseClassName) {
+      const parseClassNameOriginal = parseClassName;
+      parseClassName = (className) => experimentalParseClassName({
+        className,
+        parseClassName: parseClassNameOriginal
+      });
+    }
+    return parseClassName;
+  };
+  var createSortModifiers = (config) => {
+    const modifierWeights = /* @__PURE__ */ new Map();
+    config.orderSensitiveModifiers.forEach((mod, index) => {
+      modifierWeights.set(mod, 1e6 + index);
+    });
+    return (modifiers) => {
+      const result = [];
+      let currentSegment = [];
+      for (let i = 0; i < modifiers.length; i++) {
+        const modifier = modifiers[i];
+        const isArbitrary = modifier[0] === "[";
+        const isOrderSensitive = modifierWeights.has(modifier);
+        if (isArbitrary || isOrderSensitive) {
+          if (currentSegment.length > 0) {
+            currentSegment.sort();
+            result.push(...currentSegment);
+            currentSegment = [];
+          }
+          result.push(modifier);
+        } else {
+          currentSegment.push(modifier);
+        }
+      }
+      if (currentSegment.length > 0) {
+        currentSegment.sort();
+        result.push(...currentSegment);
+      }
+      return result;
+    };
+  };
+  var createConfigUtils = (config) => ({
+    cache: createLruCache(config.cacheSize),
+    parseClassName: createParseClassName(config),
+    sortModifiers: createSortModifiers(config),
+    postfixLookupClassGroupIds: createPostfixLookupClassGroupIds(config),
+    ...createClassGroupUtils(config)
+  });
+  var createPostfixLookupClassGroupIds = (config) => {
+    const lookup = /* @__PURE__ */ Object.create(null);
+    const classGroupIds = config.postfixLookupClassGroups;
+    if (classGroupIds) {
+      for (let i = 0; i < classGroupIds.length; i++) {
+        lookup[classGroupIds[i]] = true;
+      }
+    }
+    return lookup;
+  };
+  var SPLIT_CLASSES_REGEX = /\s+/;
+  var mergeClassList = (classList, configUtils) => {
+    const {
+      parseClassName,
+      getClassGroupId,
+      getConflictingClassGroupIds,
+      sortModifiers,
+      postfixLookupClassGroupIds
+    } = configUtils;
+    const classGroupsInConflict = [];
+    const classNames = classList.trim().split(SPLIT_CLASSES_REGEX);
+    let result = "";
+    for (let index = classNames.length - 1; index >= 0; index -= 1) {
+      const originalClassName = classNames[index];
+      const {
+        isExternal,
+        modifiers,
+        hasImportantModifier,
+        baseClassName,
+        maybePostfixModifierPosition
+      } = parseClassName(originalClassName);
+      if (isExternal) {
+        result = originalClassName + (result.length > 0 ? " " + result : result);
+        continue;
+      }
+      let hasPostfixModifier = !!maybePostfixModifierPosition;
+      let classGroupId;
+      if (hasPostfixModifier) {
+        const baseClassNameWithoutPostfix = baseClassName.substring(0, maybePostfixModifierPosition);
+        classGroupId = getClassGroupId(baseClassNameWithoutPostfix);
+        const classGroupIdWithPostfix = classGroupId && postfixLookupClassGroupIds[classGroupId] ? getClassGroupId(baseClassName) : void 0;
+        if (classGroupIdWithPostfix && classGroupIdWithPostfix !== classGroupId) {
+          classGroupId = classGroupIdWithPostfix;
+          hasPostfixModifier = false;
+        }
+      } else {
+        classGroupId = getClassGroupId(baseClassName);
+      }
+      if (!classGroupId) {
+        if (!hasPostfixModifier) {
+          result = originalClassName + (result.length > 0 ? " " + result : result);
+          continue;
+        }
+        classGroupId = getClassGroupId(baseClassName);
+        if (!classGroupId) {
+          result = originalClassName + (result.length > 0 ? " " + result : result);
+          continue;
+        }
+        hasPostfixModifier = false;
+      }
+      const variantModifier = modifiers.length === 0 ? "" : modifiers.length === 1 ? modifiers[0] : sortModifiers(modifiers).join(":");
+      const modifierId = hasImportantModifier ? variantModifier + IMPORTANT_MODIFIER : variantModifier;
+      const classId = modifierId + classGroupId;
+      if (classGroupsInConflict.indexOf(classId) > -1) {
+        continue;
+      }
+      classGroupsInConflict.push(classId);
+      const conflictGroups = getConflictingClassGroupIds(classGroupId, hasPostfixModifier);
+      for (let i = 0; i < conflictGroups.length; ++i) {
+        const group = conflictGroups[i];
+        classGroupsInConflict.push(modifierId + group);
+      }
+      result = originalClassName + (result.length > 0 ? " " + result : result);
+    }
+    return result;
+  };
+  var twJoin = (...classLists) => {
+    let index = 0;
+    let argument;
+    let resolvedValue;
+    let string = "";
+    while (index < classLists.length) {
+      if (argument = classLists[index++]) {
+        if (resolvedValue = toValue(argument)) {
+          string && (string += " ");
+          string += resolvedValue;
+        }
+      }
+    }
+    return string;
+  };
+  var toValue = (mix) => {
+    if (typeof mix === "string") {
+      return mix;
+    }
+    let resolvedValue;
+    let string = "";
+    for (let k = 0; k < mix.length; k++) {
+      if (mix[k]) {
+        if (resolvedValue = toValue(mix[k])) {
+          string && (string += " ");
+          string += resolvedValue;
+        }
+      }
+    }
+    return string;
+  };
+  var createTailwindMerge = (createConfigFirst, ...createConfigRest) => {
+    let configUtils;
+    let cacheGet;
+    let cacheSet;
+    let functionToCall;
+    const initTailwindMerge = (classList) => {
+      const config = createConfigRest.reduce((previousConfig, createConfigCurrent) => createConfigCurrent(previousConfig), createConfigFirst());
+      configUtils = createConfigUtils(config);
+      cacheGet = configUtils.cache.get;
+      cacheSet = configUtils.cache.set;
+      functionToCall = tailwindMerge;
+      return tailwindMerge(classList);
+    };
+    const tailwindMerge = (classList) => {
+      const cachedResult = cacheGet(classList);
+      if (cachedResult) {
+        return cachedResult;
+      }
+      const result = mergeClassList(classList, configUtils);
+      cacheSet(classList, result);
+      return result;
+    };
+    functionToCall = initTailwindMerge;
+    return (...args) => functionToCall(twJoin(...args));
+  };
+  var fallbackThemeArr = [];
+  var fromTheme = (key) => {
+    const themeGetter = (theme) => theme[key] || fallbackThemeArr;
+    themeGetter.isThemeGetter = true;
+    themeGetter.themeKey = key;
+    return themeGetter;
+  };
+  var arbitraryValueRegex = /^\[(?:(\w[\w-]*):)?(.+)\]$/i;
+  var arbitraryVariableRegex = /^\((?:(\w[\w-]*):)?(.+)\)$/i;
+  var fractionRegex = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/;
+  var tshirtUnitRegex = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/;
+  var lengthUnitRegex = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^0$/;
+  var colorFunctionRegex = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark)\(.+\)$/;
+  var shadowRegex = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/;
+  var imageRegex = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/;
+  var isFraction = (value) => fractionRegex.test(value);
+  var isNumber = (value) => !!value && !Number.isNaN(Number(value));
+  var isInteger = (value) => !!value && Number.isInteger(Number(value));
+  var isPercent = (value) => value.endsWith("%") && isNumber(value.slice(0, -1));
+  var isTshirtSize = (value) => tshirtUnitRegex.test(value);
+  var isAny = () => true;
+  var isLengthOnly = (value) => (
+    // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
+    // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
+    // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
+    lengthUnitRegex.test(value) && !colorFunctionRegex.test(value)
+  );
+  var isNever = () => false;
+  var isShadow = (value) => shadowRegex.test(value);
+  var isImage = (value) => imageRegex.test(value);
+  var isAnyNonArbitrary = (value) => !isArbitraryValue(value) && !isArbitraryVariable(value);
+  var isNamedContainerQuery = (value) => value.startsWith("@container") && (value[10] === "/" && value[11] !== void 0 || value[11] === "s" && value[16] !== void 0 && value.startsWith("-size/", 10) || value[11] === "n" && value[18] !== void 0 && value.startsWith("-normal/", 10));
+  var isArbitrarySize = (value) => getIsArbitraryValue(value, isLabelSize, isNever);
+  var isArbitraryValue = (value) => arbitraryValueRegex.test(value);
+  var isArbitraryLength = (value) => getIsArbitraryValue(value, isLabelLength, isLengthOnly);
+  var isArbitraryNumber = (value) => getIsArbitraryValue(value, isLabelNumber, isNumber);
+  var isArbitraryWeight = (value) => getIsArbitraryValue(value, isLabelWeight, isAny);
+  var isArbitraryFamilyName = (value) => getIsArbitraryValue(value, isLabelFamilyName, isNever);
+  var isArbitraryPosition = (value) => getIsArbitraryValue(value, isLabelPosition, isNever);
+  var isArbitraryImage = (value) => getIsArbitraryValue(value, isLabelImage, isImage);
+  var isArbitraryShadow = (value) => getIsArbitraryValue(value, isLabelShadow, isShadow);
+  var isArbitraryVariable = (value) => arbitraryVariableRegex.test(value);
+  var isArbitraryVariableLength = (value) => getIsArbitraryVariable(value, isLabelLength);
+  var isArbitraryVariableFamilyName = (value) => getIsArbitraryVariable(value, isLabelFamilyName);
+  var isArbitraryVariablePosition = (value) => getIsArbitraryVariable(value, isLabelPosition);
+  var isArbitraryVariableSize = (value) => getIsArbitraryVariable(value, isLabelSize);
+  var isArbitraryVariableImage = (value) => getIsArbitraryVariable(value, isLabelImage);
+  var isArbitraryVariableShadow = (value) => getIsArbitraryVariable(value, isLabelShadow, true);
+  var isArbitraryVariableWeight = (value) => getIsArbitraryVariable(value, isLabelWeight, true);
+  var getIsArbitraryValue = (value, testLabel, testValue) => {
+    const result = arbitraryValueRegex.exec(value);
+    if (result) {
+      if (result[1]) {
+        return testLabel(result[1]);
+      }
+      return testValue(result[2]);
+    }
+    return false;
+  };
+  var getIsArbitraryVariable = (value, testLabel, shouldMatchNoLabel = false) => {
+    const result = arbitraryVariableRegex.exec(value);
+    if (result) {
+      if (result[1]) {
+        return testLabel(result[1]);
+      }
+      return shouldMatchNoLabel;
+    }
+    return false;
+  };
+  var isLabelPosition = (label) => label === "position" || label === "percentage";
+  var isLabelImage = (label) => label === "image" || label === "url";
+  var isLabelSize = (label) => label === "length" || label === "size" || label === "bg-size";
+  var isLabelLength = (label) => label === "length";
+  var isLabelNumber = (label) => label === "number";
+  var isLabelFamilyName = (label) => label === "family-name";
+  var isLabelWeight = (label) => label === "number" || label === "weight";
+  var isLabelShadow = (label) => label === "shadow";
+  var getDefaultConfig = () => {
+    const themeColor = fromTheme("color");
+    const themeFont = fromTheme("font");
+    const themeText = fromTheme("text");
+    const themeFontWeight = fromTheme("font-weight");
+    const themeTracking = fromTheme("tracking");
+    const themeLeading = fromTheme("leading");
+    const themeBreakpoint = fromTheme("breakpoint");
+    const themeContainer = fromTheme("container");
+    const themeSpacing = fromTheme("spacing");
+    const themeRadius = fromTheme("radius");
+    const themeShadow = fromTheme("shadow");
+    const themeInsetShadow = fromTheme("inset-shadow");
+    const themeTextShadow = fromTheme("text-shadow");
+    const themeDropShadow = fromTheme("drop-shadow");
+    const themeBlur = fromTheme("blur");
+    const themePerspective = fromTheme("perspective");
+    const themeAspect = fromTheme("aspect");
+    const themeEase = fromTheme("ease");
+    const themeAnimate = fromTheme("animate");
+    const scaleBreak = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"];
+    const scalePosition = () => [
+      "center",
+      "top",
+      "bottom",
+      "left",
+      "right",
+      "top-left",
+      // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+      "left-top",
+      "top-right",
+      // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+      "right-top",
+      "bottom-right",
+      // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+      "right-bottom",
+      "bottom-left",
+      // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
+      "left-bottom"
+    ];
+    const scalePositionWithArbitrary = () => [...scalePosition(), isArbitraryVariable, isArbitraryValue];
+    const scaleOverflow = () => ["auto", "hidden", "clip", "visible", "scroll"];
+    const scaleOverscroll = () => ["auto", "contain", "none"];
+    const scaleUnambiguousSpacing = () => [isArbitraryVariable, isArbitraryValue, themeSpacing];
+    const scaleInset = () => [isFraction, "full", "auto", ...scaleUnambiguousSpacing()];
+    const scaleGridTemplateColsRows = () => [isInteger, "none", "subgrid", isArbitraryVariable, isArbitraryValue];
+    const scaleGridColRowStartAndEnd = () => ["auto", {
+      span: ["full", isInteger, isArbitraryVariable, isArbitraryValue]
+    }, isInteger, isArbitraryVariable, isArbitraryValue];
+    const scaleGridColRowStartOrEnd = () => [isInteger, "auto", isArbitraryVariable, isArbitraryValue];
+    const scaleGridAutoColsRows = () => ["auto", "min", "max", "fr", isArbitraryVariable, isArbitraryValue];
+    const scaleAlignPrimaryAxis = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"];
+    const scaleAlignSecondaryAxis = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"];
+    const scaleMargin = () => ["auto", ...scaleUnambiguousSpacing()];
+    const scaleSizing = () => [isFraction, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+    const scaleSizingInline = () => [themeContainer, isFraction, "screen", "full", "dvw", "lvw", "svw", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+    const scaleSizingBlock = () => [isFraction, "screen", "full", "lh", "dvh", "lvh", "svh", "min", "max", "fit", ...scaleUnambiguousSpacing()];
+    const scaleColor = () => [themeColor, isArbitraryVariable, isArbitraryValue];
+    const scaleBgPosition = () => [...scalePosition(), isArbitraryVariablePosition, isArbitraryPosition, {
+      position: [isArbitraryVariable, isArbitraryValue]
+    }];
+    const scaleBgRepeat = () => ["no-repeat", {
+      repeat: ["", "x", "y", "space", "round"]
+    }];
+    const scaleBgSize = () => ["auto", "cover", "contain", isArbitraryVariableSize, isArbitrarySize, {
+      size: [isArbitraryVariable, isArbitraryValue]
+    }];
+    const scaleGradientStopPosition = () => [isPercent, isArbitraryVariableLength, isArbitraryLength];
+    const scaleRadius = () => [
+      // Deprecated since Tailwind CSS v4.0.0
+      "",
+      "none",
+      "full",
+      themeRadius,
+      isArbitraryVariable,
+      isArbitraryValue
+    ];
+    const scaleBorderWidth = () => ["", isNumber, isArbitraryVariableLength, isArbitraryLength];
+    const scaleLineStyle = () => ["solid", "dashed", "dotted", "double"];
+    const scaleBlendMode = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"];
+    const scaleMaskImagePosition = () => [isNumber, isPercent, isArbitraryVariablePosition, isArbitraryPosition];
+    const scaleBlur = () => [
+      // Deprecated since Tailwind CSS v4.0.0
+      "",
+      "none",
+      themeBlur,
+      isArbitraryVariable,
+      isArbitraryValue
+    ];
+    const scaleRotate = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
+    const scaleScale = () => ["none", isNumber, isArbitraryVariable, isArbitraryValue];
+    const scaleSkew = () => [isNumber, isArbitraryVariable, isArbitraryValue];
+    const scaleTranslate = () => [isFraction, "full", ...scaleUnambiguousSpacing()];
+    return {
+      cacheSize: 500,
+      theme: {
+        animate: ["spin", "ping", "pulse", "bounce"],
+        aspect: ["video"],
+        blur: [isTshirtSize],
+        breakpoint: [isTshirtSize],
+        color: [isAny],
+        container: [isTshirtSize],
+        "drop-shadow": [isTshirtSize],
+        ease: ["in", "out", "in-out"],
+        font: [isAnyNonArbitrary],
+        "font-weight": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"],
+        "inset-shadow": [isTshirtSize],
+        leading: ["none", "tight", "snug", "normal", "relaxed", "loose"],
+        perspective: ["dramatic", "near", "normal", "midrange", "distant", "none"],
+        radius: [isTshirtSize],
+        shadow: [isTshirtSize],
+        spacing: ["px", isNumber],
+        text: [isTshirtSize],
+        "text-shadow": [isTshirtSize],
+        tracking: ["tighter", "tight", "normal", "wide", "wider", "widest"]
+      },
+      classGroups: {
+        // --------------
+        // --- Layout ---
+        // --------------
+        /**
+         * Aspect Ratio
+         * @see https://tailwindcss.com/docs/aspect-ratio
+         */
+        aspect: [{
+          aspect: ["auto", "square", isFraction, isArbitraryValue, isArbitraryVariable, themeAspect]
+        }],
+        /**
+         * Container
+         * @see https://tailwindcss.com/docs/container
+         * @deprecated since Tailwind CSS v4.0.0
+         */
+        container: ["container"],
+        /**
+         * Container Type
+         * @see https://tailwindcss.com/docs/responsive-design#container-queries
+         */
+        "container-type": [{
+          "@container": ["", "normal", "size", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Container Name
+         * @see https://tailwindcss.com/docs/responsive-design#named-containers
+         */
+        "container-named": [isNamedContainerQuery],
+        /**
+         * Columns
+         * @see https://tailwindcss.com/docs/columns
+         */
+        columns: [{
+          columns: [isNumber, "auto", isArbitraryValue, isArbitraryVariable, themeContainer]
+        }],
+        /**
+         * Break After
+         * @see https://tailwindcss.com/docs/break-after
+         */
+        "break-after": [{
+          "break-after": scaleBreak()
+        }],
+        /**
+         * Break Before
+         * @see https://tailwindcss.com/docs/break-before
+         */
+        "break-before": [{
+          "break-before": scaleBreak()
+        }],
+        /**
+         * Break Inside
+         * @see https://tailwindcss.com/docs/break-inside
+         */
+        "break-inside": [{
+          "break-inside": ["auto", "avoid", "avoid-page", "avoid-column"]
+        }],
+        /**
+         * Box Decoration Break
+         * @see https://tailwindcss.com/docs/box-decoration-break
+         */
+        "box-decoration": [{
+          "box-decoration": ["slice", "clone"]
+        }],
+        /**
+         * Box Sizing
+         * @see https://tailwindcss.com/docs/box-sizing
+         */
+        box: [{
+          box: ["border", "content"]
+        }],
+        /**
+         * Display
+         * @see https://tailwindcss.com/docs/display
+         */
+        display: ["block", "inline-block", "inline", "flex", "inline-flex", "table", "inline-table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row-group", "table-row", "flow-root", "grid", "inline-grid", "contents", "list-item", "hidden"],
+        /**
+         * Screen Reader Only
+         * @see https://tailwindcss.com/docs/display#screen-reader-only
+         */
+        sr: ["sr-only", "not-sr-only"],
+        /**
+         * Floats
+         * @see https://tailwindcss.com/docs/float
+         */
+        float: [{
+          float: ["right", "left", "none", "start", "end"]
+        }],
+        /**
+         * Clear
+         * @see https://tailwindcss.com/docs/clear
+         */
+        clear: [{
+          clear: ["left", "right", "both", "none", "start", "end"]
+        }],
+        /**
+         * Isolation
+         * @see https://tailwindcss.com/docs/isolation
+         */
+        isolation: ["isolate", "isolation-auto"],
+        /**
+         * Object Fit
+         * @see https://tailwindcss.com/docs/object-fit
+         */
+        "object-fit": [{
+          object: ["contain", "cover", "fill", "none", "scale-down"]
+        }],
+        /**
+         * Object Position
+         * @see https://tailwindcss.com/docs/object-position
+         */
+        "object-position": [{
+          object: scalePositionWithArbitrary()
+        }],
+        /**
+         * Overflow
+         * @see https://tailwindcss.com/docs/overflow
+         */
+        overflow: [{
+          overflow: scaleOverflow()
+        }],
+        /**
+         * Overflow X
+         * @see https://tailwindcss.com/docs/overflow
+         */
+        "overflow-x": [{
+          "overflow-x": scaleOverflow()
+        }],
+        /**
+         * Overflow Y
+         * @see https://tailwindcss.com/docs/overflow
+         */
+        "overflow-y": [{
+          "overflow-y": scaleOverflow()
+        }],
+        /**
+         * Overscroll Behavior
+         * @see https://tailwindcss.com/docs/overscroll-behavior
+         */
+        overscroll: [{
+          overscroll: scaleOverscroll()
+        }],
+        /**
+         * Overscroll Behavior X
+         * @see https://tailwindcss.com/docs/overscroll-behavior
+         */
+        "overscroll-x": [{
+          "overscroll-x": scaleOverscroll()
+        }],
+        /**
+         * Overscroll Behavior Y
+         * @see https://tailwindcss.com/docs/overscroll-behavior
+         */
+        "overscroll-y": [{
+          "overscroll-y": scaleOverscroll()
+        }],
+        /**
+         * Position
+         * @see https://tailwindcss.com/docs/position
+         */
+        position: ["static", "fixed", "absolute", "relative", "sticky"],
+        /**
+         * Inset
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        inset: [{
+          inset: scaleInset()
+        }],
+        /**
+         * Inset Inline
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        "inset-x": [{
+          "inset-x": scaleInset()
+        }],
+        /**
+         * Inset Block
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        "inset-y": [{
+          "inset-y": scaleInset()
+        }],
+        /**
+         * Inset Inline Start
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         * @todo class group will be renamed to `inset-s` in next major release
+         */
+        start: [{
+          "inset-s": scaleInset(),
+          /**
+           * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-s-*` utilities.
+           * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
+           */
+          start: scaleInset()
+        }],
+        /**
+         * Inset Inline End
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         * @todo class group will be renamed to `inset-e` in next major release
+         */
+        end: [{
+          "inset-e": scaleInset(),
+          /**
+           * @deprecated since Tailwind CSS v4.2.0 in favor of `inset-e-*` utilities.
+           * @see https://github.com/tailwindlabs/tailwindcss/pull/19613
+           */
+          end: scaleInset()
+        }],
+        /**
+         * Inset Block Start
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        "inset-bs": [{
+          "inset-bs": scaleInset()
+        }],
+        /**
+         * Inset Block End
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        "inset-be": [{
+          "inset-be": scaleInset()
+        }],
+        /**
+         * Top
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        top: [{
+          top: scaleInset()
+        }],
+        /**
+         * Right
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        right: [{
+          right: scaleInset()
+        }],
+        /**
+         * Bottom
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        bottom: [{
+          bottom: scaleInset()
+        }],
+        /**
+         * Left
+         * @see https://tailwindcss.com/docs/top-right-bottom-left
+         */
+        left: [{
+          left: scaleInset()
+        }],
+        /**
+         * Visibility
+         * @see https://tailwindcss.com/docs/visibility
+         */
+        visibility: ["visible", "invisible", "collapse"],
+        /**
+         * Z-Index
+         * @see https://tailwindcss.com/docs/z-index
+         */
+        z: [{
+          z: [isInteger, "auto", isArbitraryVariable, isArbitraryValue]
+        }],
+        // ------------------------
+        // --- Flexbox and Grid ---
+        // ------------------------
+        /**
+         * Flex Basis
+         * @see https://tailwindcss.com/docs/flex-basis
+         */
+        basis: [{
+          basis: [isFraction, "full", "auto", themeContainer, ...scaleUnambiguousSpacing()]
+        }],
+        /**
+         * Flex Direction
+         * @see https://tailwindcss.com/docs/flex-direction
+         */
+        "flex-direction": [{
+          flex: ["row", "row-reverse", "col", "col-reverse"]
+        }],
+        /**
+         * Flex Wrap
+         * @see https://tailwindcss.com/docs/flex-wrap
+         */
+        "flex-wrap": [{
+          flex: ["nowrap", "wrap", "wrap-reverse"]
+        }],
+        /**
+         * Flex
+         * @see https://tailwindcss.com/docs/flex
+         */
+        flex: [{
+          flex: [isNumber, isFraction, "auto", "initial", "none", isArbitraryValue]
+        }],
+        /**
+         * Flex Grow
+         * @see https://tailwindcss.com/docs/flex-grow
+         */
+        grow: [{
+          grow: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Flex Shrink
+         * @see https://tailwindcss.com/docs/flex-shrink
+         */
+        shrink: [{
+          shrink: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Order
+         * @see https://tailwindcss.com/docs/order
+         */
+        order: [{
+          order: [isInteger, "first", "last", "none", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Grid Template Columns
+         * @see https://tailwindcss.com/docs/grid-template-columns
+         */
+        "grid-cols": [{
+          "grid-cols": scaleGridTemplateColsRows()
+        }],
+        /**
+         * Grid Column Start / End
+         * @see https://tailwindcss.com/docs/grid-column
+         */
+        "col-start-end": [{
+          col: scaleGridColRowStartAndEnd()
+        }],
+        /**
+         * Grid Column Start
+         * @see https://tailwindcss.com/docs/grid-column
+         */
+        "col-start": [{
+          "col-start": scaleGridColRowStartOrEnd()
+        }],
+        /**
+         * Grid Column End
+         * @see https://tailwindcss.com/docs/grid-column
+         */
+        "col-end": [{
+          "col-end": scaleGridColRowStartOrEnd()
+        }],
+        /**
+         * Grid Template Rows
+         * @see https://tailwindcss.com/docs/grid-template-rows
+         */
+        "grid-rows": [{
+          "grid-rows": scaleGridTemplateColsRows()
+        }],
+        /**
+         * Grid Row Start / End
+         * @see https://tailwindcss.com/docs/grid-row
+         */
+        "row-start-end": [{
+          row: scaleGridColRowStartAndEnd()
+        }],
+        /**
+         * Grid Row Start
+         * @see https://tailwindcss.com/docs/grid-row
+         */
+        "row-start": [{
+          "row-start": scaleGridColRowStartOrEnd()
+        }],
+        /**
+         * Grid Row End
+         * @see https://tailwindcss.com/docs/grid-row
+         */
+        "row-end": [{
+          "row-end": scaleGridColRowStartOrEnd()
+        }],
+        /**
+         * Grid Auto Flow
+         * @see https://tailwindcss.com/docs/grid-auto-flow
+         */
+        "grid-flow": [{
+          "grid-flow": ["row", "col", "dense", "row-dense", "col-dense"]
+        }],
+        /**
+         * Grid Auto Columns
+         * @see https://tailwindcss.com/docs/grid-auto-columns
+         */
+        "auto-cols": [{
+          "auto-cols": scaleGridAutoColsRows()
+        }],
+        /**
+         * Grid Auto Rows
+         * @see https://tailwindcss.com/docs/grid-auto-rows
+         */
+        "auto-rows": [{
+          "auto-rows": scaleGridAutoColsRows()
+        }],
+        /**
+         * Gap
+         * @see https://tailwindcss.com/docs/gap
+         */
+        gap: [{
+          gap: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Gap X
+         * @see https://tailwindcss.com/docs/gap
+         */
+        "gap-x": [{
+          "gap-x": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Gap Y
+         * @see https://tailwindcss.com/docs/gap
+         */
+        "gap-y": [{
+          "gap-y": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Justify Content
+         * @see https://tailwindcss.com/docs/justify-content
+         */
+        "justify-content": [{
+          justify: [...scaleAlignPrimaryAxis(), "normal"]
+        }],
+        /**
+         * Justify Items
+         * @see https://tailwindcss.com/docs/justify-items
+         */
+        "justify-items": [{
+          "justify-items": [...scaleAlignSecondaryAxis(), "normal"]
+        }],
+        /**
+         * Justify Self
+         * @see https://tailwindcss.com/docs/justify-self
+         */
+        "justify-self": [{
+          "justify-self": ["auto", ...scaleAlignSecondaryAxis()]
+        }],
+        /**
+         * Align Content
+         * @see https://tailwindcss.com/docs/align-content
+         */
+        "align-content": [{
+          content: ["normal", ...scaleAlignPrimaryAxis()]
+        }],
+        /**
+         * Align Items
+         * @see https://tailwindcss.com/docs/align-items
+         */
+        "align-items": [{
+          items: [...scaleAlignSecondaryAxis(), {
+            baseline: ["", "last"]
+          }]
+        }],
+        /**
+         * Align Self
+         * @see https://tailwindcss.com/docs/align-self
+         */
+        "align-self": [{
+          self: ["auto", ...scaleAlignSecondaryAxis(), {
+            baseline: ["", "last"]
+          }]
+        }],
+        /**
+         * Place Content
+         * @see https://tailwindcss.com/docs/place-content
+         */
+        "place-content": [{
+          "place-content": scaleAlignPrimaryAxis()
+        }],
+        /**
+         * Place Items
+         * @see https://tailwindcss.com/docs/place-items
+         */
+        "place-items": [{
+          "place-items": [...scaleAlignSecondaryAxis(), "baseline"]
+        }],
+        /**
+         * Place Self
+         * @see https://tailwindcss.com/docs/place-self
+         */
+        "place-self": [{
+          "place-self": ["auto", ...scaleAlignSecondaryAxis()]
+        }],
+        // Spacing
+        /**
+         * Padding
+         * @see https://tailwindcss.com/docs/padding
+         */
+        p: [{
+          p: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Inline
+         * @see https://tailwindcss.com/docs/padding
+         */
+        px: [{
+          px: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Block
+         * @see https://tailwindcss.com/docs/padding
+         */
+        py: [{
+          py: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Inline Start
+         * @see https://tailwindcss.com/docs/padding
+         */
+        ps: [{
+          ps: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Inline End
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pe: [{
+          pe: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Block Start
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pbs: [{
+          pbs: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Block End
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pbe: [{
+          pbe: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Top
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pt: [{
+          pt: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Right
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pr: [{
+          pr: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Bottom
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pb: [{
+          pb: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Padding Left
+         * @see https://tailwindcss.com/docs/padding
+         */
+        pl: [{
+          pl: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Margin
+         * @see https://tailwindcss.com/docs/margin
+         */
+        m: [{
+          m: scaleMargin()
+        }],
+        /**
+         * Margin Inline
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mx: [{
+          mx: scaleMargin()
+        }],
+        /**
+         * Margin Block
+         * @see https://tailwindcss.com/docs/margin
+         */
+        my: [{
+          my: scaleMargin()
+        }],
+        /**
+         * Margin Inline Start
+         * @see https://tailwindcss.com/docs/margin
+         */
+        ms: [{
+          ms: scaleMargin()
+        }],
+        /**
+         * Margin Inline End
+         * @see https://tailwindcss.com/docs/margin
+         */
+        me: [{
+          me: scaleMargin()
+        }],
+        /**
+         * Margin Block Start
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mbs: [{
+          mbs: scaleMargin()
+        }],
+        /**
+         * Margin Block End
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mbe: [{
+          mbe: scaleMargin()
+        }],
+        /**
+         * Margin Top
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mt: [{
+          mt: scaleMargin()
+        }],
+        /**
+         * Margin Right
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mr: [{
+          mr: scaleMargin()
+        }],
+        /**
+         * Margin Bottom
+         * @see https://tailwindcss.com/docs/margin
+         */
+        mb: [{
+          mb: scaleMargin()
+        }],
+        /**
+         * Margin Left
+         * @see https://tailwindcss.com/docs/margin
+         */
+        ml: [{
+          ml: scaleMargin()
+        }],
+        /**
+         * Space Between X
+         * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+         */
+        "space-x": [{
+          "space-x": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Space Between X Reverse
+         * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+         */
+        "space-x-reverse": ["space-x-reverse"],
+        /**
+         * Space Between Y
+         * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+         */
+        "space-y": [{
+          "space-y": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Space Between Y Reverse
+         * @see https://tailwindcss.com/docs/margin#adding-space-between-children
+         */
+        "space-y-reverse": ["space-y-reverse"],
+        // --------------
+        // --- Sizing ---
+        // --------------
+        /**
+         * Size
+         * @see https://tailwindcss.com/docs/width#setting-both-width-and-height
+         */
+        size: [{
+          size: scaleSizing()
+        }],
+        /**
+         * Inline Size
+         * @see https://tailwindcss.com/docs/inline-size
+         */
+        "inline-size": [{
+          inline: ["auto", ...scaleSizingInline()]
+        }],
+        /**
+         * Min-Inline Size
+         * @see https://tailwindcss.com/docs/min-inline-size
+         */
+        "min-inline-size": [{
+          "min-inline": ["auto", ...scaleSizingInline()]
+        }],
+        /**
+         * Max-Inline Size
+         * @see https://tailwindcss.com/docs/max-inline-size
+         */
+        "max-inline-size": [{
+          "max-inline": ["none", ...scaleSizingInline()]
+        }],
+        /**
+         * Block Size
+         * @see https://tailwindcss.com/docs/block-size
+         */
+        "block-size": [{
+          block: ["auto", ...scaleSizingBlock()]
+        }],
+        /**
+         * Min-Block Size
+         * @see https://tailwindcss.com/docs/min-block-size
+         */
+        "min-block-size": [{
+          "min-block": ["auto", ...scaleSizingBlock()]
+        }],
+        /**
+         * Max-Block Size
+         * @see https://tailwindcss.com/docs/max-block-size
+         */
+        "max-block-size": [{
+          "max-block": ["none", ...scaleSizingBlock()]
+        }],
+        /**
+         * Width
+         * @see https://tailwindcss.com/docs/width
+         */
+        w: [{
+          w: [themeContainer, "screen", ...scaleSizing()]
+        }],
+        /**
+         * Min-Width
+         * @see https://tailwindcss.com/docs/min-width
+         */
+        "min-w": [{
+          "min-w": [
+            themeContainer,
+            "screen",
+            /** Deprecated. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+            "none",
+            ...scaleSizing()
+          ]
+        }],
+        /**
+         * Max-Width
+         * @see https://tailwindcss.com/docs/max-width
+         */
+        "max-w": [{
+          "max-w": [
+            themeContainer,
+            "screen",
+            "none",
+            /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+            "prose",
+            /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+            {
+              screen: [themeBreakpoint]
+            },
+            ...scaleSizing()
+          ]
+        }],
+        /**
+         * Height
+         * @see https://tailwindcss.com/docs/height
+         */
+        h: [{
+          h: ["screen", "lh", ...scaleSizing()]
+        }],
+        /**
+         * Min-Height
+         * @see https://tailwindcss.com/docs/min-height
+         */
+        "min-h": [{
+          "min-h": ["screen", "lh", "none", ...scaleSizing()]
+        }],
+        /**
+         * Max-Height
+         * @see https://tailwindcss.com/docs/max-height
+         */
+        "max-h": [{
+          "max-h": ["screen", "lh", "none", ...scaleSizing()]
+        }],
+        // ------------------
+        // --- Typography ---
+        // ------------------
+        /**
+         * Font Size
+         * @see https://tailwindcss.com/docs/font-size
+         */
+        "font-size": [{
+          text: ["base", themeText, isArbitraryVariableLength, isArbitraryLength]
+        }],
+        /**
+         * Font Smoothing
+         * @see https://tailwindcss.com/docs/font-smoothing
+         */
+        "font-smoothing": ["antialiased", "subpixel-antialiased"],
+        /**
+         * Font Style
+         * @see https://tailwindcss.com/docs/font-style
+         */
+        "font-style": ["italic", "not-italic"],
+        /**
+         * Font Weight
+         * @see https://tailwindcss.com/docs/font-weight
+         */
+        "font-weight": [{
+          font: [themeFontWeight, isArbitraryVariableWeight, isArbitraryWeight]
+        }],
+        /**
+         * Font Stretch
+         * @see https://tailwindcss.com/docs/font-stretch
+         */
+        "font-stretch": [{
+          "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", isPercent, isArbitraryValue]
+        }],
+        /**
+         * Font Family
+         * @see https://tailwindcss.com/docs/font-family
+         */
+        "font-family": [{
+          font: [isArbitraryVariableFamilyName, isArbitraryFamilyName, themeFont]
+        }],
+        /**
+         * Font Feature Settings
+         * @see https://tailwindcss.com/docs/font-feature-settings
+         */
+        "font-features": [{
+          "font-features": [isArbitraryValue]
+        }],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-normal": ["normal-nums"],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-ordinal": ["ordinal"],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-slashed-zero": ["slashed-zero"],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-figure": ["lining-nums", "oldstyle-nums"],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-spacing": ["proportional-nums", "tabular-nums"],
+        /**
+         * Font Variant Numeric
+         * @see https://tailwindcss.com/docs/font-variant-numeric
+         */
+        "fvn-fraction": ["diagonal-fractions", "stacked-fractions"],
+        /**
+         * Letter Spacing
+         * @see https://tailwindcss.com/docs/letter-spacing
+         */
+        tracking: [{
+          tracking: [themeTracking, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Line Clamp
+         * @see https://tailwindcss.com/docs/line-clamp
+         */
+        "line-clamp": [{
+          "line-clamp": [isNumber, "none", isArbitraryVariable, isArbitraryNumber]
+        }],
+        /**
+         * Line Height
+         * @see https://tailwindcss.com/docs/line-height
+         */
+        leading: [{
+          leading: [
+            "none",
+            /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
+            themeLeading,
+            ...scaleUnambiguousSpacing()
+          ]
+        }],
+        /**
+         * List Style Image
+         * @see https://tailwindcss.com/docs/list-style-image
+         */
+        "list-image": [{
+          "list-image": ["none", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * List Style Position
+         * @see https://tailwindcss.com/docs/list-style-position
+         */
+        "list-style-position": [{
+          list: ["inside", "outside"]
+        }],
+        /**
+         * List Style Type
+         * @see https://tailwindcss.com/docs/list-style-type
+         */
+        "list-style-type": [{
+          list: ["disc", "decimal", "none", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Text Alignment
+         * @see https://tailwindcss.com/docs/text-align
+         */
+        "text-alignment": [{
+          text: ["left", "center", "right", "justify", "start", "end"]
+        }],
+        /**
+         * Placeholder Color
+         * @deprecated since Tailwind CSS v3.0.0
+         * @see https://v3.tailwindcss.com/docs/placeholder-color
+         */
+        "placeholder-color": [{
+          placeholder: scaleColor()
+        }],
+        /**
+         * Text Color
+         * @see https://tailwindcss.com/docs/text-color
+         */
+        "text-color": [{
+          text: scaleColor()
+        }],
+        /**
+         * Text Decoration
+         * @see https://tailwindcss.com/docs/text-decoration
+         */
+        "text-decoration": ["underline", "overline", "line-through", "no-underline"],
+        /**
+         * Text Decoration Style
+         * @see https://tailwindcss.com/docs/text-decoration-style
+         */
+        "text-decoration-style": [{
+          decoration: [...scaleLineStyle(), "wavy"]
+        }],
+        /**
+         * Text Decoration Thickness
+         * @see https://tailwindcss.com/docs/text-decoration-thickness
+         */
+        "text-decoration-thickness": [{
+          decoration: [isNumber, "from-font", "auto", isArbitraryVariable, isArbitraryLength]
+        }],
+        /**
+         * Text Decoration Color
+         * @see https://tailwindcss.com/docs/text-decoration-color
+         */
+        "text-decoration-color": [{
+          decoration: scaleColor()
+        }],
+        /**
+         * Text Underline Offset
+         * @see https://tailwindcss.com/docs/text-underline-offset
+         */
+        "underline-offset": [{
+          "underline-offset": [isNumber, "auto", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Text Transform
+         * @see https://tailwindcss.com/docs/text-transform
+         */
+        "text-transform": ["uppercase", "lowercase", "capitalize", "normal-case"],
+        /**
+         * Text Overflow
+         * @see https://tailwindcss.com/docs/text-overflow
+         */
+        "text-overflow": ["truncate", "text-ellipsis", "text-clip"],
+        /**
+         * Text Wrap
+         * @see https://tailwindcss.com/docs/text-wrap
+         */
+        "text-wrap": [{
+          text: ["wrap", "nowrap", "balance", "pretty"]
+        }],
+        /**
+         * Text Indent
+         * @see https://tailwindcss.com/docs/text-indent
+         */
+        indent: [{
+          indent: scaleUnambiguousSpacing()
+        }],
+        /**
+         * Tab Size
+         * @see https://tailwindcss.com/docs/tab-size
+         */
+        "tab-size": [{
+          tab: [isInteger, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Vertical Alignment
+         * @see https://tailwindcss.com/docs/vertical-align
+         */
+        "vertical-align": [{
+          align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Whitespace
+         * @see https://tailwindcss.com/docs/whitespace
+         */
+        whitespace: [{
+          whitespace: ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"]
+        }],
+        /**
+         * Word Break
+         * @see https://tailwindcss.com/docs/word-break
+         */
+        break: [{
+          break: ["normal", "words", "all", "keep"]
+        }],
+        /**
+         * Overflow Wrap
+         * @see https://tailwindcss.com/docs/overflow-wrap
+         */
+        wrap: [{
+          wrap: ["break-word", "anywhere", "normal"]
+        }],
+        /**
+         * Hyphens
+         * @see https://tailwindcss.com/docs/hyphens
+         */
+        hyphens: [{
+          hyphens: ["none", "manual", "auto"]
+        }],
+        /**
+         * Content
+         * @see https://tailwindcss.com/docs/content
+         */
+        content: [{
+          content: ["none", isArbitraryVariable, isArbitraryValue]
+        }],
+        // -------------------
+        // --- Backgrounds ---
+        // -------------------
+        /**
+         * Background Attachment
+         * @see https://tailwindcss.com/docs/background-attachment
+         */
+        "bg-attachment": [{
+          bg: ["fixed", "local", "scroll"]
+        }],
+        /**
+         * Background Clip
+         * @see https://tailwindcss.com/docs/background-clip
+         */
+        "bg-clip": [{
+          "bg-clip": ["border", "padding", "content", "text"]
+        }],
+        /**
+         * Background Origin
+         * @see https://tailwindcss.com/docs/background-origin
+         */
+        "bg-origin": [{
+          "bg-origin": ["border", "padding", "content"]
+        }],
+        /**
+         * Background Position
+         * @see https://tailwindcss.com/docs/background-position
+         */
+        "bg-position": [{
+          bg: scaleBgPosition()
+        }],
+        /**
+         * Background Repeat
+         * @see https://tailwindcss.com/docs/background-repeat
+         */
+        "bg-repeat": [{
+          bg: scaleBgRepeat()
+        }],
+        /**
+         * Background Size
+         * @see https://tailwindcss.com/docs/background-size
+         */
+        "bg-size": [{
+          bg: scaleBgSize()
+        }],
+        /**
+         * Background Image
+         * @see https://tailwindcss.com/docs/background-image
+         */
+        "bg-image": [{
+          bg: ["none", {
+            linear: [{
+              to: ["t", "tr", "r", "br", "b", "bl", "l", "tl"]
+            }, isInteger, isArbitraryVariable, isArbitraryValue],
+            radial: ["", isArbitraryVariable, isArbitraryValue],
+            conic: ["", isInteger, isArbitraryVariable, isArbitraryValue]
+          }, isArbitraryVariableImage, isArbitraryImage]
+        }],
+        /**
+         * Background Color
+         * @see https://tailwindcss.com/docs/background-color
+         */
+        "bg-color": [{
+          bg: scaleColor()
+        }],
+        /**
+         * Gradient Color Stops From Position
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-from-pos": [{
+          from: scaleGradientStopPosition()
+        }],
+        /**
+         * Gradient Color Stops Via Position
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-via-pos": [{
+          via: scaleGradientStopPosition()
+        }],
+        /**
+         * Gradient Color Stops To Position
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-to-pos": [{
+          to: scaleGradientStopPosition()
+        }],
+        /**
+         * Gradient Color Stops From
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-from": [{
+          from: scaleColor()
+        }],
+        /**
+         * Gradient Color Stops Via
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-via": [{
+          via: scaleColor()
+        }],
+        /**
+         * Gradient Color Stops To
+         * @see https://tailwindcss.com/docs/gradient-color-stops
+         */
+        "gradient-to": [{
+          to: scaleColor()
+        }],
+        // ---------------
+        // --- Borders ---
+        // ---------------
+        /**
+         * Border Radius
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        rounded: [{
+          rounded: scaleRadius()
+        }],
+        /**
+         * Border Radius Start
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-s": [{
+          "rounded-s": scaleRadius()
+        }],
+        /**
+         * Border Radius End
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-e": [{
+          "rounded-e": scaleRadius()
+        }],
+        /**
+         * Border Radius Top
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-t": [{
+          "rounded-t": scaleRadius()
+        }],
+        /**
+         * Border Radius Right
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-r": [{
+          "rounded-r": scaleRadius()
+        }],
+        /**
+         * Border Radius Bottom
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-b": [{
+          "rounded-b": scaleRadius()
+        }],
+        /**
+         * Border Radius Left
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-l": [{
+          "rounded-l": scaleRadius()
+        }],
+        /**
+         * Border Radius Start Start
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-ss": [{
+          "rounded-ss": scaleRadius()
+        }],
+        /**
+         * Border Radius Start End
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-se": [{
+          "rounded-se": scaleRadius()
+        }],
+        /**
+         * Border Radius End End
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-ee": [{
+          "rounded-ee": scaleRadius()
+        }],
+        /**
+         * Border Radius End Start
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-es": [{
+          "rounded-es": scaleRadius()
+        }],
+        /**
+         * Border Radius Top Left
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-tl": [{
+          "rounded-tl": scaleRadius()
+        }],
+        /**
+         * Border Radius Top Right
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-tr": [{
+          "rounded-tr": scaleRadius()
+        }],
+        /**
+         * Border Radius Bottom Right
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-br": [{
+          "rounded-br": scaleRadius()
+        }],
+        /**
+         * Border Radius Bottom Left
+         * @see https://tailwindcss.com/docs/border-radius
+         */
+        "rounded-bl": [{
+          "rounded-bl": scaleRadius()
+        }],
+        /**
+         * Border Width
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w": [{
+          border: scaleBorderWidth()
+        }],
+        /**
+         * Border Width Inline
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-x": [{
+          "border-x": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Block
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-y": [{
+          "border-y": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Inline Start
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-s": [{
+          "border-s": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Inline End
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-e": [{
+          "border-e": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Block Start
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-bs": [{
+          "border-bs": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Block End
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-be": [{
+          "border-be": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Top
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-t": [{
+          "border-t": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Right
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-r": [{
+          "border-r": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Bottom
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-b": [{
+          "border-b": scaleBorderWidth()
+        }],
+        /**
+         * Border Width Left
+         * @see https://tailwindcss.com/docs/border-width
+         */
+        "border-w-l": [{
+          "border-l": scaleBorderWidth()
+        }],
+        /**
+         * Divide Width X
+         * @see https://tailwindcss.com/docs/border-width#between-children
+         */
+        "divide-x": [{
+          "divide-x": scaleBorderWidth()
+        }],
+        /**
+         * Divide Width X Reverse
+         * @see https://tailwindcss.com/docs/border-width#between-children
+         */
+        "divide-x-reverse": ["divide-x-reverse"],
+        /**
+         * Divide Width Y
+         * @see https://tailwindcss.com/docs/border-width#between-children
+         */
+        "divide-y": [{
+          "divide-y": scaleBorderWidth()
+        }],
+        /**
+         * Divide Width Y Reverse
+         * @see https://tailwindcss.com/docs/border-width#between-children
+         */
+        "divide-y-reverse": ["divide-y-reverse"],
+        /**
+         * Border Style
+         * @see https://tailwindcss.com/docs/border-style
+         */
+        "border-style": [{
+          border: [...scaleLineStyle(), "hidden", "none"]
+        }],
+        /**
+         * Divide Style
+         * @see https://tailwindcss.com/docs/border-style#setting-the-divider-style
+         */
+        "divide-style": [{
+          divide: [...scaleLineStyle(), "hidden", "none"]
+        }],
+        /**
+         * Border Color
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color": [{
+          border: scaleColor()
+        }],
+        /**
+         * Border Color Inline
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-x": [{
+          "border-x": scaleColor()
+        }],
+        /**
+         * Border Color Block
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-y": [{
+          "border-y": scaleColor()
+        }],
+        /**
+         * Border Color Inline Start
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-s": [{
+          "border-s": scaleColor()
+        }],
+        /**
+         * Border Color Inline End
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-e": [{
+          "border-e": scaleColor()
+        }],
+        /**
+         * Border Color Block Start
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-bs": [{
+          "border-bs": scaleColor()
+        }],
+        /**
+         * Border Color Block End
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-be": [{
+          "border-be": scaleColor()
+        }],
+        /**
+         * Border Color Top
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-t": [{
+          "border-t": scaleColor()
+        }],
+        /**
+         * Border Color Right
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-r": [{
+          "border-r": scaleColor()
+        }],
+        /**
+         * Border Color Bottom
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-b": [{
+          "border-b": scaleColor()
+        }],
+        /**
+         * Border Color Left
+         * @see https://tailwindcss.com/docs/border-color
+         */
+        "border-color-l": [{
+          "border-l": scaleColor()
+        }],
+        /**
+         * Divide Color
+         * @see https://tailwindcss.com/docs/divide-color
+         */
+        "divide-color": [{
+          divide: scaleColor()
+        }],
+        /**
+         * Outline Style
+         * @see https://tailwindcss.com/docs/outline-style
+         */
+        "outline-style": [{
+          outline: [...scaleLineStyle(), "none", "hidden"]
+        }],
+        /**
+         * Outline Offset
+         * @see https://tailwindcss.com/docs/outline-offset
+         */
+        "outline-offset": [{
+          "outline-offset": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Outline Width
+         * @see https://tailwindcss.com/docs/outline-width
+         */
+        "outline-w": [{
+          outline: ["", isNumber, isArbitraryVariableLength, isArbitraryLength]
+        }],
+        /**
+         * Outline Color
+         * @see https://tailwindcss.com/docs/outline-color
+         */
+        "outline-color": [{
+          outline: scaleColor()
+        }],
+        // ---------------
+        // --- Effects ---
+        // ---------------
+        /**
+         * Box Shadow
+         * @see https://tailwindcss.com/docs/box-shadow
+         */
+        shadow: [{
+          shadow: [
+            // Deprecated since Tailwind CSS v4.0.0
+            "",
+            // Deprecated since Tailwind CSS v4.0.0
+            "inner",
+            "none",
+            themeShadow,
+            isArbitraryVariableShadow,
+            isArbitraryShadow
+          ]
+        }],
+        /**
+         * Box Shadow Color
+         * @see https://tailwindcss.com/docs/box-shadow#setting-the-shadow-color
+         */
+        "shadow-color": [{
+          shadow: scaleColor()
+        }],
+        /**
+         * Inset Box Shadow
+         * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-shadow
+         */
+        "inset-shadow": [{
+          "inset-shadow": ["none", themeInsetShadow, isArbitraryVariableShadow, isArbitraryShadow]
+        }],
+        /**
+         * Inset Box Shadow Color
+         * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-shadow-color
+         */
+        "inset-shadow-color": [{
+          "inset-shadow": scaleColor()
+        }],
+        /**
+         * Ring Width
+         * @see https://tailwindcss.com/docs/box-shadow#adding-a-ring
+         */
+        "ring-w": [{
+          ring: scaleBorderWidth()
+        }],
+        /**
+         * Ring Width Inset
+         * @see https://v3.tailwindcss.com/docs/ring-width#inset-rings
+         * @deprecated since Tailwind CSS v4.0.0
+         * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+         */
+        "ring-w-inset": ["ring-inset"],
+        /**
+         * Ring Color
+         * @see https://tailwindcss.com/docs/box-shadow#setting-the-ring-color
+         */
+        "ring-color": [{
+          ring: scaleColor()
+        }],
+        /**
+         * Ring Offset Width
+         * @see https://v3.tailwindcss.com/docs/ring-offset-width
+         * @deprecated since Tailwind CSS v4.0.0
+         * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+         */
+        "ring-offset-w": [{
+          "ring-offset": [isNumber, isArbitraryLength]
+        }],
+        /**
+         * Ring Offset Color
+         * @see https://v3.tailwindcss.com/docs/ring-offset-color
+         * @deprecated since Tailwind CSS v4.0.0
+         * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
+         */
+        "ring-offset-color": [{
+          "ring-offset": scaleColor()
+        }],
+        /**
+         * Inset Ring Width
+         * @see https://tailwindcss.com/docs/box-shadow#adding-an-inset-ring
+         */
+        "inset-ring-w": [{
+          "inset-ring": scaleBorderWidth()
+        }],
+        /**
+         * Inset Ring Color
+         * @see https://tailwindcss.com/docs/box-shadow#setting-the-inset-ring-color
+         */
+        "inset-ring-color": [{
+          "inset-ring": scaleColor()
+        }],
+        /**
+         * Text Shadow
+         * @see https://tailwindcss.com/docs/text-shadow
+         */
+        "text-shadow": [{
+          "text-shadow": ["none", themeTextShadow, isArbitraryVariableShadow, isArbitraryShadow]
+        }],
+        /**
+         * Text Shadow Color
+         * @see https://tailwindcss.com/docs/text-shadow#setting-the-shadow-color
+         */
+        "text-shadow-color": [{
+          "text-shadow": scaleColor()
+        }],
+        /**
+         * Opacity
+         * @see https://tailwindcss.com/docs/opacity
+         */
+        opacity: [{
+          opacity: [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Mix Blend Mode
+         * @see https://tailwindcss.com/docs/mix-blend-mode
+         */
+        "mix-blend": [{
+          "mix-blend": [...scaleBlendMode(), "plus-darker", "plus-lighter"]
+        }],
+        /**
+         * Background Blend Mode
+         * @see https://tailwindcss.com/docs/background-blend-mode
+         */
+        "bg-blend": [{
+          "bg-blend": scaleBlendMode()
+        }],
+        /**
+         * Mask Clip
+         * @see https://tailwindcss.com/docs/mask-clip
+         */
+        "mask-clip": [{
+          "mask-clip": ["border", "padding", "content", "fill", "stroke", "view"]
+        }, "mask-no-clip"],
+        /**
+         * Mask Composite
+         * @see https://tailwindcss.com/docs/mask-composite
+         */
+        "mask-composite": [{
+          mask: ["add", "subtract", "intersect", "exclude"]
+        }],
+        /**
+         * Mask Image
+         * @see https://tailwindcss.com/docs/mask-image
+         */
+        "mask-image-linear-pos": [{
+          "mask-linear": [isNumber]
+        }],
+        "mask-image-linear-from-pos": [{
+          "mask-linear-from": scaleMaskImagePosition()
+        }],
+        "mask-image-linear-to-pos": [{
+          "mask-linear-to": scaleMaskImagePosition()
+        }],
+        "mask-image-linear-from-color": [{
+          "mask-linear-from": scaleColor()
+        }],
+        "mask-image-linear-to-color": [{
+          "mask-linear-to": scaleColor()
+        }],
+        "mask-image-t-from-pos": [{
+          "mask-t-from": scaleMaskImagePosition()
+        }],
+        "mask-image-t-to-pos": [{
+          "mask-t-to": scaleMaskImagePosition()
+        }],
+        "mask-image-t-from-color": [{
+          "mask-t-from": scaleColor()
+        }],
+        "mask-image-t-to-color": [{
+          "mask-t-to": scaleColor()
+        }],
+        "mask-image-r-from-pos": [{
+          "mask-r-from": scaleMaskImagePosition()
+        }],
+        "mask-image-r-to-pos": [{
+          "mask-r-to": scaleMaskImagePosition()
+        }],
+        "mask-image-r-from-color": [{
+          "mask-r-from": scaleColor()
+        }],
+        "mask-image-r-to-color": [{
+          "mask-r-to": scaleColor()
+        }],
+        "mask-image-b-from-pos": [{
+          "mask-b-from": scaleMaskImagePosition()
+        }],
+        "mask-image-b-to-pos": [{
+          "mask-b-to": scaleMaskImagePosition()
+        }],
+        "mask-image-b-from-color": [{
+          "mask-b-from": scaleColor()
+        }],
+        "mask-image-b-to-color": [{
+          "mask-b-to": scaleColor()
+        }],
+        "mask-image-l-from-pos": [{
+          "mask-l-from": scaleMaskImagePosition()
+        }],
+        "mask-image-l-to-pos": [{
+          "mask-l-to": scaleMaskImagePosition()
+        }],
+        "mask-image-l-from-color": [{
+          "mask-l-from": scaleColor()
+        }],
+        "mask-image-l-to-color": [{
+          "mask-l-to": scaleColor()
+        }],
+        "mask-image-x-from-pos": [{
+          "mask-x-from": scaleMaskImagePosition()
+        }],
+        "mask-image-x-to-pos": [{
+          "mask-x-to": scaleMaskImagePosition()
+        }],
+        "mask-image-x-from-color": [{
+          "mask-x-from": scaleColor()
+        }],
+        "mask-image-x-to-color": [{
+          "mask-x-to": scaleColor()
+        }],
+        "mask-image-y-from-pos": [{
+          "mask-y-from": scaleMaskImagePosition()
+        }],
+        "mask-image-y-to-pos": [{
+          "mask-y-to": scaleMaskImagePosition()
+        }],
+        "mask-image-y-from-color": [{
+          "mask-y-from": scaleColor()
+        }],
+        "mask-image-y-to-color": [{
+          "mask-y-to": scaleColor()
+        }],
+        "mask-image-radial": [{
+          "mask-radial": [isArbitraryVariable, isArbitraryValue]
+        }],
+        "mask-image-radial-from-pos": [{
+          "mask-radial-from": scaleMaskImagePosition()
+        }],
+        "mask-image-radial-to-pos": [{
+          "mask-radial-to": scaleMaskImagePosition()
+        }],
+        "mask-image-radial-from-color": [{
+          "mask-radial-from": scaleColor()
+        }],
+        "mask-image-radial-to-color": [{
+          "mask-radial-to": scaleColor()
+        }],
+        "mask-image-radial-shape": [{
+          "mask-radial": ["circle", "ellipse"]
+        }],
+        "mask-image-radial-size": [{
+          "mask-radial": [{
+            closest: ["side", "corner"],
+            farthest: ["side", "corner"]
+          }]
+        }],
+        "mask-image-radial-pos": [{
+          "mask-radial-at": scalePosition()
+        }],
+        "mask-image-conic-pos": [{
+          "mask-conic": [isNumber]
+        }],
+        "mask-image-conic-from-pos": [{
+          "mask-conic-from": scaleMaskImagePosition()
+        }],
+        "mask-image-conic-to-pos": [{
+          "mask-conic-to": scaleMaskImagePosition()
+        }],
+        "mask-image-conic-from-color": [{
+          "mask-conic-from": scaleColor()
+        }],
+        "mask-image-conic-to-color": [{
+          "mask-conic-to": scaleColor()
+        }],
+        /**
+         * Mask Mode
+         * @see https://tailwindcss.com/docs/mask-mode
+         */
+        "mask-mode": [{
+          mask: ["alpha", "luminance", "match"]
+        }],
+        /**
+         * Mask Origin
+         * @see https://tailwindcss.com/docs/mask-origin
+         */
+        "mask-origin": [{
+          "mask-origin": ["border", "padding", "content", "fill", "stroke", "view"]
+        }],
+        /**
+         * Mask Position
+         * @see https://tailwindcss.com/docs/mask-position
+         */
+        "mask-position": [{
+          mask: scaleBgPosition()
+        }],
+        /**
+         * Mask Repeat
+         * @see https://tailwindcss.com/docs/mask-repeat
+         */
+        "mask-repeat": [{
+          mask: scaleBgRepeat()
+        }],
+        /**
+         * Mask Size
+         * @see https://tailwindcss.com/docs/mask-size
+         */
+        "mask-size": [{
+          mask: scaleBgSize()
+        }],
+        /**
+         * Mask Type
+         * @see https://tailwindcss.com/docs/mask-type
+         */
+        "mask-type": [{
+          "mask-type": ["alpha", "luminance"]
+        }],
+        /**
+         * Mask Image
+         * @see https://tailwindcss.com/docs/mask-image
+         */
+        "mask-image": [{
+          mask: ["none", isArbitraryVariable, isArbitraryValue]
+        }],
+        // ---------------
+        // --- Filters ---
+        // ---------------
+        /**
+         * Filter
+         * @see https://tailwindcss.com/docs/filter
+         */
+        filter: [{
+          filter: [
+            // Deprecated since Tailwind CSS v3.0.0
+            "",
+            "none",
+            isArbitraryVariable,
+            isArbitraryValue
+          ]
+        }],
+        /**
+         * Blur
+         * @see https://tailwindcss.com/docs/blur
+         */
+        blur: [{
+          blur: scaleBlur()
+        }],
+        /**
+         * Brightness
+         * @see https://tailwindcss.com/docs/brightness
+         */
+        brightness: [{
+          brightness: [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Contrast
+         * @see https://tailwindcss.com/docs/contrast
+         */
+        contrast: [{
+          contrast: [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Drop Shadow
+         * @see https://tailwindcss.com/docs/drop-shadow
+         */
+        "drop-shadow": [{
+          "drop-shadow": [
+            // Deprecated since Tailwind CSS v4.0.0
+            "",
+            "none",
+            themeDropShadow,
+            isArbitraryVariableShadow,
+            isArbitraryShadow
+          ]
+        }],
+        /**
+         * Drop Shadow Color
+         * @see https://tailwindcss.com/docs/filter-drop-shadow#setting-the-shadow-color
+         */
+        "drop-shadow-color": [{
+          "drop-shadow": scaleColor()
+        }],
+        /**
+         * Grayscale
+         * @see https://tailwindcss.com/docs/grayscale
+         */
+        grayscale: [{
+          grayscale: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Hue Rotate
+         * @see https://tailwindcss.com/docs/hue-rotate
+         */
+        "hue-rotate": [{
+          "hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Invert
+         * @see https://tailwindcss.com/docs/invert
+         */
+        invert: [{
+          invert: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Saturate
+         * @see https://tailwindcss.com/docs/saturate
+         */
+        saturate: [{
+          saturate: [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Sepia
+         * @see https://tailwindcss.com/docs/sepia
+         */
+        sepia: [{
+          sepia: ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Filter
+         * @see https://tailwindcss.com/docs/backdrop-filter
+         */
+        "backdrop-filter": [{
+          "backdrop-filter": [
+            // Deprecated since Tailwind CSS v3.0.0
+            "",
+            "none",
+            isArbitraryVariable,
+            isArbitraryValue
+          ]
+        }],
+        /**
+         * Backdrop Blur
+         * @see https://tailwindcss.com/docs/backdrop-blur
+         */
+        "backdrop-blur": [{
+          "backdrop-blur": scaleBlur()
+        }],
+        /**
+         * Backdrop Brightness
+         * @see https://tailwindcss.com/docs/backdrop-brightness
+         */
+        "backdrop-brightness": [{
+          "backdrop-brightness": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Contrast
+         * @see https://tailwindcss.com/docs/backdrop-contrast
+         */
+        "backdrop-contrast": [{
+          "backdrop-contrast": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Grayscale
+         * @see https://tailwindcss.com/docs/backdrop-grayscale
+         */
+        "backdrop-grayscale": [{
+          "backdrop-grayscale": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Hue Rotate
+         * @see https://tailwindcss.com/docs/backdrop-hue-rotate
+         */
+        "backdrop-hue-rotate": [{
+          "backdrop-hue-rotate": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Invert
+         * @see https://tailwindcss.com/docs/backdrop-invert
+         */
+        "backdrop-invert": [{
+          "backdrop-invert": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Opacity
+         * @see https://tailwindcss.com/docs/backdrop-opacity
+         */
+        "backdrop-opacity": [{
+          "backdrop-opacity": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Saturate
+         * @see https://tailwindcss.com/docs/backdrop-saturate
+         */
+        "backdrop-saturate": [{
+          "backdrop-saturate": [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Backdrop Sepia
+         * @see https://tailwindcss.com/docs/backdrop-sepia
+         */
+        "backdrop-sepia": [{
+          "backdrop-sepia": ["", isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        // --------------
+        // --- Tables ---
+        // --------------
+        /**
+         * Border Collapse
+         * @see https://tailwindcss.com/docs/border-collapse
+         */
+        "border-collapse": [{
+          border: ["collapse", "separate"]
+        }],
+        /**
+         * Border Spacing
+         * @see https://tailwindcss.com/docs/border-spacing
+         */
+        "border-spacing": [{
+          "border-spacing": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Border Spacing X
+         * @see https://tailwindcss.com/docs/border-spacing
+         */
+        "border-spacing-x": [{
+          "border-spacing-x": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Border Spacing Y
+         * @see https://tailwindcss.com/docs/border-spacing
+         */
+        "border-spacing-y": [{
+          "border-spacing-y": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Table Layout
+         * @see https://tailwindcss.com/docs/table-layout
+         */
+        "table-layout": [{
+          table: ["auto", "fixed"]
+        }],
+        /**
+         * Caption Side
+         * @see https://tailwindcss.com/docs/caption-side
+         */
+        caption: [{
+          caption: ["top", "bottom"]
+        }],
+        // ---------------------------------
+        // --- Transitions and Animation ---
+        // ---------------------------------
+        /**
+         * Transition Property
+         * @see https://tailwindcss.com/docs/transition-property
+         */
+        transition: [{
+          transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Transition Behavior
+         * @see https://tailwindcss.com/docs/transition-behavior
+         */
+        "transition-behavior": [{
+          transition: ["normal", "discrete"]
+        }],
+        /**
+         * Transition Duration
+         * @see https://tailwindcss.com/docs/transition-duration
+         */
+        duration: [{
+          duration: [isNumber, "initial", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Transition Timing Function
+         * @see https://tailwindcss.com/docs/transition-timing-function
+         */
+        ease: [{
+          ease: ["linear", "initial", themeEase, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Transition Delay
+         * @see https://tailwindcss.com/docs/transition-delay
+         */
+        delay: [{
+          delay: [isNumber, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Animation
+         * @see https://tailwindcss.com/docs/animation
+         */
+        animate: [{
+          animate: ["none", themeAnimate, isArbitraryVariable, isArbitraryValue]
+        }],
+        // ------------------
+        // --- Transforms ---
+        // ------------------
+        /**
+         * Backface Visibility
+         * @see https://tailwindcss.com/docs/backface-visibility
+         */
+        backface: [{
+          backface: ["hidden", "visible"]
+        }],
+        /**
+         * Perspective
+         * @see https://tailwindcss.com/docs/perspective
+         */
+        perspective: [{
+          perspective: [themePerspective, isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Perspective Origin
+         * @see https://tailwindcss.com/docs/perspective-origin
+         */
+        "perspective-origin": [{
+          "perspective-origin": scalePositionWithArbitrary()
+        }],
+        /**
+         * Rotate
+         * @see https://tailwindcss.com/docs/rotate
+         */
+        rotate: [{
+          rotate: scaleRotate()
+        }],
+        /**
+         * Rotate X
+         * @see https://tailwindcss.com/docs/rotate
+         */
+        "rotate-x": [{
+          "rotate-x": scaleRotate()
+        }],
+        /**
+         * Rotate Y
+         * @see https://tailwindcss.com/docs/rotate
+         */
+        "rotate-y": [{
+          "rotate-y": scaleRotate()
+        }],
+        /**
+         * Rotate Z
+         * @see https://tailwindcss.com/docs/rotate
+         */
+        "rotate-z": [{
+          "rotate-z": scaleRotate()
+        }],
+        /**
+         * Scale
+         * @see https://tailwindcss.com/docs/scale
+         */
+        scale: [{
+          scale: scaleScale()
+        }],
+        /**
+         * Scale X
+         * @see https://tailwindcss.com/docs/scale
+         */
+        "scale-x": [{
+          "scale-x": scaleScale()
+        }],
+        /**
+         * Scale Y
+         * @see https://tailwindcss.com/docs/scale
+         */
+        "scale-y": [{
+          "scale-y": scaleScale()
+        }],
+        /**
+         * Scale Z
+         * @see https://tailwindcss.com/docs/scale
+         */
+        "scale-z": [{
+          "scale-z": scaleScale()
+        }],
+        /**
+         * Scale 3D
+         * @see https://tailwindcss.com/docs/scale
+         */
+        "scale-3d": ["scale-3d"],
+        /**
+         * Skew
+         * @see https://tailwindcss.com/docs/skew
+         */
+        skew: [{
+          skew: scaleSkew()
+        }],
+        /**
+         * Skew X
+         * @see https://tailwindcss.com/docs/skew
+         */
+        "skew-x": [{
+          "skew-x": scaleSkew()
+        }],
+        /**
+         * Skew Y
+         * @see https://tailwindcss.com/docs/skew
+         */
+        "skew-y": [{
+          "skew-y": scaleSkew()
+        }],
+        /**
+         * Transform
+         * @see https://tailwindcss.com/docs/transform
+         */
+        transform: [{
+          transform: [isArbitraryVariable, isArbitraryValue, "", "none", "gpu", "cpu"]
+        }],
+        /**
+         * Transform Origin
+         * @see https://tailwindcss.com/docs/transform-origin
+         */
+        "transform-origin": [{
+          origin: scalePositionWithArbitrary()
+        }],
+        /**
+         * Transform Style
+         * @see https://tailwindcss.com/docs/transform-style
+         */
+        "transform-style": [{
+          transform: ["3d", "flat"]
+        }],
+        /**
+         * Translate
+         * @see https://tailwindcss.com/docs/translate
+         */
+        translate: [{
+          translate: scaleTranslate()
+        }],
+        /**
+         * Translate X
+         * @see https://tailwindcss.com/docs/translate
+         */
+        "translate-x": [{
+          "translate-x": scaleTranslate()
+        }],
+        /**
+         * Translate Y
+         * @see https://tailwindcss.com/docs/translate
+         */
+        "translate-y": [{
+          "translate-y": scaleTranslate()
+        }],
+        /**
+         * Translate Z
+         * @see https://tailwindcss.com/docs/translate
+         */
+        "translate-z": [{
+          "translate-z": scaleTranslate()
+        }],
+        /**
+         * Translate None
+         * @see https://tailwindcss.com/docs/translate
+         */
+        "translate-none": ["translate-none"],
+        /**
+         * Zoom
+         * @see https://tailwindcss.com/docs/zoom
+         */
+        zoom: [{
+          zoom: [isInteger, isArbitraryVariable, isArbitraryValue]
+        }],
+        // ---------------------
+        // --- Interactivity ---
+        // ---------------------
+        /**
+         * Accent Color
+         * @see https://tailwindcss.com/docs/accent-color
+         */
+        accent: [{
+          accent: scaleColor()
+        }],
+        /**
+         * Appearance
+         * @see https://tailwindcss.com/docs/appearance
+         */
+        appearance: [{
+          appearance: ["none", "auto"]
+        }],
+        /**
+         * Caret Color
+         * @see https://tailwindcss.com/docs/just-in-time-mode#caret-color-utilities
+         */
+        "caret-color": [{
+          caret: scaleColor()
+        }],
+        /**
+         * Color Scheme
+         * @see https://tailwindcss.com/docs/color-scheme
+         */
+        "color-scheme": [{
+          scheme: ["normal", "dark", "light", "light-dark", "only-dark", "only-light"]
+        }],
+        /**
+         * Cursor
+         * @see https://tailwindcss.com/docs/cursor
+         */
+        cursor: [{
+          cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", isArbitraryVariable, isArbitraryValue]
+        }],
+        /**
+         * Field Sizing
+         * @see https://tailwindcss.com/docs/field-sizing
+         */
+        "field-sizing": [{
+          "field-sizing": ["fixed", "content"]
+        }],
+        /**
+         * Pointer Events
+         * @see https://tailwindcss.com/docs/pointer-events
+         */
+        "pointer-events": [{
+          "pointer-events": ["auto", "none"]
+        }],
+        /**
+         * Resize
+         * @see https://tailwindcss.com/docs/resize
+         */
+        resize: [{
+          resize: ["none", "", "y", "x"]
+        }],
+        /**
+         * Scroll Behavior
+         * @see https://tailwindcss.com/docs/scroll-behavior
+         */
+        "scroll-behavior": [{
+          scroll: ["auto", "smooth"]
+        }],
+        /**
+         * Scrollbar Thumb Color
+         * @see https://tailwindcss.com/docs/scrollbar-color
+         */
+        "scrollbar-thumb-color": [{
+          "scrollbar-thumb": scaleColor()
+        }],
+        /**
+         * Scrollbar Track Color
+         * @see https://tailwindcss.com/docs/scrollbar-color
+         */
+        "scrollbar-track-color": [{
+          "scrollbar-track": scaleColor()
+        }],
+        /**
+         * Scrollbar Gutter
+         * @see https://tailwindcss.com/docs/scrollbar-gutter
+         */
+        "scrollbar-gutter": [{
+          "scrollbar-gutter": ["auto", "stable", "both"]
+        }],
+        /**
+         * Scrollbar Width
+         * @see https://tailwindcss.com/docs/scrollbar-width
+         */
+        "scrollbar-w": [{
+          scrollbar: ["auto", "thin", "none"]
+        }],
+        /**
+         * Scroll Margin
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-m": [{
+          "scroll-m": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Inline
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mx": [{
+          "scroll-mx": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Block
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-my": [{
+          "scroll-my": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Inline Start
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-ms": [{
+          "scroll-ms": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Inline End
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-me": [{
+          "scroll-me": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Block Start
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mbs": [{
+          "scroll-mbs": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Block End
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mbe": [{
+          "scroll-mbe": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Top
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mt": [{
+          "scroll-mt": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Right
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mr": [{
+          "scroll-mr": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Bottom
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-mb": [{
+          "scroll-mb": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Margin Left
+         * @see https://tailwindcss.com/docs/scroll-margin
+         */
+        "scroll-ml": [{
+          "scroll-ml": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-p": [{
+          "scroll-p": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Inline
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-px": [{
+          "scroll-px": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Block
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-py": [{
+          "scroll-py": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Inline Start
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-ps": [{
+          "scroll-ps": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Inline End
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pe": [{
+          "scroll-pe": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Block Start
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pbs": [{
+          "scroll-pbs": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Block End
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pbe": [{
+          "scroll-pbe": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Top
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pt": [{
+          "scroll-pt": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Right
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pr": [{
+          "scroll-pr": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Bottom
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pb": [{
+          "scroll-pb": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Padding Left
+         * @see https://tailwindcss.com/docs/scroll-padding
+         */
+        "scroll-pl": [{
+          "scroll-pl": scaleUnambiguousSpacing()
+        }],
+        /**
+         * Scroll Snap Align
+         * @see https://tailwindcss.com/docs/scroll-snap-align
+         */
+        "snap-align": [{
+          snap: ["start", "end", "center", "align-none"]
+        }],
+        /**
+         * Scroll Snap Stop
+         * @see https://tailwindcss.com/docs/scroll-snap-stop
+         */
+        "snap-stop": [{
+          snap: ["normal", "always"]
+        }],
+        /**
+         * Scroll Snap Type
+         * @see https://tailwindcss.com/docs/scroll-snap-type
+         */
+        "snap-type": [{
+          snap: ["none", "x", "y", "both"]
+        }],
+        /**
+         * Scroll Snap Type Strictness
+         * @see https://tailwindcss.com/docs/scroll-snap-type
+         */
+        "snap-strictness": [{
+          snap: ["mandatory", "proximity"]
+        }],
+        /**
+         * Touch Action
+         * @see https://tailwindcss.com/docs/touch-action
+         */
+        touch: [{
+          touch: ["auto", "none", "manipulation"]
+        }],
+        /**
+         * Touch Action X
+         * @see https://tailwindcss.com/docs/touch-action
+         */
+        "touch-x": [{
+          "touch-pan": ["x", "left", "right"]
+        }],
+        /**
+         * Touch Action Y
+         * @see https://tailwindcss.com/docs/touch-action
+         */
+        "touch-y": [{
+          "touch-pan": ["y", "up", "down"]
+        }],
+        /**
+         * Touch Action Pinch Zoom
+         * @see https://tailwindcss.com/docs/touch-action
+         */
+        "touch-pz": ["touch-pinch-zoom"],
+        /**
+         * User Select
+         * @see https://tailwindcss.com/docs/user-select
+         */
+        select: [{
+          select: ["none", "text", "all", "auto"]
+        }],
+        /**
+         * Will Change
+         * @see https://tailwindcss.com/docs/will-change
+         */
+        "will-change": [{
+          "will-change": ["auto", "scroll", "contents", "transform", isArbitraryVariable, isArbitraryValue]
+        }],
+        // -----------
+        // --- SVG ---
+        // -----------
+        /**
+         * Fill
+         * @see https://tailwindcss.com/docs/fill
+         */
+        fill: [{
+          fill: ["none", ...scaleColor()]
+        }],
+        /**
+         * Stroke Width
+         * @see https://tailwindcss.com/docs/stroke-width
+         */
+        "stroke-w": [{
+          stroke: [isNumber, isArbitraryVariableLength, isArbitraryLength, isArbitraryNumber]
+        }],
+        /**
+         * Stroke
+         * @see https://tailwindcss.com/docs/stroke
+         */
+        stroke: [{
+          stroke: ["none", ...scaleColor()]
+        }],
+        // ---------------------
+        // --- Accessibility ---
+        // ---------------------
+        /**
+         * Forced Color Adjust
+         * @see https://tailwindcss.com/docs/forced-color-adjust
+         */
+        "forced-color-adjust": [{
+          "forced-color-adjust": ["auto", "none"]
+        }]
+      },
+      conflictingClassGroups: {
+        "container-named": ["container-type"],
+        overflow: ["overflow-x", "overflow-y"],
+        overscroll: ["overscroll-x", "overscroll-y"],
+        inset: ["inset-x", "inset-y", "inset-bs", "inset-be", "start", "end", "top", "right", "bottom", "left"],
+        "inset-x": ["start", "end", "right", "left"],
+        "inset-y": ["inset-bs", "inset-be", "top", "bottom"],
+        flex: ["basis", "grow", "shrink"],
+        gap: ["gap-x", "gap-y"],
+        p: ["px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl"],
+        px: ["ps", "pe", "pr", "pl"],
+        py: ["pbs", "pbe", "pt", "pb"],
+        m: ["mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml"],
+        mx: ["ms", "me", "mr", "ml"],
+        my: ["mbs", "mbe", "mt", "mb"],
+        size: ["w", "h"],
+        "font-size": ["leading"],
+        "fvn-normal": ["fvn-ordinal", "fvn-slashed-zero", "fvn-figure", "fvn-spacing", "fvn-fraction"],
+        "fvn-ordinal": ["fvn-normal"],
+        "fvn-slashed-zero": ["fvn-normal"],
+        "fvn-figure": ["fvn-normal"],
+        "fvn-spacing": ["fvn-normal"],
+        "fvn-fraction": ["fvn-normal"],
+        "line-clamp": ["display", "overflow"],
+        rounded: ["rounded-s", "rounded-e", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-ss", "rounded-se", "rounded-ee", "rounded-es", "rounded-tl", "rounded-tr", "rounded-br", "rounded-bl"],
+        "rounded-s": ["rounded-ss", "rounded-es"],
+        "rounded-e": ["rounded-se", "rounded-ee"],
+        "rounded-t": ["rounded-tl", "rounded-tr"],
+        "rounded-r": ["rounded-tr", "rounded-br"],
+        "rounded-b": ["rounded-br", "rounded-bl"],
+        "rounded-l": ["rounded-tl", "rounded-bl"],
+        "border-spacing": ["border-spacing-x", "border-spacing-y"],
+        "border-w": ["border-w-x", "border-w-y", "border-w-s", "border-w-e", "border-w-bs", "border-w-be", "border-w-t", "border-w-r", "border-w-b", "border-w-l"],
+        "border-w-x": ["border-w-s", "border-w-e", "border-w-r", "border-w-l"],
+        "border-w-y": ["border-w-bs", "border-w-be", "border-w-t", "border-w-b"],
+        "border-color": ["border-color-x", "border-color-y", "border-color-s", "border-color-e", "border-color-bs", "border-color-be", "border-color-t", "border-color-r", "border-color-b", "border-color-l"],
+        "border-color-x": ["border-color-s", "border-color-e", "border-color-r", "border-color-l"],
+        "border-color-y": ["border-color-bs", "border-color-be", "border-color-t", "border-color-b"],
+        translate: ["translate-x", "translate-y", "translate-none"],
+        "translate-none": ["translate", "translate-x", "translate-y", "translate-z"],
+        "scroll-m": ["scroll-mx", "scroll-my", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"],
+        "scroll-mx": ["scroll-ms", "scroll-me", "scroll-mr", "scroll-ml"],
+        "scroll-my": ["scroll-mbs", "scroll-mbe", "scroll-mt", "scroll-mb"],
+        "scroll-p": ["scroll-px", "scroll-py", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"],
+        "scroll-px": ["scroll-ps", "scroll-pe", "scroll-pr", "scroll-pl"],
+        "scroll-py": ["scroll-pbs", "scroll-pbe", "scroll-pt", "scroll-pb"],
+        touch: ["touch-x", "touch-y", "touch-pz"],
+        "touch-x": ["touch"],
+        "touch-y": ["touch"],
+        "touch-pz": ["touch"]
+      },
+      conflictingClassGroupModifiers: {
+        "font-size": ["leading"]
+      },
+      postfixLookupClassGroups: ["container-type"],
+      orderSensitiveModifiers: ["*", "**", "after", "backdrop", "before", "details-content", "file", "first-letter", "first-line", "marker", "placeholder", "selection"]
+    };
+  };
+  var twMerge = /* @__PURE__ */ createTailwindMerge(getDefaultConfig);
+
+  // src/react/lib/utils.js
+  function cn(...inputs) {
+    return twMerge(clsx(inputs));
   }
-  function CardContent({ className = "", children, ...props }) {
-    return /* @__PURE__ */ import_react4.default.createElement("div", { className: `card-content-ui ${className}`, ...props }, children);
+
+  // src/react/ui/Card.jsx
+  function Card({ className, ...props }) {
+    return /* @__PURE__ */ import_react4.default.createElement(
+      "div",
+      {
+        className: cn(
+          "rounded-xl border bg-card text-card-foreground shadow-sm transition-all",
+          className
+        ),
+        ...props
+      }
+    );
+  }
+  function CardHeader({ className, ...props }) {
+    return /* @__PURE__ */ import_react4.default.createElement(
+      "div",
+      {
+        className: cn("flex flex-col space-y-1.5 p-5 pb-3", className),
+        ...props
+      }
+    );
+  }
+  function CardTitle({ className, ...props }) {
+    return /* @__PURE__ */ import_react4.default.createElement(
+      "h3",
+      {
+        className: cn(
+          "text-base font-semibold leading-none tracking-tight text-foreground",
+          className
+        ),
+        ...props
+      }
+    );
+  }
+  function CardDescription({ className, ...props }) {
+    return /* @__PURE__ */ import_react4.default.createElement(
+      "p",
+      {
+        className: cn("text-xs text-muted-foreground", className),
+        ...props
+      }
+    );
+  }
+  function CardContent({ className, ...props }) {
+    return /* @__PURE__ */ import_react4.default.createElement("div", { className: cn("p-5 pt-0", className), ...props });
   }
 
   // src/react/ui/Button.jsx
@@ -24212,19 +27656,19 @@
     onClick,
     ...props
   }) {
-    const baseClasses = "inline-flex items-center justify-center font-medium rounded-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer";
     const variants = {
-      default: "bg-primary text-primary-foreground hover:bg-primary-hover shadow-sm",
-      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover border border-border",
-      destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover shadow-sm",
-      outline: "border border-border bg-background hover:bg-muted text-foreground",
-      ghost: "hover:bg-muted text-foreground",
-      success: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
+      default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm active:scale-[0.98]",
+      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border shadow-xs active:scale-[0.98]",
+      destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm active:scale-[0.98]",
+      outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground active:scale-[0.98]",
+      ghost: "hover:bg-accent hover:text-accent-foreground",
+      link: "text-primary underline-offset-4 hover:underline",
+      success: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-[0.98]"
     };
     const sizes = {
-      sm: "h-8 px-3 text-xs gap-1.5",
       default: "h-9 px-4 py-2 text-sm gap-2",
-      lg: "h-11 px-6 text-base gap-2 font-semibold",
+      sm: "h-8 rounded-md px-3 text-xs gap-1.5",
+      lg: "h-11 rounded-md px-8 text-base gap-2 font-medium",
       icon: "h-9 w-9 p-0"
     };
     return /* @__PURE__ */ import_react5.default.createElement(
@@ -24233,7 +27677,12 @@
         type,
         disabled,
         onClick,
-        className: `btn-ui btn-${variant} btn-size-${size} ${className}`,
+        className: cn(
+          "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer",
+          variants[variant] || variants.default,
+          sizes[size] || sizes.default,
+          className
+        ),
         ...props
       },
       children
@@ -24241,10 +27690,25 @@
   }
 
   // src/react/ui/Input.jsx
-  var import_react7 = __toESM(require_react());
+  var import_react6 = __toESM(require_react());
+  var Input = import_react6.default.forwardRef(({ className, type, ...props }, ref) => {
+    return /* @__PURE__ */ import_react6.default.createElement(
+      "input",
+      {
+        type,
+        className: cn(
+          "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          className
+        ),
+        ref,
+        ...props
+      }
+    );
+  });
+  Input.displayName = "Input";
 
   // src/react/ui/Select.jsx
-  var import_react6 = __toESM(require_react());
+  var import_react7 = __toESM(require_react());
   function Select({
     multiple = false,
     value,
@@ -24254,32 +27718,43 @@
     disabled = false,
     className = "",
     id,
-    name
+    name,
+    searchable = true
   }) {
-    const [isOpen, setIsOpen] = (0, import_react6.useState)(false);
-    const containerRef = (0, import_react6.useRef)(null);
+    const [isOpen, setIsOpen] = (0, import_react7.useState)(false);
+    const [searchQuery, setSearchQuery] = (0, import_react7.useState)("");
+    const containerRef = (0, import_react7.useRef)(null);
+    const searchInputRef = (0, import_react7.useRef)(null);
     const normalizedOptions = options.map((opt) => {
       if (typeof opt === "object" && opt !== null) {
         return { value: opt.value, label: opt.label || opt.value };
       }
       return { value: String(opt), label: String(opt) };
     });
-    (0, import_react6.useEffect)(() => {
+    const filteredOptions = normalizedOptions.filter(
+      (opt) => opt.label.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    (0, import_react7.useEffect)(() => {
       const handleOutsideClick = (e) => {
         if (containerRef.current && !containerRef.current.contains(e.target)) {
           setIsOpen(false);
+          setSearchQuery("");
         }
       };
       if (isOpen) {
         document.addEventListener("mousedown", handleOutsideClick);
+        if (searchable && normalizedOptions.length > 5) {
+          setTimeout(() => searchInputRef.current?.focus(), 50);
+        }
       }
       return () => {
         document.removeEventListener("mousedown", handleOutsideClick);
       };
-    }, [isOpen]);
+    }, [isOpen, searchable, normalizedOptions.length]);
     const handleSingleSelect = (val) => {
       if (onChange) onChange(val);
       setIsOpen(false);
+      setSearchQuery("");
     };
     const handleMultipleToggle = (val) => {
       const currentValues = Array.isArray(value) ? [...value] : value ? [value] : [];
@@ -24296,127 +27771,177 @@
       if (multiple) {
         const selected = Array.isArray(value) ? value : value ? [value] : [];
         if (selected.length === 0) {
-          return /* @__PURE__ */ import_react6.default.createElement("span", { style: { color: "#94a3b8" } }, placeholder);
+          return /* @__PURE__ */ import_react7.default.createElement("span", { className: "text-muted-foreground" }, placeholder);
         }
-        return /* @__PURE__ */ import_react6.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: "4px", alignItems: "center" } }, selected.map((val) => {
+        return /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex flex-wrap gap-1 items-center py-0.5" }, selected.map((val) => {
           const opt = normalizedOptions.find((o) => o.value === val);
           const label = opt ? opt.label : val;
-          return /* @__PURE__ */ import_react6.default.createElement("span", { key: val, className: "custom-select-tag" }, /* @__PURE__ */ import_react6.default.createElement("span", null, label), /* @__PURE__ */ import_react6.default.createElement(
+          return /* @__PURE__ */ import_react7.default.createElement(
             "span",
             {
-              role: "button",
-              tabIndex: 0,
-              className: "custom-select-tag-close",
-              onClick: (e) => {
-                e.stopPropagation();
-                handleMultipleToggle(val);
-              },
-              title: "Remove"
+              key: val,
+              className: "inline-flex items-center gap-1 rounded bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground border border-border"
             },
-            /* @__PURE__ */ import_react6.default.createElement(X, { size: 12 })
-          ));
+            /* @__PURE__ */ import_react7.default.createElement("span", null, label),
+            /* @__PURE__ */ import_react7.default.createElement(
+              "span",
+              {
+                role: "button",
+                tabIndex: 0,
+                className: "cursor-pointer text-muted-foreground hover:text-destructive transition-colors",
+                onClick: (e) => {
+                  e.stopPropagation();
+                  handleMultipleToggle(val);
+                },
+                title: "Remove"
+              },
+              /* @__PURE__ */ import_react7.default.createElement(X, { size: 12 })
+            )
+          );
         }));
       } else {
         const opt = normalizedOptions.find((o) => o.value === value);
         if (!opt || opt.value === "") {
-          return /* @__PURE__ */ import_react6.default.createElement("span", { style: { color: "#94a3b8" } }, placeholder);
+          return /* @__PURE__ */ import_react7.default.createElement("span", { className: "text-muted-foreground" }, placeholder);
         }
-        return /* @__PURE__ */ import_react6.default.createElement("span", { style: { color: "#0f172a", fontWeight: 500 } }, opt.label);
+        return /* @__PURE__ */ import_react7.default.createElement("span", { className: "font-medium text-foreground" }, opt.label);
       }
     };
-    return /* @__PURE__ */ import_react6.default.createElement(
+    return /* @__PURE__ */ import_react7.default.createElement("div", { ref: containerRef, className: cn("relative w-full", className) }, /* @__PURE__ */ import_react7.default.createElement(
       "div",
       {
-        ref: containerRef,
-        className: `custom-select-wrapper ${className}`,
-        style: { position: "relative" }
-      },
-      /* @__PURE__ */ import_react6.default.createElement(
-        "div",
-        {
-          id,
-          tabIndex: disabled ? -1 : 0,
-          onClick: () => !disabled && setIsOpen(!isOpen),
-          className: `custom-select-trigger ${isOpen ? "active" : ""}`,
-          style: disabled ? { opacity: 0.6, cursor: "not-allowed", background: "#f8fafc" } : {}
-        },
-        /* @__PURE__ */ import_react6.default.createElement("div", { style: { flex: 1, overflow: "hidden", paddingRight: "6px" } }, getDisplayText()),
-        /* @__PURE__ */ import_react6.default.createElement(
-          ChevronDown,
-          {
-            size: 15,
-            style: {
-              color: "#64748b",
-              transition: "transform 0.15s ease",
-              transform: isOpen ? "rotate(180deg)" : "none",
-              flexShrink: 0
-            }
-          }
+        id,
+        tabIndex: disabled ? -1 : 0,
+        onClick: () => !disabled && setIsOpen(!isOpen),
+        className: cn(
+          "flex min-h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1.5 text-sm shadow-xs transition-colors cursor-pointer select-none",
+          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+          isOpen && "border-ring ring-1 ring-ring",
+          disabled && "cursor-not-allowed opacity-50 bg-muted"
         )
-      ),
-      isOpen && /* @__PURE__ */ import_react6.default.createElement(
-        "div",
+      },
+      /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex-1 overflow-hidden pr-2" }, getDisplayText()),
+      /* @__PURE__ */ import_react7.default.createElement(
+        ChevronDown,
         {
-          className: "custom-select-dropdown",
-          style: {
-            position: "absolute",
-            top: "calc(100% + 4px)",
-            left: 0,
-            right: 0,
-            zIndex: 99999,
-            background: "#ffffff",
-            boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1)"
-          }
-        },
-        normalizedOptions.length === 0 ? /* @__PURE__ */ import_react6.default.createElement("div", { style: { padding: "12px", fontSize: "12px", color: "#94a3b8", textAlign: "center" } }, "No options available") : normalizedOptions.map((opt) => {
-          const isSelected = multiple ? Array.isArray(value) && value.includes(opt.value) : value === opt.value;
-          return /* @__PURE__ */ import_react6.default.createElement(
-            "div",
-            {
-              key: opt.value,
-              onClick: () => {
-                if (multiple) {
-                  handleMultipleToggle(opt.value);
-                } else {
-                  handleSingleSelect(opt.value);
-                }
-              },
-              className: `custom-select-option ${isSelected ? "selected" : ""}`
-            },
-            /* @__PURE__ */ import_react6.default.createElement("div", { style: { display: "flex", alignItems: "center" } }, multiple && /* @__PURE__ */ import_react6.default.createElement("div", { className: `custom-select-checkbox ${isSelected ? "checked" : ""}` }, isSelected && /* @__PURE__ */ import_react6.default.createElement(Check, { size: 12, strokeWidth: 3 })), /* @__PURE__ */ import_react6.default.createElement("span", null, opt.label)),
-            !multiple && isSelected && /* @__PURE__ */ import_react6.default.createElement(Check, { size: 14, style: { color: "var(--primary)" } })
-          );
-        })
+          size: 15,
+          className: cn(
+            "text-muted-foreground transition-transform duration-200 shrink-0",
+            isOpen && "rotate-180"
+          )
+        }
       )
-    );
-  }
-
-  // src/react/ui/Input.jsx
-  function Input({ className = "", type = "text", ...props }) {
-    return /* @__PURE__ */ import_react7.default.createElement(
+    ), isOpen && /* @__PURE__ */ import_react7.default.createElement("div", { className: "absolute top-[calc(100%+4px)] left-0 right-0 z-50 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-150" }, searchable && normalizedOptions.length > 5 && /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex items-center border-b border-border px-3 py-2 bg-muted/40" }, /* @__PURE__ */ import_react7.default.createElement(Search, { size: 14, className: "text-muted-foreground mr-2 shrink-0" }), /* @__PURE__ */ import_react7.default.createElement(
       "input",
       {
-        type,
-        className: `input-ui ${className}`,
+        ref: searchInputRef,
+        type: "text",
+        placeholder: "Search...",
+        value: searchQuery,
+        onChange: (e) => setSearchQuery(e.target.value),
+        className: "w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground text-foreground",
+        onClick: (e) => e.stopPropagation()
+      }
+    ), searchQuery && /* @__PURE__ */ import_react7.default.createElement(
+      X,
+      {
+        size: 12,
+        className: "cursor-pointer text-muted-foreground hover:text-foreground ml-1",
+        onClick: (e) => {
+          e.stopPropagation();
+          setSearchQuery("");
+        }
+      }
+    )), /* @__PURE__ */ import_react7.default.createElement("div", { className: "max-h-60 overflow-y-auto p-1" }, filteredOptions.length === 0 ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "py-6 text-center text-xs text-muted-foreground" }, "No options found") : filteredOptions.map((opt) => {
+      const isSelected = multiple ? Array.isArray(value) && value.includes(opt.value) : value === opt.value;
+      return /* @__PURE__ */ import_react7.default.createElement(
+        "div",
+        {
+          key: opt.value,
+          onClick: () => {
+            if (multiple) {
+              handleMultipleToggle(opt.value);
+            } else {
+              handleSingleSelect(opt.value);
+            }
+          },
+          className: cn(
+            "relative flex cursor-pointer select-none items-center justify-between rounded-sm px-2.5 py-1.5 text-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground",
+            isSelected && "bg-accent/80 font-medium text-accent-foreground"
+          )
+        },
+        /* @__PURE__ */ import_react7.default.createElement("div", { className: "flex items-center gap-2" }, multiple && /* @__PURE__ */ import_react7.default.createElement(
+          "div",
+          {
+            className: cn(
+              "flex h-3.5 w-3.5 items-center justify-center rounded-xs border border-primary transition-colors",
+              isSelected ? "bg-primary text-primary-foreground" : "bg-background"
+            )
+          },
+          isSelected && /* @__PURE__ */ import_react7.default.createElement(Check, { size: 10, strokeWidth: 3 })
+        ), /* @__PURE__ */ import_react7.default.createElement("span", null, opt.label)),
+        !multiple && isSelected && /* @__PURE__ */ import_react7.default.createElement(Check, { size: 14, className: "text-primary shrink-0" })
+      );
+    }))));
+  }
+
+  // src/react/ui/Textarea.jsx
+  var import_react8 = __toESM(require_react());
+  var Textarea = import_react8.default.forwardRef(({ className, ...props }, ref) => {
+    return /* @__PURE__ */ import_react8.default.createElement(
+      "textarea",
+      {
+        className: cn(
+          "flex min-h-[70px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 transition-colors",
+          className
+        ),
+        ref,
         ...props
       }
     );
-  }
-  function Textarea({ className = "", rows = 3, ...props }) {
-    return /* @__PURE__ */ import_react7.default.createElement(
-      "textarea",
+  });
+  Textarea.displayName = "Textarea";
+
+  // src/react/ui/Label.jsx
+  var import_react9 = __toESM(require_react());
+  function Label({ className, required, children, ...props }) {
+    return /* @__PURE__ */ import_react9.default.createElement(
+      "label",
       {
-        rows,
-        className: `textarea-ui ${className}`,
+        className: cn(
+          "text-xs font-semibold leading-none text-foreground/80 peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-1 mb-1.5",
+          className
+        ),
         ...props
-      }
+      },
+      children,
+      required && /* @__PURE__ */ import_react9.default.createElement("span", { className: "text-destructive font-bold" }, "*")
     );
   }
 
-  // src/react/ui/Label.jsx
-  var import_react8 = __toESM(require_react());
-  function Label({ className = "", children, required = false, hint = "", ...props }) {
-    return /* @__PURE__ */ import_react8.default.createElement("label", { className: `label-ui ${className}`, ...props }, /* @__PURE__ */ import_react8.default.createElement("span", null, children), required && /* @__PURE__ */ import_react8.default.createElement("span", { className: "label-required" }, "*"), hint && /* @__PURE__ */ import_react8.default.createElement("span", { className: "label-hint" }, hint));
+  // src/react/ui/Badge.jsx
+  var import_react10 = __toESM(require_react());
+  function Badge({ className, variant = "default", children, ...props }) {
+    const variants = {
+      default: "border-transparent bg-primary text-primary-foreground shadow-xs hover:bg-primary/80",
+      secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+      destructive: "border-transparent bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/80",
+      outline: "text-foreground border-border",
+      success: "border-transparent bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+      warning: "border-transparent bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+    };
+    return /* @__PURE__ */ import_react10.default.createElement(
+      "div",
+      {
+        className: cn(
+          "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+          variants[variant] || variants.default,
+          className
+        ),
+        ...props
+      },
+      children
+    );
   }
 
   // src/react/NewChallanForm.jsx
@@ -24457,8 +27982,9 @@
       vehicleNo: "",
       receivedBy: ""
     };
-    const [formData, setFormData] = (0, import_react9.useState)(defaultFormData);
-    (0, import_react9.useEffect)(() => {
+    const [formData, setFormData] = (0, import_react11.useState)(defaultFormData);
+    const [formError, setFormError] = (0, import_react11.useState)("");
+    (0, import_react11.useEffect)(() => {
       if (initialChallan) {
         const types = Array.isArray(initialChallan.processTypes) ? initialChallan.processTypes : initialChallan.processType ? initialChallan.processType.split(", ").map((s) => s.trim()) : ["Printing Heat Transfer"];
         setFormData({
@@ -24478,19 +28004,20 @@
     const handleChange = (e) => {
       const { name, value } = e.target;
       setFormData((prev) => ({ ...prev, [name]: value }));
+      if (formError) setFormError("");
     };
     const handleSubmit = (e, shouldPrint = false) => {
       e.preventDefault();
       if (!formData.serialNo.trim()) {
-        alert("Serial Number is required!");
+        setFormError("Serial Number is required!");
         return;
       }
       if (!formData.customer.trim()) {
-        alert("Customer / Party Name is required!");
+        setFormError("Customer / Party Name is required!");
         return;
       }
       if (!formData.date) {
-        alert("Date is required!");
+        setFormError("Date is required!");
         return;
       }
       const types = formData.processTypes && formData.processTypes.length > 0 ? formData.processTypes : ["Printing Heat Transfer"];
@@ -24523,9 +28050,10 @@
           serialNo: settings?.nextSerial || "0710",
           preparedBy: settings?.defaultPreparedBy || ""
         });
+        setFormError("");
       }
     };
-    return /* @__PURE__ */ import_react9.default.createElement(Card, { className: "max-w-4xl mx-auto shadow-sm" }, /* @__PURE__ */ import_react9.default.createElement(CardHeader, { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react9.default.createElement(CardTitle, null, initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : "New Delivery Challan / Gate Pass"), /* @__PURE__ */ import_react9.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleReset }, /* @__PURE__ */ import_react9.default.createElement(RotateCcw, { size: 13 }), /* @__PURE__ */ import_react9.default.createElement("span", null, initialChallan ? "Cancel Edit" : "Clear Form"))), /* @__PURE__ */ import_react9.default.createElement(CardContent, null, /* @__PURE__ */ import_react9.default.createElement("form", { onSubmit: (e) => handleSubmit(e, false), className: "space-y-4" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "serialNo", required: true, hint: "(Editable)" }, "Serial Number"), /* @__PURE__ */ import_react9.default.createElement(
+    return /* @__PURE__ */ import_react11.default.createElement(Card, { className: "max-w-4xl mx-auto shadow-sm border border-border" }, /* @__PURE__ */ import_react11.default.createElement(CardHeader, { className: "flex flex-row items-center justify-between border-b border-border pb-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : "New Delivery Challan / Gate Pass"), /* @__PURE__ */ import_react11.default.createElement(CardDescription, null, initialChallan ? "Update challan information and save" : "Fill details below to generate delivery challan slip")), /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "outline", size: "sm", onClick: handleReset }, /* @__PURE__ */ import_react11.default.createElement(RotateCcw, { size: 13 }), /* @__PURE__ */ import_react11.default.createElement("span", null, initialChallan ? "Cancel Edit" : "Clear Form"))), /* @__PURE__ */ import_react11.default.createElement(CardContent, { className: "pt-6" }, formError && /* @__PURE__ */ import_react11.default.createElement("div", { className: "mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react11.default.createElement(CircleAlert, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, formError)), /* @__PURE__ */ import_react11.default.createElement("form", { onSubmit: (e) => handleSubmit(e, false), className: "space-y-5" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "serialNo", required: true }, "Serial Number"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "serialNo",
@@ -24533,10 +28061,10 @@
         value: formData.serialNo,
         onChange: handleChange,
         placeholder: "e.g. 0710",
-        className: "font-bold text-red-600 bg-red-50/50 border-red-200",
+        className: "font-mono font-bold text-primary bg-primary/5 border-primary/20",
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "date", required: true }, "Date"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "date", required: true }, "Date"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         type: "date",
@@ -24546,7 +28074,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "time", required: true }, "Time"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "time", required: true }, "Time"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         type: "time",
@@ -24556,7 +28084,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "challanNo", hint: "(Optional)" }, "Challan No. / M.S"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "challanNo" }, "Challan No. / M.S"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "challanNo",
@@ -24565,7 +28093,7 @@
         onChange: handleChange,
         placeholder: "e.g. 127 or blank"
       }
-    ))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react9.default.createElement(
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "customer",
@@ -24577,7 +28105,7 @@
         autoComplete: "off",
         required: true
       }
-    ), /* @__PURE__ */ import_react9.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react9.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "processTypes", required: true, hint: "(Multiple allowed)" }, "Printing Type"), /* @__PURE__ */ import_react9.default.createElement(
+    ), /* @__PURE__ */ import_react11.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react11.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "processTypes", required: true }, "Printing Type"), /* @__PURE__ */ import_react11.default.createElement(
       Select,
       {
         id: "processTypes",
@@ -24592,7 +28120,7 @@
         ],
         placeholder: "Select printing types..."
       }
-    ))), formData.processTypes?.includes("Other / Sticker / Return") && /* @__PURE__ */ import_react9.default.createElement("div", { className: "p-3 bg-slate-50 border border-slate-200 rounded-md" }, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "otherProcess", required: true }, "Specify Other Process / Sticker Work"), /* @__PURE__ */ import_react9.default.createElement(
+    ))), formData.processTypes?.includes("Other / Sticker / Return") && /* @__PURE__ */ import_react11.default.createElement("div", { className: "p-3.5 bg-muted/40 border border-border rounded-lg animate-in fade-in" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "otherProcess", required: true }, "Specify Other Process / Sticker Work"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "otherProcess",
@@ -24602,7 +28130,7 @@
         placeholder: "e.g. Stickers, H.D Transfer, Paper Return",
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "item" }, "Item Description"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "item" }, "Item Description"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "item",
@@ -24611,7 +28139,7 @@
         onChange: handleChange,
         placeholder: "e.g. LABEL, PAPER, H.D TRANSFER"
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "styleNo" }, "Style #"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "styleNo" }, "Style #"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "styleNo",
@@ -24620,7 +28148,7 @@
         onChange: handleChange,
         placeholder: "e.g. STW-107, V65, E-D"
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "design" }, "Design Name"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "design" }, "Design Name"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "design",
@@ -24629,7 +28157,7 @@
         onChange: handleChange,
         placeholder: "e.g. PANDA, LOS ANGELES"
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "bodyColour" }, "Body Colour"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "bodyColour" }, "Body Colour"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "bodyColour",
@@ -24638,7 +28166,7 @@
         onChange: handleChange,
         placeholder: "e.g. 09/Yellow, Navy, White, 1-Black"
       }
-    ))), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "quantityDetails", required: true, hint: "(Full breakdown: colors, sizes, sets, bundles)" }, "Quantity & Items Breakdown"), /* @__PURE__ */ import_react9.default.createElement(
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "quantityDetails", required: true }, "Quantity & Items Breakdown"), /* @__PURE__ */ import_react11.default.createElement(
       Textarea,
       {
         id: "quantityDetails",
@@ -24649,7 +28177,7 @@
         placeholder: "e.g. 1 - Navy = 1000 Set, 2 - White = 600 Set\nor 1/3: 1500, 3/4: 1500, 5/6: 1500... Total: 10,500 Pcs\nor 1750 Pcs Paper Return for Replacement",
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "totalQuantity", required: true }, "Total Quantity"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "totalQuantity", required: true }, "Total Quantity"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         type: "number",
@@ -24661,20 +28189,17 @@
         min: "0",
         required: true
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "quantityUnit" }, "Unit"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "quantityUnit" }, "Unit"), /* @__PURE__ */ import_react11.default.createElement(
       Select,
       {
         id: "quantityUnit",
         name: "quantityUnit",
         value: formData.quantityUnit,
-        onChange: handleChange
-      },
-      /* @__PURE__ */ import_react9.default.createElement("option", { value: "Set" }, "Set"),
-      /* @__PURE__ */ import_react9.default.createElement("option", { value: "Pcs" }, "Pcs"),
-      /* @__PURE__ */ import_react9.default.createElement("option", { value: "Bags" }, "Bags"),
-      /* @__PURE__ */ import_react9.default.createElement("option", { value: "Bundles" }, "Bundles"),
-      /* @__PURE__ */ import_react9.default.createElement("option", { value: "Rolls" }, "Rolls")
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "amount", hint: "(Optional)" }, "Amount (Rs.)"), /* @__PURE__ */ import_react9.default.createElement(
+        onChange: (val) => setFormData((prev) => ({ ...prev, quantityUnit: val })),
+        options: ["Set", "Pcs", "Bags", "Bundles", "Rolls", "KG", "Meters"],
+        searchable: false
+      }
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "amount" }, "Amount (Rs.)"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         type: "number",
@@ -24685,9 +28210,9 @@
         placeholder: "e.g. 25000",
         min: "0",
         step: "any",
-        className: "font-bold text-emerald-700 bg-emerald-50/40 border-emerald-200"
+        className: "font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
       }
-    ))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "remarks" }, "Remarks (Notes, Total Bags, Instructions)"), /* @__PURE__ */ import_react9.default.createElement(
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "remarks" }, "Remarks (Notes, Total Bags, Instructions)"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "remarks",
@@ -24696,7 +28221,7 @@
         onChange: handleChange,
         placeholder: "e.g. Total (3) Bag, D-12 DIRECT, TWO H-D Stick..."
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "preparedBy" }, "Prepare By"), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "preparedBy" }, "Prepare By"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "preparedBy",
@@ -24705,7 +28230,7 @@
         onChange: handleChange,
         placeholder: "e.g. MA, Zaheer"
       }
-    )), /* @__PURE__ */ import_react9.default.createElement("div", null, /* @__PURE__ */ import_react9.default.createElement(Label, { htmlFor: "vehicleNo" }, "Vehicle No."), /* @__PURE__ */ import_react9.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "vehicleNo" }, "Vehicle No."), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         id: "vehicleNo",
@@ -24714,21 +28239,21 @@
         onChange: handleChange,
         placeholder: "e.g. K-2104 or blank"
       }
-    ))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "flex justify-end gap-3 pt-4 border-t border-border" }, /* @__PURE__ */ import_react9.default.createElement(Button, { type: "submit", variant: "default", size: "lg" }, /* @__PURE__ */ import_react9.default.createElement(Save, { size: 16 }), /* @__PURE__ */ import_react9.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react9.default.createElement(
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex justify-end gap-3 pt-5 border-t border-border" }, /* @__PURE__ */ import_react11.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react11.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react11.default.createElement(
       Button,
       {
         type: "button",
         variant: "success",
-        size: "lg",
+        size: "default",
         onClick: (e) => handleSubmit(e, true)
       },
-      /* @__PURE__ */ import_react9.default.createElement(Printer, { size: 16 }),
-      /* @__PURE__ */ import_react9.default.createElement("span", null, "Save & Print Slip")
+      /* @__PURE__ */ import_react11.default.createElement(Printer, { size: 15 }),
+      /* @__PURE__ */ import_react11.default.createElement("span", null, "Save & Print Slip")
     )))));
   }
 
   // src/react/ChallanList.jsx
-  var import_react10 = __toESM(require_react());
+  var import_react12 = __toESM(require_react());
   function ChallanList({
     challans,
     customers,
@@ -24736,9 +28261,9 @@
     onDelete,
     onViewSlip
   }) {
-    const [search, setSearch] = (0, import_react10.useState)("");
-    const [filterCustomer, setFilterCustomer] = (0, import_react10.useState)("");
-    const [filterProcess, setFilterProcess] = (0, import_react10.useState)("");
+    const [search, setSearch] = (0, import_react12.useState)("");
+    const [filterCustomer, setFilterCustomer] = (0, import_react12.useState)("");
+    const [filterProcess, setFilterProcess] = (0, import_react12.useState)("");
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -24772,15 +28297,16 @@
       { value: "Direct Print", label: "Direct Print" },
       { value: "Other / Sticker / Return", label: "Other / Sticker" }
     ];
-    return /* @__PURE__ */ import_react10.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "filter-bar" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "search-input-box" }, /* @__PURE__ */ import_react10.default.createElement(Search, { className: "search-icon", size: 16 }), /* @__PURE__ */ import_react10.default.createElement(
+    return /* @__PURE__ */ import_react12.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react12.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react12.default.createElement(CardContent, { className: "p-3.5 flex flex-wrap gap-3 items-center justify-between" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "relative flex-1 min-w-[280px]" }, /* @__PURE__ */ import_react12.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 15 }), /* @__PURE__ */ import_react12.default.createElement(
       "input",
       {
         type: "text",
-        placeholder: "Search Serial #, Challan #, Customer, Item, Design, Style...",
+        placeholder: "Search Serial #, Customer, Design, Style, Item...",
         value: search,
-        onChange: (e) => setSearch(e.target.value)
+        onChange: (e) => setSearch(e.target.value),
+        className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
       }
-    )), /* @__PURE__ */ import_react10.default.createElement("div", { className: "flex gap-2 items-center" }, /* @__PURE__ */ import_react10.default.createElement("div", { style: { width: "180px" } }, /* @__PURE__ */ import_react10.default.createElement(
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex flex-wrap gap-2.5 items-center" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-44" }, /* @__PURE__ */ import_react12.default.createElement(
       Select,
       {
         options: customerOptions,
@@ -24788,7 +28314,7 @@
         onChange: (val) => setFilterCustomer(val),
         placeholder: "All Customers"
       }
-    )), /* @__PURE__ */ import_react10.default.createElement("div", { style: { width: "180px" } }, /* @__PURE__ */ import_react10.default.createElement(
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-44" }, /* @__PURE__ */ import_react12.default.createElement(
       Select,
       {
         options: processOptions,
@@ -24796,54 +28322,58 @@
         onChange: (val) => setFilterProcess(val),
         placeholder: "All Printing Types"
       }
-    )), /* @__PURE__ */ import_react10.default.createElement(
+    )), /* @__PURE__ */ import_react12.default.createElement(
       Button,
       {
-        variant: "secondary",
+        variant: "outline",
         size: "sm",
         onClick: () => {
           setSearch("");
           setFilterCustomer("");
           setFilterProcess("");
-        }
+        },
+        title: "Reset Filters"
       },
-      /* @__PURE__ */ import_react10.default.createElement(RotateCcw, { size: 14 }),
-      /* @__PURE__ */ import_react10.default.createElement("span", null, "Reset")
-    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "data-table-container" }, /* @__PURE__ */ import_react10.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react10.default.createElement("thead", null, /* @__PURE__ */ import_react10.default.createElement("tr", null, /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "85px" } }, "Date"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "75px" } }, "Serial #"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "75px" } }, "Challan #"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "140px" } }, "Customer / To"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "110px" } }, "Item"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "85px" } }, "Style #"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "120px" } }, "Design"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "130px" } }, "Printing Type"), /* @__PURE__ */ import_react10.default.createElement("th", { className: "col-qty-wide" }, "Quantity & Breakdown"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "95px", textAlign: "right" } }, "Amount (Rs.)"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "120px" } }, "Remarks"), /* @__PURE__ */ import_react10.default.createElement("th", { style: { width: "100px", textAlign: "center" } }, "Actions"))), /* @__PURE__ */ import_react10.default.createElement("tbody", null, filteredChallans.length === 0 ? /* @__PURE__ */ import_react10.default.createElement("tr", null, /* @__PURE__ */ import_react10.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "40px", color: "var(--text-muted)" } }, "No delivery challans found.")) : filteredChallans.map((c) => /* @__PURE__ */ import_react10.default.createElement("tr", { key: c.id }, /* @__PURE__ */ import_react10.default.createElement("td", { className: "font-medium text-slate-700" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react10.default.createElement("td", null, /* @__PURE__ */ import_react10.default.createElement("span", { className: "badge-serial" }, c.serialNo || "---")), /* @__PURE__ */ import_react10.default.createElement("td", { className: "font-medium text-slate-700" }, c.challanNo || "-"), /* @__PURE__ */ import_react10.default.createElement("td", null, /* @__PURE__ */ import_react10.default.createElement("strong", { className: "font-semibold text-slate-800" }, c.customer || "-")), /* @__PURE__ */ import_react10.default.createElement("td", { className: "text-slate-700" }, c.item || "-"), /* @__PURE__ */ import_react10.default.createElement("td", { className: "font-mono text-xs text-slate-700" }, c.styleNo || "-"), /* @__PURE__ */ import_react10.default.createElement("td", { className: "font-medium text-slate-800" }, c.design || "-"), /* @__PURE__ */ import_react10.default.createElement("td", null, /* @__PURE__ */ import_react10.default.createElement("span", { className: "badge-tag" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react10.default.createElement("td", { className: "col-qty-wide" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "text-slate-800" }, c.quantityDetails || ""), /* @__PURE__ */ import_react10.default.createElement("div", { className: "text-xs font-semibold text-slate-700 mt-1" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react10.default.createElement("td", { style: { textAlign: "right" }, className: "font-semibold text-slate-800 font-mono" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react10.default.createElement("td", { style: { fontSize: "12px" }, className: "text-slate-500", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react10.default.createElement("td", { style: { textAlign: "center" } }, /* @__PURE__ */ import_react10.default.createElement("div", { style: { display: "inline-flex", gap: "4px" } }, /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(RotateCcw, { size: 13 }),
+      /* @__PURE__ */ import_react12.default.createElement("span", null, "Reset")
+    )))), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react12.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react12.default.createElement("thead", null, /* @__PURE__ */ import_react12.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Serial #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24" }, "Item"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20 font-mono" }, "Style #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px]" }, "Design"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Printing Type"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[220px]" }, "Quantity & Breakdown"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Remarks"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-center" }, "Actions"))), /* @__PURE__ */ import_react12.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react12.default.createElement("tr", null, /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 12, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react12.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery challans match your criteria.")) : filteredChallans.map((c) => /* @__PURE__ */ import_react12.default.createElement("tr", { key: c.id, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground" }, c.serialNo || "---")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-foreground font-medium" }, c.challanNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground" }, c.item || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-mono text-muted-foreground" }, c.styleNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.design || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement(Badge, { variant: "secondary", className: "font-normal text-[11px]" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-foreground leading-snug" }, c.quantityDetails || ""), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-[11px] font-bold text-primary mt-0.5" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground text-[11px]", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "inline-flex items-center gap-1" }, /* @__PURE__ */ import_react12.default.createElement(
       Button,
       {
-        variant: "secondary",
-        size: "sm",
+        variant: "ghost",
+        size: "icon",
+        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
         onClick: () => onViewSlip(c),
         title: "Print / View Slip"
       },
-      /* @__PURE__ */ import_react10.default.createElement(Printer, { size: 13 })
-    ), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(Printer, { size: 13 })
+    ), /* @__PURE__ */ import_react12.default.createElement(
       Button,
       {
-        variant: "secondary",
-        size: "sm",
+        variant: "ghost",
+        size: "icon",
+        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
         onClick: () => onEdit(c),
         title: "Edit Challan"
       },
-      /* @__PURE__ */ import_react10.default.createElement(Pencil, { size: 13 })
-    ), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react12.default.createElement(Pencil, { size: 13 })
+    ), /* @__PURE__ */ import_react12.default.createElement(
       Button,
       {
-        variant: "destructive",
-        size: "sm",
+        variant: "ghost",
+        size: "icon",
+        className: "h-7 w-7 text-muted-foreground hover:text-destructive",
         onClick: () => onDelete(c),
         title: "Delete Challan"
       },
-      /* @__PURE__ */ import_react10.default.createElement(Trash, { size: 13 })
-    )))))))));
+      /* @__PURE__ */ import_react12.default.createElement(Trash, { size: 13 })
+    ))))))))));
   }
 
   // src/react/Reports.jsx
-  var import_react12 = __toESM(require_react());
+  var import_react14 = __toESM(require_react());
 
   // src/react/ReportPrintPreview.jsx
-  var import_react11 = __toESM(require_react());
+  var import_react13 = __toESM(require_react());
   function ReportPrintPreview({
     filteredChallans,
     selectedCustomer,
@@ -24867,7 +28397,14 @@
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
     };
-    const { totalQty, totalAmount } = (0, import_react11.useMemo)(() => {
+    const clampText = (str, maxChars = 80, fallback = "-") => {
+      if (!str) return fallback;
+      const trimmed = String(str).trim();
+      if (!trimmed) return fallback;
+      if (trimmed.length <= maxChars) return trimmed;
+      return trimmed.substring(0, maxChars).trim() + "...";
+    };
+    const { totalQty, totalAmount } = (0, import_react13.useMemo)(() => {
       let q = 0;
       let a = 0;
       filteredChallans.forEach((c) => {
@@ -24877,7 +28414,7 @@
       return { totalQty: q, totalAmount: a };
     }, [filteredChallans]);
     const ROWS_PER_PAGE = 12;
-    const pages = (0, import_react11.useMemo)(() => {
+    const pages = (0, import_react13.useMemo)(() => {
       if (filteredChallans.length === 0) return [[]];
       const chunked = [];
       for (let i = 0; i < filteredChallans.length; i += ROWS_PER_PAGE) {
@@ -24885,7 +28422,7 @@
       }
       return chunked;
     }, [filteredChallans]);
-    const todayStr = (0, import_react11.useMemo)(() => {
+    const todayStr = (0, import_react13.useMemo)(() => {
       const d = /* @__PURE__ */ new Date();
       const day = String(d.getDate()).padStart(2, "0");
       const month = String(d.getMonth() + 1).padStart(2, "0");
@@ -24893,7 +28430,7 @@
       const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       return `${day}/${month}/${year} ${time}`;
     }, []);
-    const periodLabel = (0, import_react11.useMemo)(() => {
+    const periodLabel = (0, import_react13.useMemo)(() => {
       if (datePreset === "all") return "All Recorded Dates";
       if (datePreset === "today") return "Today";
       if (datePreset === "yesterday") return "Yesterday";
@@ -24908,24 +28445,33 @@
     }, [datePreset, fromDate, toDate]);
     const handlePrint = () => {
       document.body.classList.remove("printing-slip");
+      document.body.classList.add("exporting-pdf");
       if (window.api && window.api.printPage) {
         window.api.printPage({ landscape: true, pageSize: "A4" });
       } else {
         window.print();
       }
+      setTimeout(() => {
+        document.body.classList.remove("exporting-pdf");
+      }, 1500);
     };
     const handleSavePDF = async () => {
       document.body.classList.remove("printing-slip");
+      document.body.classList.add("exporting-pdf");
       const safeTitle = selectedCustomer ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, "_")}_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf` : `Challan_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf`;
-      if (window.api && window.api.exportPDF) {
-        const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
-        if (res.success) {
-          alert("PDF document saved successfully: " + res.filePath);
-        } else if (res.error) {
-          alert("PDF export error: " + res.error);
+      try {
+        if (window.api && window.api.exportPDF) {
+          const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
+          if (res.success) {
+            alert("PDF document saved successfully: " + res.filePath);
+          } else if (res.error) {
+            alert("PDF export error: " + res.error);
+          }
+        } else {
+          window.print();
         }
-      } else {
-        window.print();
+      } finally {
+        document.body.classList.remove("exporting-pdf");
       }
     };
     const handleExportExcel = async () => {
@@ -24964,15 +28510,15 @@
         }
       }
     };
-    return /* @__PURE__ */ import_react11.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack }, /* @__PURE__ */ import_react11.default.createElement(ArrowLeft, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Back to Filters")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-xs text-slate-600 pl-2 border-l border-slate-300" }, /* @__PURE__ */ import_react11.default.createElement("strong", null, "Previewing:"), " ", selectedCustomer || "Consolidated Statement", " (", filteredChallans.length, " records, ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react11.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react11.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Save as PDF")), /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react11.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Print Report (Landscape)")))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pages-canvas" }, pages.map((pageRows, pageIdx) => {
+    return /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack }, /* @__PURE__ */ import_react13.default.createElement(ArrowLeft, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Back to Filters")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs text-slate-600 pl-2 border-l border-slate-300" }, /* @__PURE__ */ import_react13.default.createElement("strong", null, "Previewing:"), " ", selectedCustomer || "Consolidated Statement", " (", filteredChallans.length, " records, ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react13.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react13.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Save as PDF")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react13.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Print Report (Landscape)")))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pages-canvas" }, pages.map((pageRows, pageIdx) => {
       const isFirstPage = pageIdx === 0;
       const isLastPage = pageIdx === pages.length - 1;
       const startIdx = pageIdx * ROWS_PER_PAGE;
-      return /* @__PURE__ */ import_react11.default.createElement("div", { key: pageIdx, className: "a4-landscape-page" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react11.default.createElement("span", { className: "title-tag" }, selectedCustomer ? "CUSTOMER STATEMENT" : "CONSOLIDATED REPORT"), /* @__PURE__ */ import_react11.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "company-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Customer / Account:"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, selectedCustomer ? selectedCustomer.toUpperCase() : "ALL PARTIES / CONSOLIDATED")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Date Range:"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Report Status:"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, "Total: ", filteredChallans.length, " Slips | Page ", pageIdx + 1, " of ", pages.length)))), /* @__PURE__ */ import_react11.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react11.default.createElement("thead", null, /* @__PURE__ */ import_react11.default.createElement("tr", null, /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "70px" } }, "Date"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "55px" } }, "Serial #"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "60px" } }, "Challan #"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "125px" } }, "Customer"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "95px" } }, "Item"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "65px" } }, "Style #"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "115px" } }, "Design"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "105px" } }, "Process"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "135px" } }, "Quantity & Breakdown"), /* @__PURE__ */ import_react11.default.createElement("th", { style: { width: "75px", textAlign: "right" } }, "Amount"), /* @__PURE__ */ import_react11.default.createElement("th", null, "Remarks"))), /* @__PURE__ */ import_react11.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react11.default.createElement("tr", null, /* @__PURE__ */ import_react11.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No records match the selected filter criteria.")) : pageRows.map((c, rowIdx) => {
+      return /* @__PURE__ */ import_react13.default.createElement("div", { key: pageIdx, className: "a4-landscape-page" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react13.default.createElement("span", { className: "title-tag" }, selectedCustomer ? "CUSTOMER STATEMENT" : "CONSOLIDATED REPORT"), /* @__PURE__ */ import_react13.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react13.default.createElement("p", { className: "company-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Customer / Account:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, selectedCustomer ? selectedCustomer.toUpperCase() : "ALL PARTIES / CONSOLIDATED")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Date Range:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Report Status:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, "Total: ", filteredChallans.length, " Slips | Page ", pageIdx + 1, " of ", pages.length)))), /* @__PURE__ */ import_react13.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react13.default.createElement("thead", null, /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "70px" } }, "Date"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "55px" } }, "Serial #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "60px" } }, "Challan #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "125px" } }, "Customer"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "95px" } }, "Item"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "65px" } }, "Style #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "115px" } }, "Design"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "105px" } }, "Process"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "135px" } }, "Quantity & Breakdown"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "75px", textAlign: "right" } }, "Amount"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Remarks"))), /* @__PURE__ */ import_react13.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No records match the selected filter criteria.")) : pageRows.map((c, rowIdx) => {
         const processText = c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-";
         const breakdownText = c.quantityDetails ? `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || "Pcs"} (${c.quantityDetails})` : `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || "Pcs"}`;
-        return /* @__PURE__ */ import_react11.default.createElement("tr", { key: c.id || rowIdx }, /* @__PURE__ */ import_react11.default.createElement("td", { className: "text-center font-mono" }, startIdx + rowIdx + 1), /* @__PURE__ */ import_react11.default.createElement("td", { className: "text-center whitespace-nowrap" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react11.default.createElement("td", { className: "text-center font-mono font-bold" }, c.serialNo || "-"), /* @__PURE__ */ import_react11.default.createElement("td", { className: "text-center" }, c.challanNo || "-"), /* @__PURE__ */ import_react11.default.createElement("td", { title: c.customer }, /* @__PURE__ */ import_react11.default.createElement("strong", null, c.customer || "-")), /* @__PURE__ */ import_react11.default.createElement("td", { title: c.item }, c.item || "-"), /* @__PURE__ */ import_react11.default.createElement("td", { className: "font-mono" }, c.styleNo || "-"), /* @__PURE__ */ import_react11.default.createElement("td", { title: c.design }, /* @__PURE__ */ import_react11.default.createElement("strong", null, c.design || "-")), /* @__PURE__ */ import_react11.default.createElement("td", { title: processText }, processText), /* @__PURE__ */ import_react11.default.createElement("td", { className: "col-breakdown font-semibold", title: breakdownText }, breakdownText), /* @__PURE__ */ import_react11.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react11.default.createElement("td", { title: c.remarks || "" }, c.remarks || ""));
-      })), isLastPage && /* @__PURE__ */ import_react11.default.createElement("tfoot", null, /* @__PURE__ */ import_react11.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react11.default.createElement("td", { colSpan: 9, style: { textAlign: "right", fontWeight: "bold" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react11.default.createElement("td", { className: "font-bold" }, "Total Qty: ", formatNumber(totalQty)), /* @__PURE__ */ import_react11.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "Rs. 0"), /* @__PURE__ */ import_react11.default.createElement("td", null)))), isLastPage && /* @__PURE__ */ import_react11.default.createElement("div", { className: "report-footer-section" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "signatures-grid" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Prepared By"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-name" }, settings?.defaultPreparedBy || "Muhammad Munawwar")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Checked By"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-name" }, "Accounts / Stock")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Authorized Signatory"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "sig-name" }, "M.P. Textile Industry")))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "page-number-footer" }, "Page ", pageIdx + 1, " of ", pages.length));
+        return /* @__PURE__ */ import_react13.default.createElement("tr", { key: c.id || rowIdx }, /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono whitespace-nowrap" }, startIdx + rowIdx + 1), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono font-bold whitespace-nowrap" }, c.serialNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap" }, c.challanNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.customer }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines font-bold" }, clampText(c.customer, 50))), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.item }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(c.item, 45))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "font-mono text-center whitespace-nowrap" }, c.styleNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.design }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines font-bold" }, clampText(c.design, 65))), /* @__PURE__ */ import_react13.default.createElement("td", { title: processText }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(processText, 45))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "col-breakdown font-semibold", title: breakdownText }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(breakdownText, 65))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.remarks || "" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(c.remarks, 85, ""))));
+      })), isLastPage && /* @__PURE__ */ import_react13.default.createElement("tfoot", null, /* @__PURE__ */ import_react13.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react13.default.createElement("td", { colSpan: 9, style: { textAlign: "right", fontWeight: "bold" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react13.default.createElement("td", { className: "font-bold" }, "Total Qty: ", formatNumber(totalQty)), /* @__PURE__ */ import_react13.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "Rs. 0"), /* @__PURE__ */ import_react13.default.createElement("td", null))))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-bottom-section" }, isLastPage ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-footer-section" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "signatures-grid" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Prepared By"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-name" }, settings?.defaultPreparedBy || "Muhammad Munawwar")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Checked By"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-name" }, "Accounts / Stock")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Authorized Signatory"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "sig-name" }, "M.P. Textile Industry")))) : /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-continuation-note" }, "* Continued on Page ", pageIdx + 2, "..."), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react13.default.createElement("div", null, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - CONFIDENTIAL REPORT"), /* @__PURE__ */ import_react13.default.createElement("div", null, "Page ", pageIdx + 1, " of ", pages.length))));
     })));
   }
 
@@ -24986,7 +28532,8 @@
     onViewSlip,
     onPreviewToggle
   }) {
-    const [isPreviewOpen, setIsPreviewOpen] = (0, import_react12.useState)(false);
+    const [isPreviewOpen, setIsPreviewOpen] = (0, import_react14.useState)(false);
+    const [search, setSearch] = (0, import_react14.useState)("");
     const handleOpenPreview = () => {
       setIsPreviewOpen(true);
       if (onPreviewToggle) onPreviewToggle(true);
@@ -24995,10 +28542,10 @@
       setIsPreviewOpen(false);
       if (onPreviewToggle) onPreviewToggle(false);
     };
-    const [datePreset, setDatePreset] = (0, import_react12.useState)("all");
-    const [fromDate, setFromDate] = (0, import_react12.useState)("");
-    const [toDate, setToDate] = (0, import_react12.useState)("");
-    const [processFilter, setProcessFilter] = (0, import_react12.useState)("");
+    const [datePreset, setDatePreset] = (0, import_react14.useState)("all");
+    const [fromDate, setFromDate] = (0, import_react14.useState)("");
+    const [toDate, setToDate] = (0, import_react14.useState)("");
+    const [processFilter, setProcessFilter] = (0, import_react14.useState)("");
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -25047,15 +28594,20 @@
       }
       return true;
     };
-    const filteredChallans = (0, import_react12.useMemo)(() => {
+    const filteredChallans = (0, import_react14.useMemo)(() => {
       return challans.filter((c) => {
+        if (search.trim()) {
+          const q = search.toLowerCase();
+          const match = (c.serialNo || "").toLowerCase().includes(q) || (c.challanNo || "").toLowerCase().includes(q) || (c.customer || "").toLowerCase().includes(q) || (c.item || "").toLowerCase().includes(q) || (c.styleNo || "").toLowerCase().includes(q) || (c.design || "").toLowerCase().includes(q) || (c.quantityDetails || "").toLowerCase().includes(q) || (c.remarks || "").toLowerCase().includes(q);
+          if (!match) return false;
+        }
         if (selectedCustomer && c.customer !== selectedCustomer) return false;
         if (processFilter && c.processType !== processFilter) return false;
         if (!isDateInRange(c.date)) return false;
         return true;
       });
-    }, [challans, selectedCustomer, processFilter, datePreset, fromDate, toDate]);
-    const { totalQty, totalAmount, activePartiesCount } = (0, import_react12.useMemo)(() => {
+    }, [challans, search, selectedCustomer, processFilter, datePreset, fromDate, toDate]);
+    const { totalQty, totalAmount, activePartiesCount } = (0, import_react14.useMemo)(() => {
       let q = 0;
       let a = 0;
       const parties = /* @__PURE__ */ new Set();
@@ -25085,7 +28637,7 @@
       { value: "Other / Sticker / Return", label: "Other / Sticker" }
     ];
     if (isPreviewOpen) {
-      return /* @__PURE__ */ import_react12.default.createElement(
+      return /* @__PURE__ */ import_react14.default.createElement(
         ReportPrintPreview,
         {
           filteredChallans,
@@ -25099,12 +28651,13 @@
         }
       );
     }
-    return /* @__PURE__ */ import_react12.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stats-grid" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "Total Delivery Slips"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-number" }, formatNumber(filteredChallans.length))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-icon blue" }, /* @__PURE__ */ import_react12.default.createElement(FileText, { size: 20 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "Total Quantity Delivered"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-number" }, formatNumber(totalQty))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-icon green" }, /* @__PURE__ */ import_react12.default.createElement(Package, { size: 20 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "Total Amount (Rs.)"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-number" }, "Rs. ", formatNumber(totalAmount))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-icon orange" }, /* @__PURE__ */ import_react12.default.createElement(Coins, { size: 20 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "Active Parties"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-number" }, activePartiesCount)), /* @__PURE__ */ import_react12.default.createElement("div", { className: "stat-icon purple" }, /* @__PURE__ */ import_react12.default.createElement(Users, { size: 20 })))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "card-ui" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "card-header-ui" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "card-title-ui" }, "Filter Reports & Statements"), /* @__PURE__ */ import_react12.default.createElement("div", { style: { display: "flex", gap: "8px" } }, /* @__PURE__ */ import_react12.default.createElement(
+    return /* @__PURE__ */ import_react14.default.createElement("div", { className: "space-y-5" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Slips"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, formatNumber(filteredChallans.length))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(FileText, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Quantity"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, formatNumber(totalQty))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Package, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Amount"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold font-mono text-emerald-600 mt-1" }, "Rs. ", formatNumber(totalAmount))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Coins, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Active Parties"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, activePartiesCount)), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Users, { size: 20 })))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement(CardHeader, { className: "pb-3 border-b border-border flex flex-row items-center justify-between" }, /* @__PURE__ */ import_react14.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Filter Reports & Statements"), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react14.default.createElement(
       Button,
       {
-        variant: "secondary",
+        variant: "outline",
         size: "sm",
         onClick: () => {
+          setSearch("");
           onSelectCustomer("");
           setDatePreset("all");
           setFromDate("");
@@ -25112,9 +28665,9 @@
           setProcessFilter("");
         }
       },
-      /* @__PURE__ */ import_react12.default.createElement(RotateCcw, { size: 13 }),
-      /* @__PURE__ */ import_react12.default.createElement("span", null, "Clear")
-    ), /* @__PURE__ */ import_react12.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(RotateCcw, { size: 13 }),
+      /* @__PURE__ */ import_react14.default.createElement("span", null, "Reset")
+    ), /* @__PURE__ */ import_react14.default.createElement(
       Button,
       {
         variant: "default",
@@ -25122,9 +28675,18 @@
         onClick: handleOpenPreview,
         disabled: filteredChallans.length === 0
       },
-      /* @__PURE__ */ import_react12.default.createElement(Printer, { size: 14 }),
-      /* @__PURE__ */ import_react12.default.createElement("span", null, "Print")
-    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "card-content-ui" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-grid" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-group col-span-2" }, /* @__PURE__ */ import_react12.default.createElement("label", { className: "label-ui", htmlFor: "report-customer-select" }, "Filter by Customer / Party"), /* @__PURE__ */ import_react12.default.createElement(
+      /* @__PURE__ */ import_react14.default.createElement(Printer, { size: 14 }),
+      /* @__PURE__ */ import_react14.default.createElement("span", null, "Print Preview")
+    ))), /* @__PURE__ */ import_react14.default.createElement(CardContent, { className: "pt-4 space-y-3.5" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react14.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 15 }), /* @__PURE__ */ import_react14.default.createElement(
+      "input",
+      {
+        type: "text",
+        placeholder: "Search reports by Challan #, Serial #, Customer, Style, Design, Item, Remarks...",
+        value: search,
+        onChange: (e) => setSearch(e.target.value),
+        className: "w-full pl-9 pr-3 py-2 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+      }
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-customer-select" }, "Filter by Customer / Party"), /* @__PURE__ */ import_react14.default.createElement(
       Select,
       {
         id: "report-customer-select",
@@ -25133,7 +28695,7 @@
         onChange: (val) => onSelectCustomer(val),
         placeholder: "-- All Customers (Consolidated Statement) --"
       }
-    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react12.default.createElement("label", { className: "label-ui", htmlFor: "report-date-preset" }, "Date Range Preset"), /* @__PURE__ */ import_react12.default.createElement(
+    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-date-preset" }, "Date Range Preset"), /* @__PURE__ */ import_react14.default.createElement(
       Select,
       {
         id: "report-date-preset",
@@ -25142,25 +28704,7 @@
         onChange: (val) => setDatePreset(val),
         placeholder: "Select date range..."
       }
-    )), datePreset === "custom" && /* @__PURE__ */ import_react12.default.createElement(import_react12.default.Fragment, null, /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react12.default.createElement("label", { className: "label-ui", htmlFor: "report-from-date" }, "From Date"), /* @__PURE__ */ import_react12.default.createElement(
-      "input",
-      {
-        type: "date",
-        id: "report-from-date",
-        className: "input-ui",
-        value: fromDate,
-        onChange: (e) => setFromDate(e.target.value)
-      }
-    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react12.default.createElement("label", { className: "label-ui", htmlFor: "report-to-date" }, "To Date"), /* @__PURE__ */ import_react12.default.createElement(
-      "input",
-      {
-        type: "date",
-        id: "report-to-date",
-        className: "input-ui",
-        value: toDate,
-        onChange: (e) => setToDate(e.target.value)
-      }
-    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react12.default.createElement("label", { className: "label-ui", htmlFor: "report-process-select" }, "Printing Type"), /* @__PURE__ */ import_react12.default.createElement(
+    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-process-select" }, "Printing Type"), /* @__PURE__ */ import_react14.default.createElement(
       Select,
       {
         id: "report-process-select",
@@ -25169,36 +28713,39 @@
         onChange: (val) => setProcessFilter(val),
         placeholder: "All Printing Types"
       }
-    ))))), /* @__PURE__ */ import_react12.default.createElement(
-      "div",
+    )), datePreset === "custom" && /* @__PURE__ */ import_react14.default.createElement(import_react14.default.Fragment, null, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-from-date" }, "From Date"), /* @__PURE__ */ import_react14.default.createElement(
+      "input",
       {
-        id: "report-header-banner",
-        style: {
-          background: "#ffffff",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-md)",
-          padding: "14px 18px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }
-      },
-      /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("div", { style: { fontSize: "11px", textTransform: "uppercase", fontWeight: 700, color: "var(--text-muted)" } }, "Customer Statement"), /* @__PURE__ */ import_react12.default.createElement("div", { style: { fontSize: "17px", fontWeight: 800, color: "#0f172a" } }, selectedCustomer ? selectedCustomer : "All Customers (Consolidated Statement)")),
-      /* @__PURE__ */ import_react12.default.createElement("div", { style: { textAlign: "right", fontSize: "12px", color: "var(--text-muted)" } }, /* @__PURE__ */ import_react12.default.createElement("div", null, "Period: ", /* @__PURE__ */ import_react12.default.createElement("strong", { style: { color: "var(--text-main)" } }, datePreset === "all" ? "All Recorded Dates" : datePreset)), /* @__PURE__ */ import_react12.default.createElement("div", { style: { marginTop: "2px" } }, "Print Layout: ", /* @__PURE__ */ import_react12.default.createElement("span", { className: "badge-tag" }, "Landscape A4")))
-    ), /* @__PURE__ */ import_react12.default.createElement("div", { className: "data-table-container" }, /* @__PURE__ */ import_react12.default.createElement("table", { className: "data-table", id: "report-table" }, /* @__PURE__ */ import_react12.default.createElement("thead", null, /* @__PURE__ */ import_react12.default.createElement("tr", null, /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "35px" } }, "#"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "85px" } }, "Date"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "75px" } }, "Serial #"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "75px" } }, "Challan #"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "130px" } }, "Customer"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "100px" } }, "Item"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "80px" } }, "Style #"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "110px" } }, "Design"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "120px" } }, "Printing Type"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "col-qty-wide" }, "Quantity & Breakdown"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "95px", textAlign: "right" } }, "Amount (Rs.)"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "110px" } }, "Remarks"), /* @__PURE__ */ import_react12.default.createElement("th", { style: { width: "60px", textAlign: "center" } }, "Slip"))), /* @__PURE__ */ import_react12.default.createElement("tbody", null, filteredChallans.length === 0 ? /* @__PURE__ */ import_react12.default.createElement("tr", null, /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 13, style: { textAlign: "center", padding: "40px", color: "var(--text-muted)" } }, "No delivery records match the selected filters.")) : filteredChallans.map((c, idx) => /* @__PURE__ */ import_react12.default.createElement("tr", { key: c.id }, /* @__PURE__ */ import_react12.default.createElement("td", { style: { textAlign: "center", color: "#64748b" } }, idx + 1), /* @__PURE__ */ import_react12.default.createElement("td", { className: "font-medium text-slate-700" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react12.default.createElement("td", null, /* @__PURE__ */ import_react12.default.createElement("span", { className: "badge-serial" }, c.serialNo || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "font-medium text-slate-700" }, c.challanNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", null, /* @__PURE__ */ import_react12.default.createElement("strong", { className: "font-semibold text-slate-800" }, c.customer || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "text-slate-700" }, c.item || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "font-mono text-xs text-slate-700" }, c.styleNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "font-medium text-slate-800" }, c.design || "-"), /* @__PURE__ */ import_react12.default.createElement("td", null, /* @__PURE__ */ import_react12.default.createElement("span", { className: "badge-tag" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "col-qty-wide" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-slate-800" }, c.quantityDetails || ""), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-xs font-semibold text-slate-700 mt-1" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react12.default.createElement("td", { style: { textAlign: "right" }, className: "font-semibold text-slate-800 font-mono" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react12.default.createElement("td", { style: { fontSize: "12px" }, className: "text-slate-500", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { style: { textAlign: "center" } }, /* @__PURE__ */ import_react12.default.createElement(
+        type: "date",
+        id: "report-from-date",
+        className: "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+        value: fromDate,
+        onChange: (e) => setFromDate(e.target.value)
+      }
+    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-to-date" }, "To Date"), /* @__PURE__ */ import_react14.default.createElement(
+      "input",
+      {
+        type: "date",
+        id: "report-to-date",
+        className: "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+        value: toDate,
+        onChange: (e) => setToDate(e.target.value)
+      }
+    )))))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react14.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react14.default.createElement("thead", null, /* @__PURE__ */ import_react14.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center" }, "#"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Serial #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-24" }, "Item"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20 font-mono" }, "Style #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px]" }, "Design"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Printing Type"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[220px]" }, "Quantity & Breakdown"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Remarks"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-16 text-center" }, "Slip"))), /* @__PURE__ */ import_react14.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("tr", null, /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 13, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react14.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery records match the selected filters.")) : filteredChallans.map((c, idx) => /* @__PURE__ */ import_react14.default.createElement("tr", { key: c.id, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-center text-muted-foreground font-mono" }, idx + 1), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground" }, c.serialNo || "-")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-foreground font-medium" }, c.challanNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground" }, c.item || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-mono text-muted-foreground" }, c.styleNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.design || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react14.default.createElement(Badge, { variant: "secondary", className: "font-normal text-[11px]" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-foreground leading-snug" }, c.quantityDetails || ""), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-[11px] font-bold text-primary mt-0.5" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground text-[11px]", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react14.default.createElement(
       Button,
       {
-        variant: "secondary",
-        size: "sm",
+        variant: "ghost",
+        size: "icon",
+        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
         onClick: () => onViewSlip(c),
-        title: "Print Slip"
+        title: "Print / View Slip"
       },
-      /* @__PURE__ */ import_react12.default.createElement(Printer, { size: 13 })
-    ))))), /* @__PURE__ */ import_react12.default.createElement("tfoot", null, /* @__PURE__ */ import_react12.default.createElement("tr", { style: { background: "#f8fafc", fontWeight: "700", borderTop: "2px solid #cbd5e1" } }, /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 9, style: { textAlign: "right", padding: "12px 14px", fontSize: "13px", color: "#1e293b" } }, "GRAND TOTAL:"), /* @__PURE__ */ import_react12.default.createElement("td", { style: { color: "#1e293b", fontSize: "13px", padding: "12px 14px" } }, "Total Qty: ", formatNumber(totalQty)), /* @__PURE__ */ import_react12.default.createElement("td", { style: { textAlign: "right", color: "#1e293b", fontSize: "13px", padding: "12px 14px" }, className: "font-mono" }, "Rs. ", formatNumber(totalAmount)), /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 2 }))))));
+      /* @__PURE__ */ import_react14.default.createElement(Printer, { size: 13 })
+    ))))), filteredChallans.length > 0 && /* @__PURE__ */ import_react14.default.createElement("tfoot", null, /* @__PURE__ */ import_react14.default.createElement("tr", { className: "border-t-2 border-border bg-muted/60 font-bold" }, /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 9, className: "py-3 px-3 text-right text-xs uppercase tracking-wider text-foreground" }, "Grand Totals:"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-3 px-3 text-xs text-primary font-bold" }, "Total Qty: ", formatNumber(totalQty)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-3 px-3 text-right font-mono text-xs text-emerald-600 font-bold whitespace-nowrap" }, "Rs. ", formatNumber(totalAmount)), /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 2 })))))));
   }
 
   // src/react/Customers.jsx
-  var import_react13 = __toESM(require_react());
+  var import_react15 = __toESM(require_react());
   function Customers({
     customers,
     challans,
@@ -25206,7 +28753,8 @@
     onDeleteCustomer,
     onViewStatement
   }) {
-    const [newCustomerName, setNewCustomerName] = (0, import_react13.useState)("");
+    const [newCustomerName, setNewCustomerName] = (0, import_react15.useState)("");
+    const [search, setSearch] = (0, import_react15.useState)("");
     const formatNumber = (num) => {
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
@@ -25217,43 +28765,60 @@
       onAddCustomer(newCustomerName.trim());
       setNewCustomerName("");
     };
-    return /* @__PURE__ */ import_react13.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react13.default.createElement(Card, null, /* @__PURE__ */ import_react13.default.createElement(CardHeader, null, /* @__PURE__ */ import_react13.default.createElement(CardTitle, null, "Add New Customer / Party")), /* @__PURE__ */ import_react13.default.createElement(CardContent, null, /* @__PURE__ */ import_react13.default.createElement("form", { onSubmit: handleAdd, className: "flex gap-3 max-w-md" }, /* @__PURE__ */ import_react13.default.createElement(
+    const filteredCustomers = customers.filter((cust) => {
+      if (!search.trim()) return true;
+      return cust.toLowerCase().includes(search.toLowerCase().trim());
+    });
+    return /* @__PURE__ */ import_react15.default.createElement("div", { className: "space-y-5" }, /* @__PURE__ */ import_react15.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react15.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react15.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Add New Customer / Party"), /* @__PURE__ */ import_react15.default.createElement(CardDescription, null, "Register a new client or contractor party in the system")), /* @__PURE__ */ import_react15.default.createElement(CardContent, { className: "pt-4" }, /* @__PURE__ */ import_react15.default.createElement("form", { onSubmit: handleAdd, className: "flex gap-2.5 max-w-md items-center" }, /* @__PURE__ */ import_react15.default.createElement(
       Input,
       {
         type: "text",
-        placeholder: "Enter party name (e.g. Adil Bhai)",
+        placeholder: "Enter party name (e.g. Adil Bhai, Bilal Bhai...)",
         value: newCustomerName,
-        onChange: (e) => setNewCustomerName(e.target.value)
+        onChange: (e) => setNewCustomerName(e.target.value),
+        className: "text-xs"
       }
-    ), /* @__PURE__ */ import_react13.default.createElement(Button, { type: "submit", variant: "default" }, /* @__PURE__ */ import_react13.default.createElement(UserPlus, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Add Customer"))))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "data-table-container" }, /* @__PURE__ */ import_react13.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react13.default.createElement("thead", null, /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "40px" } }, "#"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Customer Name"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Total Slips"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Total Quantity Taken"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Total Amount"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { textAlign: "right" } }, "Actions"))), /* @__PURE__ */ import_react13.default.createElement("tbody", null, customers.length === 0 ? /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("td", { colSpan: 6, style: { textAlign: "center", padding: "30px", color: "var(--text-muted)" } }, "No customer records found.")) : customers.map((cust, idx) => {
+    ), /* @__PURE__ */ import_react15.default.createElement(Button, { type: "submit", variant: "default", size: "default", className: "shrink-0" }, /* @__PURE__ */ import_react15.default.createElement(UserPlus, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Add Party"))))), /* @__PURE__ */ import_react15.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react15.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Registered Customers & Parties"), /* @__PURE__ */ import_react15.default.createElement(CardDescription, null, "Summary of all client accounts, total slips, and statements (", filteredCustomers.length, ")")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative w-64" }, /* @__PURE__ */ import_react15.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 14 }), /* @__PURE__ */ import_react15.default.createElement(
+      "input",
+      {
+        type: "text",
+        placeholder: "Search customer / party name...",
+        value: search,
+        onChange: (e) => setSearch(e.target.value),
+        className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+      }
+    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react15.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react15.default.createElement("thead", null, /* @__PURE__ */ import_react15.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center" }, "#"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Customer Name"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Slips"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Quantity Taken"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Value"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Actions"))), /* @__PURE__ */ import_react15.default.createElement("tbody", { className: "divide-y divide-border" }, filteredCustomers.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement("td", { colSpan: 6, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react15.default.createElement(Users, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), search ? `No customer parties match "${search}".` : "No customer accounts registered yet.")) : filteredCustomers.map((cust, idx) => {
       const custChallans = challans.filter((c) => c.customer === cust);
       const totalQty = custChallans.reduce((acc, c) => acc + (parseInt(c.totalQuantity, 10) || 0), 0);
       const totalAmount = custChallans.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
-      return /* @__PURE__ */ import_react13.default.createElement("tr", { key: idx }, /* @__PURE__ */ import_react13.default.createElement("td", null, idx + 1), /* @__PURE__ */ import_react13.default.createElement("td", null, /* @__PURE__ */ import_react13.default.createElement("strong", { className: "font-semibold text-slate-800 text-sm" }, cust)), /* @__PURE__ */ import_react13.default.createElement("td", null, /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-medium text-slate-700" }, custChallans.length, " Slips")), /* @__PURE__ */ import_react13.default.createElement("td", null, /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-medium text-slate-700" }, formatNumber(totalQty), " Units")), /* @__PURE__ */ import_react13.default.createElement("td", null, /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-semibold font-mono text-slate-800" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "-")), /* @__PURE__ */ import_react13.default.createElement("td", { style: { textAlign: "right" } }, /* @__PURE__ */ import_react13.default.createElement("div", { style: { display: "inline-flex", gap: "6px" } }, /* @__PURE__ */ import_react13.default.createElement(
+      return /* @__PURE__ */ import_react15.default.createElement("tr", { key: idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-foreground text-sm" }, cust)), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement(Badge, { variant: "secondary", className: "font-semibold text-[11px]" }, custChallans.length, " Slips")), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-semibold text-foreground" }, formatNumber(totalQty), " Units"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-emerald-600" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "-"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-right" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "inline-flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement(
         Button,
         {
-          variant: "secondary",
+          variant: "outline",
           size: "sm",
-          onClick: () => onViewStatement(cust)
+          onClick: () => onViewStatement(cust),
+          className: "h-8 text-xs gap-1"
         },
-        /* @__PURE__ */ import_react13.default.createElement(FileText, { size: 13 }),
-        /* @__PURE__ */ import_react13.default.createElement("span", null, "View Statement")
-      ), /* @__PURE__ */ import_react13.default.createElement(
+        /* @__PURE__ */ import_react15.default.createElement(FileText, { size: 13 }),
+        /* @__PURE__ */ import_react15.default.createElement("span", null, "Statement")
+      ), /* @__PURE__ */ import_react15.default.createElement(
         Button,
         {
-          variant: "destructive",
-          size: "sm",
-          onClick: () => onDeleteCustomer(cust)
+          variant: "ghost",
+          size: "icon",
+          className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+          onClick: () => onDeleteCustomer(cust),
+          title: "Delete Customer"
         },
-        /* @__PURE__ */ import_react13.default.createElement(Trash, { size: 13 })
+        /* @__PURE__ */ import_react15.default.createElement(Trash, { size: 14 })
       ))));
-    })))));
+    }))))));
   }
 
   // src/react/Settings.jsx
-  var import_react14 = __toESM(require_react());
+  var import_react16 = __toESM(require_react());
   function Settings2({ settings, onSaveSettings, onBackup, onRestore }) {
-    const [formData, setFormData] = (0, import_react14.useState)({
+    const [formData, setFormData] = (0, import_react16.useState)({
       companyName: "",
       subtitle: "",
       documentTitle: "DELIVERY CHALLAN / GATE PASS",
@@ -25262,7 +28827,7 @@
       defaultPreparedBy: "",
       nextSerial: "0710"
     });
-    (0, import_react14.useEffect)(() => {
+    (0, import_react16.useEffect)(() => {
       if (settings) {
         setFormData({
           companyName: settings.companyName || "",
@@ -25283,7 +28848,7 @@
       e.preventDefault();
       onSaveSettings(formData);
     };
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: "space-y-6 max-w-4xl" }, /* @__PURE__ */ import_react14.default.createElement(Card, null, /* @__PURE__ */ import_react14.default.createElement(CardHeader, null, /* @__PURE__ */ import_react14.default.createElement(CardTitle, null, "Company Profile & Slip Header Configuration")), /* @__PURE__ */ import_react14.default.createElement(CardContent, null, /* @__PURE__ */ import_react14.default.createElement("form", { onSubmit: handleSubmit, className: "space-y-4" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "companyName", required: true }, "Company Name (Printed on Slips)"), /* @__PURE__ */ import_react14.default.createElement(
+    return /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-6 max-w-4xl" }, /* @__PURE__ */ import_react16.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(BuildingComplex, { className: "text-primary h-5 w-5" }), /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Company Profile & Slip Header")), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "These details appear on the printed delivery challan slips and landscape reports")), /* @__PURE__ */ import_react16.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react16.default.createElement("form", { onSubmit: handleSubmit, className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "companyName", required: true }, "Company Name (Printed on Slips)"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "companyName",
@@ -25292,7 +28857,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "subtitle" }, "Tagline / Subtitle"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "subtitle" }, "Tagline / Subtitle"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "subtitle",
@@ -25300,7 +28865,7 @@
         value: formData.subtitle,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "documentTitle", required: true }, "Document Title"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "documentTitle", required: true }, "Document Title"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "documentTitle",
@@ -25309,7 +28874,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "phone" }, "Phone Numbers"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "phone" }, "Phone Numbers"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "phone",
@@ -25317,7 +28882,7 @@
         value: formData.phone,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "address" }, "Address"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "address" }, "Address"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "address",
@@ -25325,7 +28890,7 @@
         value: formData.address,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "defaultPreparedBy" }, "Default Prepared By Name"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "defaultPreparedBy" }, "Default Prepared By Name"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "defaultPreparedBy",
@@ -25333,21 +28898,29 @@
         value: formData.defaultPreparedBy,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "nextSerial" }, "Next Serial Number (Suggestion)"), /* @__PURE__ */ import_react14.default.createElement(
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "nextSerial" }, "Next Serial Number (Suggestion)"), /* @__PURE__ */ import_react16.default.createElement(
       Input,
       {
         id: "nextSerial",
         name: "nextSerial",
         value: formData.nextSerial,
-        onChange: handleChange
+        onChange: handleChange,
+        className: "font-mono"
       }
-    ))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react14.default.createElement(Button, { type: "submit", variant: "default" }, /* @__PURE__ */ import_react14.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react14.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react14.default.createElement(Card, null, /* @__PURE__ */ import_react14.default.createElement(CardHeader, null, /* @__PURE__ */ import_react14.default.createElement(CardTitle, null, "Database Backup & Portability")), /* @__PURE__ */ import_react14.default.createElement(CardContent, null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-sm text-slate-500 mb-4" }, "Safeguard your challan records or transfer data to another computer in the company:"), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex gap-3" }, /* @__PURE__ */ import_react14.default.createElement(Button, { variant: "outline", onClick: onBackup }, /* @__PURE__ */ import_react14.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react14.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react14.default.createElement(Button, { variant: "outline", onClick: onRestore }, /* @__PURE__ */ import_react14.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react14.default.createElement("span", null, "Restore from Backup File"))))));
+    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react16.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react16.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react16.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(ShieldCheck, { className: "text-emerald-600 h-5 w-5" }), /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Database Backup & Portability")), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "Safeguard your challan records or transfer data to another computer in the company")), /* @__PURE__ */ import_react16.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-wrap gap-3" }, /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "outline", size: "default", onClick: onBackup }, /* @__PURE__ */ import_react16.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "outline", size: "default", onClick: onRestore }, /* @__PURE__ */ import_react16.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Restore from Backup File"))))));
   }
 
   // src/react/SlipModal.jsx
-  var import_react15 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
   function SlipModal({ challan, settings, onClose, onPrint }) {
     if (!challan) return null;
+    (0, import_react17.useEffect)(() => {
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") onClose?.();
+      };
+      document.addEventListener("keydown", handleKeyDown);
+      return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [onClose]);
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -25364,13 +28937,18 @@
     const isHeat = challan.processType === "Printing Heat Transfer";
     const isDirect = challan.processType === "Direct Print";
     const isOther = challan.processType === "Other" || challan.processType === "Other / Sticker / Return";
-    return /* @__PURE__ */ import_react15.default.createElement("div", { className: "modal-overlay active", onClick: (e) => {
-      if (e.target.className.includes("modal-overlay")) onClose();
-    } }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "modal-container" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "modal-header" }, /* @__PURE__ */ import_react15.default.createElement("h3", { style: { fontSize: "15px", fontWeight: "700" } }, "Delivery Challan Slip Preview"), /* @__PURE__ */ import_react15.default.createElement("button", { className: "close-btn", onClick: onClose }, "\xD7")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "modal-body" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react15.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react15.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react15.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react15.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react15.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react15.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react15.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react15.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react15.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react15.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react15.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react15.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react15.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react15.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react15.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react15.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react15.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react15.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || `${formatNumber(challan.totalQuantity)} ${challan.quantityUnit || "Pcs"}`), /* @__PURE__ */ import_react15.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Total Quantity: ", /* @__PURE__ */ import_react15.default.createElement("span", { style: { fontSize: "15px" } }, formatNumber(challan.totalQuantity), " ", challan.quantityUnit || "Pcs")), challan.amount ? /* @__PURE__ */ import_react15.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react15.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount))) : null)), /* @__PURE__ */ import_react15.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "35px", fontSize: "12px" } }, /* @__PURE__ */ import_react15.default.createElement("b", null, "Remarks:"), " ", challan.remarks || "None"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react15.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react15.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react15.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react15.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react15.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react15.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "modal-footer" }, /* @__PURE__ */ import_react15.default.createElement("button", { className: "btn btn-secondary", onClick: onClose }, "Close"), /* @__PURE__ */ import_react15.default.createElement("button", { className: "btn btn-primary btn-lg", onClick: onPrint }, "\u{1F5A8}\uFE0F Print Slip"))));
+    return /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-overlay active fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-container relative w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-header flex items-center justify-between border-b border-border px-5 py-3.5 bg-muted/30" }, /* @__PURE__ */ import_react17.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Delivery Challan Slip Preview"), /* @__PURE__ */ import_react17.default.createElement(
+      "button",
+      {
+        className: "rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer",
+        onClick: onClose
+      },
+      /* @__PURE__ */ import_react17.default.createElement(X, { size: 16 })
+    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-body overflow-y-auto p-4 bg-slate-100/70" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react17.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react17.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react17.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react17.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || `${formatNumber(challan.totalQuantity)} ${challan.quantityUnit || "Pcs"}`), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Total Quantity: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, formatNumber(challan.totalQuantity), " ", challan.quantityUnit || "Pcs")), challan.amount ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount))) : null)), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "35px", fontSize: "12px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Remarks:"), " ", challan.remarks || "None"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20" }, /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "sm", onClick: onClose }, "Close"), /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "default", size: "sm", onClick: onPrint }, /* @__PURE__ */ import_react17.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Print Slip")))));
   }
 
   // src/react/Suppliers/SupplierModule.jsx
-  var import_react16 = __toESM(require_react());
+  var import_react18 = __toESM(require_react());
   function SupplierModule({
     suppliers = [],
     supplierEntries = [],
@@ -25381,8 +28959,9 @@
     onDeleteSupplier,
     onPreviewToggle
   }) {
-    const [subTab, setSubTab] = (0, import_react16.useState)("list");
-    const [editingEntry, setEditingEntry] = (0, import_react16.useState)(null);
+    const [subTab, setSubTab] = (0, import_react18.useState)("list");
+    const [editingEntry, setEditingEntry] = (0, import_react18.useState)(null);
+    const [formError, setFormError] = (0, import_react18.useState)("");
     const changeSubTab = (newTab) => {
       setSubTab(newTab);
       if (onPreviewToggle) {
@@ -25391,78 +28970,117 @@
     };
     const defaultForm = {
       id: "",
+      entryType: "inward",
+      // 'inward' (Maal Aaya) or 'payment' (Paise Diye)
       supplierName: "",
+      date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+      billNo: "",
+      // Inward fields
       productName: "",
       quantity: "",
       unit: "KG",
       customUnit: "",
       rate: "",
       totalAmount: "",
-      date: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
-      billNo: "",
+      // Payment fields
       paidAmount: "",
-      paymentDate: "",
+      paymentMode: "Cash",
+      // 'Cash', 'Bank Transfer', 'Cheque', 'Online'
+      receiptNo: "",
       remarks: ""
     };
-    const [formData, setFormData] = (0, import_react16.useState)(defaultForm);
-    const [search, setSearch] = (0, import_react16.useState)("");
-    const [filterSupplier, setFilterSupplier] = (0, import_react16.useState)("");
-    const [datePreset, setDatePreset] = (0, import_react16.useState)("all");
-    const [fromDate, setFromDate] = (0, import_react16.useState)("");
-    const [toDate, setToDate] = (0, import_react16.useState)("");
+    const [formData, setFormData] = (0, import_react18.useState)(defaultForm);
+    const [search, setSearch] = (0, import_react18.useState)("");
+    const [directorySearch, setDirectorySearch] = (0, import_react18.useState)("");
+    const [filterSupplier, setFilterSupplier] = (0, import_react18.useState)("");
+    const [filterType, setFilterType] = (0, import_react18.useState)("all");
+    const [datePreset, setDatePreset] = (0, import_react18.useState)("all");
+    const [singleDate, setSingleDate] = (0, import_react18.useState)((/* @__PURE__ */ new Date()).toISOString().split("T")[0]);
+    const [fromDate, setFromDate] = (0, import_react18.useState)("");
+    const [toDate, setToDate] = (0, import_react18.useState)("");
     const handleStartEdit = (entry) => {
       setEditingEntry(entry);
       const standardUnits = ["KG", "Meters", "Rolls", "Bags", "Cartons", "Pcs", "Liters"];
       const isStandard = standardUnits.includes(entry.unit);
+      const isPayment = entry.entryType === "payment" || !entry.productName && (parseFloat(entry.paidAmount) || 0) > 0;
       setFormData({
         ...entry,
+        entryType: isPayment ? "payment" : "inward",
+        supplierName: entry.supplierName || "",
+        date: entry.date || (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+        billNo: entry.billNo || "",
+        productName: entry.productName || "",
         quantity: entry.quantity || "",
         rate: entry.rate || "",
         totalAmount: entry.totalAmount || "",
-        paidAmount: entry.paidAmount || "",
-        unit: isStandard ? entry.unit : "Custom",
-        customUnit: isStandard ? "" : entry.unit
+        paidAmount: entry.paidAmount || (isPayment ? entry.totalAmount : ""),
+        paymentMode: entry.paymentMode || "Cash",
+        receiptNo: entry.receiptNo || entry.billNo || "",
+        unit: isStandard ? entry.unit || "KG" : "Custom",
+        customUnit: isStandard ? "" : entry.unit || "",
+        remarks: entry.remarks || ""
       });
       changeSubTab("new");
     };
     const handleQtyRateChange = (field, val) => {
       const updated = { ...formData, [field]: val };
       const q = parseFloat(field === "quantity" ? val : formData.quantity) || 0;
-      const r = parseFloat(field === "rate" ? val : formData.rate) || 0;
-      if (q && r) {
-        updated.totalAmount = (q * r).toFixed(0);
+      const r2 = parseFloat(field === "rate" ? val : formData.rate) || 0;
+      if (q && r2) {
+        updated.totalAmount = (q * r2).toFixed(0);
       }
       setFormData(updated);
     };
     const handleSubmitForm = (e) => {
       e.preventDefault();
       if (!formData.supplierName.trim()) {
-        alert("Please enter or select Supplier / Company Name");
+        setFormError("Please enter or select Supplier / Company Name");
         return;
       }
-      if (!formData.productName.trim()) {
-        alert("Please enter Product Name (e.g. Inks, Paper, Chemical)");
-        return;
-      }
-      if (!formData.quantity) {
-        alert("Please enter Quantity");
-        return;
+      if (formData.entryType === "inward") {
+        if (!formData.productName.trim()) {
+          setFormError("Please enter Product / Mal Description (e.g. Fabric, Ink, Paper)");
+          return;
+        }
+        if (!formData.quantity) {
+          setFormError("Please enter Quantity");
+          return;
+        }
+      } else {
+        if (!formData.paidAmount || parseFloat(formData.paidAmount) <= 0) {
+          setFormError("Please enter valid Paid Amount");
+          return;
+        }
       }
       const finalUnit = formData.unit === "Custom" ? formData.customUnit.trim() || "Unit" : formData.unit;
-      const q = parseFloat(formData.quantity) || 0;
-      const r = parseFloat(formData.rate) || 0;
-      const total = parseFloat(formData.totalAmount) || q * r;
-      const paid = parseFloat(formData.paidAmount) || 0;
-      const balance = Math.max(0, total - paid);
-      const payload = {
-        ...formData,
-        quantity: q,
-        rate: r,
-        totalAmount: total,
-        paidAmount: paid,
-        balanceAmount: balance,
-        unit: finalUnit
-      };
+      let payload = {};
+      if (formData.entryType === "inward") {
+        const q = parseFloat(formData.quantity) || 0;
+        const r2 = parseFloat(formData.rate) || 0;
+        const total = parseFloat(formData.totalAmount) || q * r2;
+        payload = {
+          ...formData,
+          entryType: "inward",
+          quantity: q,
+          rate: r2,
+          totalAmount: total,
+          paidAmount: 0,
+          unit: finalUnit
+        };
+      } else {
+        const paid = parseFloat(formData.paidAmount) || 0;
+        payload = {
+          ...formData,
+          entryType: "payment",
+          productName: `Payment (${formData.paymentMode || "Cash"})`,
+          quantity: 0,
+          rate: 0,
+          totalAmount: 0,
+          paidAmount: paid,
+          unit: "",
+          billNo: formData.receiptNo || formData.billNo || ""
+        };
+      }
       onSaveEntry(payload);
       setFormData(defaultForm);
       setEditingEntry(null);
@@ -25481,9 +29099,19 @@
       }
       return dateStr;
     };
+    const clampText = (str, maxChars = 80, fallback = "-") => {
+      if (!str) return fallback;
+      const trimmed = String(str).trim();
+      if (!trimmed) return fallback;
+      if (trimmed.length <= maxChars) return trimmed;
+      return trimmed.substring(0, maxChars).trim() + "...";
+    };
     const isDateInRange = (dateStr) => {
       if (!dateStr) return false;
       if (datePreset === "all") return true;
+      if (datePreset === "single") {
+        return dateStr === singleDate;
+      }
       const targetDate = /* @__PURE__ */ new Date(dateStr + "T00:00:00");
       const now = /* @__PURE__ */ new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -25514,31 +29142,70 @@
       }
       return true;
     };
-    const filteredEntries = (0, import_react16.useMemo)(() => {
-      return supplierEntries.filter((entry) => {
-        if (search.trim()) {
-          const q = search.toLowerCase();
-          const match = (entry.supplierName || "").toLowerCase().includes(q) || (entry.productName || "").toLowerCase().includes(q) || (entry.billNo || "").toLowerCase().includes(q) || (entry.remarks || "").toLowerCase().includes(q);
-          if (!match) return false;
-        }
+    const { filteredEntries, stats, ledgerWithBalance } = (0, import_react18.useMemo)(() => {
+      const list = supplierEntries.filter((entry) => {
+        const isPayment = entry.entryType === "payment" || !entry.productName && (parseFloat(entry.paidAmount) || 0) > 0;
+        const eType = isPayment ? "payment" : "inward";
+        if (filterType !== "all" && filterType !== eType) return false;
         if (filterSupplier && entry.supplierName !== filterSupplier) return false;
         if (!isDateInRange(entry.date)) return false;
+        if (search.trim()) {
+          const q = search.toLowerCase();
+          const match = (entry.supplierName || "").toLowerCase().includes(q) || (entry.productName || "").toLowerCase().includes(q) || (entry.billNo || "").toLowerCase().includes(q) || (entry.receiptNo || "").toLowerCase().includes(q) || (entry.paymentMode || "").toLowerCase().includes(q) || (entry.remarks || "").toLowerCase().includes(q);
+          if (!match) return false;
+        }
         return true;
       });
-    }, [supplierEntries, search, filterSupplier, datePreset, fromDate, toDate]);
-    const stats = (0, import_react16.useMemo)(() => {
+      const sorted = [...list].sort((a, b) => new Date(a.date) - new Date(b.date));
+      let running = 0;
       let totalPurchases = 0;
       let totalPaid = 0;
-      let totalBalance = 0;
-      filteredEntries.forEach((e) => {
-        totalPurchases += parseFloat(e.totalAmount) || 0;
-        totalPaid += parseFloat(e.paidAmount) || 0;
-        totalBalance += parseFloat(e.balanceAmount) || 0;
+      const withBalance = sorted.map((e, idx) => {
+        const isPayment = e.entryType === "payment" || !e.productName && (parseFloat(e.paidAmount) || 0) > 0;
+        const inwardVal = isPayment ? 0 : parseFloat(e.totalAmount) || 0;
+        const paidVal = isPayment ? parseFloat(e.paidAmount || e.totalAmount) || 0 : parseFloat(e.paidAmount) || 0;
+        totalPurchases += inwardVal;
+        totalPaid += paidVal;
+        running += inwardVal - paidVal;
+        return {
+          ...e,
+          isPayment,
+          inwardVal,
+          paidVal,
+          runningBalance: running,
+          originalIndex: idx
+        };
       });
-      return { totalPurchases, totalPaid, totalBalance };
-    }, [filteredEntries]);
+      return {
+        filteredEntries: withBalance,
+        ledgerWithBalance: withBalance,
+        stats: {
+          totalPurchases,
+          totalPaid,
+          totalBalance: totalPurchases - totalPaid
+        }
+      };
+    }, [supplierEntries, search, filterSupplier, filterType, datePreset, singleDate, fromDate, toDate]);
+    const supplierOptions = [
+      { value: "", label: "All Suppliers / Companies" },
+      ...suppliers.map((s) => ({ value: s, label: s }))
+    ];
+    const typeOptions = [
+      { value: "all", label: "All Transactions" },
+      { value: "inward", label: "\u{1F4E6} Inward (Purchases)" },
+      { value: "payment", label: "\u{1F4B5} Payments Made" }
+    ];
+    const datePresetOptions = [
+      { value: "all", label: "All Dates" },
+      { value: "single", label: "Specific Single Date" },
+      { value: "today", label: "Today" },
+      { value: "yesterday", label: "Yesterday" },
+      { value: "this-week", label: "This Week" },
+      { value: "this-month", label: "This Month" },
+      { value: "custom", label: "Custom Date Range" }
+    ];
     const ROWS_PER_PAGE = 12;
-    const pages = (0, import_react16.useMemo)(() => {
+    const pages = (0, import_react18.useMemo)(() => {
       if (filteredEntries.length === 0) return [[]];
       const chunked = [];
       for (let i = 0; i < filteredEntries.length; i += ROWS_PER_PAGE) {
@@ -25546,38 +29213,35 @@
       }
       return chunked;
     }, [filteredEntries]);
-    const supplierOptions = [
-      { value: "", label: "All Suppliers" },
-      ...suppliers.map((s) => ({ value: s, label: s }))
-    ];
-    const datePresetOptions = [
-      { value: "all", label: "All Dates" },
-      { value: "today", label: "Today" },
-      { value: "yesterday", label: "Yesterday" },
-      { value: "this-week", label: "This Week" },
-      { value: "this-month", label: "This Month" },
-      { value: "custom", label: "Custom Range" }
-    ];
     const handlePrint = () => {
       document.body.classList.remove("printing-slip");
+      document.body.classList.add("exporting-pdf");
       if (window.api && window.api.printPage) {
         window.api.printPage({ landscape: true, pageSize: "A4" });
       } else {
         window.print();
       }
+      setTimeout(() => {
+        document.body.classList.remove("exporting-pdf");
+      }, 1500);
     };
     const handleSavePDF = async () => {
       document.body.classList.remove("printing-slip");
+      document.body.classList.add("exporting-pdf");
       const safeTitle = filterSupplier ? `Supplier_${filterSupplier.replace(/[^a-zA-Z0-9_-]/g, "_")}_Khata_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf` : `Suppliers_Consolidated_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf`;
-      if (window.api && window.api.exportPDF) {
-        const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
-        if (res.success) {
-          alert("PDF document saved successfully: " + res.filePath);
-        } else if (res.error) {
-          alert("PDF export error: " + res.error);
+      try {
+        if (window.api && window.api.exportPDF) {
+          const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
+          if (res.success) {
+            alert("PDF document saved successfully: " + res.filePath);
+          } else if (res.error) {
+            alert("PDF export error: " + res.error);
+          }
+        } else {
+          window.print();
         }
-      } else {
-        window.print();
+      } finally {
+        document.body.classList.remove("exporting-pdf");
       }
     };
     const handleExportExcel = async () => {
@@ -25588,21 +29252,21 @@
       const rows = filteredEntries.map((e, idx) => ({
         "S.No": idx + 1,
         "Date": e.date || "",
-        "Bill / Inv #": e.billNo || "",
+        "Type": e.isPayment ? "Payment" : "Inward",
         "Supplier / Company": e.supplierName || "",
-        "Product / Item": e.productName || "",
-        "Quantity": e.quantity || 0,
-        "Unit": e.unit || "",
-        "Rate (Rs.)": e.rate || 0,
-        "Total Amount (Rs.)": e.totalAmount || 0,
-        "Paid Amount (Rs.)": e.paidAmount || 0,
-        "Balance (Rs.)": e.balanceAmount || 0,
-        "Payment Date": e.paymentDate || "",
+        "Product / Description": e.isPayment ? `Paid via ${e.paymentMode || "Cash"}` : e.productName || "",
+        "Bill / Ref #": e.billNo || e.receiptNo || "",
+        "Quantity": e.isPayment ? "" : e.quantity || "",
+        "Unit": e.isPayment ? "" : e.unit || "",
+        "Rate (Rs.)": e.isPayment ? "" : e.rate || "",
+        "Inward Amount (Rs.)": e.inwardVal || 0,
+        "Paid Amount (Rs.)": e.paidVal || 0,
+        "Balance (Rs.)": e.runningBalance !== void 0 ? e.runningBalance : "",
         "Remarks": e.remarks || ""
       }));
       if (window.api && window.api.exportExcel) {
         const res = await window.api.exportExcel({
-          title: filterSupplier ? `${filterSupplier}_Khata_Report` : "All_Suppliers_Inward_Report",
+          title: filterSupplier ? `${filterSupplier}_Khata_Report` : "Suppliers_Report",
           rows
         });
         if (res.success) {
@@ -25612,45 +29276,49 @@
     };
     if (subTab === "preview") {
       const todayStr = (/* @__PURE__ */ new Date()).toLocaleDateString() + " " + (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const periodLabel = datePreset === "all" ? "All Recorded Dates" : datePreset === "custom" ? `${fromDate || "Start"} to ${toDate || "End"}` : datePreset;
-      return /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "secondary", size: "sm", onClick: () => changeSubTab("list") }, /* @__PURE__ */ import_react16.default.createElement(ArrowLeft, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Back to Inward List")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-xs text-slate-600 pl-2 border-l border-slate-300" }, /* @__PURE__ */ import_react16.default.createElement("strong", null, "Previewing Supplier Khata:"), " ", filterSupplier || "All Suppliers Consolidated", " (", filteredEntries.length, " entries, ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react16.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react16.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Save as PDF")), /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react16.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Print (Landscape)")))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pages-canvas" }, pages.map((pageRows, pageIdx) => {
+      const periodLabel = datePreset === "all" ? "All Recorded Dates" : datePreset === "single" ? `Date: ${formatDateDisplay(singleDate)}` : datePreset === "custom" ? `${fromDate || "Start"} to ${toDate || "End"}` : datePreset;
+      return /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "secondary", size: "sm", onClick: () => changeSubTab("list") }, /* @__PURE__ */ import_react18.default.createElement(ArrowLeft, { size: 15 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Back to Entries")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs text-slate-600 pl-2 border-l border-slate-300" }, /* @__PURE__ */ import_react18.default.createElement("strong", null, filterSupplier ? `Khata: ${filterSupplier}` : "Suppliers Roznamcha"), " (", filteredEntries.length, " records, ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react18.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react18.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Save as PDF")), /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Print (Landscape)")))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "pages-canvas" }, pages.map((pageRows, pageIdx) => {
         const isLastPage = pageIdx === pages.length - 1;
         const startIdx = pageIdx * ROWS_PER_PAGE;
-        return /* @__PURE__ */ import_react16.default.createElement("div", { key: pageIdx, className: "a4-landscape-page" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react16.default.createElement("span", { className: "title-tag" }, filterSupplier ? "SUPPLIER KHATA STATEMENT" : "SUPPLIERS CONSOLIDATED INWARD"), /* @__PURE__ */ import_react16.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react16.default.createElement("p", { className: "company-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Supplier / Company:"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, filterSupplier ? filterSupplier.toUpperCase() : "ALL SUPPLIERS / CONSOLIDATED REPORT")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Date Range:"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Status:"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, "Total: ", filteredEntries.length, " Inwards | Page ", pageIdx + 1, " of ", pages.length)))), /* @__PURE__ */ import_react16.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react16.default.createElement("thead", null, /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "75px" } }, "Date"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "70px" } }, "Bill / Inv #"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "140px" } }, "Supplier / Company"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "130px" } }, "Product / Mal"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "80px" } }, "Quantity"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "65px", textAlign: "right" } }, "Rate (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Total Amount"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Paid (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Balance (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "80px" } }, "Payment Date"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Remarks"))), /* @__PURE__ */ import_react16.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No supplier inward entries found.")) : pageRows.map((entry, rIdx) => /* @__PURE__ */ import_react16.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-center font-mono" }, startIdx + rIdx + 1), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-center whitespace-nowrap" }, formatDateDisplay(entry.date)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-center font-mono" }, entry.billNo || "-"), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("strong", null, entry.supplierName || "-")), /* @__PURE__ */ import_react16.default.createElement("td", null, entry.productName || "-"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "font-semibold text-slate-800" }, formatNumber(entry.quantity), " ", entry.unit), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-right font-mono" }, entry.rate ? formatNumber(entry.rate) : "-"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-right font-mono font-bold" }, "Rs. ", formatNumber(entry.totalAmount)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-right font-mono text-slate-700" }, entry.paidAmount ? `Rs. ${formatNumber(entry.paidAmount)}` : "Rs. 0"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900" }, "Rs. ", formatNumber(entry.balanceAmount)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-center text-xs whitespace-nowrap" }, entry.paymentDate ? formatDateDisplay(entry.paymentDate) : "-"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-xs" }, entry.remarks || "")))), isLastPage && /* @__PURE__ */ import_react16.default.createElement("tfoot", null, /* @__PURE__ */ import_react16.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 7, style: { textAlign: "right", fontWeight: "bold" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, "Rs. ", formatNumber(stats.totalPurchases)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, "Rs. ", formatNumber(stats.totalPaid)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, "Rs. ", formatNumber(stats.totalBalance)), /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 2 })))), isLastPage && /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-footer-section" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "signatures-grid" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Received By"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-name" }, settings?.defaultPreparedBy || "Store Incharge")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Accounts / Verified"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-name" }, "M.P. Textile Industry")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Authorized Signatory"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "sig-name" }, "Proprietor")))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "page-number-footer" }, "Page ", pageIdx + 1, " of ", pages.length));
+        return /* @__PURE__ */ import_react18.default.createElement("div", { key: pageIdx, className: "a4-landscape-page" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react18.default.createElement("span", { className: "title-tag" }, filterSupplier ? "SUPPLIER KHATA STATEMENT (LEDGER)" : "SUPPLIERS DAILY INWARD & PAYMENT REPORT"), /* @__PURE__ */ import_react18.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "company-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Account / Supplier:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, filterSupplier ? filterSupplier.toUpperCase() : "ALL SUPPLIERS / CONSOLIDATED REPORT")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Filter Period:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Current Net Balance:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: `text-xs font-bold font-mono ${stats.totalBalance > 0 ? "text-red-700" : "text-slate-900"}` }, "Rs. ", formatNumber(stats.totalBalance))))), /* @__PURE__ */ import_react18.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "70px" } }, "Date"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "75px" } }, "Type"), !filterSupplier && /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "130px" } }, "Supplier / Company"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: filterSupplier ? "160px" : "120px" } }, "Product / Particulars"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "65px" } }, "Bill / Ref #"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "75px" } }, "Quantity"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "55px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Inward Amount"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Paid Amount"), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Balance"), /* @__PURE__ */ import_react18.default.createElement("th", null, "Remarks"))), /* @__PURE__ */ import_react18.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: filterSupplier ? 11 : 11, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No entries found for selected criteria.")) : pageRows.map((entry, rIdx) => {
+          const isPay = entry.isPayment;
+          return /* @__PURE__ */ import_react18.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-center font-mono" }, startIdx + rIdx + 1), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-center whitespace-nowrap" }, formatDateDisplay(entry.date)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: `text-[8px] font-bold uppercase px-1 py-0.5 rounded ${isPay ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}` }, isPay ? "Payment" : "Inward")), !filterSupplier && /* @__PURE__ */ import_react18.default.createElement("td", { title: entry.supplierName }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-cell-2lines font-bold" }, clampText(entry.supplierName, 45))), /* @__PURE__ */ import_react18.default.createElement("td", { title: entry.isPayment ? `Paid via ${entry.paymentMode || "Cash"}` : entry.productName || "-" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-cell-2lines" }, entry.isPayment ? /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-slate-600 font-medium" }, "Paid via ", entry.paymentMode || "Cash") : clampText(entry.productName, 55))), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-center font-mono whitespace-nowrap" }, entry.billNo || entry.receiptNo || "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "font-semibold text-slate-800 text-center whitespace-nowrap" }, isPay ? "-" : `${formatNumber(entry.quantity)} ${entry.unit || ""}`), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-right font-mono whitespace-nowrap" }, isPay || !entry.rate ? "-" : formatNumber(entry.rate)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900 whitespace-nowrap" }, entry.inwardVal ? `Rs. ${formatNumber(entry.inwardVal)}` : "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "text-right font-mono font-bold text-emerald-700 whitespace-nowrap" }, entry.paidVal ? `Rs. ${formatNumber(entry.paidVal)}` : "-"), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("td", { className: `text-right font-mono font-bold whitespace-nowrap ${entry.runningBalance > 0 ? "text-red-700" : "text-slate-900"}` }, "Rs. ", formatNumber(entry.runningBalance)), /* @__PURE__ */ import_react18.default.createElement("td", { title: entry.remarks || "" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-cell-2lines" }, clampText(entry.remarks, 85, ""))));
+        })), isLastPage && /* @__PURE__ */ import_react18.default.createElement("tfoot", null, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: filterSupplier ? 6 : 6, style: { textAlign: "right", fontWeight: "bold" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 1 }), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, "Rs. ", formatNumber(stats.totalPurchases)), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono text-emerald-700" }, "Rs. ", formatNumber(stats.totalPaid)), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono text-red-700" }, "Rs. ", formatNumber(stats.totalBalance)), /* @__PURE__ */ import_react18.default.createElement("td", null))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-bottom-section" }, isLastPage ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-footer-section" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "signatures-grid" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Prepared By"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-name" }, settings?.defaultPreparedBy || "Store Incharge")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Accounts / Verified"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-name" }, "M.P. Textile Industry")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-line" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Authorized Signatory"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "sig-name" }, "Proprietor")))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-continuation-note" }, "* Continued on Page ", pageIdx + 2, "..."), /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react18.default.createElement("div", null, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - SUPPLIER KHATA / ROZNAMCHA"), /* @__PURE__ */ import_react18.default.createElement("div", null, "Page ", pageIdx + 1, " of ", pages.length))));
       })));
     }
-    return /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between border-b border-slate-200 pb-2" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ import_react16.default.createElement(
+    return /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center justify-between border-b border-border pb-3 gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
-        variant: subTab === "list" ? "default" : "secondary",
+        variant: subTab === "list" ? "default" : "outline",
         size: "sm",
         onClick: () => changeSubTab("list")
       },
-      /* @__PURE__ */ import_react16.default.createElement(FileText, { size: 14 }),
-      /* @__PURE__ */ import_react16.default.createElement("span", null, "Mal Inward Entries (", supplierEntries.length, ")")
-    ), /* @__PURE__ */ import_react16.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement(FileText, { size: 14 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Roznamcha / All Transactions (", supplierEntries.length, ")")
+    ), /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
-        variant: subTab === "new" ? "default" : "secondary",
+        variant: subTab === "new" ? "default" : "outline",
         size: "sm",
         onClick: () => {
           setEditingEntry(null);
           setFormData(defaultForm);
+          setFormError("");
           changeSubTab("new");
         }
       },
-      /* @__PURE__ */ import_react16.default.createElement(CirclePlus, { size: 14 }),
-      /* @__PURE__ */ import_react16.default.createElement("span", null, editingEntry ? "Edit Purchase Entry" : "Record New Inward / Purchase")
-    ), /* @__PURE__ */ import_react16.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement(CirclePlus, { size: 14 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, editingEntry ? "Edit Entry" : "Record New Entry (Inward / Payment)")
+    ), /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
-        variant: subTab === "directory" ? "default" : "secondary",
+        variant: subTab === "directory" ? "default" : "outline",
         size: "sm",
         onClick: () => changeSubTab("directory")
       },
-      /* @__PURE__ */ import_react16.default.createElement(Truck, { size: 14 }),
-      /* @__PURE__ */ import_react16.default.createElement("span", null, "Suppliers Directory & Khata")
-    )), subTab === "list" && /* @__PURE__ */ import_react16.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement(BuildingComplex, { size: 14 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Suppliers Directory & Khata Ledgers (", suppliers.length, ")")
+    )), subTab === "list" && /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
         variant: "default",
@@ -25658,20 +29326,40 @@
         onClick: () => changeSubTab("preview"),
         disabled: filteredEntries.length === 0
       },
-      /* @__PURE__ */ import_react16.default.createElement(Printer, { size: 14 }),
-      /* @__PURE__ */ import_react16.default.createElement("span", null, "Print Report")
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stats-grid" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react16.default.createElement("h4", null, "Total Inwards / Bills"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-number" }, formatNumber(filteredEntries.length))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-icon blue" }, /* @__PURE__ */ import_react16.default.createElement(FileText, { size: 20 }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react16.default.createElement("h4", null, "Total Mal Value"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-number" }, "Rs. ", formatNumber(stats.totalPurchases))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-icon green" }, /* @__PURE__ */ import_react16.default.createElement(DollarSign, { size: 20 }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react16.default.createElement("h4", null, "Paid Amount"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-number" }, "Rs. ", formatNumber(stats.totalPaid))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-icon purple" }, /* @__PURE__ */ import_react16.default.createElement(DollarSign, { size: 20 }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-card" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-info" }, /* @__PURE__ */ import_react16.default.createElement("h4", null, "Pending Balance"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-number", style: { color: stats.totalBalance > 0 ? "#b91c1c" : "#1e293b" } }, "Rs. ", formatNumber(stats.totalBalance))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "stat-icon orange" }, /* @__PURE__ */ import_react16.default.createElement(DollarSign, { size: 20 })))), subTab === "new" && /* @__PURE__ */ import_react16.default.createElement(Card, { className: "max-w-4xl mx-auto" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, null, /* @__PURE__ */ import_react16.default.createElement(CardTitle, null, editingEntry ? "Edit Supplier Inward Entry" : "Record Supplier Mal / Product Inward")), /* @__PURE__ */ import_react16.default.createElement(CardContent, null, /* @__PURE__ */ import_react16.default.createElement("form", { onSubmit: handleSubmitForm, className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "supplierName", required: true }, "Supplier / Company Name"), /* @__PURE__ */ import_react16.default.createElement(
-      "input",
+      /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 14 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Print Report (Landscape)")
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, filterSupplier ? `${filterSupplier} Entries` : "Total Records"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, formatNumber(filteredEntries.length))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center" }, /* @__PURE__ */ import_react18.default.createElement(Receipt, { size: 20 }))), /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Purchases (Inward)"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-2xl font-bold font-mono text-foreground mt-1" }, "Rs. ", formatNumber(stats.totalPurchases))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center" }, /* @__PURE__ */ import_react18.default.createElement(Truck, { size: 20 }))), /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Payments Given"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-2xl font-bold font-mono text-emerald-600 mt-1" }, "Rs. ", formatNumber(stats.totalPaid))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center" }, /* @__PURE__ */ import_react18.default.createElement(DollarSign, { size: 20 }))), /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, filterSupplier ? "Outstanding Khata Balance" : "Net Balance Payable"), /* @__PURE__ */ import_react18.default.createElement("p", { className: `text-2xl font-bold font-mono mt-1 ${stats.totalBalance > 0 ? "text-destructive" : "text-foreground"}` }, "Rs. ", formatNumber(stats.totalBalance))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center" }, /* @__PURE__ */ import_react18.default.createElement(DollarSign, { size: 20 })))), subTab === "new" && /* @__PURE__ */ import_react18.default.createElement(Card, { className: "max-w-3xl mx-auto shadow-xs border border-border" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, editingEntry ? "Edit Supplier Transaction" : "Record Supplier Transaction (Khata / Mal Entry)"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "Select whether new goods (maal) arrived, or payment was paid to supplier")), /* @__PURE__ */ import_react18.default.createElement(CardContent, { className: "pt-5" }, formError && /* @__PURE__ */ import_react18.default.createElement("div", { className: "mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react18.default.createElement(CircleAlert, { size: 15 }), /* @__PURE__ */ import_react18.default.createElement("span", null, formError)), /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-2 gap-3 mb-6 p-1 bg-muted rounded-lg" }, /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setFormData({ ...formData, entryType: "inward" }),
+        className: `py-2.5 px-4 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-all ${formData.entryType === "inward" ? "bg-background text-primary shadow-xs" : "text-muted-foreground hover:text-foreground"}`
+      },
+      /* @__PURE__ */ import_react18.default.createElement(ArrowDownLeft, { size: 16, className: "text-blue-600" }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "\u{1F4E6} Goods Inward (Purchase)")
+    ), /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setFormData({ ...formData, entryType: "payment" }),
+        className: `py-2.5 px-4 rounded-md text-xs font-bold flex items-center justify-center gap-2 transition-all ${formData.entryType === "payment" ? "bg-background text-emerald-600 shadow-xs" : "text-muted-foreground hover:text-foreground"}`
+      },
+      /* @__PURE__ */ import_react18.default.createElement(ArrowUpRight, { size: 16, className: "text-emerald-600" }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "\u{1F4B5} Payment to Supplier")
+    )), /* @__PURE__ */ import_react18.default.createElement("form", { onSubmit: handleSubmitForm, className: "space-y-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "supplierName", required: true }, "Supplier / Company Name"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
       {
         id: "supplierName",
         list: "suppliers-list",
-        className: "input-ui",
         placeholder: "Enter or select supplier (e.g. Crown Inks, Pak Paper)",
         value: formData.supplierName,
-        onChange: (e) => setFormData({ ...formData, supplierName: e.target.value }),
+        onChange: (e) => {
+          setFormData({ ...formData, supplierName: e.target.value });
+          if (formError) setFormError("");
+        },
         required: true
       }
-    ), /* @__PURE__ */ import_react16.default.createElement("datalist", { id: "suppliers-list" }, suppliers.map((s, i) => /* @__PURE__ */ import_react16.default.createElement("option", { key: i, value: s })))), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "date", required: true }, "Receiving Date"), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement("datalist", { id: "suppliers-list" }, suppliers.map((s, i) => /* @__PURE__ */ import_react18.default.createElement("option", { key: i, value: s })))), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "date", required: true }, formData.entryType === "inward" ? "Receiving Date" : "Payment Date"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         type: "date",
@@ -25680,44 +29368,71 @@
         onChange: (e) => setFormData({ ...formData, date: e.target.value }),
         required: true
       }
-    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "productName", required: true }, "Product / Mal Description"), /* @__PURE__ */ import_react16.default.createElement(
+    ))), formData.entryType === "inward" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-4 pt-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "productName", required: true }, "Product / Mal Description"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         id: "productName",
-        placeholder: "e.g. Heat Transfer Paper, Plastisol Ink, Fabric",
+        placeholder: "e.g. Heat Transfer Paper, Plastisol Ink, Chemical",
         value: formData.productName,
-        onChange: (e) => setFormData({ ...formData, productName: e.target.value }),
+        onChange: (e) => {
+          setFormData({ ...formData, productName: e.target.value });
+          if (formError) setFormError("");
+        },
         required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "quantity", required: true }, "Quantity"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "billNo" }, "Bill / Bilty / Challan #"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
+      {
+        id: "billNo",
+        placeholder: "e.g. INV-104 (Optional)",
+        value: formData.billNo,
+        onChange: (e) => setFormData({ ...formData, billNo: e.target.value })
+      }
+    ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "quantity", required: true }, "Quantity"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         type: "number",
         id: "quantity",
         min: "0",
         step: "any",
-        placeholder: "e.g. 25",
+        placeholder: "e.g. 50",
         value: formData.quantity,
         onChange: (e) => handleQtyRateChange("quantity", e.target.value),
         required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "unit" }, "Unit"), /* @__PURE__ */ import_react16.default.createElement(
-      "select",
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "unit" }, "Unit"), /* @__PURE__ */ import_react18.default.createElement(
+      Select,
       {
         id: "unit",
-        className: "select-ui",
         value: formData.unit,
-        onChange: (e) => setFormData({ ...formData, unit: e.target.value })
-      },
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "KG" }, "KG"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Meters" }, "Meters"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Rolls" }, "Rolls"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Bags" }, "Bags"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Cartons" }, "Cartons"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Pcs" }, "Pcs"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Liters" }, "Liters"),
-      /* @__PURE__ */ import_react16.default.createElement("option", { value: "Custom" }, "Custom / Other Unit...")
-    ))), formData.unit === "Custom" && /* @__PURE__ */ import_react16.default.createElement("div", { className: "p-3 bg-slate-50 border border-slate-200 rounded-md" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "customUnit", required: true }, "Type Custom Unit Name"), /* @__PURE__ */ import_react16.default.createElement(
+        onChange: (val) => setFormData({ ...formData, unit: val }),
+        options: ["KG", "Meters", "Rolls", "Bags", "Cartons", "Pcs", "Liters", "Custom"],
+        searchable: false
+      }
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "rate" }, "Rate per Unit (Rs.)"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
+      {
+        type: "number",
+        id: "rate",
+        min: "0",
+        step: "any",
+        placeholder: "e.g. 1200",
+        value: formData.rate,
+        onChange: (e) => handleQtyRateChange("rate", e.target.value)
+      }
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "totalAmount" }, "Total Mal Amount (Rs.)"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
+      {
+        type: "number",
+        id: "totalAmount",
+        min: "0",
+        step: "any",
+        placeholder: "e.g. 60000",
+        value: formData.totalAmount,
+        onChange: (e) => setFormData({ ...formData, totalAmount: e.target.value }),
+        required: true
+      }
+    ))), formData.unit === "Custom" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "p-3 bg-muted/40 border border-border rounded-lg animate-in fade-in" }, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "customUnit", required: true }, "Type Custom Unit Name"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         id: "customUnit",
@@ -25726,65 +29441,49 @@
         onChange: (e) => setFormData({ ...formData, customUnit: e.target.value }),
         required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "rate" }, "Rate per Unit (Rs.)"), /* @__PURE__ */ import_react16.default.createElement(
-      Input,
-      {
-        type: "number",
-        id: "rate",
-        min: "0",
-        step: "any",
-        placeholder: "e.g. 1500",
-        value: formData.rate,
-        onChange: (e) => handleQtyRateChange("rate", e.target.value)
-      }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "totalAmount" }, "Total Amount (Rs.)"), /* @__PURE__ */ import_react16.default.createElement(
-      Input,
-      {
-        type: "number",
-        id: "totalAmount",
-        min: "0",
-        step: "any",
-        placeholder: "e.g. 37500",
-        value: formData.totalAmount,
-        onChange: (e) => setFormData({ ...formData, totalAmount: e.target.value })
-      }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "billNo" }, "Bill / Challan / Inv #"), /* @__PURE__ */ import_react16.default.createElement(
-      Input,
-      {
-        id: "billNo",
-        placeholder: "e.g. INV-402 (Optional)",
-        value: formData.billNo,
-        onChange: (e) => setFormData({ ...formData, billNo: e.target.value })
-      }
-    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "p-4 bg-slate-50 border border-slate-200 rounded-md space-y-3" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "font-semibold text-xs text-slate-700 uppercase tracking-wider" }, "Payment & Balance Tracking"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "paidAmount" }, "Paid Amount (Rs.)"), /* @__PURE__ */ import_react16.default.createElement(
+    ))), formData.entryType === "payment" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-4 pt-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "paidAmount", required: true }, "Amount Paid (Rs.)"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         type: "number",
         id: "paidAmount",
         min: "0",
         step: "any",
-        placeholder: "e.g. 15000",
+        placeholder: "e.g. 50000",
         value: formData.paidAmount,
-        onChange: (e) => setFormData({ ...formData, paidAmount: e.target.value })
+        onChange: (e) => {
+          setFormData({ ...formData, paidAmount: e.target.value });
+          if (formError) setFormError("");
+        },
+        className: "font-mono font-bold text-emerald-700",
+        required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "paymentDate" }, "Payment Date"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "paymentMode" }, "Payment Mode"), /* @__PURE__ */ import_react18.default.createElement(
+      Select,
+      {
+        id: "paymentMode",
+        value: formData.paymentMode,
+        onChange: (val) => setFormData({ ...formData, paymentMode: val }),
+        options: ["Cash", "Bank Transfer", "Cheque", "Online (EasyPaisa / JazzCash)"],
+        searchable: false
+      }
+    )), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "receiptNo" }, "Receipt / Cheque / Ref #"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
-        type: "date",
-        id: "paymentDate",
-        value: formData.paymentDate,
-        onChange: (e) => setFormData({ ...formData, paymentDate: e.target.value })
+        id: "receiptNo",
+        placeholder: "e.g. Cheque # 9921 / Ref (Optional)",
+        value: formData.receiptNo,
+        onChange: (e) => setFormData({ ...formData, receiptNo: e.target.value })
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, null, "Calculated Balance (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "h-9 px-3 flex items-center bg-white border border-slate-300 rounded font-mono font-bold text-slate-900" }, "Rs. ", formatNumber(Math.max(0, (parseFloat(formData.totalAmount) || 0) - (parseFloat(formData.paidAmount) || 0))))))), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "remarks" }, "Remarks / Notes"), /* @__PURE__ */ import_react16.default.createElement(
+    )))), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "remarks" }, "Remarks / Description"), /* @__PURE__ */ import_react18.default.createElement(
       Textarea,
       {
         id: "remarks",
         rows: 2,
-        placeholder: "e.g. High quality chemical batch, balance payment due on 15th",
+        placeholder: formData.entryType === "inward" ? "e.g. Goods received in good condition, bill verified" : "e.g. Paid via online transfer against bill #104",
         value: formData.remarks,
         onChange: (e) => setFormData({ ...formData, remarks: e.target.value })
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end gap-3 pt-3 border-t border-slate-200" }, /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-end gap-3 pt-3 border-t border-border" }, /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
         type: "button",
@@ -25796,15 +29495,43 @@
         }
       },
       "Cancel"
-    ), /* @__PURE__ */ import_react16.default.createElement(Button, { type: "submit", variant: "default" }, editingEntry ? "Update Inward Entry" : "Save Inward Entry"))))), subTab === "list" && /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "filter-bar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "search-input-box" }, /* @__PURE__ */ import_react16.default.createElement(Search, { className: "search-icon", size: 16 }), /* @__PURE__ */ import_react16.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement(Button, { type: "submit", variant: "default" }, editingEntry ? "Update Transaction" : formData.entryType === "inward" ? "Save Inward Entry" : "Record Payment"))))), subTab === "list" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-4" }, filterSupplier && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between p-3 bg-primary/10 border border-primary/20 rounded-lg text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(BuildingComplex, { size: 16, className: "text-primary" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground" }, "Showing Khata Ledger for:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold text-foreground text-sm" }, filterSupplier)), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: () => setFilterSupplier(""),
+        className: "h-7 text-xs"
+      },
+      "Show All Suppliers"
+    ), /* @__PURE__ */ import_react18.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        onClick: () => changeSubTab("preview"),
+        className: "h-7 text-xs"
+      },
+      /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 13 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Print Supplier Khata")
+    ))), /* @__PURE__ */ import_react18.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react18.default.createElement(CardContent, { className: "p-3.5 space-y-3" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap gap-2.5 items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative flex-1 min-w-[240px]" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 15 }), /* @__PURE__ */ import_react18.default.createElement(
       "input",
       {
         type: "text",
-        placeholder: "Search Supplier, Product / Mal, Bill #...",
+        placeholder: "Search Supplier, Product / Mal, Bill, Cheque #...",
         value: search,
-        onChange: (e) => setSearch(e.target.value)
+        onChange: (e) => setSearch(e.target.value),
+        className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex gap-2 items-center" }, /* @__PURE__ */ import_react16.default.createElement("div", { style: { width: "180px" } }, /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "w-48" }, /* @__PURE__ */ import_react18.default.createElement(
+      Select,
+      {
+        options: typeOptions,
+        value: filterType,
+        onChange: (val) => setFilterType(val),
+        placeholder: "All Types"
+      }
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "w-52" }, /* @__PURE__ */ import_react18.default.createElement(
       Select,
       {
         options: supplierOptions,
@@ -25812,105 +29539,237 @@
         onChange: (val) => setFilterSupplier(val),
         placeholder: "All Suppliers"
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { style: { width: "160px" } }, /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "w-44" }, /* @__PURE__ */ import_react18.default.createElement(
       Select,
       {
         options: datePresetOptions,
         value: datePreset,
         onChange: (val) => setDatePreset(val),
-        placeholder: "All Dates"
+        placeholder: "Date Filter"
       }
-    )), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
-        variant: "secondary",
+        variant: "outline",
         size: "sm",
         onClick: () => {
           setSearch("");
           setFilterSupplier("");
+          setFilterType("all");
           setDatePreset("all");
           setFromDate("");
           setToDate("");
-        }
+        },
+        title: "Reset Filters"
       },
-      /* @__PURE__ */ import_react16.default.createElement(RotateCcw, { size: 14 }),
-      /* @__PURE__ */ import_react16.default.createElement("span", null, "Reset")
-    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "data-table-container" }, /* @__PURE__ */ import_react16.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react16.default.createElement("thead", null, /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "40px" } }, "#"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px" } }, "Date"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "80px" } }, "Bill #"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "160px" } }, "Supplier / Company"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "160px" } }, "Product / Mal"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "110px" } }, "Quantity"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Rate (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "95px", textAlign: "right" } }, "Total (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "95px", textAlign: "right" } }, "Paid (Rs.)"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "95px", textAlign: "right" } }, "Balance"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Remarks"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "85px", textAlign: "center" } }, "Actions"))), /* @__PURE__ */ import_react16.default.createElement("tbody", null, filteredEntries.length === 0 ? /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "40px", color: "#64748b" } }, 'No supplier inward entries found. Click "Record New Inward / Purchase" to add one.')) : filteredEntries.map((e, idx) => /* @__PURE__ */ import_react16.default.createElement("tr", { key: e.id || idx }, /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "center", color: "#64748b" } }, idx + 1), /* @__PURE__ */ import_react16.default.createElement("td", { className: "font-medium text-slate-700" }, formatDateDisplay(e.date)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "font-mono text-xs" }, e.billNo || "-"), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("strong", { className: "font-semibold text-slate-800" }, e.supplierName)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "text-slate-700" }, e.productName), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-semibold text-slate-800" }, formatNumber(e.quantity), " ", e.unit)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-mono text-slate-700" }, e.rate ? formatNumber(e.rate) : "-"), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-mono font-semibold text-slate-800" }, "Rs. ", formatNumber(e.totalAmount)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" }, className: "font-mono text-slate-700" }, e.paidAmount ? `Rs. ${formatNumber(e.paidAmount)}` : "Rs. 0"), /* @__PURE__ */ import_react16.default.createElement(
-      "td",
+      /* @__PURE__ */ import_react18.default.createElement(RotateCcw, { size: 13 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Reset")
+    )), datePreset === "single" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-3 pt-2 border-t border-border animate-in fade-in" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-xs font-semibold text-muted-foreground flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement(Calendar, { size: 14, className: "text-primary" }), "Select Specific Date:"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
       {
-        style: { textAlign: "right" },
-        className: `font-mono font-semibold ${e.balanceAmount > 0 ? "text-red-700" : "text-slate-700"}`
-      },
-      "Rs. ",
-      formatNumber(e.balanceAmount)
-    ), /* @__PURE__ */ import_react16.default.createElement("td", { style: { fontSize: "12px" }, className: "text-slate-500", title: e.remarks || "" }, e.remarks || "-"), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "center" } }, /* @__PURE__ */ import_react16.default.createElement("div", { style: { display: "inline-flex", gap: "4px" } }, /* @__PURE__ */ import_react16.default.createElement(
-      Button,
+        type: "date",
+        value: singleDate,
+        onChange: (e) => setSingleDate(e.target.value),
+        className: "w-48 h-8 text-xs font-semibold"
+      }
+    ), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-xs text-muted-foreground" }, "Filtering all transactions on ", formatDateDisplay(singleDate))), datePreset === "custom" && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-3 pt-2 border-t border-border animate-in fade-in" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-xs font-semibold text-muted-foreground flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement(Calendar, { size: 14, className: "text-primary" }), "From Date:"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
       {
-        variant: "secondary",
-        size: "sm",
-        onClick: () => handleStartEdit(e),
-        title: "Edit"
-      },
-      /* @__PURE__ */ import_react16.default.createElement(Pencil, { size: 13 })
-    ), /* @__PURE__ */ import_react16.default.createElement(
-      Button,
+        type: "date",
+        value: fromDate,
+        onChange: (e) => setFromDate(e.target.value),
+        className: "w-44 h-8 text-xs"
+      }
+    ), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-xs font-semibold text-muted-foreground" }, "To Date:"), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
       {
-        variant: "destructive",
-        size: "sm",
-        onClick: () => onDeleteEntry(e),
-        title: "Delete"
-      },
-      /* @__PURE__ */ import_react16.default.createElement(Trash, { size: 13 })
-    )))))), filteredEntries.length > 0 && /* @__PURE__ */ import_react16.default.createElement("tfoot", null, /* @__PURE__ */ import_react16.default.createElement("tr", { style: { background: "#f8fafc", fontWeight: "700", borderTop: "2px solid #cbd5e1" } }, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 7, style: { textAlign: "right", padding: "12px 14px", fontSize: "13px" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right", padding: "12px 14px" }, className: "font-mono" }, "Rs. ", formatNumber(stats.totalPurchases)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right", padding: "12px 14px" }, className: "font-mono" }, "Rs. ", formatNumber(stats.totalPaid)), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right", padding: "12px 14px" }, className: "font-mono" }, "Rs. ", formatNumber(stats.totalBalance)), /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 2 })))))), subTab === "directory" && /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "data-table-container" }, /* @__PURE__ */ import_react16.default.createElement("table", { className: "data-table" }, /* @__PURE__ */ import_react16.default.createElement("thead", null, /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "40px" } }, "#"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Supplier / Company Name"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Total Inwards"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Total Mal Value"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Total Paid"), /* @__PURE__ */ import_react16.default.createElement("th", null, "Outstanding Balance"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { textAlign: "right" } }, "Actions"))), /* @__PURE__ */ import_react16.default.createElement("tbody", null, suppliers.length === 0 ? /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 7, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No suppliers registered yet.")) : suppliers.map((sup, idx) => {
-      const supEntries = supplierEntries.filter((e) => e.supplierName === sup);
-      const totalVal = supEntries.reduce((acc, e) => acc + (parseFloat(e.totalAmount) || 0), 0);
-      const totalPd = supEntries.reduce((acc, e) => acc + (parseFloat(e.paidAmount) || 0), 0);
-      const bal = Math.max(0, totalVal - totalPd);
-      return /* @__PURE__ */ import_react16.default.createElement("tr", { key: idx }, /* @__PURE__ */ import_react16.default.createElement("td", null, idx + 1), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("strong", { className: "font-semibold text-slate-800 text-sm" }, sup)), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-medium text-slate-700" }, supEntries.length, " Inwards")), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-mono font-semibold text-slate-800" }, "Rs. ", formatNumber(totalVal))), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-mono text-slate-700" }, "Rs. ", formatNumber(totalPd))), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: `font-mono font-bold ${bal > 0 ? "text-red-700" : "text-slate-800"}` }, "Rs. ", formatNumber(bal))), /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "right" } }, /* @__PURE__ */ import_react16.default.createElement("div", { style: { display: "inline-flex", gap: "6px" } }, /* @__PURE__ */ import_react16.default.createElement(
+        type: "date",
+        value: toDate,
+        onChange: (e) => setToDate(e.target.value),
+        className: "w-44 h-8 text-xs"
+      }
+    )))), /* @__PURE__ */ import_react18.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react18.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center" }, "#"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-24" }, "Date"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-32 min-w-[120px] text-center" }, "Type"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 min-w-[160px]" }, "Supplier / Company"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 min-w-[180px]" }, "Product / Particulars"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-28" }, "Bill / Ref #"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-28" }, "Qty & Unit"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Rate"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-32 text-right" }, "Inward Amount"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-32 text-right" }, "Paid Amount"), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-32 text-right" }, "Balance"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Remarks"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-24 text-center" }, "Actions"))), /* @__PURE__ */ import_react18.default.createElement("tbody", { className: "divide-y divide-border" }, filteredEntries.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: filterSupplier ? 13 : 12, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react18.default.createElement(Truck, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), 'No transactions found for the selected criteria. Click "Record New Entry" to add one.')) : filteredEntries.map((e, idx) => {
+      const isPay = e.isPayment;
+      return /* @__PURE__ */ import_react18.default.createElement("tr", { key: e.id || idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-center text-muted-foreground font-mono" }, idx + 1), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, formatDateDisplay(e.date)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-center whitespace-nowrap" }, isPay ? /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "outline", className: "inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold whitespace-nowrap bg-emerald-50 text-emerald-700 border-emerald-200" }, /* @__PURE__ */ import_react18.default.createElement(ArrowUpRight, { size: 13 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Payment")) : /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "outline", className: "inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold whitespace-nowrap bg-blue-50 text-blue-700 border-blue-200" }, /* @__PURE__ */ import_react18.default.createElement(ArrowDownLeft, { size: 13 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Inward"))), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, e.supplierName), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-foreground" }, isPay ? /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground font-medium" }, "Paid via ", /* @__PURE__ */ import_react18.default.createElement("strong", { className: "text-foreground" }, e.paymentMode || "Cash")) : /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-foreground" }, e.productName)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap font-mono text-foreground" }, e.billNo || e.receiptNo || "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, isPay ? "-" : `${formatNumber(e.quantity)} ${e.unit || ""}`), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono text-muted-foreground" }, isPay || !e.rate ? "-" : formatNumber(e.rate)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold text-foreground" }, e.inwardVal ? `Rs. ${formatNumber(e.inwardVal)}` : "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold text-emerald-600" }, e.paidVal ? `Rs. ${formatNumber(e.paidVal)}` : "-"), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("td", { className: `py-2.5 px-3 text-right font-mono font-bold ${e.runningBalance > 0 ? "text-destructive" : "text-foreground"}` }, "Rs. ", formatNumber(e.runningBalance)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground text-[11px]", title: e.remarks || "" }, e.remarks || "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "inline-flex items-center gap-1" }, /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
-          variant: "secondary",
-          size: "sm",
-          onClick: () => {
-            setFilterSupplier(sup);
-            changeSubTab("list");
-          }
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-foreground",
+          onClick: () => handleStartEdit(e),
+          title: "Edit Entry"
         },
-        /* @__PURE__ */ import_react16.default.createElement(FileText, { size: 13 }),
-        /* @__PURE__ */ import_react16.default.createElement("span", null, "View Mal History")
-      ), /* @__PURE__ */ import_react16.default.createElement(
+        /* @__PURE__ */ import_react18.default.createElement(Pencil, { size: 13 })
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-destructive",
+          onClick: () => onDeleteEntry(e),
+          title: "Delete Entry"
+        },
+        /* @__PURE__ */ import_react18.default.createElement(Trash, { size: 13 })
+      ))));
+    })), filteredEntries.length > 0 && /* @__PURE__ */ import_react18.default.createElement("tfoot", null, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "border-t-2 border-border bg-muted/60 font-bold" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 7, className: "py-3 px-3 text-right text-xs uppercase tracking-wider text-foreground" }, "Grand Totals:"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-3 px-3" }), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-3 px-3 text-right font-mono text-xs font-bold text-foreground" }, "Rs. ", formatNumber(stats.totalPurchases)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-3 px-3 text-right font-mono text-xs text-emerald-600 font-bold" }, "Rs. ", formatNumber(stats.totalPaid)), filterSupplier && /* @__PURE__ */ import_react18.default.createElement("td", { className: `py-3 px-3 text-right font-mono text-xs font-bold ${stats.totalBalance > 0 ? "text-destructive" : "text-foreground"}` }, "Rs. ", formatNumber(stats.totalBalance)), /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 2 }))))))), subTab === "directory" && (() => {
+      const filteredDirectorySuppliers = suppliers.filter((sup) => {
+        if (!directorySearch.trim()) return true;
+        return sup.toLowerCase().includes(directorySearch.toLowerCase().trim());
+      });
+      return /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react18.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Suppliers Directory & Account Balances"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "Summary of all suppliers, total purchases, payments, and current payable khata balance (", filteredDirectorySuppliers.length, ")")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative w-64" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 14 }), /* @__PURE__ */ import_react18.default.createElement(
+        "input",
+        {
+          type: "text",
+          placeholder: "Search supplier / company name...",
+          value: directorySearch,
+          onChange: (e) => setDirectorySearch(e.target.value),
+          className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+        }
+      )), /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
           variant: "default",
           size: "sm",
           onClick: () => {
-            setFilterSupplier(sup);
-            changeSubTab("preview");
+            setEditingEntry(null);
+            setFormData(defaultForm);
+            changeSubTab("new");
           }
         },
-        /* @__PURE__ */ import_react16.default.createElement(Printer, { size: 13 }),
-        /* @__PURE__ */ import_react16.default.createElement("span", null, "Print Khata")
-      ), /* @__PURE__ */ import_react16.default.createElement(
-        Button,
-        {
-          variant: "destructive",
-          size: "sm",
-          onClick: () => onDeleteSupplier(sup)
-        },
-        /* @__PURE__ */ import_react16.default.createElement(Trash, { size: 13 })
-      ))));
-    }))))));
+        /* @__PURE__ */ import_react18.default.createElement(CirclePlus, { size: 14 }),
+        /* @__PURE__ */ import_react18.default.createElement("span", null, "Record Transaction")
+      )))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react18.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center" }, "#"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4" }, "Supplier / Company Name"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-center" }, "Total Entries"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Total Purchases (Inward)"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Total Paid"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Net Payable Balance"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Actions"))), /* @__PURE__ */ import_react18.default.createElement("tbody", { className: "divide-y divide-border" }, filteredDirectorySuppliers.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 7, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react18.default.createElement(Truck, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), directorySearch ? `No suppliers match "${directorySearch}".` : "No suppliers registered yet.")) : filteredDirectorySuppliers.map((sup, idx) => {
+        const supEntries = supplierEntries.filter((e) => e.supplierName === sup);
+        let totalVal = 0;
+        let totalPd = 0;
+        supEntries.forEach((e) => {
+          const isPay = e.entryType === "payment" || !e.productName && (parseFloat(e.paidAmount) || 0) > 0;
+          if (isPay) {
+            totalPd += parseFloat(e.paidAmount || e.totalAmount) || 0;
+          } else {
+            totalVal += parseFloat(e.totalAmount) || 0;
+            totalPd += parseFloat(e.paidAmount) || 0;
+          }
+        });
+        const bal = totalVal - totalPd;
+        return /* @__PURE__ */ import_react18.default.createElement("tr", { key: idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-center text-muted-foreground font-mono" }, idx + 1), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold text-foreground text-sm" }, sup)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-center" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "secondary", className: "font-semibold text-[11px]" }, supEntries.length, " Transactions")), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-foreground text-right" }, "Rs. ", formatNumber(totalVal)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-medium text-emerald-600 text-right" }, "Rs. ", formatNumber(totalPd)), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-right" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: bal > 0 ? "text-destructive font-black" : "text-foreground" }, "Rs. ", formatNumber(bal))), /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-right" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "inline-flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement(
+          Button,
+          {
+            variant: "outline",
+            size: "sm",
+            onClick: () => {
+              setFilterSupplier(sup);
+              changeSubTab("list");
+            },
+            className: "h-8 text-xs gap-1",
+            title: "View Ledger"
+          },
+          /* @__PURE__ */ import_react18.default.createElement(FileText, { size: 13 }),
+          /* @__PURE__ */ import_react18.default.createElement("span", null, "Khata")
+        ), /* @__PURE__ */ import_react18.default.createElement(
+          Button,
+          {
+            variant: "default",
+            size: "sm",
+            onClick: () => {
+              setFilterSupplier(sup);
+              changeSubTab("preview");
+            },
+            className: "h-8 text-xs gap-1",
+            title: "Print Statement"
+          },
+          /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 13 }),
+          /* @__PURE__ */ import_react18.default.createElement("span", null, "Print")
+        ), /* @__PURE__ */ import_react18.default.createElement(
+          Button,
+          {
+            variant: "ghost",
+            size: "icon",
+            className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+            onClick: () => onDeleteSupplier(sup),
+            title: "Delete Supplier"
+          },
+          /* @__PURE__ */ import_react18.default.createElement(Trash, { size: 14 })
+        ))));
+      }))))));
+    })());
+  }
+
+  // src/react/ui/AlertDialog.jsx
+  var import_react19 = __toESM(require_react());
+  function AlertDialog({
+    isOpen,
+    title = "Are you sure?",
+    description = "This action cannot be undone.",
+    confirmText = "Continue",
+    cancelText = "Cancel",
+    variant = "destructive",
+    // destructive, default, warning
+    onConfirm,
+    onCancel
+  }) {
+    if (!isOpen) return null;
+    const icons = {
+      destructive: /* @__PURE__ */ import_react19.default.createElement(TriangleAlert, { className: "h-6 w-6 text-destructive" }),
+      warning: /* @__PURE__ */ import_react19.default.createElement(TriangleAlert, { className: "h-6 w-6 text-amber-500" }),
+      default: /* @__PURE__ */ import_react19.default.createElement(CircleQuestionMark, { className: "h-6 w-6 text-primary" })
+    };
+    return /* @__PURE__ */ import_react19.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4" }, /* @__PURE__ */ import_react19.default.createElement(
+      "div",
+      {
+        className: "fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in",
+        onClick: onCancel
+      }
+    ), /* @__PURE__ */ import_react19.default.createElement("div", { className: "relative z-50 w-full max-w-md overflow-hidden rounded-xl border border-border bg-card p-6 shadow-xl animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-start gap-4" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "rounded-full bg-muted p-2.5 shrink-0" }, icons[variant] || icons.default), /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex-1 space-y-2" }, /* @__PURE__ */ import_react19.default.createElement("h3", { className: "text-base font-semibold leading-none tracking-tight text-foreground" }, title), /* @__PURE__ */ import_react19.default.createElement("p", { className: "text-sm text-muted-foreground leading-relaxed" }, description))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "mt-6 flex items-center justify-end gap-2.5" }, /* @__PURE__ */ import_react19.default.createElement(Button, { variant: "outline", size: "sm", onClick: onCancel }, cancelText), /* @__PURE__ */ import_react19.default.createElement(
+      Button,
+      {
+        variant: variant === "destructive" ? "destructive" : "default",
+        size: "sm",
+        onClick: onConfirm
+      },
+      confirmText
+    ))));
   }
 
   // src/react/App.jsx
   function App() {
-    const [activeTab, setActiveTab] = (0, import_react17.useState)("new");
-    const [db, setDb] = (0, import_react17.useState)({ settings: {}, customers: [], challans: [] });
-    const [editingChallan, setEditingChallan] = (0, import_react17.useState)(null);
-    const [viewingSlip, setViewingSlip] = (0, import_react17.useState)(null);
-    const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react17.useState)("");
-    const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react17.useState)(false);
-    const [toast, setToast] = (0, import_react17.useState)(null);
+    const [activeTab, setActiveTab] = (0, import_react20.useState)("new");
+    const [db, setDb] = (0, import_react20.useState)({ settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] });
+    const [editingChallan, setEditingChallan] = (0, import_react20.useState)(null);
+    const [viewingSlip, setViewingSlip] = (0, import_react20.useState)(null);
+    const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react20.useState)("");
+    const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react20.useState)(false);
+    const [toast, setToast] = (0, import_react20.useState)(null);
+    const [confirmDialog, setConfirmDialog] = (0, import_react20.useState)({
+      isOpen: false,
+      title: "",
+      description: "",
+      confirmText: "Continue",
+      cancelText: "Cancel",
+      variant: "destructive",
+      onConfirm: null
+    });
+    const askConfirm = ({
+      title,
+      description,
+      confirmText = "Continue",
+      cancelText = "Cancel",
+      variant = "destructive",
+      onConfirm
+    }) => {
+      setConfirmDialog({
+        isOpen: true,
+        title,
+        description,
+        confirmText,
+        cancelText,
+        variant,
+        onConfirm: async () => {
+          setConfirmDialog((prev) => ({ ...prev, isOpen: false }));
+          if (onConfirm) await onConfirm();
+        }
+      });
+    };
     const showToast = (message, type = "success") => {
       setToast({ message, type });
       setTimeout(() => {
@@ -25928,7 +29787,7 @@
         showToast("Failed to load database records", "error");
       }
     };
-    (0, import_react17.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
       loadData();
     }, []);
     const handleSaveChallan = async (challanData, shouldPrint = false) => {
@@ -25949,18 +29808,24 @@
         showToast("Error saving challan: " + err.message, "error");
       }
     };
-    const handleDeleteChallan = async (challan) => {
-      if (confirm(`Are you sure you want to delete Challan Serial #${challan.serialNo}?`)) {
-        try {
-          if (window.api && window.api.deleteChallan) {
-            await window.api.deleteChallan(challan.id);
-            showToast(`Challan #${challan.serialNo} deleted!`);
-            await loadData();
+    const handleDeleteChallan = (challan) => {
+      askConfirm({
+        title: "Delete Delivery Challan",
+        description: `Are you sure you want to permanently delete Challan #${challan.serialNo} for ${challan.customer || "Party"}? This action cannot be reversed.`,
+        confirmText: "Delete Challan",
+        variant: "destructive",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.deleteChallan) {
+              await window.api.deleteChallan(challan.id);
+              showToast(`Challan #${challan.serialNo} deleted!`);
+              await loadData();
+            }
+          } catch (err) {
+            showToast("Error deleting challan", "error");
           }
-        } catch (err) {
-          showToast("Error deleting challan", "error");
         }
-      }
+      });
     };
     const handleSaveSettings = async (newSettings) => {
       try {
@@ -25984,18 +29849,24 @@
         showToast("Error adding customer", "error");
       }
     };
-    const handleDeleteCustomer = async (name) => {
-      if (confirm(`Remove customer "${name}" from list?`)) {
-        try {
-          if (window.api && window.api.deleteCustomer) {
-            await window.api.deleteCustomer(name);
-            showToast(`Customer "${name}" removed!`);
-            await loadData();
+    const handleDeleteCustomer = (name) => {
+      askConfirm({
+        title: "Remove Customer",
+        description: `Remove customer "${name}" from directory? Existing recorded challans will keep the name.`,
+        confirmText: "Remove",
+        variant: "destructive",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.deleteCustomer) {
+              await window.api.deleteCustomer(name);
+              showToast(`Customer "${name}" removed!`);
+              await loadData();
+            }
+          } catch (err) {
+            showToast("Error removing customer", "error");
           }
-        } catch (err) {
-          showToast("Error removing customer", "error");
         }
-      }
+      });
     };
     const handleSaveSupplierEntry = async (entry) => {
       try {
@@ -26010,18 +29881,26 @@
         showToast("Error saving supplier entry: " + err.message, "error");
       }
     };
-    const handleDeleteSupplierEntry = async (entry) => {
-      if (confirm(`Delete inward entry of ${entry.productName} from ${entry.supplierName}?`)) {
-        try {
-          if (window.api && window.api.deleteSupplierEntry) {
-            await window.api.deleteSupplierEntry(entry.id);
-            showToast("Supplier entry deleted!");
-            await loadData();
+    const handleDeleteSupplierEntry = (entry) => {
+      const isPay = entry.entryType === "payment" || !entry.productName && entry.paidAmount;
+      const desc = isPay ? `Delete payment entry of Rs. ${entry.paidAmount || entry.totalAmount} for ${entry.supplierName}?` : `Delete inward entry of ${entry.productName || "maal"} from ${entry.supplierName}?`;
+      askConfirm({
+        title: "Delete Entry",
+        description: desc,
+        confirmText: "Delete Entry",
+        variant: "destructive",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.deleteSupplierEntry) {
+              await window.api.deleteSupplierEntry(entry.id);
+              showToast("Entry deleted!");
+              await loadData();
+            }
+          } catch (err) {
+            showToast("Error deleting entry", "error");
           }
-        } catch (err) {
-          showToast("Error deleting entry", "error");
         }
-      }
+      });
     };
     const handleAddSupplier = async (name) => {
       try {
@@ -26034,18 +29913,24 @@
         showToast("Error adding supplier", "error");
       }
     };
-    const handleDeleteSupplier = async (name) => {
-      if (confirm(`Remove supplier "${name}" from registered list?`)) {
-        try {
-          if (window.api && window.api.deleteSupplier) {
-            await window.api.deleteSupplier(name);
-            showToast(`Supplier "${name}" removed!`);
-            await loadData();
+    const handleDeleteSupplier = (name) => {
+      askConfirm({
+        title: "Remove Supplier",
+        description: `Remove supplier "${name}" from registered suppliers list?`,
+        confirmText: "Remove",
+        variant: "destructive",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.deleteSupplier) {
+              await window.api.deleteSupplier(name);
+              showToast(`Supplier "${name}" removed!`);
+              await loadData();
+            }
+          } catch (err) {
+            showToast("Error removing supplier", "error");
           }
-        } catch (err) {
-          showToast("Error removing supplier", "error");
         }
-      }
+      });
     };
     const handleBackup = async () => {
       try {
@@ -26059,100 +29944,76 @@
         showToast("Error creating backup", "error");
       }
     };
-    const handleRestore = async () => {
-      if (confirm("Restore database from backup file? Current data will be replaced.")) {
-        try {
-          if (window.api && window.api.importBackup) {
-            const res = await window.api.importBackup();
-            if (res.success) {
-              showToast("Database successfully restored!");
-              await loadData();
+    const handleRestore = () => {
+      askConfirm({
+        title: "Restore Database Backup",
+        description: "Are you sure you want to restore from a backup file? Current database records will be replaced.",
+        confirmText: "Restore Database",
+        variant: "warning",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.importBackup) {
+              const res = await window.api.importBackup();
+              if (res.success) {
+                showToast("Database successfully restored!");
+                await loadData();
+              }
             }
+          } catch (err) {
+            showToast("Error restoring backup", "error");
           }
-        } catch (err) {
-          showToast("Error restoring backup", "error");
         }
-      }
+      });
     };
     const titles = {
-      new: { title: "Delivery Challan / Gate Pass Entry", subtitle: "Create and record delivery challan slips" },
-      list: { title: "All Delivery Challans", subtitle: "Search, filter, view, edit and print recorded slips" },
+      new: { title: "Delivery Challan / Gate Pass", subtitle: "Create, print, and record outward dispatch challans" },
+      list: { title: "All Delivery Challans", subtitle: "Search, filter, view, edit, and reprint recorded slips" },
       reports: { title: "Customer Statements & Reports", subtitle: "Comprehensive statements with amounts and landscape PDF/Print" },
       customers: { title: "Customer & Party Directory", subtitle: "Manage customers and view their delivery history" },
-      suppliers: { title: "Suppliers & Mal Inward Management", subtitle: "Track supplier purchases, units, payments, and print khata reports" },
+      suppliers: { title: "Suppliers & Mal Inward Management", subtitle: "Track purchases, weights/units, payments, and print khata reports" },
       settings: { title: "Settings & Data Backup", subtitle: "Company header configuration and local database management" }
     };
-    return /* @__PURE__ */ import_react17.default.createElement("div", { className: "app-container" }, /* @__PURE__ */ import_react17.default.createElement("aside", { className: "sidebar" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "brand-section" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "brand-icon" }, "MP"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "brand-info" }, /* @__PURE__ */ import_react17.default.createElement("h1", null, "Challan Manager"), /* @__PURE__ */ import_react17.default.createElement("p", null, "Textile & Printing System"))), /* @__PURE__ */ import_react17.default.createElement("nav", { className: "nav-menu" }, /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "new" ? "active" : ""}`,
-        onClick: () => {
-          setEditingChallan(null);
-          setActiveTab("new");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(CirclePlus, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "New Challan")
-    ), /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "list" ? "active" : ""}`,
-        onClick: () => {
-          setActiveTab("list");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(FileText, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "All Challans")
-    ), /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "reports" ? "active" : ""}`,
-        onClick: () => {
-          setActiveTab("reports");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(ChartColumn, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "Reports & Statements")
-    ), /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "customers" ? "active" : ""}`,
-        onClick: () => {
-          setActiveTab("customers");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(Users, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "Customers / Parties")
-    ), /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "suppliers" ? "active" : ""}`,
-        onClick: () => {
-          setActiveTab("suppliers");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(Truck, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "Suppliers & Khata")
-    ), /* @__PURE__ */ import_react17.default.createElement(
-      "div",
-      {
-        className: `nav-item ${activeTab === "settings" ? "active" : ""}`,
-        onClick: () => {
-          setActiveTab("settings");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react17.default.createElement("span", { className: "icon" }, /* @__PURE__ */ import_react17.default.createElement(Settings, { size: 17 })),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "Settings & Backup")
-    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "sidebar-footer" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "status-indicator" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "status-dot" }), /* @__PURE__ */ import_react17.default.createElement("span", null, "System Active")), /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "11px", color: "#64748b" } }, "v2.0"))), /* @__PURE__ */ import_react17.default.createElement("main", { className: "main-content" }, !isReportPreviewActive && /* @__PURE__ */ import_react17.default.createElement("header", { className: "top-header" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "page-title-box" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, titles[activeTab]?.title), /* @__PURE__ */ import_react17.default.createElement("p", null, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react17.default.createElement("div", { className: "header-actions" }, /* @__PURE__ */ import_react17.default.createElement(
+    const navItems = [
+      { id: "new", label: "New Challan", icon: CirclePlus },
+      { id: "list", label: "All Challans", icon: FileText, count: db.challans?.length },
+      { id: "reports", label: "Reports & Print", icon: ChartColumn },
+      { id: "customers", label: "Customers / Parties", icon: Users, count: db.customers?.length },
+      { id: "suppliers", label: "Suppliers & Khata", icon: Truck, count: db.suppliers?.length },
+      { id: "settings", label: "Settings & Backup", icon: Settings }
+    ];
+    return /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex h-screen w-screen overflow-hidden bg-background" }, /* @__PURE__ */ import_react20.default.createElement("aside", { className: "no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "p-5 border-b border-border flex items-center gap-3" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-primary/20" }, "MP"), /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement("h1", { className: "text-sm font-bold text-foreground leading-tight tracking-tight" }, "Challan Manager"), /* @__PURE__ */ import_react20.default.createElement("p", { className: "text-[11px] text-muted-foreground font-medium" }, "Textile & Printing"))), /* @__PURE__ */ import_react20.default.createElement("nav", { className: "p-3 space-y-1" }, navItems.map((item) => {
+      const Icon2 = item.icon;
+      const isActive = activeTab === item.id;
+      return /* @__PURE__ */ import_react20.default.createElement(
+        "button",
+        {
+          key: item.id,
+          onClick: () => {
+            if (item.id === "new") setEditingChallan(null);
+            setActiveTab(item.id);
+            setIsReportPreviewActive(false);
+          },
+          className: cn(
+            "w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all",
+            isActive ? "bg-primary text-primary-foreground shadow-xs font-bold" : "text-muted-foreground hover:bg-accent hover:text-foreground"
+          )
+        },
+        /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react20.default.createElement(Icon2, { size: 16, className: isActive ? "text-primary-foreground" : "text-muted-foreground" }), /* @__PURE__ */ import_react20.default.createElement("span", null, item.label)),
+        item.count !== void 0 && item.count > 0 && /* @__PURE__ */ import_react20.default.createElement(
+          "span",
+          {
+            className: cn(
+              "text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold",
+              isActive ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+            )
+          },
+          item.count
+        )
+      );
+    }))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react20.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react20.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v2.1"))), /* @__PURE__ */ import_react20.default.createElement("main", { className: "flex-1 flex flex-col h-screen overflow-y-auto bg-background" }, !isReportPreviewActive && /* @__PURE__ */ import_react20.default.createElement("header", { className: "no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react20.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react20.default.createElement(
       Button,
       {
-        variant: "secondary",
+        variant: "outline",
         size: "sm",
         onClick: () => {
           setEditingChallan(null);
@@ -26160,9 +30021,9 @@
           setIsReportPreviewActive(false);
         }
       },
-      /* @__PURE__ */ import_react17.default.createElement(Plus, { size: 14 }),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "New Slip")
-    ), /* @__PURE__ */ import_react17.default.createElement(
+      /* @__PURE__ */ import_react20.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react20.default.createElement("span", null, "New Challan")
+    ), /* @__PURE__ */ import_react20.default.createElement(
       Button,
       {
         variant: "default",
@@ -26172,9 +30033,9 @@
           setIsReportPreviewActive(false);
         }
       },
-      /* @__PURE__ */ import_react17.default.createElement(ChartColumn, { size: 14 }),
-      /* @__PURE__ */ import_react17.default.createElement("span", null, "View Reports")
-    ))), /* @__PURE__ */ import_react17.default.createElement("div", { className: isReportPreviewActive ? "p-0" : "p-6" }, activeTab === "new" && /* @__PURE__ */ import_react17.default.createElement(
+      /* @__PURE__ */ import_react20.default.createElement(ChartColumn, { size: 14 }),
+      /* @__PURE__ */ import_react20.default.createElement("span", null, "Reports")
+    ))), /* @__PURE__ */ import_react20.default.createElement("div", { className: cn("flex-1", isReportPreviewActive ? "p-0" : "p-6") }, activeTab === "new" && /* @__PURE__ */ import_react20.default.createElement(
       NewChallanForm,
       {
         initialChallan: editingChallan,
@@ -26183,7 +30044,7 @@
         onSave: handleSaveChallan,
         onCancelEdit: () => setEditingChallan(null)
       }
-    ), activeTab === "list" && /* @__PURE__ */ import_react17.default.createElement(
+    ), activeTab === "list" && /* @__PURE__ */ import_react20.default.createElement(
       ChallanList,
       {
         challans: db.challans || [],
@@ -26195,7 +30056,7 @@
         onDelete: handleDeleteChallan,
         onViewSlip: (challan) => setViewingSlip(challan)
       }
-    ), activeTab === "reports" && /* @__PURE__ */ import_react17.default.createElement(
+    ), activeTab === "reports" && /* @__PURE__ */ import_react20.default.createElement(
       Reports,
       {
         challans: db.challans || [],
@@ -26206,7 +30067,7 @@
         onViewSlip: (challan) => setViewingSlip(challan),
         onPreviewToggle: (active) => setIsReportPreviewActive(active)
       }
-    ), activeTab === "customers" && /* @__PURE__ */ import_react17.default.createElement(
+    ), activeTab === "customers" && /* @__PURE__ */ import_react20.default.createElement(
       Customers,
       {
         customers: db.customers || [],
@@ -26218,7 +30079,7 @@
           setActiveTab("reports");
         }
       }
-    ), activeTab === "suppliers" && /* @__PURE__ */ import_react17.default.createElement(
+    ), activeTab === "suppliers" && /* @__PURE__ */ import_react20.default.createElement(
       SupplierModule,
       {
         suppliers: db.suppliers || [],
@@ -26230,7 +30091,7 @@
         onDeleteSupplier: handleDeleteSupplier,
         onPreviewToggle: (active) => setIsReportPreviewActive(active)
       }
-    ), activeTab === "settings" && /* @__PURE__ */ import_react17.default.createElement(
+    ), activeTab === "settings" && /* @__PURE__ */ import_react20.default.createElement(
       Settings2,
       {
         settings: db.settings || {},
@@ -26238,7 +30099,7 @@
         onBackup: handleBackup,
         onRestore: handleRestore
       }
-    ))), viewingSlip && /* @__PURE__ */ import_react17.default.createElement(
+    ))), viewingSlip && /* @__PURE__ */ import_react20.default.createElement(
       SlipModal,
       {
         challan: viewingSlip,
@@ -26256,12 +30117,34 @@
           }
         }
       }
-    ), /* @__PURE__ */ import_react17.default.createElement("div", { className: "printable-report", id: "printable-report-area" }), toast && /* @__PURE__ */ import_react17.default.createElement("div", { className: "toast-container" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: `toast ${toast.type}` }, toast.type === "success" ? /* @__PURE__ */ import_react17.default.createElement(CircleCheck, { size: 16 }) : /* @__PURE__ */ import_react17.default.createElement(CircleAlert, { size: 16 }), /* @__PURE__ */ import_react17.default.createElement("span", null, toast.message))));
+    ), /* @__PURE__ */ import_react20.default.createElement(
+      AlertDialog,
+      {
+        isOpen: confirmDialog.isOpen,
+        title: confirmDialog.title,
+        description: confirmDialog.description,
+        confirmText: confirmDialog.confirmText,
+        cancelText: confirmDialog.cancelText,
+        variant: confirmDialog.variant,
+        onConfirm: confirmDialog.onConfirm,
+        onCancel: () => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))
+      }
+    ), toast && /* @__PURE__ */ import_react20.default.createElement("div", { className: "fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-5 duration-200" }, /* @__PURE__ */ import_react20.default.createElement(
+      "div",
+      {
+        className: cn(
+          "flex items-center gap-2.5 rounded-lg border px-4 py-3 shadow-lg text-xs font-semibold text-white",
+          toast.type === "success" ? "bg-slate-900 border-slate-700" : "bg-destructive border-destructive/80"
+        )
+      },
+      toast.type === "success" ? /* @__PURE__ */ import_react20.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react20.default.createElement(CircleAlert, { size: 16, className: "text-white shrink-0" }),
+      /* @__PURE__ */ import_react20.default.createElement("span", null, toast.message)
+    )));
   }
   var rootElement = document.getElementById("root");
   if (rootElement) {
     const root = (0, import_client.createRoot)(rootElement);
-    root.render(/* @__PURE__ */ import_react17.default.createElement(App, null));
+    root.render(/* @__PURE__ */ import_react20.default.createElement(App, null));
   }
 })();
 /*! Bundled license information:
@@ -26322,13 +30205,18 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/arrow-down-left.mjs:
 lucide-react/dist/esm/icons/arrow-left.mjs:
+lucide-react/dist/esm/icons/arrow-up-right.mjs:
+lucide-react/dist/esm/icons/building-complex.mjs:
+lucide-react/dist/esm/icons/calendar.mjs:
 lucide-react/dist/esm/icons/chart-column.mjs:
 lucide-react/dist/esm/icons/check.mjs:
 lucide-react/dist/esm/icons/chevron-down.mjs:
 lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
 lucide-react/dist/esm/icons/circle-plus.mjs:
+lucide-react/dist/esm/icons/circle-question-mark.mjs:
 lucide-react/dist/esm/icons/coins.mjs:
 lucide-react/dist/esm/icons/dollar-sign.mjs:
 lucide-react/dist/esm/icons/download.mjs:
@@ -26339,11 +30227,14 @@ lucide-react/dist/esm/icons/package.mjs:
 lucide-react/dist/esm/icons/pencil.mjs:
 lucide-react/dist/esm/icons/plus.mjs:
 lucide-react/dist/esm/icons/printer.mjs:
+lucide-react/dist/esm/icons/receipt.mjs:
 lucide-react/dist/esm/icons/rotate-ccw.mjs:
 lucide-react/dist/esm/icons/save.mjs:
 lucide-react/dist/esm/icons/search.mjs:
 lucide-react/dist/esm/icons/settings.mjs:
+lucide-react/dist/esm/icons/shield-check.mjs:
 lucide-react/dist/esm/icons/trash.mjs:
+lucide-react/dist/esm/icons/triangle-alert.mjs:
 lucide-react/dist/esm/icons/truck.mjs:
 lucide-react/dist/esm/icons/upload.mjs:
 lucide-react/dist/esm/icons/user-plus.mjs:

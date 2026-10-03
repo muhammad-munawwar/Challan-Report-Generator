@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Search, Printer, Pencil, Trash2, RotateCcw } from 'lucide-react';
+import { Search, Printer, Pencil, Trash2, RotateCcw, Filter, FileText } from 'lucide-react';
 import { Button } from './ui/Button';
-
 import { Select } from './ui/Select';
+import { Badge } from './ui/Badge';
+import { Card, CardContent } from './ui/Card';
 
 export default function ChallanList({
   challans,
@@ -64,141 +65,167 @@ export default function ChallanList({
 
   return (
     <div className="space-y-4">
-      {/* Filter and Search Bar */}
-      <div className="filter-bar">
-        <div className="search-input-box">
-          <Search className="search-icon" size={16} />
-          <input
-            type="text"
-            placeholder="Search Serial #, Challan #, Customer, Item, Design, Style..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-
-        <div className="flex gap-2 items-center">
-          <div style={{ width: '180px' }}>
-            <Select
-              options={customerOptions}
-              value={filterCustomer}
-              onChange={(val) => setFilterCustomer(val)}
-              placeholder="All Customers"
+      {/* Filter and Search Bar Card */}
+      <Card className="shadow-xs border border-border">
+        <CardContent className="p-3.5 flex flex-wrap gap-3 items-center justify-between">
+          <div className="relative flex-1 min-w-[280px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={15} />
+            <input
+              type="text"
+              placeholder="Search Serial #, Customer, Design, Style, Item..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
             />
           </div>
 
-          <div style={{ width: '180px' }}>
-            <Select
-              options={processOptions}
-              value={filterProcess}
-              onChange={(val) => setFilterProcess(val)}
-              placeholder="All Printing Types"
-            />
+          <div className="flex flex-wrap gap-2.5 items-center">
+            <div className="w-44">
+              <Select
+                options={customerOptions}
+                value={filterCustomer}
+                onChange={(val) => setFilterCustomer(val)}
+                placeholder="All Customers"
+              />
+            </div>
+
+            <div className="w-44">
+              <Select
+                options={processOptions}
+                value={filterProcess}
+                onChange={(val) => setFilterProcess(val)}
+                placeholder="All Printing Types"
+              />
+            </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setSearch('');
+                setFilterCustomer('');
+                setFilterProcess('');
+              }}
+              title="Reset Filters"
+            >
+              <RotateCcw size={13} />
+              <span>Reset</span>
+            </Button>
           </div>
+        </CardContent>
+      </Card>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              setSearch('');
-              setFilterCustomer('');
-              setFilterProcess('');
-            }}
-          >
-            <RotateCcw size={14} />
-            <span>Reset</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* Main Table */}
-      <div className="data-table-container">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th style={{ width: '85px' }}>Date</th>
-              <th style={{ width: '75px' }}>Serial #</th>
-              <th style={{ width: '75px' }}>Challan #</th>
-              <th style={{ width: '140px' }}>Customer / To</th>
-              <th style={{ width: '110px' }}>Item</th>
-              <th style={{ width: '85px' }}>Style #</th>
-              <th style={{ width: '120px' }}>Design</th>
-              <th style={{ width: '130px' }}>Printing Type</th>
-              <th className="col-qty-wide">Quantity & Breakdown</th>
-              <th style={{ width: '95px', textAlign: 'right' }}>Amount (Rs.)</th>
-              <th style={{ width: '120px' }}>Remarks</th>
-              <th style={{ width: '100px', textAlign: 'center' }}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredChallans.length === 0 ? (
-              <tr>
-                <td colSpan={12} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
-                  No delivery challans found.
-                </td>
+      {/* Main Table Card */}
+      <Card className="shadow-xs border border-border overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-border bg-muted/50 text-muted-foreground font-semibold">
+                <th className="py-2.5 px-3 w-20">Date</th>
+                <th className="py-2.5 px-3 w-20">Serial #</th>
+                <th className="py-2.5 px-3 w-20">Challan #</th>
+                <th className="py-2.5 px-3 min-w-[130px]">Customer</th>
+                <th className="py-2.5 px-3 w-24">Item</th>
+                <th className="py-2.5 px-3 w-20 font-mono">Style #</th>
+                <th className="py-2.5 px-3 min-w-[110px]">Design</th>
+                <th className="py-2.5 px-3 min-w-[120px]">Printing Type</th>
+                <th className="py-2.5 px-3 min-w-[220px]">Quantity & Breakdown</th>
+                <th className="py-2.5 px-3 w-24 text-right">Amount</th>
+                <th className="py-2.5 px-3 min-w-[120px]">Remarks</th>
+                <th className="py-2.5 px-3 w-24 text-center">Actions</th>
               </tr>
-            ) : (
-              filteredChallans.map((c) => (
-                <tr key={c.id}>
-                  <td className="font-medium text-slate-700">{formatDateDisplay(c.date)}</td>
-                  <td><span className="badge-serial">{c.serialNo || '---'}</span></td>
-                  <td className="font-medium text-slate-700">{c.challanNo || '-'}</td>
-                  <td><strong className="font-semibold text-slate-800">{c.customer || '-'}</strong></td>
-                  <td className="text-slate-700">{c.item || '-'}</td>
-                  <td className="font-mono text-xs text-slate-700">{c.styleNo || '-'}</td>
-                  <td className="font-medium text-slate-800">{c.design || '-'}</td>
-                  <td>
-                    <span className="badge-tag">
-                      {c.processType === 'Other / Sticker / Return' && c.otherProcess
-                        ? `Other (${c.otherProcess})`
-                        : (c.processType || '-')}
-                    </span>
-                  </td>
-                  <td className="col-qty-wide">
-                    <div className="text-slate-800">{c.quantityDetails || ''}</div>
-                    <div className="text-xs font-semibold text-slate-700 mt-1">
-                      Total: {formatNumber(c.totalQuantity)} {c.quantityUnit || 'Pcs'}
-                    </div>
-                  </td>
-                  <td style={{ textAlign: 'right' }} className="font-semibold text-slate-800 font-mono">
-                    {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
-                  </td>
-                  <td style={{ fontSize: '12px' }} className="text-slate-500" title={c.remarks || ''}>
-                    {c.remarks || '-'}
-                  </td>
-                  <td style={{ textAlign: 'center' }}>
-                    <div style={{ display: 'inline-flex', gap: '4px' }}>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => onViewSlip(c)}
-                        title="Print / View Slip"
-                      >
-                        <Printer size={13} />
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => onEdit(c)}
-                        title="Edit Challan"
-                      >
-                        <Pencil size={13} />
-                      </Button>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => onDelete(c)}
-                        title="Delete Challan"
-                      >
-                        <Trash2 size={13} />
-                      </Button>
-                    </div>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {filteredChallans.length === 0 ? (
+                <tr>
+                  <td colSpan={12} className="py-12 text-center text-muted-foreground">
+                    <FileText className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
+                    No delivery challans match your criteria.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              ) : (
+                filteredChallans.map((c) => (
+                  <tr key={c.id} className="hover:bg-muted/30 transition-colors">
+                    <td className="py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium">
+                      {formatDateDisplay(c.date)}
+                    </td>
+                    <td className="py-2.5 px-3 whitespace-nowrap">
+                      <span className="font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground">
+                        {c.serialNo || '---'}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 whitespace-nowrap text-foreground font-medium">
+                      {c.challanNo || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-semibold text-foreground">
+                      {c.customer || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-muted-foreground">
+                      {c.item || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-muted-foreground">
+                      {c.styleNo || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 font-semibold text-foreground">
+                      {c.design || '-'}
+                    </td>
+                    <td className="py-2.5 px-3">
+                      <Badge variant="secondary" className="font-normal text-[11px]">
+                        {c.processType === 'Other / Sticker / Return' && c.otherProcess
+                          ? `Other (${c.otherProcess})`
+                          : (c.processType || '-')}
+                      </Badge>
+                    </td>
+                    <td className="py-2.5 px-3">
+                      <div className="text-foreground leading-snug">{c.quantityDetails || ''}</div>
+                      <div className="text-[11px] font-bold text-primary mt-0.5">
+                        Total: {formatNumber(c.totalQuantity)} {c.quantityUnit || 'Pcs'}
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600">
+                      {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-muted-foreground text-[11px]" title={c.remarks || ''}>
+                      {c.remarks || '-'}
+                    </td>
+                    <td className="py-2.5 px-3 text-center">
+                      <div className="inline-flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                          onClick={() => onViewSlip(c)}
+                          title="Print / View Slip"
+                        >
+                          <Printer size={13} />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                          onClick={() => onEdit(c)}
+                          title="Edit Challan"
+                        >
+                          <Pencil size={13} />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                          onClick={() => onDelete(c)}
+                          title="Delete Challan"
+                        >
+                          <Trash2 size={13} />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Card>
     </div>
   );
 }

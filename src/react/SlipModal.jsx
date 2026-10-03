@@ -1,7 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Printer, X } from 'lucide-react';
+import { Button } from './ui/Button';
 
 export default function SlipModal({ challan, settings, onClose, onPrint }) {
   if (!challan) return null;
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   const formatDateDisplay = (dateStr) => {
     if (!dateStr) return '';
@@ -22,14 +32,19 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
   const isOther = challan.processType === 'Other' || challan.processType === 'Other / Sticker / Return';
 
   return (
-    <div className="modal-overlay active" onClick={(e) => { if (e.target.className.includes('modal-overlay')) onClose(); }}>
-      <div className="modal-container">
-        <div className="modal-header">
-          <h3 style={{ fontSize: '15px', fontWeight: '700' }}>Delivery Challan Slip Preview</h3>
-          <button className="close-btn" onClick={onClose}>&times;</button>
+    <div className="modal-overlay active fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
+      <div className="modal-container relative w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
+        <div className="modal-header flex items-center justify-between border-b border-border px-5 py-3.5 bg-muted/30">
+          <h3 className="text-sm font-bold text-foreground">Delivery Challan Slip Preview</h3>
+          <button
+            className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+            onClick={onClose}
+          >
+            <X size={16} />
+          </button>
         </div>
 
-        <div className="modal-body">
+        <div className="modal-body overflow-y-auto p-4 bg-slate-100/70">
           <div className="slip-container" id="printable-slip">
             {/* Header */}
             <div className="slip-header">
@@ -162,9 +177,14 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
           </div>
         </div>
 
-        <div className="modal-footer">
-          <button className="btn btn-secondary" onClick={onClose}>Close</button>
-          <button className="btn btn-primary btn-lg" onClick={onPrint}>🖨️ Print Slip</button>
+        <div className="modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20">
+          <Button variant="outline" size="sm" onClick={onClose}>
+            Close
+          </Button>
+          <Button variant="default" size="sm" onClick={onPrint}>
+            <Printer size={14} />
+            <span>Print Slip</span>
+          </Button>
         </div>
       </div>
     </div>

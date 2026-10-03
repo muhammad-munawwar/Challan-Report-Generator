@@ -1,19 +1,17 @@
 import React from 'react';
+import { cn } from '../lib/utils';
 
-export function Label({ className = '', children, required = false, hint = '', ...props }) {
+export function Label({ className, required, children, ...props }) {
   return (
-    <label className={`label-ui ${className}`} {...props}>
-      <span>{children}</span>
-      {required && <span className="label-required">*</span>}
-      {hint && <span className="label-hint">{hint}</span>}
-    </label>
-  );
-}
-
-export function Badge({ children, variant = 'default', className = '', ...props }) {
-  return (
-    <span className={`badge-ui badge-${variant} ${className}`} {...props}>
+    <label
+      className={cn(
+        'text-xs font-semibold leading-none text-foreground/80 peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center gap-1 mb-1.5',
+        className
+      )}
+      {...props}
+    >
       {children}
-    </span>
+      {required && <span className="text-destructive font-bold">*</span>}
+    </label>
   );
 }

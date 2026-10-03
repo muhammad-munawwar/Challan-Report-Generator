@@ -26,6 +26,14 @@ export default function ReportPrintPreview({
     return Number(num).toLocaleString('en-US');
   };
 
+  const clampText = (str, maxChars = 80, fallback = '-') => {
+    if (!str) return fallback;
+    const trimmed = String(str).trim();
+    if (!trimmed) return fallback;
+    if (trimmed.length <= maxChars) return trimmed;
+    return trimmed.substring(0, maxChars).trim() + '...';
+  };
+
   // Grand totals
   const { totalQty, totalAmount } = useMemo(() => {
     let q = 0;
@@ -75,28 +83,37 @@ export default function ReportPrintPreview({
 
   const handlePrint = () => {
     document.body.classList.remove('printing-slip');
+    document.body.classList.add('exporting-pdf');
     if (window.api && window.api.printPage) {
       window.api.printPage({ landscape: true, pageSize: 'A4' });
     } else {
       window.print();
     }
+    setTimeout(() => {
+      document.body.classList.remove('exporting-pdf');
+    }, 1500);
   };
 
   const handleSavePDF = async () => {
     document.body.classList.remove('printing-slip');
+    document.body.classList.add('exporting-pdf');
     const safeTitle = selectedCustomer
       ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, '_')}_Report_${new Date().toISOString().split('T')[0]}.pdf`
       : `Challan_Report_${new Date().toISOString().split('T')[0]}.pdf`;
 
-    if (window.api && window.api.exportPDF) {
-      const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
-      if (res.success) {
-        alert('PDF document saved successfully: ' + res.filePath);
-      } else if (res.error) {
-        alert('PDF export error: ' + res.error);
+    try {
+      if (window.api && window.api.exportPDF) {
+        const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
+        if (res.success) {
+          alert('PDF document saved successfully: ' + res.filePath);
+        } else if (res.error) {
+          alert('PDF export error: ' + res.error);
+        }
+      } else {
+        window.print();
       }
-    } else {
-      window.print();
+    } finally {
+      document.body.classList.remove('exporting-pdf');
     }
   };
 
@@ -178,141 +195,171 @@ export default function ReportPrintPreview({
 
           return (
             <div key={pageIdx} className="a4-landscape-page">
-              {/* Header Box */}
-              <div className="report-header">
-                <span className="date-top">Generated: {todayStr}</span>
-                <span className="title-tag">
-                  {selectedCustomer ? 'CUSTOMER STATEMENT' : 'CONSOLIDATED REPORT'}
-                </span>
+              <div className="report-top-section">
+                {/* Header Box */}
+                <div className="report-header">
+                  <span className="date-top">Generated: {todayStr}</span>
+                  <span className="title-tag">
+                    {selectedCustomer ? 'CUSTOMER STATEMENT' : 'CONSOLIDATED REPORT'}
+                  </span>
 
-                <h1>{settings?.companyName || 'M.P. TEXTILE INDUSTRY'}</h1>
-                <p className="company-subtitle">{settings?.subtitle || 'SERVING THE TEXTILE INDUSTRY SINCE 1945'}</p>
+                  <h1>{settings?.companyName || 'M.P. TEXTILE INDUSTRY'}</h1>
+                  <p className="company-subtitle">{settings?.subtitle || 'SERVING THE TEXTILE INDUSTRY SINCE 1945'}</p>
 
-                {/* Party & Filter Details Sub-header */}
-                <div className="report-sub-bar">
-                  <div className="text-left">
-                    <span className="text-[10px] uppercase font-bold text-slate-500">Customer / Account:</span>
-                    <div className="text-sm font-bold text-slate-900">
-                      {selectedCustomer ? selectedCustomer.toUpperCase() : 'ALL PARTIES / CONSOLIDATED'}
+                  {/* Party & Filter Details Sub-header */}
+                  <div className="report-sub-bar">
+                    <div className="text-left">
+                      <span className="text-[10px] uppercase font-bold text-slate-500">Customer / Account:</span>
+                      <div className="text-sm font-bold text-slate-900">
+                        {selectedCustomer ? selectedCustomer.toUpperCase() : 'ALL PARTIES / CONSOLIDATED'}
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <span className="text-[10px] uppercase font-bold text-slate-500">Date Range:</span>
-                    <div className="text-xs font-semibold text-slate-800">{periodLabel}</div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-slate-500">Report Status:</span>
-                    <div className="text-xs font-semibold text-slate-800">
-                      Total: {filteredChallans.length} Slips | Page {pageIdx + 1} of {pages.length}
+                    <div className="text-center">
+                      <span className="text-[10px] uppercase font-bold text-slate-500">Date Range:</span>
+                      <div className="text-xs font-semibold text-slate-800">{periodLabel}</div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] uppercase font-bold text-slate-500">Report Status:</span>
+                      <div className="text-xs font-semibold text-slate-800">
+                        Total: {filteredChallans.length} Slips | Page {pageIdx + 1} of {pages.length}
+                      </div>
                     </div>
                   </div>
                 </div>
+
+                {/* Data Table */}
+                <table className="report-table">
+                  <thead>
+                    <tr>
+                      <th style={{ width: '32px' }}>#</th>
+                      <th style={{ width: '70px' }}>Date</th>
+                      <th style={{ width: '55px' }}>Serial #</th>
+                      <th style={{ width: '60px' }}>Challan #</th>
+                      <th style={{ width: '125px' }}>Customer</th>
+                      <th style={{ width: '95px' }}>Item</th>
+                      <th style={{ width: '65px' }}>Style #</th>
+                      <th style={{ width: '115px' }}>Design</th>
+                      <th style={{ width: '105px' }}>Process</th>
+                      <th style={{ width: '135px' }}>Quantity & Breakdown</th>
+                      <th style={{ width: '75px', textAlign: 'right' }}>Amount</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pageRows.length === 0 ? (
+                      <tr>
+                        <td colSpan={12} style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>
+                          No records match the selected filter criteria.
+                        </td>
+                      </tr>
+                    ) : (
+                      pageRows.map((c, rowIdx) => {
+                        const processText = c.processType === 'Other / Sticker / Return' && c.otherProcess
+                          ? `Other (${c.otherProcess})`
+                          : (c.processType || '-');
+
+                        const breakdownText = c.quantityDetails
+                          ? `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || 'Pcs'} (${c.quantityDetails})`
+                          : `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || 'Pcs'}`;
+
+                        return (
+                          <tr key={c.id || rowIdx}>
+                            <td className="text-center font-mono whitespace-nowrap">{startIdx + rowIdx + 1}</td>
+                            <td className="text-center whitespace-nowrap">{formatDateDisplay(c.date)}</td>
+                            <td className="text-center font-mono font-bold whitespace-nowrap">{c.serialNo || '-'}</td>
+                            <td className="text-center whitespace-nowrap">{c.challanNo || '-'}</td>
+                            <td title={c.customer}>
+                              <div className="report-cell-2lines font-bold">
+                                {clampText(c.customer, 50)}
+                              </div>
+                            </td>
+                            <td title={c.item}>
+                              <div className="report-cell-2lines">
+                                {clampText(c.item, 45)}
+                              </div>
+                            </td>
+                            <td className="font-mono text-center whitespace-nowrap">{c.styleNo || '-'}</td>
+                            <td title={c.design}>
+                              <div className="report-cell-2lines font-bold">
+                                {clampText(c.design, 65)}
+                              </div>
+                            </td>
+                            <td title={processText}>
+                              <div className="report-cell-2lines">
+                                {clampText(processText, 45)}
+                              </div>
+                            </td>
+                            <td className="col-breakdown font-semibold" title={breakdownText}>
+                              <div className="report-cell-2lines">
+                                {clampText(breakdownText, 65)}
+                              </div>
+                            </td>
+                            <td className="text-right font-mono font-bold whitespace-nowrap">
+                              {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
+                            </td>
+                            <td title={c.remarks || ''}>
+                              <div className="report-cell-2lines">
+                                {clampText(c.remarks, 85, '')}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+
+                  {/* Grand totals on last page */}
+                  {isLastPage && (
+                    <tfoot>
+                      <tr className="tfoot-totals">
+                        <td colSpan={9} style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                          GRAND TOTALS:
+                        </td>
+                        <td className="font-bold">
+                          Total Qty: {formatNumber(totalQty)}
+                        </td>
+                        <td style={{ textAlign: 'right' }} className="font-bold font-mono">
+                          {totalAmount ? `Rs. ${formatNumber(totalAmount)}` : 'Rs. 0'}
+                        </td>
+                        <td></td>
+                      </tr>
+                    </tfoot>
+                  )}
+                </table>
               </div>
 
-              {/* Data Table */}
-              <table className="report-table">
-                <thead>
-                  <tr>
-                    <th style={{ width: '32px' }}>#</th>
-                    <th style={{ width: '70px' }}>Date</th>
-                    <th style={{ width: '55px' }}>Serial #</th>
-                    <th style={{ width: '60px' }}>Challan #</th>
-                    <th style={{ width: '125px' }}>Customer</th>
-                    <th style={{ width: '95px' }}>Item</th>
-                    <th style={{ width: '65px' }}>Style #</th>
-                    <th style={{ width: '115px' }}>Design</th>
-                    <th style={{ width: '105px' }}>Process</th>
-                    <th style={{ width: '135px' }}>Quantity & Breakdown</th>
-                    <th style={{ width: '75px', textAlign: 'right' }}>Amount</th>
-                    <th>Remarks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pageRows.length === 0 ? (
-                    <tr>
-                      <td colSpan={12} style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>
-                        No records match the selected filter criteria.
-                      </td>
-                    </tr>
-                  ) : (
-                    pageRows.map((c, rowIdx) => {
-                      const processText = c.processType === 'Other / Sticker / Return' && c.otherProcess
-                        ? `Other (${c.otherProcess})`
-                        : (c.processType || '-');
-
-                      const breakdownText = c.quantityDetails
-                        ? `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || 'Pcs'} (${c.quantityDetails})`
-                        : `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || 'Pcs'}`;
-
-                      return (
-                        <tr key={c.id || rowIdx}>
-                          <td className="text-center font-mono">{startIdx + rowIdx + 1}</td>
-                          <td className="text-center whitespace-nowrap">{formatDateDisplay(c.date)}</td>
-                          <td className="text-center font-mono font-bold">{c.serialNo || '-'}</td>
-                          <td className="text-center">{c.challanNo || '-'}</td>
-                          <td title={c.customer}><strong>{c.customer || '-'}</strong></td>
-                          <td title={c.item}>{c.item || '-'}</td>
-                          <td className="font-mono">{c.styleNo || '-'}</td>
-                          <td title={c.design}><strong>{c.design || '-'}</strong></td>
-                          <td title={processText}>{processText}</td>
-                          <td className="col-breakdown font-semibold" title={breakdownText}>
-                            {breakdownText}
-                          </td>
-                          <td className="text-right font-mono font-bold whitespace-nowrap">
-                            {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
-                          </td>
-                          <td title={c.remarks || ''}>{c.remarks || ''}</td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-
-                {/* Grand totals on last page */}
-                {isLastPage && (
-                  <tfoot>
-                    <tr className="tfoot-totals">
-                      <td colSpan={9} style={{ textAlign: 'right', fontWeight: 'bold' }}>
-                        GRAND TOTALS:
-                      </td>
-                      <td className="font-bold">
-                        Total Qty: {formatNumber(totalQty)}
-                      </td>
-                      <td style={{ textAlign: 'right' }} className="font-bold font-mono">
-                        {totalAmount ? `Rs. ${formatNumber(totalAmount)}` : 'Rs. 0'}
-                      </td>
-                      <td></td>
-                    </tr>
-                  </tfoot>
-                )}
-              </table>
-
-              {/* Signatures & Footer on the last page */}
-              {isLastPage && (
-                <div className="report-footer-section">
-                  <div className="signatures-grid">
-                    <div className="signature-box">
-                      <div className="sig-line"></div>
-                      <span>Prepared By</span>
-                      <div className="sig-name">{settings?.defaultPreparedBy || 'Muhammad Munawwar'}</div>
-                    </div>
-                    <div className="signature-box">
-                      <div className="sig-line"></div>
-                      <span>Checked By</span>
-                      <div className="sig-name">Accounts / Stock</div>
-                    </div>
-                    <div className="signature-box">
-                      <div className="sig-line"></div>
-                      <span>Authorized Signatory</span>
-                      <div className="sig-name">M.P. Textile Industry</div>
+              {/* Bottom Section: Signatures & Page Number Footer pinned cleanly at bottom */}
+              <div className="report-bottom-section">
+                {isLastPage ? (
+                  <div className="report-footer-section">
+                    <div className="signatures-grid">
+                      <div className="signature-box">
+                        <div className="sig-line"></div>
+                        <span>Prepared By</span>
+                        <div className="sig-name">{settings?.defaultPreparedBy || 'Muhammad Munawwar'}</div>
+                      </div>
+                      <div className="signature-box">
+                        <div className="sig-line"></div>
+                        <span>Checked By</span>
+                        <div className="sig-name">Accounts / Stock</div>
+                      </div>
+                      <div className="signature-box">
+                        <div className="sig-line"></div>
+                        <span>Authorized Signatory</span>
+                        <div className="sig-name">M.P. Textile Industry</div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div className="report-continuation-note">
+                    * Continued on Page {pageIdx + 2}...
+                  </div>
+                )}
 
-              {/* Page Number bottom indicator */}
-              <div className="page-number-footer">
-                Page {pageIdx + 1} of {pages.length}
+                <div className="report-page-footer">
+                  <div>{settings?.companyName || 'M.P. TEXTILE INDUSTRY'} - CONFIDENTIAL REPORT</div>
+                  <div>Page {pageIdx + 1} of {pages.length}</div>
+                </div>
               </div>
             </div>
           );
