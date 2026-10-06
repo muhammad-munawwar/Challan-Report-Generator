@@ -15,5 +15,8 @@ contextBridge.exposeInMainWorld('api', {
   exportPDF: (options) => ipcRenderer.invoke('export:pdf', options),
   exportBackup: () => ipcRenderer.invoke('dialog:save-backup'),
   importBackup: () => ipcRenderer.invoke('dialog:restore-backup'),
-  printPage: (options) => ipcRenderer.send('print:window', options)
+  printPage: (options) => ipcRenderer.send('print:window', options),
+  saveSupplierProfile: (name, profile) => ipcRenderer.invoke('db:save-supplier-profile', { name, profile }),
+  saveBank: (bank) => ipcRenderer.invoke('db:save-bank', bank),
+  deleteBank: (id) => ipcRenderer.invoke('db:delete-bank', id)
 });

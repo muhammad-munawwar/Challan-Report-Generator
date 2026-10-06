@@ -228,9 +228,9 @@
 .a4-landscape-page {
   box-sizing: border-box !important;
   width: 297mm !important;
-  height: 207mm !important;
-  max-height: 207mm !important;
-  min-height: 207mm !important;
+  height: 210mm !important;
+  max-height: 210mm !important;
+  min-height: 210mm !important;
   padding: 8mm 12mm 6mm 12mm !important;
   background-color: #ffffff !important;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
@@ -244,6 +244,38 @@
   page-break-inside: avoid !important;
   break-after: page !important;
   break-inside: avoid !important;
+}
+
+.a4-portrait-page {
+  box-sizing: border-box !important;
+  width: 210mm !important;
+  height: 297mm !important;
+  max-height: 297mm !important;
+  min-height: 297mm !important;
+  padding: 8mm 10mm 6mm 10mm !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+  position: relative !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  page-break-after: always !important;
+  page-break-inside: avoid !important;
+  break-after: page !important;
+  break-inside: avoid !important;
+}
+
+.a4-portrait-page .signatures-grid {
+  padding: 0 10px !important;
+  gap: 15px !important;
+}
+
+.a4-portrait-page .signature-box {
+  width: auto !important;
+  flex: 1 !important;
+  max-width: 160px !important;
 }
 
 .report-top-section {
@@ -462,6 +494,177 @@
   width: 100%;
 }
 
+/* Authentic Accounting Ledger Report Styles (Matching Reference Images 3, 4, 5, 6, 7) */
+.ledger-header {
+  text-align: center;
+  margin-bottom: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-header .meta-top-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ledger-header .meta-top-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ledger-header h1 {
+  font-size: 21px;
+  line-height: 25px;
+  margin: 0;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ledger-header .ledger-subtitle {
+  font-size: 13px;
+  line-height: 17px;
+  color: #334155;
+  margin: 2px 0 6px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.ledger-account-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  padding: 4px 6px;
+  margin-top: 4px;
+  background-color: #ffffff;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5px;
+  table-layout: fixed;
+  margin-top: 4px;
+  border: 1.5px solid #000000;
+}
+
+.ledger-table th {
+  border: 1px solid #000000;
+  padding: 6px 4px;
+  font-size: 8.5px;
+  background: #f8fafc;
+  text-align: center;
+  font-weight: 700;
+  color: #0f172a;
+  vertical-align: middle;
+}
+
+.ledger-table td {
+  border: 1px solid #000000;
+  padding: 4px 6px !important;
+  vertical-align: middle !important;
+  font-size: 8.5px;
+  line-height: 1.35 !important;
+  min-height: 42px;
+  box-sizing: border-box !important;
+  color: #0f172a;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+.ledger-table tbody tr {
+  min-height: 42px;
+}
+
+.ledger-opening-row {
+  min-height: 28px !important;
+}
+
+.ledger-opening-row td {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  border-top: 1.5px solid #000000;
+  border-bottom: 1.5px solid #000000;
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 6px !important;
+  white-space: nowrap !important;
+}
+
+.ledger-total-row {
+  min-height: 28px !important;
+}
+
+.ledger-total-row td {
+  border-top: 1.5px solid #000000 !important;
+  border-bottom: 1px solid #000000 !important;
+  font-weight: 700;
+  font-size: 9px;
+  background-color: #f8fafc;
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 6px !important;
+  white-space: nowrap !important;
+}
+
+.ledger-grand-total-row {
+  height: 26px !important;
+}
+
+.ledger-grand-total-row td {
+  border-top: 1px solid #000000 !important;
+  border-bottom: 3.5px double #000000 !important;
+  font-weight: 800;
+  font-size: 9.5px;
+  background-color: #f1f5f9;
+  height: 26px !important;
+  line-height: 26px !important;
+  padding: 0 4px !important;
+}
+
+/* Authentic Challan Delivery Summary Styles (Matching Reference Images 1, 2, 8) */
+.challan-bill-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #000000;
+}
+
+.challan-date-banner {
+  background-color: #f1f5f9;
+  font-weight: 800;
+  font-size: 9.5px;
+  padding: 3px 6px;
+  border: 1px solid #000000;
+  color: #0f172a;
+  text-align: left;
+}
+
+.stamp-clear-box {
+  display: inline-block;
+  border: 2px dashed #dc2626;
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
 .page-number-footer {
   display: none;
 }
@@ -478,12 +681,17 @@
     height: 0 !important;
   }
 
+  /* Hide non-printable UI elements */
+  .no-print,
+  .app-sidebar,
+  aside,
+  header,
+  .app-top-header,
   .sidebar,
   .top-header,
   .nav-menu,
   .header-actions,
   .preview-toolbar,
-  .no-print,
   .btn-ui,
   .filter-bar,
   .stats-grid,
@@ -494,29 +702,53 @@
     display: none !important;
   }
 
+  /* Unconstrain ALL parent containers so Chromium paginates properly */
   html,
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    height: 100% !important;
-    max-height: 100% !important;
-    overflow: hidden !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     scrollbar-width: none !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  .main-content {
-    height: auto !important;
-    overflow: visible !important;
-    padding: 0 !important;
-    margin: 0 !important;
+  #root,
+  .app-layout-root,
+  .app-main-content,
+  main,
+  .app-content-view {
     background: #ffffff !important;
+    display: block !important;
+    width: 297mm !important;
+    max-width: 297mm !important;
+    min-width: 297mm !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
   /* 1. SLIP PRINTING (PORTRAIT) */
-  body.printing-slip {
+  body.printing-slip,
+  body.printing-slip html,
+  body.printing-slip #root,
+  body.printing-slip .app-layout-root,
+  body.printing-slip .app-main-content,
+  body.printing-slip main {
     width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   body.printing-slip @page {
@@ -561,17 +793,26 @@
     page-break-inside: avoid;
   }
 
+  @page {
+    size: 297mm 210mm;
+    margin: 0;
+  }
+
   /* 2. REPORT PRINTING & PDF EXPORT (A4 LANDSCAPE) */
-  body:not(.printing-slip) {
+  body:not(.printing-slip),
+  body:not(.printing-slip) html,
+  body:not(.printing-slip) #root,
+  body:not(.printing-slip) .app-layout-root,
+  body:not(.printing-slip) .app-main-content,
+  body:not(.printing-slip) main,
+  body:not(.printing-slip) .app-content-view {
     width: 297mm !important;
+    max-width: 297mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
-  }
-
-  body:not(.printing-slip) @page {
-    size: 297mm 210mm;
-    margin: 0;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   body:not(.printing-slip) .modal-overlay {
@@ -583,6 +824,10 @@
     padding: 0 !important;
     margin: 0 !important;
     width: 297mm !important;
+    max-width: 297mm !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
     display: block !important;
     visibility: visible !important;
     overflow: visible !important;
@@ -593,18 +838,40 @@
     margin: 0 !important;
     gap: 0 !important;
     width: 297mm !important;
+    max-width: 297mm !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
     display: block !important;
     visibility: visible !important;
     overflow: visible !important;
+  }
+
+  /* Portrait Print Override */
+  body.print-portrait:not(.printing-slip),
+  body.print-portrait:not(.printing-slip) html,
+  body.print-portrait:not(.printing-slip) #root,
+  body.print-portrait:not(.printing-slip) .app-layout-root,
+  body.print-portrait:not(.printing-slip) .app-main-content,
+  body.print-portrait:not(.printing-slip) main,
+  body.print-portrait:not(.printing-slip) .app-content-view,
+  body.print-portrait:not(.printing-slip) .report-preview-wrapper,
+  body.print-portrait:not(.printing-slip) .pages-canvas {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 auto !important;
   }
 
   body:not(.printing-slip) .a4-landscape-page {
     box-shadow: none !important;
     border: none !important;
     width: 297mm !important;
-    height: 207mm !important;
-    max-height: 207mm !important;
-    min-height: 207mm !important;
+    min-width: 297mm !important;
+    max-width: 297mm !important;
+    height: 210mm !important;
+    max-height: 210mm !important;
+    min-height: 210mm !important;
     page-break-after: always !important;
     break-after: page !important;
     page-break-inside: avoid !important;
@@ -622,6 +889,36 @@
   }
 
   body:not(.printing-slip) .a4-landscape-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  body:not(.printing-slip) .a4-portrait-page {
+    box-shadow: none !important;
+    border: none !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    min-height: 297mm !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin: 0 auto !important;
+    padding: 8mm 10mm 6mm 10mm !important;
+    background: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    visibility: visible !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  body:not(.printing-slip) .a4-portrait-page:last-child {
     page-break-after: auto !important;
     break-after: auto !important;
   }
@@ -661,13 +958,175 @@ body.exporting-pdf *::-webkit-scrollbar {
   height: 0 !important;
 }
 
+body.exporting-pdf .no-print,
+body.exporting-pdf .app-sidebar,
+body.exporting-pdf aside,
+body.exporting-pdf header,
+body.exporting-pdf .app-top-header,
+body.exporting-pdf .preview-toolbar,
+body.exporting-pdf .modal-overlay {
+  display: none !important;
+}
+
 body.exporting-pdf,
 body.exporting-pdf html,
 body.exporting-pdf #root,
+body.exporting-pdf .app-layout-root,
+body.exporting-pdf .app-main-content,
 body.exporting-pdf main,
-body.exporting-pdf .main-content,
+body.exporting-pdf .app-content-view {
+  background: #ffffff !important;
+  display: block !important;
+  width: 297mm !important;
+  max-width: 297mm !important;
+  min-width: 297mm !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
 body.exporting-pdf .report-preview-wrapper,
 body.exporting-pdf .pages-canvas {
-  overflow: hidden !important;
-  scrollbar-width: none !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: block !important;
+  width: 297mm !important;
+  max-width: 297mm !important;
+  min-width: 297mm !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
 }
+
+/* PDF Export Portrait Mode */
+body.exporting-pdf.print-portrait,
+body.exporting-pdf.print-portrait html,
+body.exporting-pdf.print-portrait #root,
+body.exporting-pdf.print-portrait .app-layout-root,
+body.exporting-pdf.print-portrait .app-main-content,
+body.exporting-pdf.print-portrait main,
+body.exporting-pdf.print-portrait .app-content-view,
+body.exporting-pdf.print-portrait .report-preview-wrapper,
+body.exporting-pdf.print-portrait .pages-canvas {
+  width: 210mm !important;
+  max-width: 210mm !important;
+  min-width: 210mm !important;
+  margin: 0 auto !important;
+}
+
+body.exporting-pdf .a4-landscape-page {
+  box-shadow: none !important;
+  border: none !important;
+  width: 297mm !important;
+  min-width: 297mm !important;
+  max-width: 297mm !important;
+  height: 210mm !important;
+  min-height: 210mm !important;
+  max-height: 210mm !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  margin: 0 !important;
+  padding: 8mm 12mm 6mm 12mm !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+body.exporting-pdf .a4-landscape-page:last-child {
+  page-break-after: auto !important;
+  break-after: auto !important;
+}
+
+body.exporting-pdf .a4-portrait-page {
+  box-shadow: none !important;
+  border: none !important;
+  width: 210mm !important;
+  min-width: 210mm !important;
+  max-width: 210mm !important;
+  height: 297mm !important;
+  min-height: 297mm !important;
+  max-height: 297mm !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  margin: 0 auto !important;
+  padding: 8mm 10mm 6mm 10mm !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+body.exporting-pdf .a4-portrait-page:last-child {
+  page-break-after: auto !important;
+  break-after: auto !important;
+}
+
+/* Portrait Compact Row Heights for Optimal Page Budgeting */
+.a4-portrait-page .report-table tbody tr,
+.a4-portrait-page .report-table td {
+  height: 31px !important;
+  max-height: 31px !important;
+}
+
+.a4-portrait-page .challan-date-banner {
+  height: 22px !important;
+  line-height: 18px !important;
+  padding: 2px 6px !important;
+}
+
+/* Interactive Zoom Viewport */
+.zoom-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  display: flex;
+  justify-content: center;
+}
+
+/* Ensure contenteditable styles are completely stripped during print & PDF */
+@media print {
+  .pages-canvas {
+    transform: none !important;
+    margin-bottom: 0 !important;
+  }
+
+  [contenteditable] {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+body.exporting-pdf .pages-canvas {
+  transform: none !important;
+  margin-bottom: 0 !important;
+}
+
+body.exporting-pdf [contenteditable] {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+

@@ -83,20 +83,11 @@ export default function ReportPrintPreview({
 
   const handlePrint = () => {
     document.body.classList.remove('printing-slip');
-    document.body.classList.add('exporting-pdf');
-    if (window.api && window.api.printPage) {
-      window.api.printPage({ landscape: true, pageSize: 'A4' });
-    } else {
-      window.print();
-    }
-    setTimeout(() => {
-      document.body.classList.remove('exporting-pdf');
-    }, 1500);
+    window.print();
   };
 
   const handleSavePDF = async () => {
     document.body.classList.remove('printing-slip');
-    document.body.classList.add('exporting-pdf');
     const safeTitle = selectedCustomer
       ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, '_')}_Report_${new Date().toISOString().split('T')[0]}.pdf`
       : `Challan_Report_${new Date().toISOString().split('T')[0]}.pdf`;
@@ -112,8 +103,8 @@ export default function ReportPrintPreview({
       } else {
         window.print();
       }
-    } finally {
-      document.body.classList.remove('exporting-pdf');
+    } catch (err) {
+      alert('Error exporting PDF: ' + err.message);
     }
   };
 
@@ -157,7 +148,15 @@ export default function ReportPrintPreview({
   };
 
   return (
-    <div className="report-preview-wrapper">
+    <>
+      <style>{`
+        @page { size: A4 landscape; margin: 0; }
+        @media print {
+          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+      `}</style>
+
+      <div className="report-preview-wrapper">
       {/* Sticky Action Toolbar on Screen (hidden during print) */}
       <div className="preview-toolbar no-print">
         <div className="flex items-center gap-3">
@@ -233,14 +232,14 @@ export default function ReportPrintPreview({
                     <tr>
                       <th style={{ width: '32px' }}>#</th>
                       <th style={{ width: '70px' }}>Date</th>
-                      <th style={{ width: '55px' }}>Serial #</th>
-                      <th style={{ width: '60px' }}>Challan #</th>
-                      <th style={{ width: '125px' }}>Customer</th>
-                      <th style={{ width: '95px' }}>Item</th>
-                      <th style={{ width: '65px' }}>Style #</th>
-                      <th style={{ width: '115px' }}>Design</th>
-                      <th style={{ width: '105px' }}>Process</th>
-                      <th style={{ width: '135px' }}>Quantity & Breakdown</th>
+                      <th style={{ width: '52px' }}>Serial #</th>
+                      <th style={{ width: '58px' }}>Challan #</th>
+                      <th style={{ width: '120px' }}>Customer</th>
+                      <th style={{ width: '90px' }}>Item</th>
+                      <th style={{ width: '60px' }}>Style #</th>
+                      <th style={{ width: '110px' }}>Design</th>
+                      <th style={{ width: '95px' }}>Process</th>
+                      <th style={{ width: '80px' }}>Quantity</th>
                       <th style={{ width: '75px', textAlign: 'right' }}>Amount</th>
                       <th>Remarks</th>
                     </tr>
@@ -299,7 +298,7 @@ export default function ReportPrintPreview({
                             </td>
                             <td title={c.remarks || ''}>
                               <div className="report-cell-2lines">
-                                {clampText(c.remarks, 85, '')}
+                                {clampText(c.remarks, 100, '')}
                               </div>
                             </td>
                           </tr>
@@ -315,8 +314,8 @@ export default function ReportPrintPreview({
                         <td colSpan={9} style={{ textAlign: 'right', fontWeight: 'bold' }}>
                           GRAND TOTALS:
                         </td>
-                        <td className="font-bold">
-                          Total Qty: {formatNumber(totalQty)}
+                        <td className="font-bold text-center" title={`Total: ${formatNumber(totalQty)}`}>
+                          {formatNumber(totalQty)}
                         </td>
                         <td style={{ textAlign: 'right' }} className="font-bold font-mono">
                           {totalAmount ? `Rs. ${formatNumber(totalAmount)}` : 'Rs. 0'}
@@ -366,5 +365,6 @@ export default function ReportPrintPreview({
         })}
       </div>
     </div>
+  </>
   );
 }

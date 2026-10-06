@@ -1,0 +1,4946 @@
+{
+  "settings": {
+    "companyName": "M.P. TEXTILE INDUSTRY",
+    "subtitle": "SERVING THE TEXTILE INDUSTRY SINCE 1945",
+    "documentTitle": "DELIVERY CHALLAN / GATE PASS",
+    "address": "Industrial Area, Karachi, Pakistan",
+    "phone": "021-36993159 / 36991224",
+    "defaultPreparedBy": "Muhammad Munawwar",
+    "nextSerial": "0708"
+  },
+  "customers": [
+    "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+    "Billal Bhai",
+    "Acer Bhai",
+    "SS",
+    "N-I PRINTER",
+    "Sail Imperx",
+    "Al-Karam Textile",
+    "Gul Ahmed Garments",
+    "Lucky Textile Mills"
+  ],
+  "challans": [
+    {
+      "id": "ch_0707_1790622000000",
+      "serialNo": "0707",
+      "challanNo": "",
+      "date": "2026-09-29",
+      "time": "11:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "YC-3103",
+      "styleNo": "NYC-55",
+      "design": "PACIFIC SURF CLUB",
+      "item": "LABEL",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 350,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 350,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 700,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #16, Packed in 4 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-2424",
+      "receivedBy": "",
+      "createdAt": "2026-09-29T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0706_1789585200000",
+      "serialNo": "0706",
+      "challanNo": "CH-746",
+      "date": "2026-09-17",
+      "time": "17:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-3560",
+      "styleNo": "VNT-2025",
+      "design": "NEW YORK CITY 90S",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 450,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 450,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 900,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #32, Packed in 3 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-7386",
+      "receivedBy": "",
+      "createdAt": "2026-09-17T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0705_1788462000000",
+      "serialNo": "0705",
+      "challanNo": "CH-256",
+      "date": "2026-09-04",
+      "time": "13:00 AM",
+      "customer": "SS",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Hoodies 3-Thread Fleece",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1150,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1150,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2300,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #2, Packed in 1 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "KHI-6043",
+      "receivedBy": "",
+      "createdAt": "2026-09-04T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0704_1787338800000",
+      "serialNo": "0704",
+      "challanNo": "CH-754",
+      "date": "2026-08-22",
+      "time": "12:00 AM",
+      "customer": "Al-Karam Textile",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-3611",
+      "styleNo": "URB-89",
+      "design": "BROOKLYN ATHLETICS",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 950,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 950,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1900,
+      "quantityUnit": "Set",
+      "amount": 36100,
+      "remarks": "Lot #14, Packed in 4 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-2751",
+      "receivedBy": "",
+      "createdAt": "2026-08-22T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0703_1786474800000",
+      "serialNo": "0703",
+      "challanNo": "CH-878",
+      "date": "2026-08-12",
+      "time": "14:00 AM",
+      "customer": "Al-Karam Textile",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "VNT-2025",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "Ready Garment",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 340,
+        "M": 510,
+        "L": 510,
+        "XL": 340
+      },
+      "items": [],
+      "totalQuantity": 1700,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "Lot #31, Packed in 3 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-6312",
+      "receivedBy": "",
+      "createdAt": "2026-08-12T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0702_1785351600000",
+      "serialNo": "0702",
+      "challanNo": "CH-134",
+      "date": "2026-07-30",
+      "time": "13:00 AM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "GL-901",
+      "design": "CHICAGO BULLS PRINT",
+      "item": "Trouser French Terry",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 250,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 250,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-07-30T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0701_1784574000000",
+      "serialNo": "0701",
+      "challanNo": "CH-385",
+      "date": "2026-07-21",
+      "time": "17:00 AM",
+      "customer": "N-I PRINTER",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "VNT-2025",
+      "design": "TOKYO OVERSIZED",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1150,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1150,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2300,
+      "quantityUnit": "Set",
+      "amount": 66700,
+      "remarks": "Lot #48, Packed in 3 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-2588",
+      "receivedBy": "",
+      "createdAt": "2026-07-21T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0700_1783623600000",
+      "serialNo": "0700",
+      "challanNo": "CH-372",
+      "date": "2026-07-10",
+      "time": "10:00 AM",
+      "customer": "SS",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Ready Garment",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 450,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 450,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 900,
+      "quantityUnit": "Set",
+      "amount": 31500,
+      "remarks": "Lot #12, Packed in 3 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-07-10T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0699_1782673200000",
+      "serialNo": "0699",
+      "challanNo": "",
+      "date": "2026-06-29",
+      "time": "13:00 PM",
+      "customer": "Gul Ahmed Garments",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "LOS ANGELES VIBES",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 300,
+        "M": 450,
+        "L": 450,
+        "XL": 300
+      },
+      "items": [],
+      "totalQuantity": 1500,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "Lot #17, Packed in 1 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-06-29T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0698_1781895600000",
+      "serialNo": "0698",
+      "challanNo": "CH-155",
+      "date": "2026-06-20",
+      "time": "17:00 PM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "LOS ANGELES VIBES",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 750,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 750,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1500,
+      "quantityUnit": "Set",
+      "amount": 51000,
+      "remarks": "Lot #17, Packed in 2 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-06-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0697_1780858800000",
+      "serialNo": "0697",
+      "challanNo": "",
+      "date": "2026-06-08",
+      "time": "14:00 AM",
+      "customer": "Acer Bhai",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "DS-312",
+      "design": "NAVY SPORTS WEAR",
+      "item": "Fabric Cut Pieces",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 300,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 300,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 600,
+      "quantityUnit": "Set",
+      "amount": 15000,
+      "remarks": "",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "KHI-8339",
+      "receivedBy": "",
+      "createdAt": "2026-06-08T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0696_1779994800000",
+      "serialNo": "0696",
+      "challanNo": "",
+      "date": "2026-05-29",
+      "time": "13:00 PM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-1817",
+      "styleNo": "GL-901",
+      "design": "URBAN DENIM CO",
+      "item": "H.D TRANSFER",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 120,
+        "M": 180,
+        "L": 180,
+        "XL": 120
+      },
+      "items": [],
+      "totalQuantity": 600,
+      "quantityUnit": "Pcs",
+      "amount": 9000,
+      "remarks": "",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "KHI-7427",
+      "receivedBy": "",
+      "createdAt": "2026-05-29T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0695_1779044400000",
+      "serialNo": "0695",
+      "challanNo": "CH-253",
+      "date": "2026-05-18",
+      "time": "11:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "GL-901",
+      "design": "SCIENTIFIC - Well",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 900,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 900,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1800,
+      "quantityUnit": "Set",
+      "amount": 34200,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-05-18T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0694_1778180400000",
+      "serialNo": "0694",
+      "challanNo": "CH-535",
+      "date": "2026-05-08",
+      "time": "14:00 PM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-2087",
+      "styleNo": "KP-4368",
+      "design": "TOKYO OVERSIZED",
+      "item": "Ready Garment",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 480,
+        "M": 720,
+        "L": 720,
+        "XL": 480
+      },
+      "items": [],
+      "totalQuantity": 2400,
+      "quantityUnit": "Pcs",
+      "amount": 36000,
+      "remarks": "Lot #21, Packed in 1 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-6026",
+      "receivedBy": "",
+      "createdAt": "2026-05-08T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0693_1777057200000",
+      "serialNo": "0693",
+      "challanNo": "CH-322",
+      "date": "2026-04-25",
+      "time": "17:00 AM",
+      "customer": "Sail Imperx",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "ESSENTIAL 1980",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2200,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "KHI-8936",
+      "receivedBy": "",
+      "createdAt": "2026-04-25T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0692_1776020400000",
+      "serialNo": "0692",
+      "challanNo": "",
+      "date": "2026-04-13",
+      "time": "10:00 PM",
+      "customer": "Billal Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "Fabric Cut Pieces",
+      "bodyColour": "1-Black",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2000,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-04-13T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0691_1775070000000",
+      "serialNo": "0691",
+      "challanNo": "CH-564",
+      "date": "2026-04-02",
+      "time": "10:00 PM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-6780",
+      "styleNo": "E-D",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 950,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 950,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1900,
+      "quantityUnit": "Set",
+      "amount": 34200,
+      "remarks": "Lot #23, Packed in 4 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "KHI-6841",
+      "receivedBy": "",
+      "createdAt": "2026-04-02T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0690_1773946800000",
+      "serialNo": "0690",
+      "challanNo": "",
+      "date": "2026-03-20",
+      "time": "16:00 AM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-2296",
+      "styleNo": "VNT-2025",
+      "design": "NAVY SPORTS WEAR",
+      "item": "LABEL",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 180,
+        "M": 270,
+        "L": 270,
+        "XL": 180
+      },
+      "items": [],
+      "totalQuantity": 900,
+      "quantityUnit": "Pcs",
+      "amount": 14400,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-03-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0689_1772996400000",
+      "serialNo": "0689",
+      "challanNo": "CH-343",
+      "date": "2026-03-09",
+      "time": "12:00 AM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-1710",
+      "styleNo": "VNT-2025",
+      "design": "NEW YORK CITY 90S",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 360,
+        "M": 540,
+        "L": 540,
+        "XL": 360
+      },
+      "items": [],
+      "totalQuantity": 1800,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "Lot #22, Packed in 4 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-03-09T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0688_1772046000000",
+      "serialNo": "0688",
+      "challanNo": "CH-427",
+      "date": "2026-02-26",
+      "time": "16:00 PM",
+      "customer": "Billal Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-8043",
+      "styleNo": "HSS-40",
+      "design": "SUMMER PARADISE",
+      "item": "Trouser French Terry",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 280,
+        "M": 420,
+        "L": 420,
+        "XL": 280
+      },
+      "items": [],
+      "totalQuantity": 1400,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "Lot #8, Packed in 5 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-02-26T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0687_1770922800000",
+      "serialNo": "0687",
+      "challanNo": "CH-725",
+      "date": "2026-02-13",
+      "time": "16:00 AM",
+      "customer": "Al-Karam Textile",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-1710",
+      "styleNo": "URB-89",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "1-Black",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 220,
+        "M": 330,
+        "L": 330,
+        "XL": 220
+      },
+      "items": [],
+      "totalQuantity": 1100,
+      "quantityUnit": "Pcs",
+      "amount": 24200,
+      "remarks": "Lot #21, Packed in 3 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-4085",
+      "receivedBy": "",
+      "createdAt": "2026-02-13T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0686_1769972400000",
+      "serialNo": "0686",
+      "challanNo": "CH-215",
+      "date": "2026-02-02",
+      "time": "16:00 AM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "HSS-40",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Trouser French Terry",
+      "bodyColour": "1-Black",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 800,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 800,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1600,
+      "quantityUnit": "Set",
+      "amount": 40000,
+      "remarks": "Lot #16, Packed in 2 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-02-02T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0685_1768849200000",
+      "serialNo": "0685",
+      "challanNo": "CH-887",
+      "date": "2026-01-20",
+      "time": "10:00 AM",
+      "customer": "SS",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "",
+      "styleNo": "HSS-40",
+      "design": "AERO DRI-FIT 07",
+      "item": "Hoodies 3-Thread Fleece",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 350,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 350,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 700,
+      "quantityUnit": "Set",
+      "amount": 22400,
+      "remarks": "Lot #47, Packed in 2 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-01-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0684_1767985200000",
+      "serialNo": "0684",
+      "challanNo": "CH-678",
+      "date": "2026-01-10",
+      "time": "13:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "URBAN DENIM CO",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 240,
+        "M": 360,
+        "L": 360,
+        "XL": 240
+      },
+      "items": [],
+      "totalQuantity": 1200,
+      "quantityUnit": "Pcs",
+      "amount": 44400,
+      "remarks": "Lot #48, Packed in 1 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-7083",
+      "receivedBy": "",
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0683_1767207600000",
+      "serialNo": "0683",
+      "challanNo": "",
+      "date": "2026-01-01",
+      "time": "12:00 AM",
+      "customer": "Al-Karam Textile",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-7425",
+      "styleNo": "HSS-40",
+      "design": "NAVY SPORTS WEAR",
+      "item": "Fabric Cut Pieces",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 280,
+        "M": 420,
+        "L": 420,
+        "XL": 280
+      },
+      "items": [],
+      "totalQuantity": 1400,
+      "quantityUnit": "Pcs",
+      "amount": 47600,
+      "remarks": "Lot #34, Packed in 1 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2026-01-01T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0682_1766170800000",
+      "serialNo": "0682",
+      "challanNo": "CH-452",
+      "date": "2025-12-20",
+      "time": "11:00 AM",
+      "customer": "Gul Ahmed Garments",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "30/9/26",
+      "design": "BROOKLYN ATHLETICS",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 100,
+        "M": 150,
+        "L": 150,
+        "XL": 100
+      },
+      "items": [],
+      "totalQuantity": 500,
+      "quantityUnit": "Pcs",
+      "amount": 11000,
+      "remarks": "",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-12-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0681_1765393200000",
+      "serialNo": "0681",
+      "challanNo": "CH-477",
+      "date": "2025-12-11",
+      "time": "17:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "GL-901",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "Fabric Cut Pieces",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 300,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 300,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 600,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0680_1764442800000",
+      "serialNo": "0680",
+      "challanNo": "CH-941",
+      "date": "2025-11-30",
+      "time": "17:00 AM",
+      "customer": "Al-Karam Textile",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "CHICAGO BULLS PRINT",
+      "item": "Hoodies 3-Thread Fleece",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 900,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 900,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1800,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "KHI-7581",
+      "receivedBy": "",
+      "createdAt": "2025-11-30T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0679_1763319600000",
+      "serialNo": "0679",
+      "challanNo": "CH-433",
+      "date": "2025-11-17",
+      "time": "15:00 AM",
+      "customer": "Sail Imperx",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "URBAN DENIM CO",
+      "item": "Trouser French Terry",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 350,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 350,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 700,
+      "quantityUnit": "Set",
+      "amount": 18900,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-11-17T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0678_1762542000000",
+      "serialNo": "0678",
+      "challanNo": "",
+      "date": "2025-11-08",
+      "time": "17:00 AM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-8351",
+      "styleNo": "NYC-55",
+      "design": "CHICAGO BULLS PRINT",
+      "item": "H.D TRANSFER",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 450,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 450,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 900,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #33, Packed in 3 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-4495",
+      "receivedBy": "",
+      "createdAt": "2025-11-08T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0677_1761678000000",
+      "serialNo": "0677",
+      "challanNo": "",
+      "date": "2025-10-29",
+      "time": "13:00 AM",
+      "customer": "N-I PRINTER",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "URB-89",
+      "design": "SCIENTIFIC - Well",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 360,
+        "M": 540,
+        "L": 540,
+        "XL": 360
+      },
+      "items": [],
+      "totalQuantity": 1800,
+      "quantityUnit": "Pcs",
+      "amount": 46800,
+      "remarks": "Lot #13, Packed in 3 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-1852",
+      "receivedBy": "",
+      "createdAt": "2025-10-29T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0676_1760900400000",
+      "serialNo": "0676",
+      "challanNo": "CH-640",
+      "date": "2025-10-20",
+      "time": "14:00 AM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-8298",
+      "styleNo": "GL-901",
+      "design": "SCIENTIFIC - Well",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 140,
+        "M": 210,
+        "L": 210,
+        "XL": 140
+      },
+      "items": [],
+      "totalQuantity": 700,
+      "quantityUnit": "Pcs",
+      "amount": 23800,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-8492",
+      "receivedBy": "",
+      "createdAt": "2025-10-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0675_1760122800000",
+      "serialNo": "0675",
+      "challanNo": "CH-468",
+      "date": "2025-10-11",
+      "time": "13:00 PM",
+      "customer": "Al-Karam Textile",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-1570",
+      "styleNo": "NYC-55",
+      "design": "PANDA APPAREL",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 650,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 650,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1300,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #37, Packed in 5 Bags",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-2106",
+      "receivedBy": "",
+      "createdAt": "2025-10-11T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0674_1759086000000",
+      "serialNo": "0674",
+      "challanNo": "",
+      "date": "2025-09-29",
+      "time": "15:00 PM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "GL-901",
+      "design": "AERO DRI-FIT 07",
+      "item": "LABEL",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2000,
+      "quantityUnit": "Set",
+      "amount": 78000,
+      "remarks": "Lot #28, Packed in 2 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "KHI-9678",
+      "receivedBy": "",
+      "createdAt": "2025-09-29T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0673_1758308400000",
+      "serialNo": "0673",
+      "challanNo": "",
+      "date": "2025-09-20",
+      "time": "17:00 PM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "NAVY SPORTS WEAR",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 320,
+        "M": 480,
+        "L": 480,
+        "XL": 320
+      },
+      "items": [],
+      "totalQuantity": 1600,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-09-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0672_1757271600000",
+      "serialNo": "0672",
+      "challanNo": "",
+      "date": "2025-09-08",
+      "time": "15:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-2956",
+      "styleNo": "URB-89",
+      "design": "PANDA APPAREL",
+      "item": "H.D TRANSFER",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1000,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2000,
+      "quantityUnit": "Set",
+      "amount": 74000,
+      "remarks": "Lot #21, Packed in 5 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-09-08T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0671_1756148400000",
+      "serialNo": "0671",
+      "challanNo": "CH-504",
+      "date": "2025-08-26",
+      "time": "13:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "YC-6841",
+      "styleNo": "NYC-55",
+      "design": "PANDA APPAREL",
+      "item": "Fabric Cut Pieces",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 750,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 750,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1500,
+      "quantityUnit": "Set",
+      "amount": 27000,
+      "remarks": "",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-08-26T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0670_1755111600000",
+      "serialNo": "0670",
+      "challanNo": "CH-800",
+      "date": "2025-08-14",
+      "time": "13:00 PM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "SCIENTIFIC - Well",
+      "item": "H.D TRANSFER",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 800,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 800,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1600,
+      "quantityUnit": "Set",
+      "amount": 25600,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-08-14T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0669_1753988400000",
+      "serialNo": "0669",
+      "challanNo": "CH-516",
+      "date": "2025-08-01",
+      "time": "14:00 AM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "HSS-40",
+      "design": "NEW YORK CITY 90S",
+      "item": "Trouser French Terry",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 460,
+        "M": 690,
+        "L": 690,
+        "XL": 460
+      },
+      "items": [],
+      "totalQuantity": 2300,
+      "quantityUnit": "Pcs",
+      "amount": 57500,
+      "remarks": "Lot #23, Packed in 1 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-08-01T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0668_1752951600000",
+      "serialNo": "0668",
+      "challanNo": "CH-438",
+      "date": "2025-07-20",
+      "time": "16:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-3533",
+      "styleNo": "NYC-55",
+      "design": "URBAN DENIM CO",
+      "item": "Trouser French Terry",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 160,
+        "M": 240,
+        "L": 240,
+        "XL": 160
+      },
+      "items": [],
+      "totalQuantity": 800,
+      "quantityUnit": "Pcs",
+      "amount": 26400,
+      "remarks": "",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-07-20T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0667_1752087600000",
+      "serialNo": "0667",
+      "challanNo": "",
+      "date": "2025-07-10",
+      "time": "12:00 AM",
+      "customer": "Acer Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-2759",
+      "styleNo": "VNT-2025",
+      "design": "PANDA APPAREL",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 500,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 500,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1000,
+      "quantityUnit": "Set",
+      "amount": 25000,
+      "remarks": "Lot #39, Packed in 1 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "KHI-6917",
+      "receivedBy": "",
+      "createdAt": "2025-07-10T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0666_1751050800000",
+      "serialNo": "0666",
+      "challanNo": "CH-525",
+      "date": "2025-06-28",
+      "time": "17:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "30/9/26",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Ready Garment",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 300,
+        "M": 450,
+        "L": 450,
+        "XL": 300
+      },
+      "items": [],
+      "totalQuantity": 1500,
+      "quantityUnit": "Pcs",
+      "amount": 52500,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-06-28T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0665_1750100400000",
+      "serialNo": "0665",
+      "challanNo": "",
+      "date": "2025-06-17",
+      "time": "10:00 PM",
+      "customer": "Al-Karam Textile",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "DS-312",
+      "design": "TOKYO OVERSIZED",
+      "item": "H.D TRANSFER",
+      "bodyColour": "2-White",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2200,
+      "quantityUnit": "Set",
+      "amount": 41800,
+      "remarks": "Lot #39, Packed in 3 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-06-17T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0664_1749322800000",
+      "serialNo": "0664",
+      "challanNo": "CH-896",
+      "date": "2025-06-08",
+      "time": "14:00 PM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "VNT-2025",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 550,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 550,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1100,
+      "quantityUnit": "Set",
+      "amount": 37400,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-06-08T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0663_1748199600000",
+      "serialNo": "0663",
+      "challanNo": "",
+      "date": "2025-05-26",
+      "time": "16:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "YC-2916",
+      "styleNo": "KP-4368",
+      "design": "LOS ANGELES VIBES",
+      "item": "Ready Garment",
+      "bodyColour": "1-Black",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1200,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1200,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2400,
+      "quantityUnit": "Set",
+      "amount": 60000,
+      "remarks": "Lot #9, Packed in 5 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-05-26T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0662_1747249200000",
+      "serialNo": "0662",
+      "challanNo": "",
+      "date": "2025-05-15",
+      "time": "16:00 AM",
+      "customer": "Acer Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "NYC-55",
+      "design": "PANDA APPAREL",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 700,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 700,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1400,
+      "quantityUnit": "Set",
+      "amount": 51800,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-05-15T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0661_1746298800000",
+      "serialNo": "0661",
+      "challanNo": "CH-480",
+      "date": "2025-05-04",
+      "time": "11:00 PM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-3357",
+      "styleNo": "E-D",
+      "design": "ESSENTIAL 1980",
+      "item": "LABEL",
+      "bodyColour": "2-White",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 320,
+        "M": 480,
+        "L": 480,
+        "XL": 320
+      },
+      "items": [],
+      "totalQuantity": 1600,
+      "quantityUnit": "Pcs",
+      "amount": 59200,
+      "remarks": "Lot #30, Packed in 3 Bags",
+      "preparedBy": "MA",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-05-04T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0660_1745521200000",
+      "serialNo": "0660",
+      "challanNo": "CH-393",
+      "date": "2025-04-25",
+      "time": "17:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "YC-4020",
+      "styleNo": "URB-89",
+      "design": "URBAN DENIM CO",
+      "item": "Polo Shirts Pique",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 140,
+        "M": 210,
+        "L": 210,
+        "XL": 140
+      },
+      "items": [],
+      "totalQuantity": 700,
+      "quantityUnit": "Pcs",
+      "amount": 11200,
+      "remarks": "",
+      "preparedBy": "MA",
+      "vehicleNo": "KHI-1137",
+      "receivedBy": "",
+      "createdAt": "2025-04-25T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0659_1744484400000",
+      "serialNo": "0659",
+      "challanNo": "CH-416",
+      "date": "2025-04-13",
+      "time": "13:00 PM",
+      "customer": "SS",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "30/9/26",
+      "design": "BROOKLYN ATHLETICS",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 700,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 700,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 1400,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-8754",
+      "receivedBy": "",
+      "createdAt": "2025-04-13T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0658_1743706800000",
+      "serialNo": "0658",
+      "challanNo": "",
+      "date": "2025-04-04",
+      "time": "11:00 AM",
+      "customer": "SS",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "",
+      "styleNo": "ST-102",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "Trouser French Terry",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 140,
+        "M": 210,
+        "L": 210,
+        "XL": 140
+      },
+      "items": [],
+      "totalQuantity": 700,
+      "quantityUnit": "Pcs",
+      "amount": 14700,
+      "remarks": "",
+      "preparedBy": "Store Incharge",
+      "vehicleNo": "KHI-4788",
+      "receivedBy": "",
+      "createdAt": "2025-04-04T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0657_1742583600000",
+      "serialNo": "0657",
+      "challanNo": "CH-489",
+      "date": "2025-03-22",
+      "time": "15:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-4126",
+      "styleNo": "GL-901",
+      "design": "NEW YORK CITY 90S",
+      "item": "Hoodies 3-Thread Fleece",
+      "bodyColour": "2-White",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 450,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 450,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 900,
+      "quantityUnit": "Set",
+      "amount": 27000,
+      "remarks": "Lot #26, Packed in 5 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-6977",
+      "receivedBy": "",
+      "createdAt": "2025-03-22T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0656_1741806000000",
+      "serialNo": "0656",
+      "challanNo": "CH-933",
+      "date": "2025-03-13",
+      "time": "13:00 AM",
+      "customer": "Lucky Textile Mills",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "HSS-40",
+      "design": "ESSENTIAL 1980",
+      "item": "Sports Jersey Interlock",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 380,
+        "M": 570,
+        "L": 570,
+        "XL": 380
+      },
+      "items": [],
+      "totalQuantity": 1900,
+      "quantityUnit": "Pcs",
+      "amount": 0,
+      "remarks": "Lot #39, Packed in 3 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-5205",
+      "receivedBy": "",
+      "createdAt": "2025-03-13T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0655_1740942000000",
+      "serialNo": "0655",
+      "challanNo": "CH-253",
+      "date": "2025-03-03",
+      "time": "14:00 AM",
+      "customer": "Billal Bhai",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "30/9/26",
+      "design": "CALIFORNIA GOLDEN",
+      "item": "H.D TRANSFER",
+      "bodyColour": "5-Olive Green",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 250,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 250,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
+      "amount": 10000,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-5822",
+      "receivedBy": "",
+      "createdAt": "2025-03-03T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0654_1739905200000",
+      "serialNo": "0654",
+      "challanNo": "",
+      "date": "2025-02-19",
+      "time": "17:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "",
+      "styleNo": "HSS-40",
+      "design": "VINTAGE MOTOR RACING",
+      "item": "H.D TRANSFER",
+      "bodyColour": "6-Maroon",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 120,
+        "M": 180,
+        "L": 180,
+        "XL": 120
+      },
+      "items": [],
+      "totalQuantity": 600,
+      "quantityUnit": "Pcs",
+      "amount": 22200,
+      "remarks": "Lot #15, Packed in 3 Bags",
+      "preparedBy": "Zaheer",
+      "vehicleNo": "KHI-1247",
+      "receivedBy": "",
+      "createdAt": "2025-02-19T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0653_1738782000000",
+      "serialNo": "0653",
+      "challanNo": "CH-782",
+      "date": "2025-02-06",
+      "time": "11:00 PM",
+      "customer": "Acer Bhai",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-6174",
+      "styleNo": "NYC-55",
+      "design": "NEW YORK CITY 90S",
+      "item": "T-Shirts 100% Cotton",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1100,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2200,
+      "quantityUnit": "Set",
+      "amount": 0,
+      "remarks": "Lot #32, Packed in 5 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-02-06T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0652_1737918000000",
+      "serialNo": "0652",
+      "challanNo": "CH-578",
+      "date": "2025-01-27",
+      "time": "17:00 PM",
+      "customer": "Sail Imperx",
+      "processType": "Other / Sticker / Return",
+      "otherProcess": "Sticker Printing",
+      "yourChallanNo": "YC-1662",
+      "styleNo": "KP-4368",
+      "design": "AERO DRI-FIT 07",
+      "item": "Trouser French Terry",
+      "bodyColour": "7-Charcoal",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 350,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 350,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 700,
+      "quantityUnit": "Set",
+      "amount": 20300,
+      "remarks": "Lot #13, Packed in 5 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-01-27T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0651_1736794800000",
+      "serialNo": "0651",
+      "challanNo": "CH-435",
+      "date": "2025-01-14",
+      "time": "15:00 AM",
+      "customer": "Acer Bhai",
+      "processType": "Printing Heat Transfer",
+      "otherProcess": "",
+      "yourChallanNo": "YC-7256",
+      "styleNo": "GL-901",
+      "design": "AERO DRI-FIT 07",
+      "item": "Trouser French Terry",
+      "bodyColour": "3-Navy Blue",
+      "quantityMode": "sizes",
+      "sizes": {
+        "S": 140,
+        "M": 210,
+        "L": 210,
+        "XL": 140
+      },
+      "items": [],
+      "totalQuantity": 700,
+      "quantityUnit": "Pcs",
+      "amount": 24500,
+      "remarks": "Lot #7, Packed in 5 Bags",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "createdAt": "2025-01-14T10:00:00.000Z"
+    },
+    {
+      "id": "ch_0650_1736017200000",
+      "serialNo": "0650",
+      "challanNo": "",
+      "date": "2025-01-05",
+      "time": "14:00 PM",
+      "customer": "Adil Bhai (\u0639\u0627\u062f\u0644 \u0628\u06be\u0627\u0626\u06cc)",
+      "processType": "Direct Print",
+      "otherProcess": "",
+      "yourChallanNo": "YC-4797",
+      "styleNo": "ST-102",
+      "design": "NEW YORK CITY 90S",
+      "item": "LABEL",
+      "bodyColour": "4-Heather Grey",
+      "quantityMode": "sets",
+      "sizes": {},
+      "items": [
+        {
+          "name": "1 - Front Print",
+          "qty": 1050,
+          "unit": "Pcs"
+        },
+        {
+          "name": "2 - Back Print",
+          "qty": 1050,
+          "unit": "Pcs"
+        }
+      ],
+      "totalQuantity": 2100,
+      "quantityUnit": "Set",
+      "amount": 58800,
+      "remarks": "",
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "KHI-5558",
+      "receivedBy": "",
+      "createdAt": "2025-01-05T10:00:00.000Z"
+    }
+  ],
+  "suppliers": [
+    "IQRA DYES & CHEMICALS",
+    "Crown Inks & Chemicals",
+    "Pak Paper Mart",
+    "Al-Madina Fabrics",
+    "Karachi Screen Supplies",
+    "Bismillah Dyes & Chemicals",
+    "Rehman Sublimation Papers"
+  ],
+  "supplierEntries": [
+    {
+      "id": "supp_iqra_1_2025-01-27_CST0125-0030",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-01-27",
+      "billNo": "CST0125-0030",
+      "voucherNo": "CST0125-0030",
+      "postingNo": 6,
+      "narration": "SALES INVOICE NO CST0125-0030, DATE: 27/01/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/74, C/78, C/81, C/84, C/90, C/91, C/93, C/96",
+      "challanRef": "C/74, C/78, C/81, C/84, C/90, C/91, C/93, C/96",
+      "totalAmount": 22050.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/74, C/78, C/81, C/84, C/90, C/91, C/93, C/96",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/74",
+          "date": "2025-01-08"
+        },
+        {
+          "productName": "RED PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/74",
+          "date": "2025-01-08"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/78",
+          "date": "2025-01-11"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/81",
+          "date": "2025-01-15"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/84",
+          "date": "2025-01-21"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/90",
+          "date": "2025-01-24"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/91",
+          "date": "2025-01-25"
+        },
+        {
+          "productName": "DOA",
+          "quantity": 1.0,
+          "rate": 1350.0,
+          "drumsBalty": "0",
+          "totalAmount": 1350.0,
+          "challanRef": "C/91",
+          "date": "2025-01-25"
+        },
+        {
+          "productName": "DOA",
+          "quantity": 1.0,
+          "rate": 1350.0,
+          "drumsBalty": "0",
+          "totalAmount": 1350.0,
+          "challanRef": "C/93",
+          "date": "2025-01-27"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 0.71875,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1150.0,
+          "challanRef": "C/96",
+          "date": "2025-01-29"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_2_2025-02-27_CST0225-0015",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-02-27",
+      "billNo": "CST0225-0015",
+      "voucherNo": "CST0225-0015",
+      "postingNo": 7,
+      "narration": "SALES INVOICE NO CST0225-0015, DATE: 27/02/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/02, C/05, C/12, C/21, C/29, C/32",
+      "challanRef": "C/02, C/05, C/12, C/21, C/29, C/32",
+      "totalAmount": 11200.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/02, C/05, C/12, C/21, C/29, C/32",
+      "items": [
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/02",
+          "date": "2025-02-01"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/05",
+          "date": "2025-02-03"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/12",
+          "date": "2025-02-06"
+        },
+        {
+          "productName": "DTF R-T",
+          "quantity": 1.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 1500.0,
+          "challanRef": "C/21",
+          "date": "2025-02-13"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 0.5,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 650.0,
+          "challanRef": "C/29",
+          "date": "2025-02-21"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/32",
+          "date": "2025-02-27"
+        },
+        {
+          "productName": "L/AMONIYA",
+          "quantity": 5.0,
+          "rate": 90.0,
+          "drumsBalty": "0",
+          "totalAmount": 450.0,
+          "challanRef": "C/32",
+          "date": "2025-02-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_3_2025-03-26_CST0325-0032",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-03-26",
+      "billNo": "CST0325-0032",
+      "voucherNo": "CST0325-0032",
+      "postingNo": 8,
+      "narration": "SALES INVOICE NO CST0325-0032, DATE: 26/03/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/37, C/39, C/43, C/48, C/54",
+      "challanRef": "C/37, C/39, C/43, C/48, C/54",
+      "totalAmount": 22990.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/37, C/39, C/43, C/48, C/54",
+      "items": [
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 3.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 3900.0,
+          "challanRef": "C/37",
+          "date": "2025-03-03"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 0.25,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 325.0,
+          "challanRef": "C/39",
+          "date": "2025-03-05"
+        },
+        {
+          "productName": "FL PINK PIG",
+          "quantity": 0.25,
+          "rate": 2200.0,
+          "drumsBalty": "0",
+          "totalAmount": 550.0,
+          "challanRef": "C/39",
+          "date": "2025-03-05"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.4,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 2240.0,
+          "challanRef": "C/43",
+          "date": "2025-03-15"
+        },
+        {
+          "productName": "OPTIC WHITE",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/43",
+          "date": "2025-03-15"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/43",
+          "date": "2025-03-15"
+        },
+        {
+          "productName": "T/BLUE PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/48",
+          "date": "2025-03-15"
+        },
+        {
+          "productName": "U/YELLOW PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/54",
+          "date": "2025-03-22"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/54",
+          "date": "2025-03-22"
+        },
+        {
+          "productName": "RED PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/54",
+          "date": "2025-03-22"
+        },
+        {
+          "productName": "RED PHF",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/57",
+          "date": "2025-03-26"
+        },
+        {
+          "productName": "L/AMONIYA",
+          "quantity": 19.722,
+          "rate": 90.0,
+          "drumsBalty": "0",
+          "totalAmount": 1775.0,
+          "challanRef": "C/57",
+          "date": "2025-03-26"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_4_2025-04-14_CST0425-0018",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-04-14",
+      "billNo": "CST0425-0018",
+      "voucherNo": "CST0425-0018",
+      "postingNo": 9,
+      "narration": "SALES INVOICE NO CST0425-0018, DATE: 14/04/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/59, C/67",
+      "challanRef": "C/59, C/67",
+      "totalAmount": 3200.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/59, C/67",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/59",
+          "date": "2025-04-08"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/67",
+          "date": "2025-04-14"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_5_2025-05-15_V-001050",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-05-15",
+      "billNo": "",
+      "voucherNo": "V-001050",
+      "postingNo": 10,
+      "narration": "CHQ MODERN GIVEN TO IMRAN BHAI (Cheque #: 11599372 BAHL)",
+      "details": "11599372 BAHL-15/05/2025",
+      "challanRef": "11599372 BAHL-15/05/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 72000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11599372",
+      "chequeDate": "2025-05-15",
+      "remarks": "11599372 BAHL-15/05/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-05-15"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_6_2025-05-27_V-001051",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-05-27",
+      "billNo": "",
+      "voucherNo": "V-001051",
+      "postingNo": 11,
+      "narration": "CHQ MODERN GIVEN TO IMRAN BHAI (Cheque #: 11599373 BAHL)",
+      "details": "11599373 BAHL-27/05/2025",
+      "challanRef": "11599373 BAHL-27/05/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 92000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11599373",
+      "chequeDate": "2025-05-27",
+      "remarks": "11599373 BAHL-27/05/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-05-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_7_2025-05-30_CST0525-0028",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-05-30",
+      "billNo": "CST0525-0028",
+      "voucherNo": "CST0525-0028",
+      "postingNo": 12,
+      "narration": "SALES INVOICE NO CST0525-0028, DATE: 30/05/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/87, C/88, C/96, SR 9/5, SR 10/5, C/11, C/15, C/23, C/24, C/28",
+      "challanRef": "C/87, C/88, C/96, SR 9/5, SR 10/5, C/11, C/15, C/23, C/24, C/28",
+      "totalAmount": 42600.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/87, C/88, C/96, SR 9/5, SR 10/5, C/11, C/15, C/23, C/24, C/28",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/87",
+          "date": "2025-05-05"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/88",
+          "date": "2025-05-06"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/96",
+          "date": "2025-05-08"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "SR 9/5",
+          "date": "2025-05-09"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 4.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 6400.0,
+          "challanRef": "SR 10/5",
+          "date": "2025-05-10"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/11",
+          "date": "2025-05-16"
+        },
+        {
+          "productName": "U/YELLOW PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/15",
+          "date": "2025-05-17"
+        },
+        {
+          "productName": "RED PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/15",
+          "date": "2025-05-17"
+        },
+        {
+          "productName": "BLACK PHF",
+          "quantity": 2.5,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4000.0,
+          "challanRef": "C/23",
+          "date": "2025-05-23"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 5.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 9000.0,
+          "challanRef": "C/23",
+          "date": "2025-05-23"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/24",
+          "date": "2025-05-24"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/28",
+          "date": "2025-05-30"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_8_2025-06-05_V-001052",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-06-05",
+      "billNo": "",
+      "voucherNo": "V-001052",
+      "postingNo": 13,
+      "narration": "CHQ MODERN DYESCO (Cheque #: 11599374 BAHL)",
+      "details": "11599374 BAHL-05/06/2025",
+      "challanRef": "11599374 BAHL-05/06/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 57000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11599374",
+      "chequeDate": "2025-06-05",
+      "remarks": "11599374 BAHL-05/06/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-06-05"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_9_2025-06-24_CST0625-0004",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-06-24",
+      "billNo": "CST0625-0004",
+      "voucherNo": "CST0625-0004",
+      "postingNo": 14,
+      "narration": "SALES INVOICE NO CST0625-0004, DATE: 24/06/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/39, C/44, C/45, C/51",
+      "challanRef": "C/39, C/44, C/45, C/51",
+      "totalAmount": 17400.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/39, C/44, C/45, C/51",
+      "items": [
+        {
+          "productName": "U/YELLOW PHF",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/39",
+          "date": "2025-06-14"
+        },
+        {
+          "productName": "BLACK PHF",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/44",
+          "date": "2025-06-14"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/45",
+          "date": "2025-06-14"
+        },
+        {
+          "productName": "RED PHF",
+          "quantity": 5.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 9000.0,
+          "challanRef": "C/45",
+          "date": "2025-06-14"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/51",
+          "date": "2025-06-24"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_10_2025-06-24_V-001196",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-06-24",
+      "billNo": "",
+      "voucherNo": "V-001196",
+      "postingNo": 15,
+      "narration": "CHQ RCVD FROM MODERN SCREEN PRINT GIVEN DYS (Cheque #: 11605192 BAHL)",
+      "details": "11605192 BAHL-24/06/2025",
+      "challanRef": "11605192 BAHL-24/06/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 56240.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11605192",
+      "chequeDate": "2025-06-24",
+      "remarks": "11605192 BAHL-24/06/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-06-24"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_11_2025-07-22_CST0725-0042",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-07-22",
+      "billNo": "CST0725-0042",
+      "voucherNo": "CST0725-0042",
+      "postingNo": 16,
+      "narration": "SALES INVOICE NO CST0725-0042, DATE: 22/07/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/69, C/76, C/81",
+      "challanRef": "C/69, C/76, C/81",
+      "totalAmount": 16000.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/69, C/76, C/81",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 4.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 6400.0,
+          "challanRef": "C/69",
+          "date": "2025-07-08"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 3.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 5400.0,
+          "challanRef": "C/76",
+          "date": "2025-07-15"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 4200.0,
+          "challanRef": "C/81",
+          "date": "2025-07-22"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_12_2025-07-30_V-001393",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-07-30",
+      "billNo": "",
+      "voucherNo": "V-001393",
+      "postingNo": 17,
+      "narration": "CHQ MODERN REF R COL (Cheque #: 11605222 BAHL)",
+      "details": "11605222 BAHL-30/07/2025",
+      "challanRef": "11605222 BAHL-30/07/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 40000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11605222",
+      "chequeDate": "2025-07-30",
+      "remarks": "11605222 BAHL-30/07/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-07-30"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_13_2025-08-08_V-001394",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-08-08",
+      "billNo": "",
+      "voucherNo": "V-001394",
+      "postingNo": 18,
+      "narration": "CHQ MODERN REF OTF (Cheque #: 11605223 BAHL)",
+      "details": "11605223 BAHL-08/08/2025",
+      "challanRef": "11605223 BAHL-08/08/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 32000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11605223",
+      "chequeDate": "2025-08-08",
+      "remarks": "11605223 BAHL-08/08/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-08-08"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_14_2025-08-15_V-001450",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-08-15",
+      "billNo": "",
+      "voucherNo": "V-001450",
+      "postingNo": 19,
+      "narration": "CHQ RCVD FROM MODERN (Cheque #: 11615781 BAHL)",
+      "details": "11615781 BAHL-15/08/2025",
+      "challanRef": "11615781 BAHL-15/08/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 35000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11615781",
+      "chequeDate": "2025-08-15",
+      "remarks": "11615781 BAHL-15/08/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-08-15"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_15_2025-08-25_V-001451",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-08-25",
+      "billNo": "",
+      "voucherNo": "V-001451",
+      "postingNo": 20,
+      "narration": "CHQ RCVD FROM MODERN (Cheque #: 11615782 BAHL)",
+      "details": "11615782 BAHL-25/08/2025",
+      "challanRef": "11615782 BAHL-25/08/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 28000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11615782",
+      "chequeDate": "2025-08-25",
+      "remarks": "11615782 BAHL-25/08/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-08-25"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_16_2025-08-28_CST0825-0012",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-08-28",
+      "billNo": "CST0825-0012",
+      "voucherNo": "CST0825-0012",
+      "postingNo": 21,
+      "narration": "SALES INVOICE NO CST0825-0012, DATE: 28/08/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/97, C/98, C/04, C/07, C/10, C/14, C/19",
+      "challanRef": "C/97, C/98, C/04, C/07, C/10, C/14, C/19",
+      "totalAmount": 33790.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/97, C/98, C/04, C/07, C/10, C/14, C/19",
+      "items": [
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/97",
+          "date": "2025-08-06"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 4.25,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 7650.0,
+          "challanRef": "C/98",
+          "date": "2025-08-07"
+        },
+        {
+          "productName": "NORMAL BLACK",
+          "quantity": 2.0,
+          "rate": 1000.0,
+          "drumsBalty": "0",
+          "totalAmount": 2000.0,
+          "challanRef": "C/04",
+          "date": "2025-08-11"
+        },
+        {
+          "productName": "NORMAL BLACK",
+          "quantity": 1.0,
+          "rate": 1000.0,
+          "drumsBalty": "0",
+          "totalAmount": 1000.0,
+          "challanRef": "C/07",
+          "date": "2025-08-15"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 5.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 8000.0,
+          "challanRef": "C/10",
+          "date": "2025-08-22"
+        },
+        {
+          "productName": "U/YELLOW PHF",
+          "quantity": 2.0,
+          "rate": 2800.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/14",
+          "date": "2025-08-25"
+        },
+        {
+          "productName": "ANTI MIGRATION WHITE PC",
+          "quantity": 2.8,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 3920.0,
+          "challanRef": "C/14",
+          "date": "2025-08-25"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 1.0,
+          "rate": 2026.0,
+          "drumsBalty": "0",
+          "totalAmount": 2026.0,
+          "challanRef": "C/19",
+          "date": "2025-08-28"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_17_2025-09-26_CST0925-0072",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-09-26",
+      "billNo": "CST0925-0072",
+      "voucherNo": "CST0925-0072",
+      "postingNo": 22,
+      "narration": "SALES INVOICE NO CST0925-0072, DATE: 26/09/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/24, C/29, C/49",
+      "challanRef": "C/24, C/29, C/49",
+      "totalAmount": 24700.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/24, C/29, C/49",
+      "items": [
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 10.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 18000.0,
+          "challanRef": "C/24",
+          "date": "2025-09-02"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 3.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 5400.0,
+          "challanRef": "C/29",
+          "date": "2025-09-08"
+        },
+        {
+          "productName": "FOIL BINDER",
+          "quantity": 1.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/49",
+          "date": "2025-09-26"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_18_2025-10-29_CST1025-0010",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-10-29",
+      "billNo": "CST1025-0010",
+      "voucherNo": "CST1025-0010",
+      "postingNo": 2760,
+      "narration": "SALES INVOICE NO CST1025-0010, DATE: 29/10/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M Challan No. C/65, C/74, C/83, C/87, C/89, C/92, C/93, C/94, C/97,",
+      "challanRef": "C/65, C/74, C/83, C/87, C/89, C/92, C/93, C/94, C/97,",
+      "totalAmount": 50360.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M Challan No. C/65, C/74, C/83, C/87, C/89, C/92, C/93, C/94, C/97,",
+      "items": [
+        {
+          "productName": "FOIL BINDER",
+          "quantity": 1.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/65",
+          "date": "2025-10-10"
+        },
+        {
+          "productName": "FOIL BINDER",
+          "quantity": 3.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 3900.0,
+          "challanRef": "C/74",
+          "date": "2025-10-17"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/83",
+          "date": "2025-10-23"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 1.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/87",
+          "date": "2025-10-25"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 1.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/89",
+          "date": "2025-10-27"
+        },
+        {
+          "productName": "TABLE GUM",
+          "quantity": 6.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 4500.0,
+          "challanRef": "C/92",
+          "date": "2025-10-28"
+        },
+        {
+          "productName": "T/POWDER HQ",
+          "quantity": 2.0,
+          "rate": 2200.0,
+          "drumsBalty": "0",
+          "totalAmount": 4400.0,
+          "challanRef": "C/93",
+          "date": "2025-10-29"
+        },
+        {
+          "productName": "T/POWDER",
+          "quantity": 6.2,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 8060.0,
+          "challanRef": "C/94",
+          "date": "2025-10-29"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 3.0,
+          "rate": 2200.0,
+          "drumsBalty": "0",
+          "totalAmount": 6600.0,
+          "challanRef": "C/94",
+          "date": "2025-10-30"
+        },
+        {
+          "productName": "T/POWDER HQ",
+          "quantity": 3.0,
+          "rate": 2200.0,
+          "drumsBalty": "0",
+          "totalAmount": 6600.0,
+          "challanRef": "C/94",
+          "date": "2025-10-31"
+        },
+        {
+          "productName": "T/POWDER HQ",
+          "quantity": 4.0,
+          "rate": 2200.0,
+          "drumsBalty": "0",
+          "totalAmount": 8800.0,
+          "challanRef": "C/97",
+          "date": "2025-10-31"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_19_2025-11-28_CST1125-0006",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-11-28",
+      "billNo": "CST1125-0006",
+      "voucherNo": "CST1125-0006",
+      "postingNo": 2932,
+      "narration": "SALES INVOICE NO CST1125-0006, DATE: 28/11/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/99, C/07, C/08, C/19, C/20, C/23, C/26, C/27, C/29,",
+      "challanRef": "C/99, C/07, C/08, C/19, C/20, C/23, C/26, C/27, C/29,",
+      "totalAmount": 35960.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/99, C/07, C/08, C/19, C/20, C/23, C/26, C/27, C/29,",
+      "items": [
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 4.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 5200.0,
+          "challanRef": "C/99",
+          "date": "2025-11-03"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 2.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 2500.0,
+          "challanRef": "C/99",
+          "date": "2025-11-03"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.7,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4320.0,
+          "challanRef": "C/07",
+          "date": "2025-11-03"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 1.0,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/08",
+          "date": "2025-11-10"
+        },
+        {
+          "productName": "PUFF",
+          "quantity": 0.5,
+          "rate": 2600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1300.0,
+          "challanRef": "C/19",
+          "date": "2025-11-18"
+        },
+        {
+          "productName": "SILVER MATELIC",
+          "quantity": 0.25,
+          "rate": 2800.0,
+          "drumsBalty": "0",
+          "totalAmount": 700.0,
+          "challanRef": "C/19",
+          "date": "2025-11-18"
+        },
+        {
+          "productName": "SILVER SHIMER WB",
+          "quantity": 2.0,
+          "rate": 2800.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/20",
+          "date": "2025-11-19"
+        },
+        {
+          "productName": "TABLE GUM",
+          "quantity": 0.13,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 90.0,
+          "challanRef": "C/23",
+          "date": "2025-11-24"
+        },
+        {
+          "productName": "GOLD MATELIC PC",
+          "quantity": 1.0,
+          "rate": 2800.0,
+          "drumsBalty": "0",
+          "totalAmount": 2800.0,
+          "challanRef": "C/23",
+          "date": "2025-11-24"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 3.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4800.0,
+          "challanRef": "C/26",
+          "date": "2025-11-26"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 1.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 1500.0,
+          "challanRef": "C/27",
+          "date": "2025-11-26"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.9,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 5850.0,
+          "challanRef": "C/29",
+          "date": "2025-11-28"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_20_2025-12-24_CST1225-0014",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-12-24",
+      "billNo": "CST1225-0014",
+      "voucherNo": "CST1225-0014",
+      "postingNo": 3105,
+      "narration": "SALES INVOICE NO CST1225-0014, DATE: 24/12/2025, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/34, C/36, C/40, C/41, C/42, C/46, C/56, C/59, C/61&62, C/64,",
+      "challanRef": "C/34, C/36, C/40, C/41, C/42, C/46, C/56, C/59, C/61&62, C/64,",
+      "totalAmount": 106500.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/34, C/36, C/40, C/41, C/42, C/46, C/56, C/59, C/61&62, C/64,",
+      "items": [
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 4500.0,
+          "challanRef": "C/34",
+          "date": "2025-12-03"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 30.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 45000.0,
+          "challanRef": "C/36",
+          "date": "2025-12-05"
+        },
+        {
+          "productName": "BLACK PHF",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/40",
+          "date": "2025-12-05"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/41",
+          "date": "2025-12-12"
+        },
+        {
+          "productName": "BLOOD RED",
+          "quantity": 0.5,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 900.0,
+          "challanRef": "C/42",
+          "date": "2025-12-12"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/46",
+          "date": "2025-12-16"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/56",
+          "date": "2025-12-22"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 6.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "C/59",
+          "date": "2025-12-23"
+        },
+        {
+          "productName": "TABLE GUM",
+          "quantity": 50.0,
+          "rate": 750.0,
+          "drumsBalty": "2",
+          "totalAmount": 37500.0,
+          "challanRef": "C/61&62",
+          "date": "2025-12-24"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 2.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 2500.0,
+          "challanRef": "C/64",
+          "date": "2025-12-24"
+        },
+        {
+          "productName": "L/AMONIYA",
+          "quantity": 6.0,
+          "rate": 100.0,
+          "drumsBalty": "0",
+          "totalAmount": 600.0,
+          "challanRef": "C/64",
+          "date": "2025-12-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_21_2025-12-27_V-001778",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-12-27",
+      "billNo": "",
+      "voucherNo": "V-001778",
+      "postingNo": 3081,
+      "narration": "CHQ RCVD FROM MODERN REF R COL (Cheque # 11646324 BAHL)",
+      "details": "11646324 BAHL-26/12/2025",
+      "challanRef": "11646324 BAHL-26/12/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 50000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11646324",
+      "chequeDate": "2025-12-26",
+      "remarks": "11646324 BAHL-26/12/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-12-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_22_2025-12-27_V-001779",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2025-12-27",
+      "billNo": "",
+      "voucherNo": "V-001779",
+      "postingNo": 3082,
+      "narration": "CHQ RCVD MODERN REF R COL (Cheque # 11646325 BAHL)",
+      "details": "11646325 BAHL-30/12/2025",
+      "challanRef": "11646325 BAHL-30/12/2025",
+      "totalAmount": 0.0,
+      "paidAmount": 31644.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11646325",
+      "chequeDate": "2025-12-30",
+      "remarks": "11646325 BAHL-30/12/2025",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2025-12-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_23_2026-01-31_CST0126-0015",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-01-31",
+      "billNo": "CST0126-0015",
+      "voucherNo": "CST0126-0015",
+      "postingNo": 3442,
+      "narration": "SALES INVOICE NO.CST0126-0015, DATE: 31/01/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/73, C/75, C/82, C/84, C/87, C/90, C/93, C/95,",
+      "challanRef": "C/73, C/75, C/82, C/84, C/87, C/90, C/93, C/95,",
+      "totalAmount": 47285.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/73, C/75, C/82, C/84, C/87, C/90, C/93, C/95,",
+      "items": [
+        {
+          "productName": "SILVER SHIMER WB",
+          "quantity": 0.25,
+          "rate": 2800.0,
+          "drumsBalty": "0",
+          "totalAmount": 700.0,
+          "challanRef": "C/73",
+          "date": "2026-01-09"
+        },
+        {
+          "productName": "G-3 BINDER JAPAN",
+          "quantity": 0.7,
+          "rate": 1300.0,
+          "drumsBalty": "0",
+          "totalAmount": 910.0,
+          "challanRef": "C/75",
+          "date": "2026-01-10"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/75",
+          "date": "2026-01-10"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 2.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 2500.0,
+          "challanRef": "C/75",
+          "date": "2026-01-10"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 4.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 5000.0,
+          "challanRef": "C/82",
+          "date": "2026-01-14"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "C/84",
+          "date": "2026-01-15"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/87",
+          "date": "2026-01-19"
+        },
+        {
+          "productName": "ALCO",
+          "quantity": 2.0,
+          "rate": 900.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/90",
+          "date": "2026-01-22"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "C/90",
+          "date": "2026-01-22"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 1.5,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 1875.0,
+          "challanRef": "C/90",
+          "date": "2026-01-22"
+        },
+        {
+          "productName": "L/AMONIYA",
+          "quantity": 4.0,
+          "rate": 100.0,
+          "drumsBalty": "0",
+          "totalAmount": 400.0,
+          "challanRef": "C/90",
+          "date": "2026-01-22"
+        },
+        {
+          "productName": "ALCO",
+          "quantity": 3.0,
+          "rate": 900.0,
+          "drumsBalty": "0",
+          "totalAmount": 2700.0,
+          "challanRef": "C/93",
+          "date": "2026-01-26"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 3.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 5400.0,
+          "challanRef": "C/95",
+          "date": "2026-01-29"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 4.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 6000.0,
+          "challanRef": "C/95",
+          "date": "2026-01-29"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_24_2026-02-28_CST0226-0009",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-02-28",
+      "billNo": "CST0226-0009",
+      "voucherNo": "CST0226-0009",
+      "postingNo": 3445,
+      "narration": "SALES INVOICE NO.CST0226-0009, DATE: 28/02/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/03, C/10, C/11, C/13, C/17, C/18, C/22, C/24, C/29, SR27/2, C/30",
+      "challanRef": "C/03, C/10, C/11, C/13, C/17, C/18, C/22, C/24, C/29, SR27/2, C/30",
+      "totalAmount": 49850.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/03, C/10, C/11, C/13, C/17, C/18, C/22, C/24, C/29, SR27/2, C/30",
+      "items": [
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "C/03",
+          "date": "2026-02-09"
+        },
+        {
+          "productName": "L/AMONIYA",
+          "quantity": 2.0,
+          "rate": 100.0,
+          "drumsBalty": "0",
+          "totalAmount": 200.0,
+          "challanRef": "C/03",
+          "date": "2026-02-09"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 4.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 5000.0,
+          "challanRef": "C/10",
+          "date": "2026-02-14"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/11",
+          "date": "2026-02-16"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/13",
+          "date": "2026-02-17"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "C/17",
+          "date": "2026-02-18"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 3.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4800.0,
+          "challanRef": "C/18",
+          "date": "2026-02-19"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/22",
+          "date": "2026-02-23"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/24",
+          "date": "2026-02-24"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/29",
+          "date": "2026-02-26"
+        },
+        {
+          "productName": "12/12.5 (90-GM-N)",
+          "quantity": 500.0,
+          "rate": 15.0,
+          "drumsBalty": "0",
+          "totalAmount": 7500.0,
+          "challanRef": "SR27/2",
+          "date": "2026-02-27"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/30",
+          "date": "2026-02-28"
+        },
+        {
+          "productName": "DOA",
+          "quantity": 1.0,
+          "rate": 1350.0,
+          "drumsBalty": "0",
+          "totalAmount": 1350.0,
+          "challanRef": "C/30",
+          "date": "2026-02-28"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_25_2026-03-27_CST0326-0016",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-03-27",
+      "billNo": "CST0326-0016",
+      "voucherNo": "CST0326-0016",
+      "postingNo": 3677,
+      "narration": "SALES INVOICE NO.CST0326-0016, DATE: 27/03/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/32, C/34, C/39, C/40, C/45, C/49, C/51, C/53",
+      "challanRef": "C/32, C/34, C/39, C/40, C/45, C/49, C/51, C/53",
+      "totalAmount": 26700.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/32, C/34, C/39, C/40, C/45, C/49, C/51, C/53",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/32",
+          "date": "2026-03-02"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/34",
+          "date": "2026-03-03"
+        },
+        {
+          "productName": "DOP",
+          "quantity": 1.0,
+          "rate": 1000.0,
+          "drumsBalty": "0",
+          "totalAmount": 1000.0,
+          "challanRef": "C/34",
+          "date": "2026-03-03"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 4.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 5000.0,
+          "challanRef": "C/39",
+          "date": "2026-03-09"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/40",
+          "date": "2026-03-10"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 2.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 3000.0,
+          "challanRef": "C/45",
+          "date": "2026-03-14"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/49",
+          "date": "2026-03-16"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.5,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 2400.0,
+          "challanRef": "C/51",
+          "date": "2026-03-18"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 2.0,
+          "rate": 1250.0,
+          "drumsBalty": "0",
+          "totalAmount": 2500.0,
+          "challanRef": "C/53",
+          "date": "2026-03-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_26_2026-03-31_CST0326-0038",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-03-31",
+      "billNo": "CST0326-0038",
+      "voucherNo": "CST0326-0038",
+      "postingNo": 3699,
+      "narration": "SALES INVOICE NO.CST0326-0038, DATE: 31/03/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/54, C/57,",
+      "challanRef": "C/54, C/57,",
+      "totalAmount": 12600.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/54, C/57,",
+      "items": [
+        {
+          "productName": "FOAM W/B",
+          "quantity": 6.0,
+          "rate": 1500.0,
+          "drumsBalty": "0",
+          "totalAmount": 9000.0,
+          "challanRef": "C/54",
+          "date": "2026-03-28"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 2.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 3600.0,
+          "challanRef": "C/57",
+          "date": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_27_2026-04-20_CST0426-0061",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-04-20",
+      "billNo": "CST0426-0061",
+      "voucherNo": "CST0426-0061",
+      "postingNo": 3916,
+      "narration": "SALES INVOICE NO.CST0426-0061, DATE: 20/04/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/60, C/66, C/70, C/75, C/79, C/72, C/74",
+      "challanRef": "C/60, C/66, C/70, C/75, C/79, C/72, C/74",
+      "totalAmount": 129850.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/60, C/66, C/70, C/75, C/79, C/72, C/74",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 5.0,
+          "rate": 1700.0,
+          "drumsBalty": "0",
+          "totalAmount": 8500.0,
+          "challanRef": "C/60",
+          "date": "2026-04-04"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/60",
+          "date": "2026-04-04"
+        },
+        {
+          "productName": "SILVER EXP",
+          "quantity": 1.0,
+          "rate": 3200.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/66",
+          "date": "2026-04-10"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 23.0,
+          "rate": 2000.0,
+          "drumsBalty": "0",
+          "totalAmount": 46000.0,
+          "challanRef": "C/70",
+          "date": "2026-04-13"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 8000.0,
+          "challanRef": "C/72",
+          "date": "2026-04-16"
+        },
+        {
+          "productName": "SILVER EXP",
+          "quantity": 3.5,
+          "rate": 3200.0,
+          "drumsBalty": "0",
+          "totalAmount": 11200.0,
+          "challanRef": "C/72",
+          "date": "2026-04-16"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.5,
+          "rate": 1700.0,
+          "drumsBalty": "0",
+          "totalAmount": 2550.0,
+          "challanRef": "C/73",
+          "date": "2026-04-17"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 20.0,
+          "rate": 2000.0,
+          "drumsBalty": "0",
+          "totalAmount": 40000.0,
+          "challanRef": "C/74",
+          "date": "2026-04-20"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 8000.0,
+          "challanRef": "C/75",
+          "date": "2026-04-20"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 0.5714,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 800.0,
+          "challanRef": "C/79",
+          "date": "2026-04-20"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_28_2026-05-23_CST0526-0007",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-05-23",
+      "billNo": "CST0526-0007",
+      "voucherNo": "CST0526-0007",
+      "postingNo": 4017,
+      "narration": "SALES INVOICE NO.CST0526-0007, DATE: 23/05/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/04, C/98, C/26, C/36, C/37, C/40, C/43, C/44",
+      "challanRef": "C/04, C/98, C/26, C/36, C/37, C/40, C/43, C/44",
+      "totalAmount": 55250.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/04, C/98, C/26, C/36, C/37, C/40, C/43, C/44",
+      "items": [
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 8000.0,
+          "challanRef": "C/98",
+          "date": "2026-05-02"
+        },
+        {
+          "productName": "T/ BLUE PIG",
+          "quantity": 1.0,
+          "rate": 2000.0,
+          "drumsBalty": "0",
+          "totalAmount": 2000.0,
+          "challanRef": "C/04",
+          "date": "2026-05-05"
+        },
+        {
+          "productName": "BLACK PIG",
+          "quantity": 4.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 3000.0,
+          "challanRef": "C/04",
+          "date": "2026-05-05"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 5.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 8000.0,
+          "challanRef": "C/26",
+          "date": "2026-05-15"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 2.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 2800.0,
+          "challanRef": "C/26",
+          "date": "2026-05-15"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4800.0,
+          "challanRef": "C/36",
+          "date": "2026-05-19"
+        },
+        {
+          "productName": "BLACK PIG",
+          "quantity": 5.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 3750.0,
+          "challanRef": "C/36",
+          "date": "2026-05-19"
+        },
+        {
+          "productName": "APRATONE TAI",
+          "quantity": 6.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 4500.0,
+          "challanRef": "C/37",
+          "date": "2026-05-20"
+        },
+        {
+          "productName": "BLACK PHF",
+          "quantity": 1.0,
+          "rate": 1700.0,
+          "drumsBalty": "0",
+          "totalAmount": 1700.0,
+          "challanRef": "C/40",
+          "date": "2026-05-21"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/43",
+          "date": "2026-05-22"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 4.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 6400.0,
+          "challanRef": "C/43",
+          "date": "2026-05-22"
+        },
+        {
+          "productName": "ALCO",
+          "quantity": 3.0,
+          "rate": 900.0,
+          "drumsBalty": "0",
+          "totalAmount": 2700.0,
+          "challanRef": "C/44",
+          "date": "2026-05-23"
+        },
+        {
+          "productName": "APRATONE TAI",
+          "quantity": 8.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 6000.0,
+          "challanRef": "C/44",
+          "date": "2026-05-23"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_29_2026-06-30_CST0626-0016",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-06-30",
+      "billNo": "CST0626-0016",
+      "voucherNo": "CST0626-0016",
+      "postingNo": 4250,
+      "narration": "SALES INVOICE NO.CST0626-0016, DATE: 30/06/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/58, C/64, C/71, C/74, C/90",
+      "challanRef": "C/58, C/64, C/71, C/74, C/90",
+      "totalAmount": 147000.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/58, C/64, C/71, C/74, C/90",
+      "items": [
+        {
+          "productName": "FOAM W/B",
+          "quantity": 2.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 3200.0,
+          "challanRef": "C/58",
+          "date": "2026-06-05"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 10.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 18000.0,
+          "challanRef": "C/64",
+          "date": "2026-06-10"
+        },
+        {
+          "productName": "N/ BLUE PHF",
+          "quantity": 4.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/71",
+          "date": "2026-06-13"
+        },
+        {
+          "productName": "DOA",
+          "quantity": 2.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 2800.0,
+          "challanRef": "C/71",
+          "date": "2026-06-13"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 20.0,
+          "rate": 2000.0,
+          "drumsBalty": "1",
+          "totalAmount": 40000.0,
+          "challanRef": "C/74",
+          "date": "2026-06-16"
+        },
+        {
+          "productName": "DOA",
+          "quantity": 2.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 2800.0,
+          "challanRef": "C/74",
+          "date": "2026-06-16"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 37.3,
+          "rate": 2000.0,
+          "drumsBalty": "1",
+          "totalAmount": 74600.0,
+          "challanRef": "C/90",
+          "date": "2026-06-30"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_30_2026-07-01_V-000001",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-07-01",
+      "billNo": "",
+      "voucherNo": "V-000001",
+      "postingNo": 4,
+      "narration": "CHQ MODERN REF N' (Cheque # 11689664 BAHL)",
+      "details": "11689664 BAHL-01/07/2026",
+      "challanRef": "11689664 BAHL-01/07/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 72000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11689664",
+      "chequeDate": "2026-07-01",
+      "remarks": "11689664 BAHL-01/07/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_31_2026-07-07_V-000002",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-07-07",
+      "billNo": "",
+      "voucherNo": "V-000002",
+      "postingNo": 5,
+      "narration": "CHQ MODERN REF ECOL (Cheque # 1189665 BHAL)",
+      "details": "1189665 BHAL-07/07/2026",
+      "challanRef": "1189665 BHAL-07/07/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 75000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "1189665",
+      "chequeDate": "2026-07-07",
+      "remarks": "1189665 BHAL-07/07/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-07-07"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_32_2026-07-17_V-000003",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-07-17",
+      "billNo": "",
+      "voucherNo": "V-000003",
+      "postingNo": 6,
+      "narration": "CHQ MODERN REF IT (Cheque BAHL)",
+      "details": "BAHL-17/07/2026",
+      "challanRef": "BAHL-17/07/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 92000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "",
+      "chequeDate": "2026-07-17",
+      "remarks": "BAHL-17/07/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-07-17"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_33_2026-07-27_V-000004",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-07-27",
+      "billNo": "",
+      "voucherNo": "V-000004",
+      "postingNo": 8,
+      "narration": "CHQ MODERN REF DYESCO (Cheque # 190309025 HMB)",
+      "details": "190309025 HMB-27/07/2026",
+      "challanRef": "190309025 HMB-27/07/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 12000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Habib Metropolitan Bank",
+      "bankShortCode": "HMB",
+      "chequeNo": "190309025",
+      "chequeDate": "2026-07-27",
+      "remarks": "190309025 HMB-27/07/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-07-27"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_34_2026-07-31_CST0726-0020",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-07-31",
+      "billNo": "CST0726-0020",
+      "voucherNo": "CST0726-0020",
+      "postingNo": 7,
+      "narration": "SALES INVOICE NO.CST0726-0020, DATE: 31/07/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/92, C/95, C/98, C/05, C/07, C/15, C/19",
+      "challanRef": "C/92, C/95, C/98, C/05, C/07, C/15, C/19",
+      "totalAmount": 41510.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/92, C/95, C/98, C/05, C/07, C/15, C/19",
+      "items": [
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 4.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/92",
+          "date": "2026-07-03"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 4.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/95",
+          "date": "2026-07-06"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 4.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 6400.0,
+          "challanRef": "C/98",
+          "date": "2026-07-09"
+        },
+        {
+          "productName": "DOP",
+          "quantity": 1.0,
+          "rate": 900.0,
+          "drumsBalty": "0",
+          "totalAmount": 900.0,
+          "challanRef": "C/05",
+          "date": "2026-07-15"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1700.0,
+          "drumsBalty": "0",
+          "totalAmount": 1700.0,
+          "challanRef": "C/07",
+          "date": "2026-07-17"
+        },
+        {
+          "productName": "TABLE GUM",
+          "quantity": 3.0,
+          "rate": 850.0,
+          "drumsBalty": "0",
+          "totalAmount": 2550.0,
+          "challanRef": "C/08",
+          "date": "2026-07-18"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 4.0,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 5600.0,
+          "challanRef": "C/15",
+          "date": "2026-07-27"
+        },
+        {
+          "productName": "PINK PIG",
+          "quantity": 0.8,
+          "rate": 2000.0,
+          "drumsBalty": "0",
+          "totalAmount": 1600.0,
+          "challanRef": "C/15",
+          "date": "2026-07-27"
+        },
+        {
+          "productName": "MAGIC PEST",
+          "quantity": 1.0,
+          "rate": 700.0,
+          "drumsBalty": "0",
+          "totalAmount": 700.0,
+          "challanRef": "C/15",
+          "date": "2026-07-27"
+        },
+        {
+          "productName": "APRATONE TAI",
+          "quantity": 6.0,
+          "rate": 700.0,
+          "drumsBalty": "0",
+          "totalAmount": 4200.0,
+          "challanRef": "C/19",
+          "date": "2026-07-31"
+        },
+        {
+          "productName": "R-T",
+          "quantity": 4.757,
+          "rate": 1400.0,
+          "drumsBalty": "0",
+          "totalAmount": 6660.0,
+          "challanRef": "C/19",
+          "date": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_35_2026-08-31_CST0826-0043",
+      "entryType": "inward",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-08-31",
+      "billNo": "CST0826-0043",
+      "voucherNo": "CST0826-0043",
+      "postingNo": 9,
+      "narration": "SALES INVOICE NO.CST0826-0043, DATE: 31/08/2026, CLIENT: MODERN SCREEN PRINT",
+      "details": "M.Challan No. C/23, C/24, C/28, C/29, C/30, C/33, C/35, C/39",
+      "challanRef": "C/23, C/24, C/28, C/29, C/30, C/33, C/35, C/39",
+      "totalAmount": 157750.0,
+      "paidAmount": 0.0,
+      "paymentMode": "",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "M.Challan No. C/23, C/24, C/28, C/29, C/30, C/33, C/35, C/39",
+      "items": [
+        {
+          "productName": "ALCO",
+          "quantity": 4.0,
+          "rate": 1000.0,
+          "drumsBalty": "0",
+          "totalAmount": 4000.0,
+          "challanRef": "C/23",
+          "date": "2026-08-05"
+        },
+        {
+          "productName": "TABLE GUM",
+          "quantity": 5.0,
+          "rate": 850.0,
+          "drumsBalty": "0",
+          "totalAmount": 4250.0,
+          "challanRef": "C/24",
+          "date": "2026-08-07"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4800.0,
+          "challanRef": "C/24",
+          "date": "2026-08-07"
+        },
+        {
+          "productName": "BLACK PIG",
+          "quantity": 4.0,
+          "rate": 750.0,
+          "drumsBalty": "0",
+          "totalAmount": 3000.0,
+          "challanRef": "C/24",
+          "date": "2026-08-07"
+        },
+        {
+          "productName": "SUPER WHITE",
+          "quantity": 1.0,
+          "rate": 1700.0,
+          "drumsBalty": "0",
+          "totalAmount": 1700.0,
+          "challanRef": "C/27",
+          "date": "2026-08-11"
+        },
+        {
+          "productName": "CLEAR PC",
+          "quantity": 0.5,
+          "rate": 1200.0,
+          "drumsBalty": "0",
+          "totalAmount": 600.0,
+          "challanRef": "C/28",
+          "date": "2026-08-15"
+        },
+        {
+          "productName": "FOAM W/B",
+          "quantity": 3.0,
+          "rate": 1600.0,
+          "drumsBalty": "0",
+          "totalAmount": 4800.0,
+          "challanRef": "C/29",
+          "date": "2026-08-17"
+        },
+        {
+          "productName": "HD GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/30",
+          "date": "2026-08-18"
+        },
+        {
+          "productName": "HD GELL",
+          "quantity": 1.0,
+          "rate": 1800.0,
+          "drumsBalty": "0",
+          "totalAmount": 1800.0,
+          "challanRef": "C/33",
+          "date": "2026-08-22"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 20.0,
+          "rate": 2200.0,
+          "drumsBalty": "1",
+          "totalAmount": 44000.0,
+          "challanRef": "C/35",
+          "date": "2026-08-25"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 20.0,
+          "rate": 2200.0,
+          "drumsBalty": "1",
+          "totalAmount": 44000.0,
+          "challanRef": "C/39",
+          "date": "2026-08-29"
+        },
+        {
+          "productName": "FLOCK GELL",
+          "quantity": 19.545,
+          "rate": 2200.0,
+          "drumsBalty": "1",
+          "totalAmount": 43000.0,
+          "challanRef": "C/44",
+          "date": "2026-08-31"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_36_2026-09-09_V-000273",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000273",
+      "postingNo": 10,
+      "narration": "CHQ RCVD FROM MODERN (Cheque # 55125826 JMB)",
+      "details": "55125826 JMB-09/09/2026",
+      "challanRef": "55125826 JMB-09/09/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 53750.0,
+      "paymentMode": "Cheque",
+      "bankName": "JS Bank",
+      "bankShortCode": "JSBL",
+      "chequeNo": "55125826",
+      "chequeDate": "2026-09-09",
+      "remarks": "55125826 JMB-09/09/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_37_2026-09-09_V-000274",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000274",
+      "postingNo": 11,
+      "narration": "CHQ RCVD FROM MODERN (Cheque # 11699336 BAHL)",
+      "details": "11699336 BAHL-20/09/2026",
+      "challanRef": "11699336 BAHL-20/09/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 53000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11699336",
+      "chequeDate": "2026-09-20",
+      "remarks": "11699336 BAHL-20/09/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_38_2026-09-09_V-000275",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000275",
+      "postingNo": 12,
+      "narration": "CHQ RCVD FROM MODERN (Cheque # 11699337 BAHL)",
+      "details": "11699337 BAHL-30/09/2026",
+      "challanRef": "11699337 BAHL-30/09/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 45000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11699337",
+      "chequeDate": "2026-09-30",
+      "remarks": "11699337 BAHL-30/09/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_39_2026-09-09_V-000276",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000276",
+      "postingNo": 13,
+      "narration": "CHQ RCVD FROM MODERN (Cheque # 11699338 BAHL)",
+      "details": "11699338 BAHL-06/10/2026",
+      "challanRef": "11699338 BAHL-06/10/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 50000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11699338",
+      "chequeDate": "2026-10-06",
+      "remarks": "11699338 BAHL-06/10/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_40_2026-09-09_V-000277",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000277",
+      "postingNo": 14,
+      "narration": "CHQ RCVD FROM MODERN (Cheque # 11699339 BAHL)",
+      "details": "11699339 BAHL-15/10/2026",
+      "challanRef": "11699339 BAHL-15/10/2026",
+      "totalAmount": 0.0,
+      "paidAmount": 40000.0,
+      "paymentMode": "Cheque",
+      "bankName": "Bank Al Habib",
+      "bankShortCode": "BAHL",
+      "chequeNo": "11699339",
+      "chequeDate": "2026-10-15",
+      "remarks": "11699339 BAHL-15/10/2026",
+      "items": [
+        {
+          "productName": "Payment (Cheque)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    },
+    {
+      "id": "supp_iqra_41_2026-09-09_V-000278",
+      "entryType": "payment",
+      "supplierName": "IQRA DYES & CHEMICALS",
+      "date": "2026-09-09",
+      "billNo": "",
+      "voucherNo": "V-000278",
+      "postingNo": 15,
+      "narration": "CASH RCVD FROM MODERN",
+      "details": "Cash",
+      "challanRef": "Cash",
+      "totalAmount": 0.0,
+      "paidAmount": 1900.0,
+      "paymentMode": "Cash",
+      "bankName": "",
+      "bankShortCode": "",
+      "chequeNo": "",
+      "chequeDate": "",
+      "remarks": "Cash",
+      "items": [
+        {
+          "productName": "Payment (Cash)",
+          "quantity": 0,
+          "rate": 0,
+          "drumsBalty": null,
+          "totalAmount": 0,
+          "challanRef": null,
+          "date": "2026-09-09"
+        }
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "id": "bank_bahl",
+      "name": "Bank AL Habib Limited",
+      "shortCode": "BAHL",
+      "accountNo": "1002-0081-002931-01",
+      "branch": "New Karachi Branch"
+    },
+    {
+      "id": "bank_mebl",
+      "name": "Meezan Bank Limited",
+      "shortCode": "MEBL",
+      "accountNo": "0102-0102938192-01",
+      "branch": "Industrial Area Branch"
+    },
+    {
+      "id": "bank_hbl",
+      "name": "Habib Bank Limited",
+      "shortCode": "HBL",
+      "accountNo": "0042-79012384-03",
+      "branch": "North Karachi"
+    },
+    {
+      "id": "bank_ubl",
+      "name": "United Bank Limited",
+      "shortCode": "UBL",
+      "accountNo": "",
+      "branch": "Main Branch"
+    },
+    {
+      "id": "bank_mcb",
+      "name": "MCB Bank Limited",
+      "shortCode": "MCB",
+      "accountNo": "",
+      "branch": "Textile Market Branch"
+    },
+    {
+      "id": "bank_fabl",
+      "name": "Faysal Bank Limited",
+      "shortCode": "FABL",
+      "accountNo": "",
+      "branch": ""
+    },
+    {
+      "id": "bank_abl",
+      "name": "Allied Bank Limited",
+      "shortCode": "ABL",
+      "accountNo": "",
+      "branch": ""
+    },
+    {
+      "id": "bank_bafl",
+      "name": "Bank Alfalah Limited",
+      "shortCode": "BAFL",
+      "accountNo": "",
+      "branch": ""
+    },
+    {
+      "id": "bank_snbl",
+      "name": "Soneri Bank Limited",
+      "shortCode": "SNBL",
+      "accountNo": "",
+      "branch": ""
+    },
+    {
+      "id": "bank_hmb",
+      "name": "Habib Metropolitan Bank",
+      "shortCode": "HMB",
+      "accountNo": "01-9283-110293",
+      "branch": "Industrial Branch"
+    },
+    {
+      "id": "bank_jmb",
+      "name": "JS Bank Limited",
+      "shortCode": "JMB",
+      "accountNo": "9921-0029-1923",
+      "branch": "North Karachi Branch"
+    }
+  ],
+  "supplierProfiles": {
+    "Karachi Screen Supplies": {
+      "openingBalance": 584066,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0345-2966794",
+      "address": "Shop # L-37 11 G Near Usman Public School Sector 7 New Karachi",
+      "contactPerson": "Tariq Sahab"
+    },
+    "Crown Inks & Chemicals": {
+      "openingBalance": 245000,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0300-8219441",
+      "address": "Sector 11-E, North Karachi Industrial Area",
+      "contactPerson": "Haji Aslam"
+    },
+    "Pak Paper Mart": {
+      "openingBalance": 175000,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0321-2299104",
+      "address": "Paper Market, Hassan Ali Effendi Road, Karachi",
+      "contactPerson": "Kashif Bhai"
+    },
+    "Al-Madina Fabrics": {
+      "openingBalance": 320000,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0333-3118942",
+      "address": "Shershah Textile Market, SITE, Karachi",
+      "contactPerson": "Sheikh Zahid"
+    },
+    "Bismillah Dyes & Chemicals": {
+      "openingBalance": 150000,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0301-8255441",
+      "address": "Federal B Area, Block 22, Karachi",
+      "contactPerson": "Imran Bhai"
+    },
+    "Rehman Sublimation Papers": {
+      "openingBalance": 95000,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0312-9901452",
+      "address": "Sector 5-F, New Karachi",
+      "contactPerson": "Abdur Rehman"
+    },
+    "IQRA DYES & CHEMICALS": {
+      "openingBalance": 359106,
+      "openingBalanceDate": "2025-01-01",
+      "openingBalanceType": "DR",
+      "phone": "0345-2966794 / 021-36993159",
+      "address": "SHOP NO# L-37 11 G NEAR USMAN PUBLIC SCHOOL 7 NO NEW KARACHI",
+      "contactPerson": "Tariq Sahab",
+      "ntn": ""
+    }
+  }
+}

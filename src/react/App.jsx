@@ -244,6 +244,50 @@ function App() {
     });
   };
 
+  const handleSaveSupplierProfile = async (name, profile) => {
+    try {
+      if (window.api && window.api.saveSupplierProfile) {
+        await window.api.saveSupplierProfile(name, profile);
+        showToast(`Profile & Opening balance saved for "${name}"!`);
+        await loadData();
+      }
+    } catch (err) {
+      showToast('Error saving profile: ' + err.message, 'error');
+    }
+  };
+
+  const handleSaveBank = async (bank) => {
+    try {
+      if (window.api && window.api.saveBank) {
+        await window.api.saveBank(bank);
+        showToast(`Bank "${bank.shortCode || bank.name}" saved!`);
+        await loadData();
+      }
+    } catch (err) {
+      showToast('Error saving bank: ' + err.message, 'error');
+    }
+  };
+
+  const handleDeleteBank = (bank) => {
+    askConfirm({
+      title: 'Delete Bank',
+      description: `Remove "${bank.name} (${bank.shortCode || ''})" from registered banks?`,
+      confirmText: 'Remove Bank',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteBank) {
+            await window.api.deleteBank(bank.id);
+            showToast(`Bank "${bank.name}" removed!`);
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error removing bank', 'error');
+        }
+      }
+    });
+  };
+
   const handleBackup = async () => {
     try {
       if (window.api && window.api.exportBackup) {
@@ -298,9 +342,9 @@ function App() {
   ];
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-background">
+    <div className="app-layout-root flex h-screen w-screen overflow-hidden bg-background">
       {/* Sidebar Navigation */}
-      <aside className="no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none">
+      <aside className="app-sidebar no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none">
         <div className="flex flex-col">
           {/* Brand Header */}
           <div className="p-5 border-b border-border flex items-center gap-3">
@@ -368,9 +412,9 @@ function App() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col h-screen overflow-y-auto bg-background">
+      <main className="app-main-content flex-1 flex flex-col h-screen overflow-y-auto bg-background">
         {!isReportPreviewActive && (
-          <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4">
+          <header className="app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4">
             <div>
               <h2 className="text-lg font-bold text-foreground tracking-tight">
                 {titles[activeTab]?.title}
@@ -408,7 +452,7 @@ function App() {
         )}
 
         {/* Page Content View */}
-        <div className={cn('flex-1', isReportPreviewActive ? 'p-0' : 'p-6')}>
+        <div className={cn('app-content-view flex-1', isReportPreviewActive ? 'p-0' : 'p-6')}>
           {activeTab === 'new' && (
             <NewChallanForm
               initialChallan={editingChallan}
@@ -461,11 +505,16 @@ function App() {
             <SupplierModule
               suppliers={db.suppliers || []}
               supplierEntries={db.supplierEntries || []}
+              supplierProfiles={db.supplierProfiles || {}}
+              banks={db.banks || []}
               settings={db.settings || {}}
               onSaveEntry={handleSaveSupplierEntry}
               onDeleteEntry={handleDeleteSupplierEntry}
               onAddSupplier={handleAddSupplier}
               onDeleteSupplier={handleDeleteSupplier}
+              onSaveSupplierProfile={handleSaveSupplierProfile}
+              onSaveBank={handleSaveBank}
+              onDeleteBank={handleDeleteBank}
               onPreviewToggle={(active) => setIsReportPreviewActive(active)}
             />
           )}

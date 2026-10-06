@@ -332,9 +332,9 @@ export default function Reports({
                 <th className="py-2.5 px-3 w-20 font-mono">Style #</th>
                 <th className="py-2.5 px-3 min-w-[110px]">Design</th>
                 <th className="py-2.5 px-3 min-w-[120px]">Printing Type</th>
-                <th className="py-2.5 px-3 min-w-[220px]">Quantity & Breakdown</th>
+                <th className="py-2.5 px-3 min-w-[140px]">Quantity</th>
                 <th className="py-2.5 px-3 w-24 text-right">Amount</th>
-                <th className="py-2.5 px-3 min-w-[120px]">Remarks</th>
+                <th className="py-2.5 px-3 min-w-[160px]">Remarks</th>
                 <th className="py-2.5 px-3 w-16 text-center">Slip</th>
               </tr>
             </thead>

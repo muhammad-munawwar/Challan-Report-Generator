@@ -46,10 +46,26 @@ function readDatabase() {
     if (!db.supplierEntries) {
       db.supplierEntries = [];
     }
+    if (!db.supplierProfiles) {
+      db.supplierProfiles = {};
+    }
+    if (!db.banks || db.banks.length === 0) {
+      db.banks = [
+        { id: "bank_bahl", name: "Bank AL Habib Limited", shortCode: "BAHL", accountNo: "1002-0081-002931-01" },
+        { id: "bank_mebl", name: "Meezan Bank Limited", shortCode: "MEBL", accountNo: "0102-0102938192-01" },
+        { id: "bank_hbl", name: "Habib Bank Limited", shortCode: "HBL", accountNo: "" },
+        { id: "bank_ubl", name: "United Bank Limited", shortCode: "UBL", accountNo: "" },
+        { id: "bank_mcb", name: "MCB Bank Limited", shortCode: "MCB", accountNo: "" },
+        { id: "bank_fabl", name: "Faysal Bank Limited", shortCode: "FABL", accountNo: "" },
+        { id: "bank_abl", name: "Allied Bank Limited", shortCode: "ABL", accountNo: "" },
+        { id: "bank_bafl", name: "Bank Alfalah Limited", shortCode: "BAFL", accountNo: "" },
+        { id: "bank_snbl", name: "Soneri Bank Limited", shortCode: "SNBL", accountNo: "" }
+      ];
+    }
     return db;
   } catch (err) {
     console.error('Error reading database:', err);
-    return { settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] };
+    return { settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [], supplierProfiles: {}, banks: [] };
   }
 }
 
@@ -224,6 +240,39 @@ ipcMain.handle('db:delete-supplier', async (event, name) => {
   return { success: true, suppliers: db.suppliers };
 });
 
+ipcMain.handle('db:save-supplier-profile', async (event, { name, profile }) => {
+  const db = readDatabase();
+  db.supplierProfiles = db.supplierProfiles || {};
+  db.supplierProfiles[name] = {
+    ...(db.supplierProfiles[name] || {}),
+    ...profile,
+    updatedAt: new Date().toISOString()
+  };
+  writeDatabase(db);
+  return { success: true, supplierProfiles: db.supplierProfiles };
+});
+
+ipcMain.handle('db:save-bank', async (event, bank) => {
+  const db = readDatabase();
+  db.banks = db.banks || [];
+  const idx = db.banks.findIndex(b => b.id === bank.id);
+  if (idx >= 0) {
+    db.banks[idx] = { ...db.banks[idx], ...bank, updatedAt: new Date().toISOString() };
+  } else {
+    if (!bank.id) bank.id = 'bank_' + Date.now();
+    db.banks.push(bank);
+  }
+  writeDatabase(db);
+  return { success: true, banks: db.banks };
+});
+
+ipcMain.handle('db:delete-bank', async (event, id) => {
+  const db = readDatabase();
+  db.banks = (db.banks || []).filter(b => b.id !== id);
+  writeDatabase(db);
+  return { success: true, banks: db.banks };
+});
+
 ipcMain.handle('export:excel', async (event, { title, rows }) => {
   const { filePath } = await dialog.showSaveDialog(mainWindow, {
     title: 'Export Report to Excel',
@@ -245,6 +294,17 @@ ipcMain.handle('export:excel', async (event, { title, rows }) => {
   }
 });
 
+ipcMain.on('print:window', (event, options = {}) => {
+  if (!mainWindow) return;
+  mainWindow.webContents.print({
+    silent: false,
+    printBackground: true,
+    landscape: options.landscape !== undefined ? options.landscape : true,
+    pageSize: options.pageSize || 'A4',
+    margins: { marginType: 'none' }
+  });
+});
+
 ipcMain.handle('export:pdf', async (event, options) => {
   const defaultFileName = (options && options.fileName)
     ? options.fileName
@@ -264,13 +324,22 @@ ipcMain.handle('export:pdf', async (event, options) => {
     // Suppress all scrollbars and freeze preview during export
     await mainWindow.webContents.executeJavaScript(`
       document.body.classList.add('exporting-pdf');
+      if (!${isLandscape}) {
+        document.body.classList.add('print-portrait');
+      } else {
+        document.body.classList.remove('print-portrait');
+      }
     `).catch(() => {});
+
+    // Ensure DOM layout and styles settle before snapshotting
+    await new Promise(resolve => setTimeout(resolve, 150));
 
     const data = await mainWindow.webContents.printToPDF({
       landscape: isLandscape,
       displayHeaderFooter: false,
       printBackground: true,
       pageSize: 'A4',
+      preferCSSPageSize: true,
       margins: {
         marginType: 'none'
       }
@@ -278,6 +347,7 @@ ipcMain.handle('export:pdf', async (event, options) => {
 
     await mainWindow.webContents.executeJavaScript(`
       document.body.classList.remove('exporting-pdf');
+      document.body.classList.remove('print-portrait');
     `).catch(() => {});
 
     fs.writeFileSync(filePath, data);
@@ -287,6 +357,7 @@ ipcMain.handle('export:pdf', async (event, options) => {
     try {
       await mainWindow.webContents.executeJavaScript(`
         document.body.classList.remove('exporting-pdf');
+        document.body.classList.remove('print-portrait');
       `).catch(() => {});
     } catch (_) {}
     return { error: err.message };
