@@ -97,6 +97,48 @@ function createWindow() {
 
   mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
 
+  // Development Auto-Reload and Developer Shortcuts
+  if (!app.isPackaged) {
+    const bundlePath = path.join(__dirname, 'src', 'bundle.js');
+    const cssPath = path.join(__dirname, 'src', 'css', 'style.css');
+
+    let debounceTimer = null;
+    const triggerReload = () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          console.log('\x1b[36m%s\x1b[0m', '[Auto-Reload] Changes detected in build. Reloading window...');
+          mainWindow.webContents.reloadIgnoringCache();
+        }
+      }, 150);
+    };
+
+    try {
+      if (fs.existsSync(bundlePath)) {
+        fs.watch(bundlePath, triggerReload);
+      }
+      if (fs.existsSync(cssPath)) {
+        fs.watch(cssPath, triggerReload);
+      }
+    } catch (err) {
+      console.warn('Auto-reload watcher warning:', err);
+    }
+
+    // Enable shortcuts: F12 (DevTools), Ctrl+R / F5 (Manual Force Reload)
+    mainWindow.webContents.on('before-input-event', (event, input) => {
+      if (input.type === 'keyDown') {
+        if (input.key === 'F12') {
+          mainWindow.webContents.toggleDevTools();
+          event.preventDefault();
+        } else if (input.key === 'F5' || (input.control && input.key.toLowerCase() === 'r')) {
+          console.log('[Manual-Reload] Reloading window on shortcut...');
+          mainWindow.webContents.reloadIgnoringCache();
+          event.preventDefault();
+        }
+      }
+    });
+  }
+
   mainWindow.on('closed', () => {
     mainWindow = null;
   });

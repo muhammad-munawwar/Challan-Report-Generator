@@ -5,8 +5,9 @@
   "scripts": {
     "build:css": "tailwindcss -i src/css/input.css -o src/css/style.css --minify",
     "build:ui": "npm run build:css && esbuild src/react/App.jsx --bundle --outfile=src/bundle.js --loader:.js=jsx --loader:.jsx=jsx",
-    "prestart": "npm run build:ui",
-    "start": "electron .",
+    "start": "node dev.js",
+    "dev": "node dev.js",
+    "app": "electron .",
     "package": "npm run build:ui && electron-packager . \"Challan Manager\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=sample_challans --ignore=src/react",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

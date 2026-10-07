@@ -186,7 +186,8 @@ export default function ReportPrintPreview({
       </div>
 
       {/* Pages Container */}
-      <div className="pages-canvas">
+      <div className="zoom-viewport">
+        <div className="pages-canvas">
         {pages.map((pageRows, pageIdx) => {
           const isFirstPage = pageIdx === 0;
           const isLastPage = pageIdx === pages.length - 1;
@@ -327,29 +328,9 @@ export default function ReportPrintPreview({
                 </table>
               </div>
 
-              {/* Bottom Section: Signatures & Page Number Footer pinned cleanly at bottom */}
+              {/* Bottom Section: Page Number Footer pinned cleanly at bottom */}
               <div className="report-bottom-section">
-                {isLastPage ? (
-                  <div className="report-footer-section">
-                    <div className="signatures-grid">
-                      <div className="signature-box">
-                        <div className="sig-line"></div>
-                        <span>Prepared By</span>
-                        <div className="sig-name">{settings?.defaultPreparedBy || 'Muhammad Munawwar'}</div>
-                      </div>
-                      <div className="signature-box">
-                        <div className="sig-line"></div>
-                        <span>Checked By</span>
-                        <div className="sig-name">Accounts / Stock</div>
-                      </div>
-                      <div className="signature-box">
-                        <div className="sig-line"></div>
-                        <span>Authorized Signatory</span>
-                        <div className="sig-name">M.P. Textile Industry</div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
+                {!isLastPage && (
                   <div className="report-continuation-note">
                     * Continued on Page {pageIdx + 2}...
                   </div>
@@ -363,6 +344,7 @@ export default function ReportPrintPreview({
             </div>
           );
         })}
+        </div>
       </div>
     </div>
   </>

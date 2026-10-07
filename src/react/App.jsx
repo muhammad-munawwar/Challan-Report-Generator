@@ -412,7 +412,7 @@ function App() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="app-main-content flex-1 flex flex-col h-screen overflow-y-auto bg-background">
+      <main className={cn('app-main-content flex-1 flex flex-col h-screen bg-background', isReportPreviewActive ? 'overflow-hidden' : 'overflow-y-auto')}>
         {!isReportPreviewActive && (
           <header className="app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4">
             <div>
@@ -452,7 +452,7 @@ function App() {
         )}
 
         {/* Page Content View */}
-        <div className={cn('app-content-view flex-1', isReportPreviewActive ? 'p-0' : 'p-6')}>
+        <div className={cn('app-content-view flex-1 min-h-0 flex flex-col', isReportPreviewActive ? 'p-0 h-full overflow-hidden' : 'p-6')}>
           {activeTab === 'new' && (
             <NewChallanForm
               initialChallan={editingChallan}

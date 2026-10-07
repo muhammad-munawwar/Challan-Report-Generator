@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -38,6 +40,10 @@
   * {
     @apply border-border;
     box-sizing: border-box;
+  }
+
+  body, button, input, select, textarea, optgroup {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
   body {
@@ -197,15 +203,19 @@
 /* Dedicated A4 Landscape Report Print Preview (HRM Reference Style) */
 .report-preview-wrapper {
   background: #f1f5f9;
-  min-height: 100vh;
+  height: 100%;
+  max-height: 100vh;
   width: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .preview-toolbar {
-  position: sticky;
-  top: 0;
+  position: relative;
+  flex-shrink: 0;
   z-index: 50;
   background: #ffffff;
   border-bottom: 1px solid #cbd5e1;
@@ -217,12 +227,15 @@
 }
 
 .pages-canvas {
-  padding: 24px 0 40px;
+  padding: 24px 16px 40px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  width: 100%;
+  width: fit-content;
+  min-width: min-content;
+  flex-shrink: 0;
 }
 
 .a4-landscape-page {
@@ -239,7 +252,7 @@
   justify-content: space-between !important;
   overflow: hidden !important;
   position: relative !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   page-break-after: always !important;
   page-break-inside: avoid !important;
   break-after: page !important;
@@ -260,7 +273,7 @@
   justify-content: space-between !important;
   overflow: hidden !important;
   position: relative !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   page-break-after: always !important;
   page-break-inside: avoid !important;
   break-after: page !important;
@@ -474,6 +487,14 @@
   margin-top: 2px;
 }
 
+.report-bottom-section {
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  padding-top: 6px !important;
+  box-sizing: border-box !important;
+}
+
 .report-continuation-note {
   font-size: 8.5px;
   color: #64748b;
@@ -487,11 +508,13 @@
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid #cbd5e1;
-  padding-top: 3px;
+  padding-top: 4px;
+  padding-bottom: 2px;
   font-size: 8.5px;
   color: #64748b;
   font-weight: 600;
   width: 100%;
+  box-sizing: border-box;
 }
 
 /* Authentic Accounting Ledger Report Styles (Matching Reference Images 3, 4, 5, 6, 7) */
@@ -558,38 +581,84 @@
   table-layout: fixed;
   margin-top: 4px;
   border: 1.5px solid #000000;
+  box-sizing: border-box;
 }
 
 .ledger-table th {
   border: 1px solid #000000;
-  padding: 6px 4px;
+  padding: 5px 4px;
   font-size: 8.5px;
   background: #f8fafc;
   text-align: center;
   font-weight: 700;
   color: #0f172a;
   vertical-align: middle;
+  height: 26px !important;
+  box-sizing: border-box;
 }
 
 .ledger-table td {
   border: 1px solid #000000;
-  padding: 4px 6px !important;
+  padding: 2px 4px !important;
   vertical-align: middle !important;
   font-size: 8.5px;
-  line-height: 1.35 !important;
-  min-height: 42px;
+  line-height: 13px !important;
+  height: 32px !important;
+  max-height: 32px !important;
   box-sizing: border-box !important;
   color: #0f172a;
-  white-space: normal !important;
-  word-break: break-word !important;
+  overflow: hidden !important;
 }
 
 .ledger-table tbody tr {
-  min-height: 42px;
+  height: 32px !important;
+  max-height: 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Strict 2-line clamping for details to perfectly fit 32px row */
+.ledger-details-cell {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 13px;
+  max-height: 26px;
+  font-size: 8px;
+  font-family: monospace;
+  word-break: break-word;
+}
+
+/* Portrait Column Budgeting (Total: 718px = 100% of 190mm inner printable width) */
+.portrait-ledger .col-posting { width: 36px; }
+.portrait-ledger .col-voucher { width: 76px; }
+.portrait-ledger .col-date    { width: 66px; }
+.portrait-ledger .col-type    { width: 68px; }
+.portrait-ledger .col-details { width: 210px; }
+.portrait-ledger .col-debit   { width: 84px; }
+.portrait-ledger .col-credit  { width: 84px; }
+.portrait-ledger .col-balance { width: 94px; }
+
+/* Landscape Column Budgeting (Total: 1045px = 100% of 277mm inner printable width) */
+.landscape-ledger .col-posting { width: 45px; }
+.landscape-ledger .col-voucher { width: 95px; }
+.landscape-ledger .col-date    { width: 75px; }
+.landscape-ledger .col-type    { width: 80px; }
+.landscape-ledger .col-details { width: 370px; }
+.landscape-ledger .col-debit   { width: 120px; }
+.landscape-ledger .col-credit  { width: 120px; }
+.landscape-ledger .col-balance { width: 140px; }
+
+.ledger-continuation-header,
+.challan-continuation-header,
+.roznamcha-continuation-header,
+.voucher-continuation-header {
+  margin-bottom: 4px;
 }
 
 .ledger-opening-row {
-  min-height: 28px !important;
+  height: 26px !important;
 }
 
 .ledger-opening-row td {
@@ -597,25 +666,25 @@
   font-weight: 700;
   border-top: 1.5px solid #000000;
   border-bottom: 1.5px solid #000000;
-  height: 28px !important;
-  line-height: 28px !important;
-  padding: 0 6px !important;
+  height: 26px !important;
+  line-height: 26px !important;
+  padding: 0 4px !important;
   white-space: nowrap !important;
 }
 
 .ledger-total-row {
-  min-height: 28px !important;
+  height: 26px !important;
 }
 
 .ledger-total-row td {
   border-top: 1.5px solid #000000 !important;
   border-bottom: 1px solid #000000 !important;
   font-weight: 700;
-  font-size: 9px;
+  font-size: 8.5px;
   background-color: #f8fafc;
-  height: 28px !important;
-  line-height: 28px !important;
-  padding: 0 6px !important;
+  height: 26px !important;
+  line-height: 26px !important;
+  padding: 0 4px !important;
   white-space: nowrap !important;
 }
 
@@ -627,7 +696,7 @@
   border-top: 1px solid #000000 !important;
   border-bottom: 3.5px double #000000 !important;
   font-weight: 800;
-  font-size: 9.5px;
+  font-size: 9px;
   background-color: #f1f5f9;
   height: 26px !important;
   line-height: 26px !important;
@@ -833,6 +902,15 @@
     overflow: visible !important;
   }
 
+  body:not(.printing-slip) .zoom-viewport {
+    overflow: visible !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+  }
+
   body:not(.printing-slip) .pages-canvas {
     padding: 0 !important;
     margin: 0 !important;
@@ -856,6 +934,7 @@
   body.print-portrait:not(.printing-slip) main,
   body.print-portrait:not(.printing-slip) .app-content-view,
   body.print-portrait:not(.printing-slip) .report-preview-wrapper,
+  body.print-portrait:not(.printing-slip) .zoom-viewport,
   body.print-portrait:not(.printing-slip) .pages-canvas {
     width: 210mm !important;
     max-width: 210mm !important;
@@ -992,7 +1071,8 @@ body.exporting-pdf .app-content-view {
 }
 
 body.exporting-pdf .report-preview-wrapper,
-body.exporting-pdf .pages-canvas {
+body.exporting-pdf .pages-canvas,
+body.exporting-pdf .zoom-viewport {
   height: auto !important;
   min-height: auto !important;
   max-height: none !important;
@@ -1015,6 +1095,7 @@ body.exporting-pdf.print-portrait .app-main-content,
 body.exporting-pdf.print-portrait main,
 body.exporting-pdf.print-portrait .app-content-view,
 body.exporting-pdf.print-portrait .report-preview-wrapper,
+body.exporting-pdf.print-portrait .zoom-viewport,
 body.exporting-pdf.print-portrait .pages-canvas {
   width: 210mm !important;
   max-width: 210mm !important;
@@ -1080,26 +1161,34 @@ body.exporting-pdf .a4-portrait-page:last-child {
   break-after: auto !important;
 }
 
-/* Portrait Compact Row Heights for Optimal Page Budgeting */
+/* Strict Uniform Row Heights for Optimal Page Budgeting */
 .a4-portrait-page .report-table tbody tr,
-.a4-portrait-page .report-table td {
+.a4-portrait-page .report-table td,
+.a4-landscape-page .report-table tbody tr,
+.a4-landscape-page .report-table td {
   height: 31px !important;
   max-height: 31px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
 }
 
-.a4-portrait-page .challan-date-banner {
+.a4-portrait-page .challan-date-banner,
+.a4-landscape-page .challan-date-banner {
   height: 22px !important;
   line-height: 18px !important;
   padding: 2px 6px !important;
+  box-sizing: border-box !important;
 }
 
 /* Interactive Zoom Viewport */
 .zoom-viewport {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: visible;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
+  padding: 0 16px;
 }
 
 /* Ensure contenteditable styles are completely stripped during print & PDF */
