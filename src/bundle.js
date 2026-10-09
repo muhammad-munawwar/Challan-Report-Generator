@@ -23910,8 +23910,20 @@
   __iconData10.node;
   var CircleQuestionMark = createLucideIcon(__iconData10);
 
-  // node_modules/lucide-react/dist/esm/icons/coins.mjs
+  // node_modules/lucide-react/dist/esm/icons/clock.mjs
   var __iconData11 = {
+    name: "clock",
+    size: 24,
+    node: [
+      ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+      ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
+    ]
+  };
+  __iconData11.node;
+  var Clock = createLucideIcon(__iconData11);
+
+  // node_modules/lucide-react/dist/esm/icons/coins.mjs
+  var __iconData12 = {
     name: "coins",
     size: 24,
     node: [
@@ -23921,11 +23933,11 @@
       ["circle", { cx: "16", cy: "8", r: "6", key: "14bfc9" }]
     ]
   };
-  __iconData11.node;
-  var Coins = createLucideIcon(__iconData11);
+  __iconData12.node;
+  var Coins = createLucideIcon(__iconData12);
 
   // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
-  var __iconData12 = {
+  var __iconData13 = {
     name: "dollar-sign",
     size: 24,
     node: [
@@ -23933,11 +23945,11 @@
       ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
     ]
   };
-  __iconData12.node;
-  var DollarSign = createLucideIcon(__iconData12);
+  __iconData13.node;
+  var DollarSign = createLucideIcon(__iconData13);
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData13 = {
+  var __iconData14 = {
     name: "download",
     size: 24,
     node: [
@@ -23946,11 +23958,11 @@
       ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
     ]
   };
-  __iconData13.node;
-  var Download = createLucideIcon(__iconData13);
+  __iconData14.node;
+  var Download = createLucideIcon(__iconData14);
 
   // node_modules/lucide-react/dist/esm/icons/file-check.mjs
-  var __iconData14 = {
+  var __iconData15 = {
     name: "file-check",
     size: 24,
     node: [
@@ -23965,11 +23977,11 @@
       ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
     ]
   };
-  __iconData14.node;
-  var FileCheck = createLucideIcon(__iconData14);
+  __iconData15.node;
+  var FileCheck = createLucideIcon(__iconData15);
 
   // node_modules/lucide-react/dist/esm/icons/file-down.mjs
-  var __iconData15 = {
+  var __iconData16 = {
     name: "file-down",
     size: 24,
     node: [
@@ -23985,11 +23997,11 @@
       ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
     ]
   };
-  __iconData15.node;
-  var FileDown = createLucideIcon(__iconData15);
+  __iconData16.node;
+  var FileDown = createLucideIcon(__iconData16);
 
   // node_modules/lucide-react/dist/esm/icons/file-spreadsheet.mjs
-  var __iconData16 = {
+  var __iconData17 = {
     name: "file-spreadsheet",
     size: 24,
     node: [
@@ -24007,11 +24019,11 @@
       ["path", { d: "M14 17h2", key: "10kma7" }]
     ]
   };
-  __iconData16.node;
-  var FileSpreadsheet = createLucideIcon(__iconData16);
+  __iconData17.node;
+  var FileSpreadsheet = createLucideIcon(__iconData17);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData17 = {
+  var __iconData18 = {
     name: "file-text",
     size: 24,
     node: [
@@ -24028,11 +24040,11 @@
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]
   };
-  __iconData17.node;
-  var FileText = createLucideIcon(__iconData17);
+  __iconData18.node;
+  var FileText = createLucideIcon(__iconData18);
 
   // node_modules/lucide-react/dist/esm/icons/landmark.mjs
-  var __iconData18 = {
+  var __iconData19 = {
     name: "landmark",
     size: 24,
     node: [
@@ -24050,31 +24062,56 @@
       ["path", { d: "M6 18v-7", key: "1ivflk" }]
     ]
   };
-  __iconData18.node;
-  var Landmark = createLucideIcon(__iconData18);
+  __iconData19.node;
+  var Landmark = createLucideIcon(__iconData19);
 
-  // node_modules/lucide-react/dist/esm/icons/package.mjs
-  var __iconData19 = {
-    name: "package",
+  // node_modules/lucide-react/dist/esm/icons/layers.mjs
+  var __iconData20 = {
+    name: "layers",
     size: 24,
     node: [
       [
         "path",
         {
-          d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
-          key: "1a0edw"
+          d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+          key: "zw3jo"
         }
       ],
-      ["path", { d: "M12 22V12", key: "d0xqtd" }],
-      ["polyline", { points: "3.29 7 12 12 20.71 7", key: "ousv84" }],
-      ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
+      [
+        "path",
+        {
+          d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+          key: "1wduqc"
+        }
+      ],
+      [
+        "path",
+        {
+          d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+          key: "kqbvx6"
+        }
+      ]
+    ],
+    aliases: ["layers-3"]
+  };
+  __iconData20.node;
+  var Layers = createLucideIcon(__iconData20);
+
+  // node_modules/lucide-react/dist/esm/icons/layout-template.mjs
+  var __iconData21 = {
+    name: "layout-template",
+    size: 24,
+    node: [
+      ["rect", { width: "18", height: "7", x: "3", y: "3", rx: "1", key: "f1a2em" }],
+      ["rect", { width: "9", height: "7", x: "3", y: "14", rx: "1", key: "jqznyg" }],
+      ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
     ]
   };
-  __iconData19.node;
-  var Package = createLucideIcon(__iconData19);
+  __iconData21.node;
+  var LayoutTemplate = createLucideIcon(__iconData21);
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData20 = {
+  var __iconData22 = {
     name: "pen-line",
     size: 24,
     node: [
@@ -24089,11 +24126,11 @@
     ],
     aliases: ["edit-3"]
   };
-  __iconData20.node;
-  var PenLine = createLucideIcon(__iconData20);
+  __iconData22.node;
+  var PenLine = createLucideIcon(__iconData22);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.mjs
-  var __iconData21 = {
+  var __iconData23 = {
     name: "pencil",
     size: 24,
     node: [
@@ -24107,11 +24144,11 @@
       ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
     ]
   };
-  __iconData21.node;
-  var Pencil = createLucideIcon(__iconData21);
+  __iconData23.node;
+  var Pencil = createLucideIcon(__iconData23);
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData22 = {
+  var __iconData24 = {
     name: "plus",
     size: 24,
     node: [
@@ -24119,11 +24156,11 @@
       ["path", { d: "M12 5v14", key: "s699le" }]
     ]
   };
-  __iconData22.node;
-  var Plus = createLucideIcon(__iconData22);
+  __iconData24.node;
+  var Plus = createLucideIcon(__iconData24);
 
   // node_modules/lucide-react/dist/esm/icons/printer.mjs
-  var __iconData23 = {
+  var __iconData25 = {
     name: "printer",
     size: 24,
     node: [
@@ -24138,11 +24175,11 @@
       ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
     ]
   };
-  __iconData23.node;
-  var Printer = createLucideIcon(__iconData23);
+  __iconData25.node;
+  var Printer = createLucideIcon(__iconData25);
 
   // node_modules/lucide-react/dist/esm/icons/receipt.mjs
-  var __iconData24 = {
+  var __iconData26 = {
     name: "receipt",
     size: 24,
     node: [
@@ -24157,11 +24194,11 @@
       ]
     ]
   };
-  __iconData24.node;
-  var Receipt = createLucideIcon(__iconData24);
+  __iconData26.node;
+  var Receipt = createLucideIcon(__iconData26);
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData25 = {
+  var __iconData27 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24169,11 +24206,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData25.node;
-  var RotateCcw = createLucideIcon(__iconData25);
+  __iconData27.node;
+  var RotateCcw = createLucideIcon(__iconData27);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData26 = {
+  var __iconData28 = {
     name: "save",
     size: 24,
     node: [
@@ -24188,11 +24225,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData26.node;
-  var Save = createLucideIcon(__iconData26);
+  __iconData28.node;
+  var Save = createLucideIcon(__iconData28);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData27 = {
+  var __iconData29 = {
     name: "search",
     size: 24,
     node: [
@@ -24200,11 +24237,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData27.node;
-  var Search = createLucideIcon(__iconData27);
+  __iconData29.node;
+  var Search = createLucideIcon(__iconData29);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData28 = {
+  var __iconData30 = {
     name: "settings",
     size: 24,
     node: [
@@ -24218,11 +24255,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData28.node;
-  var Settings = createLucideIcon(__iconData28);
+  __iconData30.node;
+  var Settings = createLucideIcon(__iconData30);
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData29 = {
+  var __iconData31 = {
     name: "shield-check",
     size: 24,
     node: [
@@ -24236,11 +24273,11 @@
       ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
     ]
   };
-  __iconData29.node;
-  var ShieldCheck = createLucideIcon(__iconData29);
+  __iconData31.node;
+  var ShieldCheck = createLucideIcon(__iconData31);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData30 = {
+  var __iconData32 = {
     name: "trash",
     size: 24,
     node: [
@@ -24252,11 +24289,11 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData30.node;
-  var Trash = createLucideIcon(__iconData30);
+  __iconData32.node;
+  var Trash = createLucideIcon(__iconData32);
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData31 = {
+  var __iconData33 = {
     name: "triangle-alert",
     size: 24,
     node: [
@@ -24272,11 +24309,11 @@
     ],
     aliases: ["alert-triangle"]
   };
-  __iconData31.node;
-  var TriangleAlert = createLucideIcon(__iconData31);
+  __iconData33.node;
+  var TriangleAlert = createLucideIcon(__iconData33);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData32 = {
+  var __iconData34 = {
     name: "truck",
     size: 24,
     node: [
@@ -24293,11 +24330,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData32.node;
-  var Truck = createLucideIcon(__iconData32);
+  __iconData34.node;
+  var Truck = createLucideIcon(__iconData34);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData33 = {
+  var __iconData35 = {
     name: "upload",
     size: 24,
     node: [
@@ -24306,11 +24343,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData33.node;
-  var Upload = createLucideIcon(__iconData33);
+  __iconData35.node;
+  var Upload = createLucideIcon(__iconData35);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData34 = {
+  var __iconData36 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24320,11 +24357,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData34.node;
-  var UserPlus = createLucideIcon(__iconData34);
+  __iconData36.node;
+  var UserPlus = createLucideIcon(__iconData36);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData35 = {
+  var __iconData37 = {
     name: "users",
     size: 24,
     node: [
@@ -24334,11 +24371,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData35.node;
-  var Users = createLucideIcon(__iconData35);
+  __iconData37.node;
+  var Users = createLucideIcon(__iconData37);
 
   // node_modules/lucide-react/dist/esm/icons/wallet.mjs
-  var __iconData36 = {
+  var __iconData38 = {
     name: "wallet",
     size: 24,
     node: [
@@ -24352,11 +24389,11 @@
       ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
     ]
   };
-  __iconData36.node;
-  var Wallet = createLucideIcon(__iconData36);
+  __iconData38.node;
+  var Wallet = createLucideIcon(__iconData38);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData37 = {
+  var __iconData39 = {
     name: "x",
     size: 24,
     node: [
@@ -24364,11 +24401,11 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData37.node;
-  var X = createLucideIcon(__iconData37);
+  __iconData39.node;
+  var X = createLucideIcon(__iconData39);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-  var __iconData38 = {
+  var __iconData40 = {
     name: "zoom-in",
     size: 24,
     node: [
@@ -24378,11 +24415,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData38.node;
-  var ZoomIn = createLucideIcon(__iconData38);
+  __iconData40.node;
+  var ZoomIn = createLucideIcon(__iconData40);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-  var __iconData39 = {
+  var __iconData41 = {
     name: "zoom-out",
     size: 24,
     node: [
@@ -24391,8 +24428,8 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData39.node;
-  var ZoomOut = createLucideIcon(__iconData39);
+  __iconData41.node;
+  var ZoomOut = createLucideIcon(__iconData41);
 
   // src/react/NewChallanForm.jsx
   var import_react11 = __toESM(require_react());
@@ -28040,11 +28077,30 @@
       const minutes = String(now.getMinutes()).padStart(2, "0");
       return `${hours}:${minutes}`;
     };
+    const formatVerboseDate = (dateStr) => {
+      if (!dateStr) return "";
+      try {
+        const parts = dateStr.split("-");
+        if (parts.length === 3) {
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const mIdx = parseInt(parts[1], 10) - 1;
+          const mName = months[mIdx] || parts[1];
+          return `${parts[2]}-${mName}-${parts[0]} (${parts[2]}/${parts[1]}/${parts[0]})`;
+        }
+      } catch (e) {
+      }
+      return dateStr;
+    };
     const defaultFormData = {
       id: "",
       serialNo: settings?.nextSerial || "0710",
       date: getTodayDate(),
       time: getCurrentTime(),
+      department: "TR",
+      // 'TR' or 'TB'
+      billType: "Bill Pending",
+      // 'Bill Pending' or 'Bill Done'
+      billNo: "",
       customer: "",
       challanNo: "",
       processTypes: ["Printing Heat Transfer"],
@@ -28055,10 +28111,7 @@
       bodyColour: "",
       yourChallanNo: "",
       quantityDetails: "",
-      totalQuantity: "",
-      quantityUnit: "Set",
       amount: "",
-      remarks: "",
       preparedBy: settings?.defaultPreparedBy || "",
       vehicleNo: "",
       receivedBy: ""
@@ -28070,8 +28123,10 @@
         const types = Array.isArray(initialChallan.processTypes) ? initialChallan.processTypes : initialChallan.processType ? initialChallan.processType.split(", ").map((s) => s.trim()) : ["Printing Heat Transfer"];
         setFormData({
           ...initialChallan,
+          department: initialChallan.department || "TR",
+          billType: initialChallan.billType || "Bill Pending",
+          billNo: initialChallan.billNo || "",
           amount: initialChallan.amount || "",
-          totalQuantity: initialChallan.totalQuantity || "",
           processTypes: types
         });
       } else {
@@ -28104,8 +28159,13 @@
       const types = formData.processTypes && formData.processTypes.length > 0 ? formData.processTypes : ["Printing Heat Transfer"];
       const payload = {
         ...formData,
-        totalQuantity: parseInt(formData.totalQuantity, 10) || 0,
+        department: formData.department || "TR",
+        billType: formData.billType || "Bill Pending",
+        billNo: (formData.billNo || "").trim(),
         amount: parseFloat(formData.amount) || 0,
+        totalQuantity: 0,
+        quantityUnit: "",
+        remarks: "",
         processTypes: types,
         processType: types.join(", ")
       };
@@ -28118,6 +28178,7 @@
           serialNo: nextSerial,
           date: getTodayDate(),
           time: getCurrentTime(),
+          department: formData.department || "TR",
           preparedBy: settings?.defaultPreparedBy || ""
         });
       }
@@ -28155,15 +28216,15 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "time", required: true }, "Time"), /* @__PURE__ */ import_react11.default.createElement(
+    ), formData.date && /* @__PURE__ */ import_react11.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(formData.date))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "time" }, "Time"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
-        type: "time",
+        type: "text",
         id: "time",
         name: "time",
-        value: formData.time,
+        value: formData.time || "",
         onChange: handleChange,
-        required: true
+        placeholder: "e.g. 11:00 AM or 12:30"
       }
     )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "challanNo" }, "Challan No. / M.S"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
@@ -28173,6 +28234,43 @@
         value: formData.challanNo,
         onChange: handleChange,
         placeholder: "e.g. 127 or blank"
+      }
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-muted/30 border border-border rounded-lg" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "department", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(BuildingComplex, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Department *")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "mt-1.5 grid grid-cols-2 gap-2" }, /* @__PURE__ */ import_react11.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setFormData((prev) => ({ ...prev, department: "TR" })),
+        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all ${formData.department === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+      },
+      "TR"
+    ), /* @__PURE__ */ import_react11.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setFormData((prev) => ({ ...prev, department: "TB" })),
+        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all ${formData.department === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+      },
+      "TB"
+    ))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "billType", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(Receipt, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Bill Type *")), /* @__PURE__ */ import_react11.default.createElement(
+      "select",
+      {
+        id: "billType",
+        name: "billType",
+        value: formData.billType,
+        onChange: handleChange,
+        className: "w-full mt-1.5 text-xs font-semibold border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
+      },
+      /* @__PURE__ */ import_react11.default.createElement("option", { value: "Bill Pending" }, "Bill Pending"),
+      /* @__PURE__ */ import_react11.default.createElement("option", { value: "Bill Done" }, "Bill Done")
+    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "billNo", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(FileText, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Bill Number")), /* @__PURE__ */ import_react11.default.createElement(
+      Input,
+      {
+        id: "billNo",
+        name: "billNo",
+        value: formData.billNo,
+        onChange: handleChange,
+        placeholder: formData.billType === "Bill Done" ? "e.g. INV-2025-01" : "Optional (if billed)",
+        className: `mt-1.5 text-xs h-9 font-mono font-medium ${formData.billType === "Bill Done" && !formData.billNo ? "border-amber-400 bg-amber-50/30" : ""}`
       }
     ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
@@ -28258,29 +28356,7 @@
         placeholder: "e.g. 1 - Navy = 1000 Set, 2 - White = 600 Set\nor 1/3: 1500, 3/4: 1500, 5/6: 1500... Total: 10,500 Pcs\nor 1750 Pcs Paper Return for Replacement",
         required: true
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "totalQuantity", required: true }, "Total Quantity"), /* @__PURE__ */ import_react11.default.createElement(
-      Input,
-      {
-        type: "number",
-        id: "totalQuantity",
-        name: "totalQuantity",
-        value: formData.totalQuantity,
-        onChange: handleChange,
-        placeholder: "e.g. 1600",
-        min: "0",
-        required: true
-      }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "quantityUnit" }, "Unit"), /* @__PURE__ */ import_react11.default.createElement(
-      Select,
-      {
-        id: "quantityUnit",
-        name: "quantityUnit",
-        value: formData.quantityUnit,
-        onChange: (val) => setFormData((prev) => ({ ...prev, quantityUnit: val })),
-        options: ["Set", "Pcs", "Bags", "Bundles", "Rolls", "KG", "Meters"],
-        searchable: false
-      }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "amount" }, "Amount (Rs.)"), /* @__PURE__ */ import_react11.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "max-w-xs" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "amount" }, "Amount (Rs.)"), /* @__PURE__ */ import_react11.default.createElement(
       Input,
       {
         type: "number",
@@ -28291,36 +28367,9 @@
         placeholder: "e.g. 25000",
         min: "0",
         step: "any",
-        className: "font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
+        className: "mt-1 font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
       }
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "remarks" }, "Remarks (Notes, Total Bags, Instructions)"), /* @__PURE__ */ import_react11.default.createElement(
-      Input,
-      {
-        id: "remarks",
-        name: "remarks",
-        value: formData.remarks,
-        onChange: handleChange,
-        placeholder: "e.g. Total (3) Bag, D-12 DIRECT, TWO H-D Stick..."
-      }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "preparedBy" }, "Prepare By"), /* @__PURE__ */ import_react11.default.createElement(
-      Input,
-      {
-        id: "preparedBy",
-        name: "preparedBy",
-        value: formData.preparedBy,
-        onChange: handleChange,
-        placeholder: "e.g. MA, Zaheer"
-      }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "vehicleNo" }, "Vehicle No."), /* @__PURE__ */ import_react11.default.createElement(
-      Input,
-      {
-        id: "vehicleNo",
-        name: "vehicleNo",
-        value: formData.vehicleNo,
-        onChange: handleChange,
-        placeholder: "e.g. K-2104 or blank"
-      }
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex justify-end gap-3 pt-5 border-t border-border" }, /* @__PURE__ */ import_react11.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react11.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react11.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex justify-end gap-3 pt-5 border-t border-border" }, /* @__PURE__ */ import_react11.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react11.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react11.default.createElement(
       Button,
       {
         type: "button",
@@ -28335,6 +28384,27 @@
 
   // src/react/ChallanList.jsx
   var import_react12 = __toESM(require_react());
+  var MONTH_OPTIONS = [
+    { value: "1", label: "January" },
+    { value: "2", label: "February" },
+    { value: "3", label: "March" },
+    { value: "4", label: "April" },
+    { value: "5", label: "May" },
+    { value: "6", label: "June" },
+    { value: "7", label: "July" },
+    { value: "8", label: "August" },
+    { value: "9", label: "September" },
+    { value: "10", label: "October" },
+    { value: "11", label: "November" },
+    { value: "12", label: "December" }
+  ];
+  var YEAR_OPTIONS = [
+    { value: "2024", label: "2024" },
+    { value: "2025", label: "2025" },
+    { value: "2026", label: "2026" },
+    { value: "2027", label: "2027" },
+    { value: "2028", label: "2028" }
+  ];
   function ChallanList({
     challans,
     customers,
@@ -28344,7 +28414,14 @@
   }) {
     const [search, setSearch] = (0, import_react12.useState)("");
     const [filterCustomer, setFilterCustomer] = (0, import_react12.useState)("");
+    const [filterDepartment, setFilterDepartment] = (0, import_react12.useState)("all");
+    const [filterBillType, setFilterBillType] = (0, import_react12.useState)("all");
     const [filterProcess, setFilterProcess] = (0, import_react12.useState)("");
+    const [datePreset, setDatePreset] = (0, import_react12.useState)("all");
+    const [selectedYear, setSelectedYear] = (0, import_react12.useState)(String((/* @__PURE__ */ new Date()).getFullYear()));
+    const [selectedMonth, setSelectedMonth] = (0, import_react12.useState)(String((/* @__PURE__ */ new Date()).getMonth() + 1));
+    const [fromDate, setFromDate] = (0, import_react12.useState)("");
+    const [toDate, setToDate] = (0, import_react12.useState)("");
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -28358,96 +28435,282 @@
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
     };
-    const filteredChallans = challans.filter((c) => {
-      if (search.trim()) {
-        const q = search.toLowerCase();
-        const match = (c.serialNo || "").toLowerCase().includes(q) || (c.challanNo || "").toLowerCase().includes(q) || (c.customer || "").toLowerCase().includes(q) || (c.item || "").toLowerCase().includes(q) || (c.styleNo || "").toLowerCase().includes(q) || (c.design || "").toLowerCase().includes(q) || (c.quantityDetails || "").toLowerCase().includes(q) || (c.remarks || "").toLowerCase().includes(q);
-        if (!match) return false;
+    const isDateInRange = (dateStr) => {
+      if (!dateStr) return false;
+      if (datePreset === "all") return true;
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return true;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const d = parseInt(parts[2], 10);
+      const targetDate = new Date(y, m - 1, d);
+      const now = /* @__PURE__ */ new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (datePreset === "today") {
+        return targetDate.getTime() === today.getTime();
       }
-      if (filterCustomer && c.customer !== filterCustomer) return false;
-      if (filterProcess && c.processType !== filterProcess) return false;
+      if (datePreset === "yesterday") {
+        const yest = new Date(today);
+        yest.setDate(yest.getDate() - 1);
+        return targetDate.getTime() === yest.getTime();
+      }
+      if (datePreset === "this-week") {
+        const sevenDaysAgo = new Date(today);
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+        return targetDate >= sevenDaysAgo && targetDate <= today;
+      }
+      if (datePreset === "this-month") {
+        return targetDate.getMonth() === today.getMonth() && targetDate.getFullYear() === today.getFullYear();
+      }
+      if (datePreset === "month") {
+        const selY = parseInt(selectedYear, 10);
+        const selM = parseInt(selectedMonth, 10) - 1;
+        return targetDate.getFullYear() === selY && targetDate.getMonth() === selM;
+      }
+      if (datePreset === "custom") {
+        if (fromDate) {
+          const [fy, fm, fd] = fromDate.split("-").map(Number);
+          const fDate = new Date(fy, fm - 1, fd);
+          if (targetDate < fDate) return false;
+        }
+        if (toDate) {
+          const [ty, tm, td] = toDate.split("-").map(Number);
+          const tDate = new Date(ty, tm - 1, td, 23, 59, 59);
+          if (targetDate > tDate) return false;
+        }
+        return true;
+      }
       return true;
-    });
-    const customerOptions = [
-      { value: "", label: "All Customers" },
-      ...customers.map((c) => ({ value: c, label: c }))
-    ];
-    const processOptions = [
-      { value: "", label: "All Printing Types" },
-      { value: "Printing Heat Transfer", label: "Heat Transfer" },
-      { value: "Direct Print", label: "Direct Print" },
-      { value: "Other / Sticker / Return", label: "Other / Sticker" }
-    ];
-    return /* @__PURE__ */ import_react12.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react12.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react12.default.createElement(CardContent, { className: "p-3.5 flex flex-wrap gap-3 items-center justify-between" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "relative flex-1 min-w-[280px]" }, /* @__PURE__ */ import_react12.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 15 }), /* @__PURE__ */ import_react12.default.createElement(
-      "input",
+    };
+    const filteredChallans = (0, import_react12.useMemo)(() => {
+      return challans.filter((c) => {
+        if (search.trim()) {
+          const q = search.toLowerCase();
+          const match = (c.serialNo || "").toLowerCase().includes(q) || (c.challanNo || "").toLowerCase().includes(q) || (c.customer || "").toLowerCase().includes(q) || (c.department || "").toLowerCase().includes(q) || (c.billType || "").toLowerCase().includes(q) || (c.billNo || "").toLowerCase().includes(q) || (c.item || "").toLowerCase().includes(q) || (c.styleNo || "").toLowerCase().includes(q) || (c.design || "").toLowerCase().includes(q) || (c.yourChallanNo || "").toLowerCase().includes(q) || (c.quantityDetails || "").toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        if (filterCustomer && c.customer !== filterCustomer) return false;
+        if (filterDepartment !== "all" && (c.department || "TR") !== filterDepartment) return false;
+        if (filterBillType !== "all") {
+          const bType = c.billType || "Bill Pending";
+          if (bType !== filterBillType) return false;
+        }
+        if (filterProcess && c.processType !== filterProcess) return false;
+        if (!isDateInRange(c.date)) return false;
+        return true;
+      });
+    }, [
+      challans,
+      search,
+      filterCustomer,
+      filterDepartment,
+      filterBillType,
+      filterProcess,
+      datePreset,
+      selectedYear,
+      selectedMonth,
+      fromDate,
+      toDate
+    ]);
+    const metrics = (0, import_react12.useMemo)(() => {
+      let totalAmount = 0;
+      let trCount = 0;
+      let tbCount = 0;
+      let billDoneCount = 0;
+      let billPendingCount = 0;
+      filteredChallans.forEach((c) => {
+        totalAmount += parseFloat(c.amount) || 0;
+        const dept = c.department || "TR";
+        if (dept === "TB") tbCount++;
+        else trCount++;
+        const bType = c.billType || "Bill Pending";
+        if (bType === "Bill Done") billDoneCount++;
+        else billPendingCount++;
+      });
+      return {
+        totalChallans: filteredChallans.length,
+        totalAmount,
+        trCount,
+        tbCount,
+        billDoneCount,
+        billPendingCount
+      };
+    }, [filteredChallans]);
+    const handleResetFilters = () => {
+      setSearch("");
+      setFilterCustomer("");
+      setFilterDepartment("all");
+      setFilterBillType("all");
+      setFilterProcess("");
+      setDatePreset("all");
+      setFromDate("");
+      setToDate("");
+    };
+    return /* @__PURE__ */ import_react12.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" }, /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Total Challans"), /* @__PURE__ */ import_react12.default.createElement(Layers, { size: 14, className: "text-primary" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-lg font-bold text-foreground mt-1 font-mono" }, metrics.totalChallans)), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Dept: TR"), /* @__PURE__ */ import_react12.default.createElement(BuildingComplex, { size: 14, className: "text-blue-600" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-lg font-bold text-blue-700 mt-1 font-mono" }, metrics.trCount)), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Dept: TB"), /* @__PURE__ */ import_react12.default.createElement(BuildingComplex, { size: 14, className: "text-purple-600" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-lg font-bold text-purple-700 mt-1 font-mono" }, metrics.tbCount)), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Bill Done"), /* @__PURE__ */ import_react12.default.createElement(CircleCheck, { size: 14, className: "text-emerald-600" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-lg font-bold text-emerald-700 mt-1 font-mono" }, metrics.billDoneCount)), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Bill Pending"), /* @__PURE__ */ import_react12.default.createElement(Clock, { size: 14, className: "text-amber-600" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-lg font-bold text-amber-700 mt-1 font-mono" }, metrics.billPendingCount)), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "Total Amount"), /* @__PURE__ */ import_react12.default.createElement(Coins, { size: 14, className: "text-emerald-600" })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-base font-bold text-emerald-700 mt-1 font-mono truncate", title: `Rs. ${formatNumber(metrics.totalAmount)}` }, "Rs. ", formatNumber(metrics.totalAmount)))), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "p-4 bg-card shadow-xs border-border" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "search-challans", className: "text-xs font-semibold mb-1 block" }, "Search Entries"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react12.default.createElement(Search, { size: 14, className: "absolute left-2.5 top-2.5 text-muted-foreground pointer-events-none" }), /* @__PURE__ */ import_react12.default.createElement(
+      Input,
       {
-        type: "text",
-        placeholder: "Search Serial #, Customer, Design, Style, Item...",
+        id: "search-challans",
+        placeholder: "Search serial, party, style, bill #...",
         value: search,
         onChange: (e) => setSearch(e.target.value),
-        className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+        className: "pl-8 text-xs h-9 bg-background"
       }
-    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex flex-wrap gap-2.5 items-center" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-44" }, /* @__PURE__ */ import_react12.default.createElement(
+    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-customer", className: "text-xs font-semibold mb-1 block" }, "Customer / Party"), /* @__PURE__ */ import_react12.default.createElement(
       Select,
       {
-        options: customerOptions,
+        id: "filter-customer",
         value: filterCustomer,
         onChange: (val) => setFilterCustomer(val),
-        placeholder: "All Customers"
+        options: [
+          { value: "", label: "All Customers / Parties" },
+          ...customers.map((c) => ({ value: c, label: c }))
+        ],
+        placeholder: "All Customers / Parties",
+        searchable: true,
+        className: "text-xs"
       }
-    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-44" }, /* @__PURE__ */ import_react12.default.createElement(
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-department", className: "text-xs font-semibold mb-1 block" }, "Department"), /* @__PURE__ */ import_react12.default.createElement(
       Select,
       {
-        options: processOptions,
-        value: filterProcess,
-        onChange: (val) => setFilterProcess(val),
-        placeholder: "All Printing Types"
+        id: "filter-department",
+        value: filterDepartment,
+        onChange: (val) => setFilterDepartment(val),
+        options: [
+          { value: "all", label: "All Departments" },
+          { value: "TR", label: "TR Department" },
+          { value: "TB", label: "TB Department" }
+        ],
+        searchable: false,
+        className: "text-xs"
       }
-    )), /* @__PURE__ */ import_react12.default.createElement(
-      Button,
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-bill-type", className: "text-xs font-semibold mb-1 block" }, "Bill Status"), /* @__PURE__ */ import_react12.default.createElement(
+      Select,
       {
-        variant: "outline",
-        size: "sm",
-        onClick: () => {
-          setSearch("");
-          setFilterCustomer("");
-          setFilterProcess("");
-        },
+        id: "filter-bill-type",
+        value: filterBillType,
+        onChange: (val) => setFilterBillType(val),
+        options: [
+          { value: "all", label: "All Bill Statuses" },
+          { value: "Bill Done", label: "Bill Done" },
+          { value: "Bill Pending", label: "Bill Pending" }
+        ],
+        searchable: false,
+        className: "text-xs"
+      }
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center justify-between mb-1" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-date-preset", className: "text-xs font-semibold block" }, "Date Range"), /* @__PURE__ */ import_react12.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleResetFilters,
+        className: "text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1",
         title: "Reset Filters"
       },
-      /* @__PURE__ */ import_react12.default.createElement(RotateCcw, { size: 13 }),
+      /* @__PURE__ */ import_react12.default.createElement(RotateCcw, { size: 10 }),
       /* @__PURE__ */ import_react12.default.createElement("span", null, "Reset")
-    )))), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react12.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react12.default.createElement("thead", null, /* @__PURE__ */ import_react12.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Serial #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24" }, "Item"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20 font-mono" }, "Style #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px]" }, "Design"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Printing Type"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[220px]" }, "Quantity & Breakdown"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Remarks"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-center" }, "Actions"))), /* @__PURE__ */ import_react12.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react12.default.createElement("tr", null, /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 12, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react12.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery challans match your criteria.")) : filteredChallans.map((c) => /* @__PURE__ */ import_react12.default.createElement("tr", { key: c.id, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground" }, c.serialNo || "---")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-foreground font-medium" }, c.challanNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground" }, c.item || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-mono text-muted-foreground" }, c.styleNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.design || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement(Badge, { variant: "secondary", className: "font-normal text-[11px]" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-foreground leading-snug" }, c.quantityDetails || ""), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-[11px] font-bold text-primary mt-0.5" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground text-[11px]", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "inline-flex items-center gap-1" }, /* @__PURE__ */ import_react12.default.createElement(
-      Button,
+    )), /* @__PURE__ */ import_react12.default.createElement(
+      Select,
       {
-        variant: "ghost",
-        size: "icon",
-        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
-        onClick: () => onViewSlip(c),
-        title: "Print / View Slip"
-      },
-      /* @__PURE__ */ import_react12.default.createElement(Printer, { size: 13 })
-    ), /* @__PURE__ */ import_react12.default.createElement(
-      Button,
+        id: "filter-date-preset",
+        value: datePreset,
+        onChange: (val) => setDatePreset(val),
+        options: [
+          { value: "all", label: "All Recorded Dates" },
+          { value: "month", label: "\u{1F4C5} Specific Month (Year & Month)" },
+          { value: "this-month", label: "This Month" },
+          { value: "this-week", label: "This Week / Past 7 Days" },
+          { value: "today", label: "Today" },
+          { value: "yesterday", label: "Yesterday" },
+          { value: "custom", label: "Custom Date Range" }
+        ],
+        searchable: false,
+        className: "text-xs"
+      }
+    ))), datePreset === "month" && /* @__PURE__ */ import_react12.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-4 bg-primary/5 p-3 rounded-lg border border-primary/20 animate-in fade-in" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-year", className: "text-xs font-bold text-slate-800" }, "Year:"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-32" }, /* @__PURE__ */ import_react12.default.createElement(
+      Select,
       {
-        variant: "ghost",
-        size: "icon",
-        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
-        onClick: () => onEdit(c),
-        title: "Edit Challan"
-      },
-      /* @__PURE__ */ import_react12.default.createElement(Pencil, { size: 13 })
-    ), /* @__PURE__ */ import_react12.default.createElement(
-      Button,
+        id: "filter-year",
+        value: String(selectedYear),
+        onChange: (val) => setSelectedYear(val),
+        options: YEAR_OPTIONS,
+        searchable: false,
+        className: "text-xs"
+      }
+    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-month", className: "text-xs font-bold text-slate-800" }, "Month:"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "w-48" }, /* @__PURE__ */ import_react12.default.createElement(
+      Select,
       {
-        variant: "ghost",
-        size: "icon",
-        className: "h-7 w-7 text-muted-foreground hover:text-destructive",
-        onClick: () => onDelete(c),
-        title: "Delete Challan"
-      },
-      /* @__PURE__ */ import_react12.default.createElement(Trash, { size: 13 })
-    ))))))))));
+        id: "filter-month",
+        value: String(selectedMonth),
+        onChange: (val) => setSelectedMonth(val),
+        options: MONTH_OPTIONS,
+        searchable: true,
+        className: "text-xs"
+      }
+    ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-xs text-slate-700 font-semibold flex items-center gap-1.5 ml-auto bg-white px-3 py-1.5 rounded-md border border-slate-200 shadow-2xs" }, /* @__PURE__ */ import_react12.default.createElement(Calendar, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react12.default.createElement("span", null, "Period Range:", " ", /* @__PURE__ */ import_react12.default.createElement("strong", null, "01/", String(selectedMonth).padStart(2, "0"), "/", selectedYear), " ", "to", " ", /* @__PURE__ */ import_react12.default.createElement("strong", null, String(
+      new Date(
+        Number(selectedYear),
+        Number(selectedMonth),
+        0
+      ).getDate()
+    ).padStart(2, "0"), "/", String(selectedMonth).padStart(2, "0"), "/", selectedYear)))), datePreset === "custom" && /* @__PURE__ */ import_react12.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-4 bg-muted/40 p-3 rounded-lg animate-in fade-in" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-from-date", className: "text-xs font-semibold" }, "From:"), /* @__PURE__ */ import_react12.default.createElement(
+      Input,
+      {
+        id: "filter-from-date",
+        type: "date",
+        value: fromDate,
+        onChange: (e) => setFromDate(e.target.value),
+        className: "w-40 text-xs h-9 bg-background"
+      }
+    )), /* @__PURE__ */ import_react12.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react12.default.createElement(Label, { htmlFor: "filter-to-date", className: "text-xs font-semibold" }, "To:"), /* @__PURE__ */ import_react12.default.createElement(
+      Input,
+      {
+        id: "filter-to-date",
+        type: "date",
+        value: toDate,
+        onChange: (e) => setToDate(e.target.value),
+        className: "w-40 text-xs h-9 bg-background"
+      }
+    )))), /* @__PURE__ */ import_react12.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react12.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react12.default.createElement("thead", null, /* @__PURE__ */ import_react12.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold text-[11px]" }, /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center" }, "#"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-16" }, "Serial #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-2.5 w-14 text-center" }, "Dept"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer / Party"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Style & Design"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[100px]" }, "Item"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px]" }, "Printing Type"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px] text-center" }, "Bill Status"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 min-w-[200px]" }, "Breakdown / Details"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount (Rs.)"), /* @__PURE__ */ import_react12.default.createElement("th", { className: "py-2.5 px-3 w-24 text-center" }, "Actions"))), /* @__PURE__ */ import_react12.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react12.default.createElement("tr", null, /* @__PURE__ */ import_react12.default.createElement("td", { colSpan: 13, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react12.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery challans match your criteria.")) : filteredChallans.map((c, idx) => {
+      const dept = c.department || "TR";
+      const isBilled = (c.billType || "Bill Pending") === "Bill Done";
+      return /* @__PURE__ */ import_react12.default.createElement("tr", { key: c.id || idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-center text-muted-foreground font-mono text-[11px]" }, idx + 1), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, /* @__PURE__ */ import_react12.default.createElement("div", null, formatDateDisplay(c.date)), c.time && /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-[10px] text-muted-foreground/75 font-mono" }, c.time)), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground" }, c.serialNo || "---")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-2.5 text-center" }, /* @__PURE__ */ import_react12.default.createElement(
+        Badge,
+        {
+          variant: dept === "TR" ? "default" : "secondary",
+          className: `text-[10px] font-bold px-1.5 py-0.5 ${dept === "TR" ? "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-100" : "bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-100"}`
+        },
+        dept
+      )), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-foreground font-medium font-mono" }, c.challanNo || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "font-semibold text-foreground" }, c.design || "-"), c.styleNo && /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-[10px] font-mono text-muted-foreground" }, "Style: ", c.styleNo)), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground" }, /* @__PURE__ */ import_react12.default.createElement("div", null, c.item || "-"), c.bodyColour && /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-[10px] text-muted-foreground" }, "Color: ", c.bodyColour)), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement(Badge, { variant: "secondary", className: "font-normal text-[10px]" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-center" }, isBilled ? /* @__PURE__ */ import_react12.default.createElement("span", { className: "inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded" }, /* @__PURE__ */ import_react12.default.createElement(CircleCheck, { size: 11 }), /* @__PURE__ */ import_react12.default.createElement("span", null, "Done ", c.billNo ? `(#${c.billNo})` : "")) : /* @__PURE__ */ import_react12.default.createElement("span", { className: "inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded" }, /* @__PURE__ */ import_react12.default.createElement(Clock, { size: 11 }), /* @__PURE__ */ import_react12.default.createElement("span", null, "Pending"))), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "text-foreground leading-snug line-clamp-2", title: c.quantityDetails }, c.quantityDetails || "-")), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-700" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react12.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "inline-flex items-center justify-center gap-1" }, /* @__PURE__ */ import_react12.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-foreground",
+          onClick: () => onViewSlip(c),
+          title: "Print / View Slip"
+        },
+        /* @__PURE__ */ import_react12.default.createElement(Printer, { size: 13 })
+      ), /* @__PURE__ */ import_react12.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-foreground",
+          onClick: () => onEdit(c),
+          title: "Edit Challan"
+        },
+        /* @__PURE__ */ import_react12.default.createElement(Pencil, { size: 13 })
+      ), /* @__PURE__ */ import_react12.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-destructive hover:bg-destructive/10",
+          onClick: () => onDelete(c),
+          title: "Delete Challan"
+        },
+        /* @__PURE__ */ import_react12.default.createElement(Trash, { size: 13 })
+      ))));
+    }))))));
   }
 
   // src/react/Reports.jsx
@@ -28458,13 +28721,20 @@
   function ReportPrintPreview({
     filteredChallans,
     selectedCustomer,
+    departmentFilter = "all",
+    billTypeFilter = "all",
     datePreset,
     fromDate,
     toDate,
+    selectedYear,
+    selectedMonth,
     processFilter,
     settings,
     onBack
   }) {
+    const [orientation, setOrientation] = (0, import_react13.useState)("landscape");
+    const [zoomLevel, setZoomLevel] = (0, import_react13.useState)(1);
+    const isPortrait = orientation === "portrait";
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -28485,30 +28755,54 @@
       if (trimmed.length <= maxChars) return trimmed;
       return trimmed.substring(0, maxChars).trim() + "...";
     };
-    const { totalQty, totalAmount } = (0, import_react13.useMemo)(() => {
-      let q = 0;
-      let a = 0;
+    const totals = (0, import_react13.useMemo)(() => {
+      let amount = 0;
+      let trCount = 0;
+      let tbCount = 0;
+      let billedCount = 0;
+      let pendingCount = 0;
       filteredChallans.forEach((c) => {
-        q += parseInt(c.totalQuantity, 10) || 0;
-        a += parseFloat(c.amount) || 0;
+        amount += parseFloat(c.amount) || 0;
+        const dept = c.department || "TR";
+        if (dept === "TB") tbCount++;
+        else trCount++;
+        const bType = c.billType || "Bill Pending";
+        if (bType === "Bill Done") billedCount++;
+        else pendingCount++;
       });
-      return { totalQty: q, totalAmount: a };
+      return {
+        totalAmount: amount,
+        totalCount: filteredChallans.length,
+        trCount,
+        tbCount,
+        billedCount,
+        pendingCount
+      };
     }, [filteredChallans]);
-    const ROWS_PER_PAGE = 12;
     const pages = (0, import_react13.useMemo)(() => {
       if (filteredChallans.length === 0) return [[]];
+      const page1Capacity = isPortrait ? 20 : 14;
+      const page2Capacity = isPortrait ? 25 : 16;
       const chunked = [];
-      for (let i = 0; i < filteredChallans.length; i += ROWS_PER_PAGE) {
-        chunked.push(filteredChallans.slice(i, i + ROWS_PER_PAGE));
+      const p1 = filteredChallans.slice(0, page1Capacity);
+      chunked.push(p1);
+      let curr = page1Capacity;
+      while (curr < filteredChallans.length) {
+        const nextP = filteredChallans.slice(curr, curr + page2Capacity);
+        chunked.push(nextP);
+        curr += page2Capacity;
       }
       return chunked;
-    }, [filteredChallans]);
+    }, [filteredChallans, isPortrait]);
     const todayStr = (0, import_react13.useMemo)(() => {
       const d = /* @__PURE__ */ new Date();
       const day = String(d.getDate()).padStart(2, "0");
       const month = String(d.getMonth() + 1).padStart(2, "0");
       const year = d.getFullYear();
-      const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const time = d.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
       return `${day}/${month}/${year} ${time}`;
     }, []);
     const periodLabel = (0, import_react13.useMemo)(() => {
@@ -28517,23 +28811,44 @@
       if (datePreset === "yesterday") return "Yesterday";
       if (datePreset === "this-week") return "This Week";
       if (datePreset === "this-month") return "This Month";
+      if (datePreset === "month") {
+        const months = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ];
+        const mIdx = parseInt(selectedMonth, 10) - 1;
+        return `${months[mIdx] || ""} ${selectedYear || ""}`;
+      }
       if (datePreset === "custom") {
         const f = fromDate ? formatDateDisplay(fromDate) : "Start";
         const t = toDate ? formatDateDisplay(toDate) : "Present";
         return `${f} to ${t}`;
       }
       return "All Dates";
-    }, [datePreset, fromDate, toDate]);
+    }, [datePreset, fromDate, toDate, selectedYear, selectedMonth]);
     const handlePrint = () => {
       document.body.classList.remove("printing-slip");
       window.print();
     };
     const handleSavePDF = async () => {
       document.body.classList.remove("printing-slip");
-      const safeTitle = selectedCustomer ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, "_")}_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf` : `Challan_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf`;
+      const safeTitle = selectedCustomer ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, "_")}_Challan_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf` : `Challan_Register_Report_${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}.pdf`;
       try {
         if (window.api && window.api.exportPDF) {
-          const res = await window.api.exportPDF({ landscape: true, fileName: safeTitle });
+          const res = await window.api.exportPDF({
+            landscape: !isPortrait,
+            fileName: safeTitle
+          });
           if (res.success) {
             alert("PDF document saved successfully: " + res.filePath);
           } else if (res.error) {
@@ -28552,27 +28867,27 @@
         return;
       }
       const rows = filteredChallans.map((c, idx) => ({
-        "S.No": idx + 1,
-        "Date": c.date || "",
+        "#": idx + 1,
+        Date: c.date || "",
+        Time: c.time || "",
         "Serial No": c.serialNo || "",
+        Department: c.department || "TR",
         "Challan No": c.challanNo || "",
         "Customer / Party": c.customer || "",
-        "Item": c.item || "",
         "Style #": c.styleNo || "",
-        "Design": c.design || "",
+        Design: c.design || "",
+        Item: c.item || "",
         "Printing Type": c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "",
-        "Quantity & Breakdown": c.quantityDetails || "",
-        "Total Quantity": c.totalQuantity || 0,
-        "Unit": c.quantityUnit || "Pcs",
+        "Breakdown / Details": c.quantityDetails || "",
+        "Bill Status": c.billType || "Bill Pending",
+        "Bill Number": c.billNo || "",
         "Amount (Rs.)": c.amount || 0,
-        "Remarks": c.remarks || "",
-        "Prepared By": c.preparedBy || "",
         "Vehicle No": c.vehicleNo || "",
-        "Received By": c.receivedBy || ""
+        "Prepared By": c.preparedBy || ""
       }));
       if (window.api && window.api.exportExcel) {
         const res = await window.api.exportExcel({
-          title: selectedCustomer ? `${selectedCustomer}_Report` : "Challan_Consolidated_Report",
+          title: selectedCustomer ? `${selectedCustomer}_Challan_Report` : "Challan_Register_Report",
           rows
         });
         if (res.success) {
@@ -28582,21 +28897,177 @@
         }
       }
     };
+    const pageContainerClass = isPortrait ? "a4-portrait-page" : "a4-landscape-page";
     return /* @__PURE__ */ import_react13.default.createElement(import_react13.default.Fragment, null, /* @__PURE__ */ import_react13.default.createElement("style", null, `
-        @page { size: A4 landscape; margin: 0; }
-        @media print {
-          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        @page {
+          size: A4 ${orientation};
+          margin: 0;
         }
-      `), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack }, /* @__PURE__ */ import_react13.default.createElement(ArrowLeft, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Back to Filters")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs text-slate-600 pl-2 border-l border-slate-300" }, /* @__PURE__ */ import_react13.default.createElement("strong", null, "Previewing:"), " ", selectedCustomer || "Consolidated Statement", " (", filteredChallans.length, " records, ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react13.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react13.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Save as PDF")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react13.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Print Report (Landscape)")))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pages-canvas" }, pages.map((pageRows, pageIdx) => {
-      const isFirstPage = pageIdx === 0;
-      const isLastPage = pageIdx === pages.length - 1;
-      const startIdx = pageIdx * ROWS_PER_PAGE;
-      return /* @__PURE__ */ import_react13.default.createElement("div", { key: pageIdx, className: "a4-landscape-page" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react13.default.createElement("span", { className: "title-tag" }, selectedCustomer ? "CUSTOMER STATEMENT" : "CONSOLIDATED REPORT"), /* @__PURE__ */ import_react13.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react13.default.createElement("p", { className: "company-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Customer / Account:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, selectedCustomer ? selectedCustomer.toUpperCase() : "ALL PARTIES / CONSOLIDATED")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Date Range:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Report Status:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, "Total: ", filteredChallans.length, " Slips | Page ", pageIdx + 1, " of ", pages.length)))), /* @__PURE__ */ import_react13.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react13.default.createElement("thead", null, /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "70px" } }, "Date"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "52px" } }, "Serial #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "58px" } }, "Challan #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "120px" } }, "Customer"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "90px" } }, "Item"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "60px" } }, "Style #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "110px" } }, "Design"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "95px" } }, "Process"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "80px" } }, "Quantity"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "75px", textAlign: "right" } }, "Amount"), /* @__PURE__ */ import_react13.default.createElement("th", null, "Remarks"))), /* @__PURE__ */ import_react13.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("td", { colSpan: 12, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No records match the selected filter criteria.")) : pageRows.map((c, rowIdx) => {
-        const processText = c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-";
-        const breakdownText = c.quantityDetails ? `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || "Pcs"} (${c.quantityDetails})` : `Total: ${formatNumber(c.totalQuantity)} ${c.quantityUnit || "Pcs"}`;
-        return /* @__PURE__ */ import_react13.default.createElement("tr", { key: c.id || rowIdx }, /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono whitespace-nowrap" }, startIdx + rowIdx + 1), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono font-bold whitespace-nowrap" }, c.serialNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap" }, c.challanNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.customer }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines font-bold" }, clampText(c.customer, 50))), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.item }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(c.item, 45))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "font-mono text-center whitespace-nowrap" }, c.styleNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.design }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines font-bold" }, clampText(c.design, 65))), /* @__PURE__ */ import_react13.default.createElement("td", { title: processText }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(processText, 45))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "col-breakdown font-semibold", title: breakdownText }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(breakdownText, 65))), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.remarks || "" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, clampText(c.remarks, 100, ""))));
-      })), isLastPage && /* @__PURE__ */ import_react13.default.createElement("tfoot", null, /* @__PURE__ */ import_react13.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react13.default.createElement("td", { colSpan: 9, style: { textAlign: "right", fontWeight: "bold" } }, "GRAND TOTALS:"), /* @__PURE__ */ import_react13.default.createElement("td", { className: "font-bold text-center", title: `Total: ${formatNumber(totalQty)}` }, formatNumber(totalQty)), /* @__PURE__ */ import_react13.default.createElement("td", { style: { textAlign: "right" }, className: "font-bold font-mono" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "Rs. 0"), /* @__PURE__ */ import_react13.default.createElement("td", null))))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-continuation-note" }, "* Continued on Page ", pageIdx + 2, "..."), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react13.default.createElement("div", null, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - CONFIDENTIAL REPORT"), /* @__PURE__ */ import_react13.default.createElement("div", null, "Page ", pageIdx + 1, " of ", pages.length))));
-    })))));
+        @media print {
+          body {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .no-print {
+            display: none !important;
+          }
+          .zoom-viewport {
+            transform: none !important;
+            zoom: 1 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+          .pages-canvas {
+            display: block !important;
+            gap: 0 !important;
+          }
+          .a4-landscape-page, .a4-portrait-page {
+            box-shadow: none !important;
+            margin: 0 !important;
+            page-break-after: always !important;
+            break-after: page !important;
+          }
+        }
+      `), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack }, /* @__PURE__ */ import_react13.default.createElement(ArrowLeft, { size: 14 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Back")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react13.default.createElement(
+      Button,
+      {
+        variant: isPortrait ? "default" : "outline",
+        size: "sm",
+        onClick: () => setOrientation("portrait"),
+        className: "text-xs h-8",
+        title: "Switch to Portrait"
+      },
+      /* @__PURE__ */ import_react13.default.createElement(LayoutTemplate, { size: 13, className: "rotate-90" }),
+      /* @__PURE__ */ import_react13.default.createElement("span", null, "Portrait")
+    ), /* @__PURE__ */ import_react13.default.createElement(
+      Button,
+      {
+        variant: !isPortrait ? "default" : "outline",
+        size: "sm",
+        onClick: () => setOrientation("landscape"),
+        className: "text-xs h-8",
+        title: "Switch to Landscape"
+      },
+      /* @__PURE__ */ import_react13.default.createElement(LayoutTemplate, { size: 13 }),
+      /* @__PURE__ */ import_react13.default.createElement("span", null, "Landscape")
+    ), /* @__PURE__ */ import_react13.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center bg-slate-100 rounded-md border border-slate-300 p-0.5" }, /* @__PURE__ */ import_react13.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setZoomLevel((z) => Math.max(0.6, z - 0.1)),
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700",
+        title: "Zoom Out"
+      },
+      /* @__PURE__ */ import_react13.default.createElement(ZoomOut, { size: 13 })
+    ), /* @__PURE__ */ import_react13.default.createElement("span", { className: "px-2 text-[11px] font-mono font-bold text-slate-700" }, Math.round(zoomLevel * 100), "%"), /* @__PURE__ */ import_react13.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setZoomLevel((z) => Math.min(1.5, z + 0.1)),
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700",
+        title: "Zoom In"
+      },
+      /* @__PURE__ */ import_react13.default.createElement(ZoomIn, { size: 13 })
+    ), /* @__PURE__ */ import_react13.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setZoomLevel(1),
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700 border-l border-slate-300 ml-0.5",
+        title: "Reset Zoom"
+      },
+      /* @__PURE__ */ import_react13.default.createElement(RotateCcw, { size: 11 })
+    ))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react13.default.createElement(FileSpreadsheet, { size: 14 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react13.default.createElement(FileDown, { size: 14 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Save PDF")), /* @__PURE__ */ import_react13.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react13.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "Print (", isPortrait ? "Portrait" : "Landscape", ")")))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react13.default.createElement(
+      "div",
+      {
+        className: "pages-canvas",
+        style: {
+          transform: `scale(${zoomLevel})`,
+          transformOrigin: "top center",
+          transition: "transform 0.15s ease"
+        }
+      },
+      pages.map((pageRows, pageIdx) => {
+        const isFirstPage = pageIdx === 0;
+        const isLastPage = pageIdx === pages.length - 1;
+        let startIdx = 0;
+        const page1Capacity = isPortrait ? 20 : 14;
+        const page2Capacity = isPortrait ? 25 : 16;
+        if (pageIdx > 0) {
+          startIdx = page1Capacity + (pageIdx - 1) * page2Capacity;
+        }
+        return /* @__PURE__ */ import_react13.default.createElement("div", { key: pageIdx, className: pageContainerClass }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-top-section" }, isFirstPage ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "ledger-header" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "meta-top-left" }, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react13.default.createElement("span", { className: "meta-top-right" }, "Page No : Page 1 of ", pages.length), /* @__PURE__ */ import_react13.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "ledger-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945", " ", "\u2014 DELIVERY CHALLAN STATEMENT"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "ledger-account-bar" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Customer / Party:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-bold text-slate-900 tracking-tight" }, selectedCustomer ? selectedCustomer.toUpperCase() : "ALL CUSTOMERS (CONSOLIDATED)")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Department / Filter:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-bold text-slate-800" }, "Dept:", " ", departmentFilter === "all" ? "All (TR & TB)" : departmentFilter, " ", "| Status:", " ", billTypeFilter === "all" ? "All" : billTypeFilter)), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Period Range:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Total Net Amount:"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-xs font-bold font-mono text-emerald-800" }, "Rs. ", formatNumber(totals.totalAmount))))) : /* @__PURE__ */ import_react13.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react13.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - DELIVERY CHALLAN REGISTER (CONTD.)"), /* @__PURE__ */ import_react13.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", pages.length)), /* @__PURE__ */ import_react13.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react13.default.createElement("span", null, "Customer:", " ", selectedCustomer ? selectedCustomer.toUpperCase() : "ALL PARTIES", " ", "(Dept: ", departmentFilter.toUpperCase(), ")"), /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-mono text-emerald-800" }, "Grand Total: Rs. ", formatNumber(totals.totalAmount)))), /* @__PURE__ */ import_react13.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react13.default.createElement("thead", null, /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "28px", textAlign: "center" } }, "#"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "64px", textAlign: "center" } }, "Date"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "48px", textAlign: "center" } }, "Serial #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "38px", textAlign: "center" } }, "Dept"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: isPortrait ? "60px" : "68px", textAlign: "center" } }, "Challan #"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: isPortrait ? "95px" : "110px" } }, "Customer / Party"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: isPortrait ? "110px" : "140px" } }, "Style & Design"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: isPortrait ? "70px" : "85px" } }, "Item"), /* @__PURE__ */ import_react13.default.createElement(
+          "th",
+          {
+            style: { minWidth: isPortrait ? "130px" : "170px" }
+          },
+          "Quantity & Breakdown"
+        ), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: isPortrait ? "72px" : "80px", textAlign: "center" } }, "Bill Status"), /* @__PURE__ */ import_react13.default.createElement("th", { style: { width: "76px", textAlign: "right" } }, "Amount"))), /* @__PURE__ */ import_react13.default.createElement("tbody", null, pageRows.length === 0 ? /* @__PURE__ */ import_react13.default.createElement("tr", null, /* @__PURE__ */ import_react13.default.createElement(
+          "td",
+          {
+            colSpan: 11,
+            style: {
+              textAlign: "center",
+              padding: "30px",
+              color: "#64748b"
+            }
+          },
+          "No delivery challans recorded for the selected criteria."
+        )) : pageRows.map((c, rowIdx) => {
+          const dept = c.department || "TR";
+          const isDone = (c.billType || "Bill Pending") === "Bill Done";
+          return /* @__PURE__ */ import_react13.default.createElement("tr", { key: c.id || rowIdx }, /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-500" }, startIdx + rowIdx + 1), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap font-medium text-slate-800" }, /* @__PURE__ */ import_react13.default.createElement("div", null, formatDateDisplay(c.date)), c.time && /* @__PURE__ */ import_react13.default.createElement("div", { className: "text-[7.5px] font-mono text-slate-500 leading-tight mt-0.5" }, c.time)), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono font-bold whitespace-nowrap text-slate-900" }, c.serialNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-bold font-mono text-slate-900" }, dept), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-800" }, c.challanNo || "-"), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.customer }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines font-bold text-slate-900" }, clampText(c.customer, 50))), /* @__PURE__ */ import_react13.default.createElement(
+            "td",
+            {
+              title: `${c.design || ""} ${c.styleNo ? "(Style: " + c.styleNo + ")" : ""}`
+            },
+            /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "font-bold text-slate-900" }, clampText(c.design, 50)), c.styleNo && /* @__PURE__ */ import_react13.default.createElement("span", { className: "text-[7.5px] font-mono text-slate-500 block" }, "Style: ", c.styleNo))
+          ), /* @__PURE__ */ import_react13.default.createElement("td", { title: c.item }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines text-slate-800" }, clampText(c.item, 40))), /* @__PURE__ */ import_react13.default.createElement(
+            "td",
+            {
+              className: "col-breakdown font-medium text-slate-800",
+              title: c.quantityDetails
+            },
+            /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-cell-2lines" }, c.quantityDetails || "-")
+          ), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-center whitespace-nowrap text-[8.5px] font-medium text-slate-900" }, isDone ? /* @__PURE__ */ import_react13.default.createElement("span", null, "Bill Done", c.billNo ? ` (#${c.billNo})` : "") : /* @__PURE__ */ import_react13.default.createElement("span", null, "Bill Pending")), /* @__PURE__ */ import_react13.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap text-slate-900" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"));
+        })), isLastPage && /* @__PURE__ */ import_react13.default.createElement("tfoot", null, /* @__PURE__ */ import_react13.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react13.default.createElement(
+          "td",
+          {
+            colSpan: 6,
+            style: { textAlign: "right", fontWeight: "bold" }
+          },
+          "GRAND TOTALS: (",
+          totals.totalCount,
+          " Slips | TR:",
+          " ",
+          totals.trCount,
+          " | TB: ",
+          totals.tbCount,
+          " | Billed:",
+          " ",
+          totals.billedCount,
+          " | Pending:",
+          " ",
+          totals.pendingCount,
+          ")"
+        ), /* @__PURE__ */ import_react13.default.createElement(
+          "td",
+          {
+            colSpan: 4,
+            style: { textAlign: "right", fontWeight: "bold" }
+          },
+          "TOTAL AMOUNT:"
+        ), /* @__PURE__ */ import_react13.default.createElement(
+          "td",
+          {
+            style: { textAlign: "right" },
+            className: "font-bold font-mono text-slate-900"
+          },
+          "Rs. ",
+          formatNumber(totals.totalAmount)
+        ))))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-continuation-note" }, "* Continued on Page ", pageIdx + 2, "..."), /* @__PURE__ */ import_react13.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react13.default.createElement("div", null, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - CONFIDENTIAL STATEMENT"), /* @__PURE__ */ import_react13.default.createElement("div", null, "Page ", pageIdx + 1, " of ", pages.length))));
+      })
+    ))));
   }
 
   // src/react/Reports.jsx
@@ -28611,6 +29082,14 @@
   }) {
     const [isPreviewOpen, setIsPreviewOpen] = (0, import_react14.useState)(false);
     const [search, setSearch] = (0, import_react14.useState)("");
+    const [departmentFilter, setDepartmentFilter] = (0, import_react14.useState)("all");
+    const [billTypeFilter, setBillTypeFilter] = (0, import_react14.useState)("all");
+    const [processFilter, setProcessFilter] = (0, import_react14.useState)("");
+    const [datePreset, setDatePreset] = (0, import_react14.useState)("all");
+    const [selectedYear, setSelectedYear] = (0, import_react14.useState)(String((/* @__PURE__ */ new Date()).getFullYear()));
+    const [selectedMonth, setSelectedMonth] = (0, import_react14.useState)(String((/* @__PURE__ */ new Date()).getMonth() + 1));
+    const [fromDate, setFromDate] = (0, import_react14.useState)("");
+    const [toDate, setToDate] = (0, import_react14.useState)("");
     const handleOpenPreview = () => {
       setIsPreviewOpen(true);
       if (onPreviewToggle) onPreviewToggle(true);
@@ -28619,10 +29098,6 @@
       setIsPreviewOpen(false);
       if (onPreviewToggle) onPreviewToggle(false);
     };
-    const [datePreset, setDatePreset] = (0, import_react14.useState)("all");
-    const [fromDate, setFromDate] = (0, import_react14.useState)("");
-    const [toDate, setToDate] = (0, import_react14.useState)("");
-    const [processFilter, setProcessFilter] = (0, import_react14.useState)("");
     const formatDateDisplay = (dateStr) => {
       if (!dateStr) return "";
       try {
@@ -28639,16 +29114,21 @@
     const isDateInRange = (dateStr) => {
       if (!dateStr) return false;
       if (datePreset === "all") return true;
-      const targetDate = /* @__PURE__ */ new Date(dateStr + "T00:00:00");
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return true;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const d = parseInt(parts[2], 10);
+      const targetDate = new Date(y, m - 1, d);
       const now = /* @__PURE__ */ new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       if (datePreset === "today") {
         return targetDate.getTime() === today.getTime();
       }
       if (datePreset === "yesterday") {
-        const yesterday = new Date(today);
-        yesterday.setDate(yesterday.getDate() - 1);
-        return targetDate.getTime() === yesterday.getTime();
+        const yest = new Date(today);
+        yest.setDate(yest.getDate() - 1);
+        return targetDate.getTime() === yest.getTime();
       }
       if (datePreset === "this-week") {
         const sevenDaysAgo = new Date(today);
@@ -28658,14 +29138,21 @@
       if (datePreset === "this-month") {
         return targetDate.getMonth() === today.getMonth() && targetDate.getFullYear() === today.getFullYear();
       }
+      if (datePreset === "month") {
+        const selY = parseInt(selectedYear, 10);
+        const selM = parseInt(selectedMonth, 10) - 1;
+        return targetDate.getFullYear() === selY && targetDate.getMonth() === selM;
+      }
       if (datePreset === "custom") {
         if (fromDate) {
-          const from = /* @__PURE__ */ new Date(fromDate + "T00:00:00");
-          if (targetDate < from) return false;
+          const [fy, fm, fd] = fromDate.split("-").map(Number);
+          const fDate = new Date(fy, fm - 1, fd);
+          if (targetDate < fDate) return false;
         }
         if (toDate) {
-          const to = /* @__PURE__ */ new Date(toDate + "T23:59:59");
-          if (targetDate > to) return false;
+          const [ty, tm, td] = toDate.split("-").map(Number);
+          const tDate = new Date(ty, tm - 1, td, 23, 59, 59);
+          if (targetDate > tDate) return false;
         }
         return true;
       }
@@ -28675,43 +29162,86 @@
       return challans.filter((c) => {
         if (search.trim()) {
           const q = search.toLowerCase();
-          const match = (c.serialNo || "").toLowerCase().includes(q) || (c.challanNo || "").toLowerCase().includes(q) || (c.customer || "").toLowerCase().includes(q) || (c.item || "").toLowerCase().includes(q) || (c.styleNo || "").toLowerCase().includes(q) || (c.design || "").toLowerCase().includes(q) || (c.quantityDetails || "").toLowerCase().includes(q) || (c.remarks || "").toLowerCase().includes(q);
+          const match = (c.serialNo || "").toLowerCase().includes(q) || (c.challanNo || "").toLowerCase().includes(q) || (c.customer || "").toLowerCase().includes(q) || (c.department || "").toLowerCase().includes(q) || (c.billType || "").toLowerCase().includes(q) || (c.billNo || "").toLowerCase().includes(q) || (c.item || "").toLowerCase().includes(q) || (c.styleNo || "").toLowerCase().includes(q) || (c.design || "").toLowerCase().includes(q) || (c.quantityDetails || "").toLowerCase().includes(q);
           if (!match) return false;
         }
         if (selectedCustomer && c.customer !== selectedCustomer) return false;
+        if (departmentFilter !== "all" && (c.department || "TR") !== departmentFilter) return false;
+        if (billTypeFilter !== "all") {
+          const bType = c.billType || "Bill Pending";
+          if (bType !== billTypeFilter) return false;
+        }
         if (processFilter && c.processType !== processFilter) return false;
         if (!isDateInRange(c.date)) return false;
         return true;
       });
-    }, [challans, search, selectedCustomer, processFilter, datePreset, fromDate, toDate]);
-    const { totalQty, totalAmount, activePartiesCount } = (0, import_react14.useMemo)(() => {
-      let q = 0;
-      let a = 0;
-      const parties = /* @__PURE__ */ new Set();
+    }, [
+      challans,
+      search,
+      selectedCustomer,
+      departmentFilter,
+      billTypeFilter,
+      processFilter,
+      datePreset,
+      selectedYear,
+      selectedMonth,
+      fromDate,
+      toDate
+    ]);
+    const metrics = (0, import_react14.useMemo)(() => {
+      let totalAmount = 0;
+      let trCount = 0;
+      let tbCount = 0;
+      let billDoneCount = 0;
+      let billPendingCount = 0;
       filteredChallans.forEach((c) => {
-        q += parseInt(c.totalQuantity, 10) || 0;
-        a += parseFloat(c.amount) || 0;
-        if (c.customer) parties.add(c.customer);
+        totalAmount += parseFloat(c.amount) || 0;
+        const dept = c.department || "TR";
+        if (dept === "TB") tbCount++;
+        else trCount++;
+        const bType = c.billType || "Bill Pending";
+        if (bType === "Bill Done") billDoneCount++;
+        else billPendingCount++;
       });
-      return { totalQty: q, totalAmount: a, activePartiesCount: parties.size };
+      return {
+        totalSlips: filteredChallans.length,
+        totalAmount,
+        trCount,
+        tbCount,
+        billDoneCount,
+        billPendingCount
+      };
     }, [filteredChallans]);
-    const customerSelectOptions = [
-      { value: "", label: "-- All Customers (Consolidated Statement) --" },
-      ...customers.map((c) => ({ value: c, label: c }))
+    const handleResetFilters = () => {
+      setSearch("");
+      onSelectCustomer("");
+      setDepartmentFilter("all");
+      setBillTypeFilter("all");
+      setProcessFilter("");
+      setDatePreset("all");
+      setFromDate("");
+      setToDate("");
+    };
+    const months = [
+      { value: "1", label: "January" },
+      { value: "2", label: "February" },
+      { value: "3", label: "March" },
+      { value: "4", label: "April" },
+      { value: "5", label: "May" },
+      { value: "6", label: "June" },
+      { value: "7", label: "July" },
+      { value: "8", label: "August" },
+      { value: "9", label: "September" },
+      { value: "10", label: "October" },
+      { value: "11", label: "November" },
+      { value: "12", label: "December" }
     ];
-    const datePresetOptions = [
-      { value: "all", label: "All Dates" },
-      { value: "today", label: "Today" },
-      { value: "yesterday", label: "Yesterday" },
-      { value: "this-week", label: "This Week" },
-      { value: "this-month", label: "This Month" },
-      { value: "custom", label: "Custom Date Range" }
-    ];
-    const processOptions = [
-      { value: "", label: "All Printing Types" },
-      { value: "Printing Heat Transfer", label: "Heat Transfer" },
-      { value: "Direct Print", label: "Direct Print" },
-      { value: "Other / Sticker / Return", label: "Other / Sticker" }
+    const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
+    const years = [
+      String(currentYear - 2),
+      String(currentYear - 1),
+      String(currentYear),
+      String(currentYear + 1)
     ];
     if (isPreviewOpen) {
       return /* @__PURE__ */ import_react14.default.createElement(
@@ -28719,28 +29249,25 @@
         {
           filteredChallans,
           selectedCustomer,
+          departmentFilter,
+          billTypeFilter,
           datePreset,
           fromDate,
           toDate,
+          selectedYear,
+          selectedMonth,
           processFilter,
           settings,
           onBack: handleClosePreview
         }
       );
     }
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: "space-y-5" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Slips"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, formatNumber(filteredChallans.length))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-primary flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(FileText, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Quantity"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, formatNumber(totalQty))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Package, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Total Amount"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold font-mono text-emerald-600 mt-1" }, "Rs. ", formatNumber(totalAmount))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Coins, { size: 20 }))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border p-4 flex items-center justify-between shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase tracking-wider" }, "Active Parties"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-2xl font-bold text-foreground mt-1" }, activePartiesCount)), /* @__PURE__ */ import_react14.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center" }, /* @__PURE__ */ import_react14.default.createElement(Users, { size: 20 })))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement(CardHeader, { className: "pb-3 border-b border-border flex flex-row items-center justify-between" }, /* @__PURE__ */ import_react14.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Filter Reports & Statements"), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react14.default.createElement(
+    return /* @__PURE__ */ import_react14.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" }, /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Total Slips"), /* @__PURE__ */ import_react14.default.createElement(Layers, { size: 14, className: "text-primary" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-lg font-bold text-foreground mt-1 font-mono" }, metrics.totalSlips)), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Dept: TR"), /* @__PURE__ */ import_react14.default.createElement(BuildingComplex, { size: 14, className: "text-blue-600" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-lg font-bold text-blue-700 mt-1 font-mono" }, metrics.trCount)), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Dept: TB"), /* @__PURE__ */ import_react14.default.createElement(BuildingComplex, { size: 14, className: "text-purple-600" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-lg font-bold text-purple-700 mt-1 font-mono" }, metrics.tbCount)), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Bill Done"), /* @__PURE__ */ import_react14.default.createElement(CircleCheck, { size: 14, className: "text-emerald-600" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-lg font-bold text-emerald-700 mt-1 font-mono" }, metrics.billDoneCount)), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Bill Pending"), /* @__PURE__ */ import_react14.default.createElement(Clock, { size: 14, className: "text-amber-600" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-lg font-bold text-amber-700 mt-1 font-mono" }, metrics.billPendingCount)), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "p-3 border-border bg-card" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between text-muted-foreground text-[11px] font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", null, "Total Amount"), /* @__PURE__ */ import_react14.default.createElement(Coins, { size: 14, className: "text-emerald-600" })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-base font-bold text-emerald-700 mt-1 font-mono truncate", title: `Rs. ${formatNumber(metrics.totalAmount)}` }, "Rs. ", formatNumber(metrics.totalAmount)))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react14.default.createElement(CardHeader, { className: "pb-3 border-b border-border flex flex-row items-center justify-between" }, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Filter Reports & Statements"), /* @__PURE__ */ import_react14.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, "Generate print and PDF statements by party, department, and billing status")), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react14.default.createElement(
       Button,
       {
         variant: "outline",
         size: "sm",
-        onClick: () => {
-          setSearch("");
-          onSelectCustomer("");
-          setDatePreset("all");
-          setFromDate("");
-          setToDate("");
-          setProcessFilter("");
-        }
+        onClick: handleResetFilters
       },
       /* @__PURE__ */ import_react14.default.createElement(RotateCcw, { size: 13 }),
       /* @__PURE__ */ import_react14.default.createElement("span", null, "Reset")
@@ -28753,72 +29280,124 @@
         disabled: filteredChallans.length === 0
       },
       /* @__PURE__ */ import_react14.default.createElement(Printer, { size: 14 }),
-      /* @__PURE__ */ import_react14.default.createElement("span", null, "Print Preview")
+      /* @__PURE__ */ import_react14.default.createElement("span", null, "Open Print Center (", filteredChallans.length, ")")
     ))), /* @__PURE__ */ import_react14.default.createElement(CardContent, { className: "pt-4 space-y-3.5" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react14.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 15 }), /* @__PURE__ */ import_react14.default.createElement(
       "input",
       {
         type: "text",
-        placeholder: "Search reports by Challan #, Serial #, Customer, Style, Design, Item, Remarks...",
+        placeholder: "Search reports by Challan #, Serial #, Customer, Style, Design, Bill #...",
         value: search,
         onChange: (e) => setSearch(e.target.value),
         className: "w-full pl-9 pr-3 py-2 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-customer-select" }, "Filter by Customer / Party"), /* @__PURE__ */ import_react14.default.createElement(
-      Select,
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "lg:col-span-4" }, /* @__PURE__ */ import_react14.default.createElement(Label, { className: "text-xs font-semibold" }, "Customer / Party"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
       {
-        id: "report-customer-select",
-        options: customerSelectOptions,
         value: selectedCustomer,
-        onChange: (val) => onSelectCustomer(val),
-        placeholder: "-- All Customers (Consolidated Statement) --"
-      }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-date-preset" }, "Date Range Preset"), /* @__PURE__ */ import_react14.default.createElement(
-      Select,
-      {
-        id: "report-date-preset",
-        options: datePresetOptions,
-        value: datePreset,
-        onChange: (val) => setDatePreset(val),
-        placeholder: "Select date range..."
-      }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-process-select" }, "Printing Type"), /* @__PURE__ */ import_react14.default.createElement(
-      Select,
-      {
-        id: "report-process-select",
-        options: processOptions,
-        value: processFilter,
-        onChange: (val) => setProcessFilter(val),
-        placeholder: "All Printing Types"
-      }
-    )), datePreset === "custom" && /* @__PURE__ */ import_react14.default.createElement(import_react14.default.Fragment, null, /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-from-date" }, "From Date"), /* @__PURE__ */ import_react14.default.createElement(
-      "input",
-      {
-        type: "date",
-        id: "report-from-date",
-        className: "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-        value: fromDate,
-        onChange: (e) => setFromDate(e.target.value)
-      }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", null, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "report-to-date" }, "To Date"), /* @__PURE__ */ import_react14.default.createElement(
-      "input",
-      {
-        type: "date",
-        id: "report-to-date",
-        className: "flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-        value: toDate,
-        onChange: (e) => setToDate(e.target.value)
-      }
-    )))))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react14.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react14.default.createElement("thead", null, /* @__PURE__ */ import_react14.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center" }, "#"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Serial #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-24" }, "Item"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20 font-mono" }, "Style #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[110px]" }, "Design"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Printing Type"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[140px]" }, "Quantity"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[160px]" }, "Remarks"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-16 text-center" }, "Slip"))), /* @__PURE__ */ import_react14.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("tr", null, /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 13, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react14.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery records match the selected filters.")) : filteredChallans.map((c, idx) => /* @__PURE__ */ import_react14.default.createElement("tr", { key: c.id, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-center text-muted-foreground font-mono" }, idx + 1), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium" }, formatDateDisplay(c.date)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground" }, c.serialNo || "-")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 whitespace-nowrap text-foreground font-medium" }, c.challanNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground" }, c.item || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-mono text-muted-foreground" }, c.styleNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 font-semibold text-foreground" }, c.design || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react14.default.createElement(Badge, { variant: "secondary", className: "font-normal text-[11px]" }, c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "-")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-foreground leading-snug" }, c.quantityDetails || ""), /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-[11px] font-bold text-primary mt-0.5" }, "Total: ", formatNumber(c.totalQuantity), " ", c.quantityUnit || "Pcs")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-600" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-muted-foreground text-[11px]", title: c.remarks || "" }, c.remarks || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2.5 px-3 text-center" }, /* @__PURE__ */ import_react14.default.createElement(
-      Button,
-      {
-        variant: "ghost",
-        size: "icon",
-        className: "h-7 w-7 text-muted-foreground hover:text-foreground",
-        onClick: () => onViewSlip(c),
-        title: "Print / View Slip"
+        onChange: (e) => onSelectCustomer(e.target.value),
+        className: "w-full mt-1 text-xs border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
       },
-      /* @__PURE__ */ import_react14.default.createElement(Printer, { size: 13 })
-    ))))), filteredChallans.length > 0 && /* @__PURE__ */ import_react14.default.createElement("tfoot", null, /* @__PURE__ */ import_react14.default.createElement("tr", { className: "border-t-2 border-border bg-muted/60 font-bold" }, /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 9, className: "py-3 px-3 text-right text-xs uppercase tracking-wider text-foreground" }, "Grand Totals:"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-3 px-3 text-xs text-primary font-bold" }, "Total Qty: ", formatNumber(totalQty)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-3 px-3 text-right font-mono text-xs text-emerald-600 font-bold whitespace-nowrap" }, "Rs. ", formatNumber(totalAmount)), /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 2 })))))));
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "" }, "-- All Customers (Consolidated Statement) --"),
+      customers.map((c, i) => /* @__PURE__ */ import_react14.default.createElement("option", { key: i, value: c }, c))
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "lg:col-span-2" }, /* @__PURE__ */ import_react14.default.createElement(Label, { className: "text-xs font-semibold" }, "Department"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: departmentFilter,
+        onChange: (e) => setDepartmentFilter(e.target.value),
+        className: "w-full mt-1 text-xs border border-input rounded-md h-9 px-2 bg-background font-semibold"
+      },
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "all" }, "All Departments"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "TR" }, "TR"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "TB" }, "TB")
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "lg:col-span-3" }, /* @__PURE__ */ import_react14.default.createElement(Label, { className: "text-xs font-semibold" }, "Bill Status"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: billTypeFilter,
+        onChange: (e) => setBillTypeFilter(e.target.value),
+        className: "w-full mt-1 text-xs border border-input rounded-md h-9 px-2 bg-background font-semibold"
+      },
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "all" }, "All (Done & Pending)"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "Bill Done" }, "Bill Done"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "Bill Pending" }, "Bill Pending")
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "lg:col-span-3" }, /* @__PURE__ */ import_react14.default.createElement(Label, { className: "text-xs font-semibold" }, "Printing Type"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: processFilter,
+        onChange: (e) => setProcessFilter(e.target.value),
+        className: "w-full mt-1 text-xs border border-input rounded-md h-9 px-2 bg-background"
+      },
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "" }, "All Printing Types"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "Printing Heat Transfer" }, "Heat Transfer"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "Direct Print" }, "Direct Print"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "Other / Sticker / Return" }, "Other / Sticker")
+    ))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "pt-2 border-t border-border/60 flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react14.default.createElement(Calendar, { size: 13, className: "text-muted-foreground" }), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-xs font-semibold text-muted-foreground" }, "Date Range:"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: datePreset,
+        onChange: (e) => setDatePreset(e.target.value),
+        className: "text-xs border border-input rounded-md h-8 px-2.5 bg-background font-medium"
+      },
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "all" }, "All Dates"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "this-month" }, "This Month"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "month" }, "Specific Month (Year & Month)"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "this-week" }, "This Week"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "today" }, "Today"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "yesterday" }, "Yesterday"),
+      /* @__PURE__ */ import_react14.default.createElement("option", { value: "custom" }, "Custom Range")
+    )), datePreset === "month" && /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2 animate-in fade-in" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-xs text-muted-foreground" }, "Year:"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: selectedYear,
+        onChange: (e) => setSelectedYear(e.target.value),
+        className: "text-xs border border-input rounded-md h-8 px-2 bg-background font-mono font-semibold"
+      },
+      years.map((y) => /* @__PURE__ */ import_react14.default.createElement("option", { key: y, value: y }, y))
+    ), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-xs text-muted-foreground" }, "Month:"), /* @__PURE__ */ import_react14.default.createElement(
+      "select",
+      {
+        value: selectedMonth,
+        onChange: (e) => setSelectedMonth(e.target.value),
+        className: "text-xs border border-input rounded-md h-8 px-2 bg-background font-semibold"
+      },
+      months.map((m) => /* @__PURE__ */ import_react14.default.createElement("option", { key: m.value, value: m.value }, m.label))
+    )), datePreset === "custom" && /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2 animate-in fade-in" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-xs text-muted-foreground" }, "From:"), /* @__PURE__ */ import_react14.default.createElement(
+      Input,
+      {
+        type: "date",
+        value: fromDate,
+        onChange: (e) => setFromDate(e.target.value),
+        className: "h-8 text-xs w-36"
+      }
+    ), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-xs text-muted-foreground" }, "To:"), /* @__PURE__ */ import_react14.default.createElement(
+      Input,
+      {
+        type: "date",
+        value: toDate,
+        onChange: (e) => setToDate(e.target.value),
+        className: "h-8 text-xs w-36"
+      }
+    ))))), /* @__PURE__ */ import_react14.default.createElement(Card, { className: "border border-border shadow-xs overflow-hidden" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "p-3 bg-muted/30 border-b border-border flex items-center justify-between text-xs font-semibold" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-foreground" }, "Statement Records (", filteredChallans.length, " ", filteredChallans.length === 1 ? "Challan" : "Challans", ")"), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-emerald-700 font-mono font-bold" }, "Total Value: Rs. ", formatNumber(metrics.totalAmount))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react14.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react14.default.createElement("thead", null, /* @__PURE__ */ import_react14.default.createElement("tr", { className: "border-b border-border bg-muted/40 text-muted-foreground font-semibold text-[11px]" }, /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center" }, "#"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Date"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-16" }, "Serial #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-2.5 w-14 text-center" }, "Dept"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-20" }, "Challan #"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[130px]" }, "Customer / Party"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[120px]" }, "Design & Style"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[100px]" }, "Item"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[100px] text-center" }, "Bill Status"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 min-w-[200px]" }, "Breakdown / Details"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-24 text-right" }, "Amount (Rs.)"), /* @__PURE__ */ import_react14.default.createElement("th", { className: "py-2.5 px-3 w-16 text-center" }, "Slip"))), /* @__PURE__ */ import_react14.default.createElement("tbody", { className: "divide-y divide-border" }, filteredChallans.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("tr", null, /* @__PURE__ */ import_react14.default.createElement("td", { colSpan: 12, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react14.default.createElement(FileText, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), "No delivery challans match the selected report filter.")) : filteredChallans.map((c, idx) => {
+      const dept = c.department || "TR";
+      const isDone = (c.billType || "Bill Pending") === "Bill Done";
+      return /* @__PURE__ */ import_react14.default.createElement("tr", { key: c.id || idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 text-center text-muted-foreground font-mono text-[11px]" }, idx + 1), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 whitespace-nowrap text-muted-foreground" }, /* @__PURE__ */ import_react14.default.createElement("div", null, formatDateDisplay(c.date)), c.time && /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-[10px] text-muted-foreground/75 font-mono" }, c.time)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 whitespace-nowrap font-mono font-bold" }, c.serialNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-2.5 text-center" }, /* @__PURE__ */ import_react14.default.createElement(
+        Badge,
+        {
+          variant: dept === "TR" ? "default" : "secondary",
+          className: `text-[9px] font-bold px-1.5 py-0.5 ${dept === "TR" ? "bg-blue-100 text-blue-800 border-blue-200" : "bg-purple-100 text-purple-800 border-purple-200"}`
+        },
+        dept
+      )), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 font-mono text-muted-foreground" }, c.challanNo || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 font-semibold text-foreground" }, c.customer || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "font-semibold text-foreground" }, c.design || "-"), c.styleNo && /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-[10px] font-mono text-muted-foreground" }, "Style: ", c.styleNo)), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 text-muted-foreground" }, c.item || "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 text-center" }, isDone ? /* @__PURE__ */ import_react14.default.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded" }, /* @__PURE__ */ import_react14.default.createElement(CircleCheck, { size: 10 }), /* @__PURE__ */ import_react14.default.createElement("span", null, "Done ", c.billNo ? `#${c.billNo}` : "")) : /* @__PURE__ */ import_react14.default.createElement("span", { className: "inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded" }, /* @__PURE__ */ import_react14.default.createElement(Clock, { size: 10 }), /* @__PURE__ */ import_react14.default.createElement("span", null, "Pending"))), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "text-foreground line-clamp-2", title: c.quantityDetails }, c.quantityDetails || "-")), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 text-right font-mono font-bold text-emerald-700 whitespace-nowrap" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"), /* @__PURE__ */ import_react14.default.createElement("td", { className: "py-2 px-3 text-center" }, /* @__PURE__ */ import_react14.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "icon",
+          className: "h-7 w-7 text-muted-foreground hover:text-foreground",
+          onClick: () => onViewSlip(c),
+          title: "View Slip"
+        },
+        /* @__PURE__ */ import_react14.default.createElement(Printer, { size: 13 })
+      )));
+    }))))));
   }
 
   // src/react/Customers.jsx
@@ -29021,7 +29600,7 @@
         onClick: onClose
       },
       /* @__PURE__ */ import_react17.default.createElement(X, { size: 16 })
-    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-body overflow-y-auto p-4 bg-slate-100/70" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react17.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react17.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react17.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react17.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || `${formatNumber(challan.totalQuantity)} ${challan.quantityUnit || "Pcs"}`), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Total Quantity: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, formatNumber(challan.totalQuantity), " ", challan.quantityUnit || "Pcs")), challan.amount ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount))) : null)), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "35px", fontSize: "12px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Remarks:"), " ", challan.remarks || "None"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20" }, /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "sm", onClick: onClose }, "Close"), /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "default", size: "sm", onClick: onPrint }, /* @__PURE__ */ import_react17.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Print Slip")))));
+    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-body overflow-y-auto p-4 bg-slate-100/70" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react17.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react17.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react17.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react17.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Department:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.department || "TR"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Bill Status:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.billType || "Bill Pending"), challan.billNo ? ` (Inv: ${challan.billNo})` : "")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || "-"), challan.amount ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "flex-end", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount)))) : null), challan.remarks ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "30px", fontSize: "12px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Remarks:"), " ", challan.remarks) : null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20" }, /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "sm", onClick: onClose }, "Close"), /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "default", size: "sm", onClick: onPrint }, /* @__PURE__ */ import_react17.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Print Slip")))));
   }
 
   // src/react/Suppliers/SupplierModule.jsx
@@ -29306,7 +29885,7 @@
   }
 
   // src/react/Suppliers/SupplierModule.jsx
-  var MONTH_OPTIONS = [
+  var MONTH_OPTIONS2 = [
     { value: "1", label: "January" },
     { value: "2", label: "February" },
     { value: "3", label: "March" },
@@ -29320,7 +29899,7 @@
     { value: "11", label: "November" },
     { value: "12", label: "December" }
   ];
-  var YEAR_OPTIONS = [
+  var YEAR_OPTIONS2 = [
     { value: "2024", label: "2024" },
     { value: "2025", label: "2025" },
     { value: "2026", label: "2026" },
@@ -29474,6 +30053,33 @@
       try {
         const parts = dateStr.split("-");
         if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      } catch (e) {
+      }
+      return dateStr;
+    };
+    const formatVerboseDate = (dateStr) => {
+      if (!dateStr) return "";
+      try {
+        const parts = dateStr.split("-");
+        if (parts.length === 3) {
+          const months = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ];
+          const mIdx = parseInt(parts[1], 10) - 1;
+          const mName = months[mIdx] || parts[1];
+          return `${parts[2]}-${mName}-${parts[0]} (${parts[2]}/${parts[1]}/${parts[0]})`;
+        }
       } catch (e) {
       }
       return dateStr;
@@ -29643,16 +30249,24 @@
         const bankCode = e.bankShortCode || (e.bankName ? e.bankName.substring(0, 4).toUpperCase() : "");
         const chq = e.chequeNo || e.receiptNo || "";
         const clrDate = e.chequeDate ? formatDateDisplay(e.chequeDate) : "";
-        let detailsCol = e.details || "";
-        if (!detailsCol) {
-          if (isPayment) {
-            if (chq || bankCode) {
-              detailsCol = `${chq ? chq + " " : ""}${bankCode}${clrDate ? "-" + clrDate : ""}`.trim();
-            } else {
-              detailsCol = e.paymentMode || "Cash";
-            }
+        let detailsCol = "";
+        if (isPayment) {
+          if (e.details) {
+            detailsCol = e.details;
+          } else if (chq || bankCode) {
+            detailsCol = `${chq ? chq + " " : ""}${bankCode}${clrDate ? "-" + clrDate : ""}`.trim();
           } else {
-            detailsCol = e.challanRef ? e.challanRef.toLowerCase().includes("challan") ? e.challanRef : `M.Challan No. ${e.challanRef}` : e.billNo ? `Bill: ${e.billNo}` : "-";
+            detailsCol = e.paymentMode || "Cash";
+          }
+        } else {
+          if (e.challanRef) {
+            detailsCol = e.challanRef.toLowerCase().includes("challan") ? e.challanRef : `M.Challan No. ${e.challanRef}`;
+          } else if (e.details) {
+            detailsCol = e.details;
+          } else if (e.billNo) {
+            detailsCol = `Bill: ${e.billNo}`;
+          } else {
+            detailsCol = "-";
           }
         }
         let narrationCol = e.narration || "";
@@ -29929,6 +30543,68 @@
       }
       setInwardForm(nextForm);
     };
+    const suggestedChallans = (0, import_react22.useMemo)(() => {
+      const supplier = inwardForm.supplierName?.trim().toLowerCase();
+      if (!supplier) return [];
+      const map = /* @__PURE__ */ new Map();
+      supplierEntries.forEach((e) => {
+        if (e.supplierName?.trim().toLowerCase() === supplier && e.challanRef?.trim()) {
+          const c = e.challanRef.trim();
+          if (!map.has(c)) {
+            map.set(c, {
+              challanRef: c,
+              billNo: e.billNo || "",
+              date: e.date || ""
+            });
+          }
+        }
+      });
+      return Array.from(map.values());
+    }, [supplierEntries, inwardForm.supplierName]);
+    const suggestedBills = (0, import_react22.useMemo)(() => {
+      const supplier = inwardForm.supplierName?.trim().toLowerCase();
+      if (!supplier) return [];
+      const map = /* @__PURE__ */ new Map();
+      supplierEntries.forEach((e) => {
+        if (e.supplierName?.trim().toLowerCase() === supplier && e.billNo?.trim()) {
+          const b = e.billNo.trim();
+          if (!map.has(b)) {
+            map.set(b, {
+              billNo: b,
+              date: e.date || ""
+            });
+          }
+        }
+      });
+      return Array.from(map.values());
+    }, [supplierEntries, inwardForm.supplierName]);
+    const handleSelectChallan = (challanVal) => {
+      const match = suggestedChallans.find(
+        (c) => c.challanRef.toLowerCase() === challanVal.trim().toLowerCase()
+      );
+      const next = { ...inwardForm, challanRef: challanVal };
+      if (match) {
+        if (!inwardForm.billNo && match.billNo) {
+          next.billNo = match.billNo;
+        }
+        if (match.date && (!inwardForm.date || inwardForm.date === (/* @__PURE__ */ new Date()).toISOString().split("T")[0])) {
+          next.date = match.date;
+        }
+      }
+      setInwardForm(next);
+    };
+    const handleSelectBill = (billVal) => {
+      const match = suggestedBills.find(
+        (b) => b.billNo.toLowerCase() === billVal.trim().toLowerCase()
+      );
+      const next = { ...inwardForm, billNo: billVal };
+      if (match) {
+        if (match.date && (!inwardForm.date || inwardForm.date === (/* @__PURE__ */ new Date()).toISOString().split("T")[0])) {
+          next.date = match.date;
+        }
+      }
+      setInwardForm(next);
+    };
     const handleSubmitInward = (e) => {
       e.preventDefault();
       if (!inwardForm.supplierName.trim()) {
@@ -29956,7 +30632,8 @@
         rate: r2,
         totalAmount: total,
         paidAmount: 0,
-        unit: finalUnit
+        unit: finalUnit,
+        details: inwardForm.challanRef ? inwardForm.challanRef.toLowerCase().includes("challan") ? inwardForm.challanRef : `M.Challan No. ${inwardForm.challanRef}` : ""
       };
       onSaveEntry(payload);
       setInwardForm(defaultInwardForm);
@@ -30171,7 +30848,7 @@
     const periodLabel = (0, import_react22.useMemo)(() => {
       if (datePreset === "all") return "All Recorded Dates";
       if (datePreset === "month") {
-        const monthObj = MONTH_OPTIONS.find(
+        const monthObj = MONTH_OPTIONS2.find(
           (m) => m.value === String(selectedMonth)
         );
         const mName = monthObj ? monthObj.label : `Month ${selectedMonth}`;
@@ -30644,7 +31321,7 @@
         id: "filter-year",
         value: String(selectedYear),
         onChange: (val) => setSelectedYear(val),
-        options: YEAR_OPTIONS,
+        options: YEAR_OPTIONS2,
         searchable: false,
         className: "text-xs"
       }
@@ -30661,7 +31338,7 @@
         id: "filter-month",
         value: String(selectedMonth),
         onChange: (val) => setSelectedMonth(val),
-        options: MONTH_OPTIONS,
+        options: MONTH_OPTIONS2,
         searchable: true,
         className: "text-xs"
       }
@@ -30804,23 +31481,27 @@
         className: "mt-1.5 text-xs h-9",
         required: true
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Bill / Invoice # (e.g. CST0126-0015)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), inwardForm.date && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(inwardForm.date)))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Bill / Invoice # (e.g. CST0126-0015)"), /* @__PURE__ */ import_react22.default.createElement(
       Input,
       {
+        list: "supplier-bill-suggestions",
         placeholder: "INV-XXXX or Bill #",
         value: inwardForm.billNo,
-        onChange: (e) => setInwardForm({ ...inwardForm, billNo: e.target.value }),
-        className: "mt-1.5 text-xs h-9 font-mono"
+        onChange: (e) => handleSelectBill(e.target.value),
+        className: "mt-1.5 text-xs h-9 font-mono",
+        autoComplete: "off"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Challan No. REF (e.g. C/73, C/75, C/82)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-bill-suggestions" }, suggestedBills.map((b, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: b.billNo }, b.date ? `Date: ${formatDateDisplay(b.date)}` : "")))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Challan No. REF (e.g. C/73, C/75, C/82)"), /* @__PURE__ */ import_react22.default.createElement(
       Input,
       {
+        list: "supplier-challan-suggestions",
         placeholder: "C/73, C/75...",
         value: inwardForm.challanRef,
-        onChange: (e) => setInwardForm({ ...inwardForm, challanRef: e.target.value }),
-        className: "mt-1.5 text-xs h-9 font-mono"
+        onChange: (e) => handleSelectChallan(e.target.value),
+        className: "mt-1.5 text-xs h-9 font-mono",
+        autoComplete: "off"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Item ID / Code (e.g. 0054, 0190)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-challan-suggestions" }, suggestedChallans.map((c, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: c.challanRef }, c.billNo ? `Bill: ${c.billNo}` : "", " ", c.date ? `(${formatDateDisplay(c.date)})` : "")))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Item ID / Code (e.g. 0054, 0190)"), /* @__PURE__ */ import_react22.default.createElement(
       Input,
       {
         list: "supplier-itemid-suggestions",
@@ -30970,7 +31651,7 @@
         className: "mt-1.5 text-xs h-9",
         required: true
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Voucher # (e.g. V-000138)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), paymentForm.date && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.date)))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Voucher # (e.g. V-000138)"), /* @__PURE__ */ import_react22.default.createElement(
       Input,
       {
         placeholder: "V-000138",
@@ -31035,7 +31716,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    )))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Paid Amount (Rs.) *"), /* @__PURE__ */ import_react22.default.createElement(
+    ), paymentForm.chequeDate && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-0.5 text-[10px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.chequeDate))))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Paid Amount (Rs.) *"), /* @__PURE__ */ import_react22.default.createElement(
       Input,
       {
         type: "number",
@@ -31911,6 +32592,7 @@ lucide-react/dist/esm/icons/circle-alert.mjs:
 lucide-react/dist/esm/icons/circle-check.mjs:
 lucide-react/dist/esm/icons/circle-plus.mjs:
 lucide-react/dist/esm/icons/circle-question-mark.mjs:
+lucide-react/dist/esm/icons/clock.mjs:
 lucide-react/dist/esm/icons/coins.mjs:
 lucide-react/dist/esm/icons/dollar-sign.mjs:
 lucide-react/dist/esm/icons/download.mjs:
@@ -31919,7 +32601,8 @@ lucide-react/dist/esm/icons/file-down.mjs:
 lucide-react/dist/esm/icons/file-spreadsheet.mjs:
 lucide-react/dist/esm/icons/file-text.mjs:
 lucide-react/dist/esm/icons/landmark.mjs:
-lucide-react/dist/esm/icons/package.mjs:
+lucide-react/dist/esm/icons/layers.mjs:
+lucide-react/dist/esm/icons/layout-template.mjs:
 lucide-react/dist/esm/icons/pen-line.mjs:
 lucide-react/dist/esm/icons/pencil.mjs:
 lucide-react/dist/esm/icons/plus.mjs:

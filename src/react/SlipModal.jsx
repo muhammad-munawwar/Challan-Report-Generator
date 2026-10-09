@@ -113,6 +113,17 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
             {/* Meta Grid */}
             <div className="slip-meta-grid">
               <div className="slip-field">
+                <span className="slip-field-label">Department:</span>
+                <span className="slip-field-value"><b>{challan.department || 'TR'}</b></span>
+              </div>
+              <div className="slip-field">
+                <span className="slip-field-label">Bill Status:</span>
+                <span className="slip-field-value">
+                  <b>{challan.billType || 'Bill Pending'}</b>
+                  {challan.billNo ? ` (Inv: ${challan.billNo})` : ''}
+                </span>
+              </div>
+              <div className="slip-field">
                 <span className="slip-field-label">Your Challan No.:</span>
                 <span className="slip-field-value">{challan.yourChallanNo || '-'}</span>
               </div>
@@ -140,24 +151,23 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
                 Quantity & Items Breakdown:
               </div>
               <div style={{ fontSize: '13px', lineHeight: '1.4', whiteSpace: 'pre-wrap', marginBottom: '8px' }}>
-                {challan.quantityDetails || `${formatNumber(challan.totalQuantity)} ${challan.quantityUnit || 'Pcs'}`}
+                {challan.quantityDetails || '-'}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #000', paddingTop: '6px' }}>
-                <div style={{ fontSize: '13.5px', fontWeight: 'bold' }}>
-                  Total Quantity: <span style={{ fontSize: '15px' }}>{formatNumber(challan.totalQuantity)} {challan.quantityUnit || 'Pcs'}</span>
-                </div>
-                {challan.amount ? (
+              {challan.amount ? (
+                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', borderTop: '1px solid #000', paddingTop: '6px' }}>
                   <div style={{ fontSize: '13.5px', fontWeight: 'bold' }}>
                     Amount: <span style={{ fontSize: '15px' }}>Rs. {formatNumber(challan.amount)}</span>
                   </div>
-                ) : null}
-              </div>
+                </div>
+              ) : null}
             </div>
 
-            {/* Remarks */}
-            <div style={{ border: '1px dashed #000', padding: '6px 8px', margin: '10px 0', minHeight: '35px', fontSize: '12px' }}>
-              <b>Remarks:</b> {challan.remarks || 'None'}
-            </div>
+            {/* Optional Remarks if present */}
+            {challan.remarks ? (
+              <div style={{ border: '1px dashed #000', padding: '6px 8px', margin: '10px 0', minHeight: '30px', fontSize: '12px' }}>
+                <b>Remarks:</b> {challan.remarks}
+              </div>
+            ) : null}
 
             {/* Signatures Footer */}
             <div className="slip-signatures">

@@ -234,6 +234,24 @@ export default function SupplierModule({
     return dateStr;
   };
 
+  // Helper: Verbose Date preview (e.g. 13-Feb-2025) to avoid day/month confusion
+  const formatVerboseDate = (dateStr) => {
+    if (!dateStr) return "";
+    try {
+      const parts = dateStr.split("-");
+      if (parts.length === 3) {
+        const months = [
+          "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        const mName = months[mIdx] || parts[1];
+        return `${parts[2]}-${mName}-${parts[0]} (${parts[2]}/${parts[1]}/${parts[0]})`;
+      }
+    } catch (e) {}
+    return dateStr;
+  };
+
   const clampText = (str, maxChars = 75, fallback = "-") => {
     if (!str) return fallback;
     const trimmed = String(str).trim();
@@ -463,23 +481,27 @@ export default function SupplierModule({
       const chq = e.chequeNo || e.receiptNo || "";
       const clrDate = e.chequeDate ? formatDateDisplay(e.chequeDate) : "";
 
-      let detailsCol = e.details || "";
-      if (!detailsCol) {
-        if (isPayment) {
-          if (chq || bankCode) {
-            detailsCol =
-              `${chq ? chq + " " : ""}${bankCode}${clrDate ? "-" + clrDate : ""}`.trim();
-          } else {
-            detailsCol = e.paymentMode || "Cash";
-          }
+      let detailsCol = "";
+      if (isPayment) {
+        if (e.details) {
+          detailsCol = e.details;
+        } else if (chq || bankCode) {
+          detailsCol =
+            `${chq ? chq + " " : ""}${bankCode}${clrDate ? "-" + clrDate : ""}`.trim();
         } else {
-          detailsCol = e.challanRef
-            ? e.challanRef.toLowerCase().includes("challan")
-              ? e.challanRef
-              : `M.Challan No. ${e.challanRef}`
-            : e.billNo
-              ? `Bill: ${e.billNo}`
-              : "-";
+          detailsCol = e.paymentMode || "Cash";
+        }
+      } else {
+        if (e.challanRef) {
+          detailsCol = e.challanRef.toLowerCase().includes("challan")
+            ? e.challanRef
+            : `M.Challan No. ${e.challanRef}`;
+        } else if (e.details) {
+          detailsCol = e.details;
+        } else if (e.billNo) {
+          detailsCol = `Bill: ${e.billNo}`;
+        } else {
+          detailsCol = "-";
         }
       }
 
@@ -817,6 +839,87 @@ export default function SupplierModule({
     setInwardForm(nextForm);
   };
 
+  // Dynamic Challan and Bill Suggestions based on past entries for selected supplier
+  const suggestedChallans = useMemo(() => {
+    const supplier = inwardForm.supplierName?.trim().toLowerCase();
+    if (!supplier) return [];
+    const map = new Map();
+    supplierEntries.forEach((e) => {
+      if (
+        e.supplierName?.trim().toLowerCase() === supplier &&
+        e.challanRef?.trim()
+      ) {
+        const c = e.challanRef.trim();
+        if (!map.has(c)) {
+          map.set(c, {
+            challanRef: c,
+            billNo: e.billNo || "",
+            date: e.date || "",
+          });
+        }
+      }
+    });
+    return Array.from(map.values());
+  }, [supplierEntries, inwardForm.supplierName]);
+
+  const suggestedBills = useMemo(() => {
+    const supplier = inwardForm.supplierName?.trim().toLowerCase();
+    if (!supplier) return [];
+    const map = new Map();
+    supplierEntries.forEach((e) => {
+      if (
+        e.supplierName?.trim().toLowerCase() === supplier &&
+        e.billNo?.trim()
+      ) {
+        const b = e.billNo.trim();
+        if (!map.has(b)) {
+          map.set(b, {
+            billNo: b,
+            date: e.date || "",
+          });
+        }
+      }
+    });
+    return Array.from(map.values());
+  }, [supplierEntries, inwardForm.supplierName]);
+
+  const handleSelectChallan = (challanVal) => {
+    const match = suggestedChallans.find(
+      (c) => c.challanRef.toLowerCase() === challanVal.trim().toLowerCase(),
+    );
+    const next = { ...inwardForm, challanRef: challanVal };
+    if (match) {
+      if (!inwardForm.billNo && match.billNo) {
+        next.billNo = match.billNo;
+      }
+      if (
+        match.date &&
+        (!inwardForm.date ||
+          inwardForm.date === new Date().toISOString().split("T")[0])
+      ) {
+        next.date = match.date;
+      }
+    }
+    setInwardForm(next);
+  };
+
+  const handleSelectBill = (billVal) => {
+    const match = suggestedBills.find(
+      (b) => b.billNo.toLowerCase() === billVal.trim().toLowerCase(),
+    );
+    const next = { ...inwardForm, billNo: billVal };
+    if (match) {
+      if (
+        match.date &&
+        (!inwardForm.date ||
+          inwardForm.date === new Date().toISOString().split("T")[0])
+      ) {
+        next.date = match.date;
+      }
+    }
+    setInwardForm(next);
+  };
+
   const handleSubmitInward = (e) => {
     e.preventDefault();
     if (!inwardForm.supplierName.trim()) {
@@ -851,6 +954,11 @@ export default function SupplierModule({
       totalAmount: total,
       paidAmount: 0,
       unit: finalUnit,
+      details: inwardForm.challanRef
+        ? inwardForm.challanRef.toLowerCase().includes("challan")
+          ? inwardForm.challanRef
+          : `M.Challan No. ${inwardForm.challanRef}`
+        : "",
     };
 
     onSaveEntry(payload);
@@ -2088,6 +2196,11 @@ export default function SupplierModule({
                   className="mt-1.5 text-xs h-9"
                   required
                 />
+                {inwardForm.date && (
+                  <p className="mt-1 text-[11px] font-semibold text-primary">
+                    Selected: {formatVerboseDate(inwardForm.date)}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -2097,13 +2210,20 @@ export default function SupplierModule({
                   Bill / Invoice # (e.g. CST0126-0015)
                 </Label>
                 <Input
+                  list="supplier-bill-suggestions"
                   placeholder="INV-XXXX or Bill #"
                   value={inwardForm.billNo}
-                  onChange={(e) =>
-                    setInwardForm({ ...inwardForm, billNo: e.target.value })
-                  }
+                  onChange={(e) => handleSelectBill(e.target.value)}
                   className="mt-1.5 text-xs h-9 font-mono"
+                  autoComplete="off"
                 />
+                <datalist id="supplier-bill-suggestions">
+                  {suggestedBills.map((b, idx) => (
+                    <option key={idx} value={b.billNo}>
+                      {b.date ? `Date: ${formatDateDisplay(b.date)}` : ""}
+                    </option>
+                  ))}
+                </datalist>
               </div>
 
               <div>
@@ -2111,13 +2231,20 @@ export default function SupplierModule({
                   Challan No. REF (e.g. C/73, C/75, C/82)
                 </Label>
                 <Input
+                  list="supplier-challan-suggestions"
                   placeholder="C/73, C/75..."
                   value={inwardForm.challanRef}
-                  onChange={(e) =>
-                    setInwardForm({ ...inwardForm, challanRef: e.target.value })
-                  }
+                  onChange={(e) => handleSelectChallan(e.target.value)}
                   className="mt-1.5 text-xs h-9 font-mono"
+                  autoComplete="off"
                 />
+                <datalist id="supplier-challan-suggestions">
+                  {suggestedChallans.map((c, idx) => (
+                    <option key={idx} value={c.challanRef}>
+                      {c.billNo ? `Bill: ${c.billNo}` : ""} {c.date ? `(${formatDateDisplay(c.date)})` : ""}
+                    </option>
+                  ))}
+                </datalist>
               </div>
 
               <div>
@@ -2404,6 +2531,11 @@ export default function SupplierModule({
                   className="mt-1.5 text-xs h-9"
                   required
                 />
+                {paymentForm.date && (
+                  <p className="mt-1 text-[11px] font-semibold text-primary">
+                    Selected: {formatVerboseDate(paymentForm.date)}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -2517,6 +2649,11 @@ export default function SupplierModule({
                       }
                       className="mt-1 text-xs h-8"
                     />
+                    {paymentForm.chequeDate && (
+                      <p className="mt-0.5 text-[10px] font-semibold text-primary">
+                        Selected: {formatVerboseDate(paymentForm.chequeDate)}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
