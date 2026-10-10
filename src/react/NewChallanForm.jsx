@@ -1,16 +1,26 @@
-import React, { useState, useEffect } from 'react';
-import { Save, Printer, RotateCcw, AlertCircle, Building2, Receipt, FileText } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Save,
+  Printer,
+  RotateCcw,
+  AlertCircle,
+  Building2,
+  Receipt,
+  FileText,
+  Hash,
+  Coins
+} from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from './ui/Card';
 import { Button } from './ui/Button';
 import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Textarea } from './ui/Textarea';
 import { Label } from './ui/Label';
-import { Badge } from './ui/Badge';
 
 export default function NewChallanForm({
   initialChallan,
-  customers,
+  customers = [],
+  challans = [],
   settings,
   onSave,
   onCancelEdit
@@ -54,6 +64,8 @@ export default function NewChallanForm({
     design: '',
     bodyColour: '',
     yourChallanNo: '',
+    totalQuantity: '',
+    quantityUnit: 'Pcs',
     quantityDetails: '',
     amount: '',
     preparedBy: settings?.defaultPreparedBy || '',
@@ -75,6 +87,10 @@ export default function NewChallanForm({
         department: initialChallan.department || 'TR',
         billType: initialChallan.billType || 'Bill Pending',
         billNo: initialChallan.billNo || '',
+        totalQuantity: (initialChallan.totalQuantity !== undefined && initialChallan.totalQuantity !== null && initialChallan.totalQuantity !== 0)
+          ? initialChallan.totalQuantity
+          : '',
+        quantityUnit: initialChallan.quantityUnit || 'Pcs',
         amount: initialChallan.amount || '',
         processTypes: types
       });
@@ -93,6 +109,72 @@ export default function NewChallanForm({
     if (formError) setFormError('');
   };
 
+  // Collect unique previous item configurations, styles, and designs for this customer
+  const { customerItemSuggestions, customerStyles, customerDesigns } = useMemo(() => {
+    if (!challans || challans.length === 0) {
+      return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+    }
+    const cust = (formData.customer || '').trim().toLowerCase();
+    if (!cust) {
+      return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+    }
+
+    const matched = challans.filter(c => {
+      const cCust = (c.customer || '').trim().toLowerCase();
+      return cCust && (cCust === cust || cCust.includes(cust) || cust.includes(cCust));
+    });
+
+    const itemsMap = new Map();
+    const stylesSet = new Set();
+    const designsSet = new Set();
+
+    matched.forEach(c => {
+      const it = (c.item || '').trim();
+      const st = (c.styleNo || '').trim();
+      const ds = (c.design || '').trim();
+      const col = (c.bodyColour || '').trim();
+
+      if (it && !itemsMap.has(it.toLowerCase())) {
+        itemsMap.set(it.toLowerCase(), {
+          item: it,
+          styleNo: st,
+          design: ds,
+          bodyColour: col
+        });
+      }
+      if (st) stylesSet.add(st);
+      if (ds) designsSet.add(ds);
+    });
+
+    return {
+      customerItemSuggestions: Array.from(itemsMap.values()),
+      customerStyles: Array.from(stylesSet),
+      customerDesigns: Array.from(designsSet)
+    };
+  }, [formData.customer, challans]);
+
+  // Handle Item change from input / datalist selection:
+  // When an item matches a previous record for this customer, automatically fill styleNo and design
+  const handleItemChange = (e) => {
+    const val = e.target.value;
+    const matched = customerItemSuggestions.find(
+      s => (s.item || '').trim().toLowerCase() === (val || '').trim().toLowerCase()
+    );
+
+    if (matched) {
+      setFormData(prev => ({
+        ...prev,
+        item: val,
+        styleNo: matched.styleNo || prev.styleNo,
+        design: matched.design || prev.design,
+        bodyColour: matched.bodyColour || prev.bodyColour
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, item: val }));
+    }
+    if (formError) setFormError('');
+  };
+
   const handleSubmit = (e, shouldPrint = false) => {
     e.preventDefault();
     if (!formData.serialNo.trim()) {
@@ -108,6 +190,11 @@ export default function NewChallanForm({
       return;
     }
 
+    const numQty = parseFloat(formData.totalQuantity);
+    const validQty = !isNaN(numQty) ? numQty : 0;
+    const unit = (formData.quantityUnit || 'Pcs').trim();
+    const details = (formData.quantityDetails || '').trim() || (validQty > 0 ? `Total = ${validQty} ${unit}` : '');
+
     const types = (formData.processTypes && formData.processTypes.length > 0)
       ? formData.processTypes
       : ['Printing Heat Transfer'];
@@ -118,9 +205,10 @@ export default function NewChallanForm({
       billType: formData.billType || 'Bill Pending',
       billNo: (formData.billNo || '').trim(),
       amount: parseFloat(formData.amount) || 0,
-      totalQuantity: 0,
-      quantityUnit: '',
-      remarks: '',
+      totalQuantity: validQty,
+      quantityUnit: unit,
+      quantityDetails: details,
+      remarks: formData.remarks || '',
       processTypes: types,
       processType: types.join(', ')
     };
@@ -258,7 +346,7 @@ export default function NewChallanForm({
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, department: 'TR' }))}
-                  className={`h-9 px-3 text-xs font-bold rounded-md border transition-all ${
+                  className={`h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${
                     formData.department === 'TR'
                       ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                       : 'bg-background hover:bg-muted text-muted-foreground border-input'
@@ -269,7 +357,7 @@ export default function NewChallanForm({
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, department: 'TB' }))}
-                  className={`h-9 px-3 text-xs font-bold rounded-md border transition-all ${
+                  className={`h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${
                     formData.department === 'TB'
                       ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                       : 'bg-background hover:bg-muted text-muted-foreground border-input'
@@ -307,7 +395,7 @@ export default function NewChallanForm({
                 name="billNo"
                 value={formData.billNo}
                 onChange={handleChange}
-                placeholder={formData.billType === 'Bill Done' ? 'e.g. INV-2025-01' : 'Optional (if billed)'}
+                placeholder={formData.billType === 'Bill Done' ? 'e.g. INV-001081' : 'Optional (if billed)'}
                 className={`mt-1.5 text-xs h-9 font-mono font-medium ${
                   formData.billType === 'Bill Done' && !formData.billNo ? 'border-amber-400 bg-amber-50/30' : ''
                 }`}
@@ -327,7 +415,7 @@ export default function NewChallanForm({
                 list="customer-datalist"
                 value={formData.customer}
                 onChange={handleChange}
-                placeholder="e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai..."
+                placeholder="e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai, Sedimpex..."
                 autoComplete="off"
                 required
               />
@@ -374,17 +462,26 @@ export default function NewChallanForm({
             </div>
           )}
 
-          {/* Row 4: Item, Style #, Design, Body Colour */}
+          {/* Row 4: Item (with native datalist), Style #, Design, Body Colour */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <Label htmlFor="item">Item Description</Label>
               <Input
                 id="item"
                 name="item"
+                list="item-datalist"
                 value={formData.item}
-                onChange={handleChange}
-                placeholder="e.g. LABEL, PAPER, H.D TRANSFER"
+                onChange={handleItemChange}
+                placeholder="e.g. FRONT + BACK, LABEL, PAPER"
+                autoComplete="off"
               />
+              <datalist id="item-datalist">
+                {customerItemSuggestions.map((sug, i) => (
+                  <option key={i} value={sug.item}>
+                    {sug.styleNo || sug.design ? `Style: ${sug.styleNo || '-'} | Design: ${sug.design || '-'}` : ''}
+                  </option>
+                ))}
+              </datalist>
             </div>
 
             <div>
@@ -392,10 +489,17 @@ export default function NewChallanForm({
               <Input
                 id="styleNo"
                 name="styleNo"
+                list="style-datalist"
                 value={formData.styleNo}
                 onChange={handleChange}
                 placeholder="e.g. STW-107, V65, E-D"
+                autoComplete="off"
               />
+              <datalist id="style-datalist">
+                {customerStyles.map((st, i) => (
+                  <option key={i} value={st} />
+                ))}
+              </datalist>
             </div>
 
             <div>
@@ -403,10 +507,17 @@ export default function NewChallanForm({
               <Input
                 id="design"
                 name="design"
+                list="design-datalist"
                 value={formData.design}
                 onChange={handleChange}
                 placeholder="e.g. PANDA, LOS ANGELES"
+                autoComplete="off"
               />
+              <datalist id="design-datalist">
+                {customerDesigns.map((ds, i) => (
+                  <option key={i} value={ds} />
+                ))}
+              </datalist>
             </div>
 
             <div>
@@ -417,41 +528,106 @@ export default function NewChallanForm({
                 value={formData.bodyColour}
                 onChange={handleChange}
                 placeholder="e.g. 09/Yellow, Navy, White, 1-Black"
+                autoComplete="off"
               />
             </div>
           </div>
 
-          {/* Row 5: Quantity Details Breakdown */}
+          {/* Row 5: Total Quantity, Unit, Amount */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary/5 border border-primary/20 rounded-lg">
+            <div>
+              <Label htmlFor="totalQuantity" required className="flex items-center gap-1.5 font-bold text-primary">
+                <Hash size={13} />
+                <span>Total Quantity *</span>
+              </Label>
+              <Input
+                type="number"
+                id="totalQuantity"
+                name="totalQuantity"
+                value={formData.totalQuantity}
+                onChange={handleChange}
+                placeholder="e.g. 1540, 2120, 27268"
+                min="0"
+                step="any"
+                required
+                className="mt-1 font-mono font-bold text-base text-primary bg-background border-primary/30"
+              />
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Total item quantity (used for billing & reports)
+              </p>
+            </div>
+
+            <div>
+              <Label htmlFor="quantityUnit" className="flex items-center gap-1.5">
+                <span>Quantity Unit</span>
+              </Label>
+              <select
+                id="quantityUnit"
+                name="quantityUnit"
+                value={formData.quantityUnit || 'Pcs'}
+                onChange={handleChange}
+                className="w-full mt-1 text-xs font-semibold border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
+              >
+                <option value="Pcs">Pcs (Pieces)</option>
+                <option value="Set">Set</option>
+                <option value="Meter">Meter</option>
+                <option value="Roll">Roll</option>
+                <option value="Bags">Bags / Bundles</option>
+                <option value="Kg">Kg</option>
+              </select>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Default: Pcs
+              </p>
+            </div>
+
+            <div>
+              <Label htmlFor="amount" className="flex items-center gap-1.5">
+                <Coins size={13} className="text-emerald-600" />
+                <span>Amount (Rs.) - Optional</span>
+              </Label>
+              <Input
+                type="number"
+                id="amount"
+                name="amount"
+                value={formData.amount}
+                onChange={handleChange}
+                placeholder="e.g. 25000"
+                min="0"
+                step="any"
+                className="mt-1 font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
+              />
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Challan value if billed directly
+              </p>
+            </div>
+          </div>
+
+          {/* Row 6: Quantity & Items Breakdown */}
           <div>
-            <Label htmlFor="quantityDetails" required>
-              Quantity & Items Breakdown
-            </Label>
+            <div className="flex items-center justify-between mb-1">
+              <Label htmlFor="quantityDetails">
+                Quantity & Items Breakdown (Bundles / Sizes / Front-Back)
+              </Label>
+              {formData.totalQuantity && (
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({
+                    ...prev,
+                    quantityDetails: `Total = ${prev.totalQuantity} ${prev.quantityUnit || 'Pcs'}`
+                  }))}
+                  className="text-[11px] text-primary hover:underline font-semibold cursor-pointer"
+                >
+                  Auto-fill breakdown ({formData.totalQuantity} {formData.quantityUnit || 'Pcs'})
+                </button>
+              )}
+            </div>
             <Textarea
               id="quantityDetails"
               name="quantityDetails"
-              rows={3}
+              rows={2}
               value={formData.quantityDetails}
               onChange={handleChange}
-              placeholder="e.g. 1 - Navy = 1000 Set, 2 - White = 600 Set&#10;or 1/3: 1500, 3/4: 1500, 5/6: 1500... Total: 10,500 Pcs&#10;or 1750 Pcs Paper Return for Replacement"
-              required
-            />
-          </div>
-
-          {/* Row 6: Amount */}
-          <div className="max-w-xs">
-            <Label htmlFor="amount">
-              Amount (Rs.)
-            </Label>
-            <Input
-              type="number"
-              id="amount"
-              name="amount"
-              value={formData.amount}
-              onChange={handleChange}
-              placeholder="e.g. 25000"
-              min="0"
-              step="any"
-              className="mt-1 font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
+              placeholder="e.g. Front = 1540 Pcs, Back = 1540 Pcs | 20 Bags&#10;or Size: L, XL | 80 Bundle, 10 Bag"
             />
           </div>
 

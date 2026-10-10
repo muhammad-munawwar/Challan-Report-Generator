@@ -11,12 +11,14 @@ import {
   CheckCircle2,
   AlertCircle,
   Layers,
-  Sparkles
+  Sparkles,
+  Receipt
 } from 'lucide-react';
 import NewChallanForm from './NewChallanForm';
 import ChallanList from './ChallanList';
 import Reports from './Reports';
 import Customers from './Customers';
+import BillGenerator from './BillGenerator';
 import Settings from './Settings';
 import SlipModal from './SlipModal';
 import SupplierModule from './Suppliers/SupplierModule';
@@ -323,9 +325,66 @@ function App() {
     });
   };
 
+  const handleSaveBill = async (bill) => {
+    try {
+      if (window.api && window.api.saveBill) {
+        await window.api.saveBill(bill);
+        showToast(`Invoice #${bill.invoiceNo || ''} saved!`);
+        await loadData();
+      }
+    } catch (err) {
+      showToast('Error saving invoice: ' + err.message, 'error');
+    }
+  };
+
+  const handleSaveBills = async (billsArray) => {
+    try {
+      if (window.api && window.api.saveBills) {
+        await window.api.saveBills(billsArray);
+        showToast(`${billsArray.length} Invoices saved to history!`);
+        await loadData();
+      }
+    } catch (err) {
+      showToast('Error saving invoices: ' + err.message, 'error');
+    }
+  };
+
+  const handleDeleteBill = (id) => {
+    askConfirm({
+      title: 'Delete Customer Invoice',
+      description: 'Are you sure you want to permanently delete this customer invoice from records?',
+      confirmText: 'Delete',
+      variant: 'destructive',
+      onConfirm: async () => {
+        try {
+          if (window.api && window.api.deleteBill) {
+            await window.api.deleteBill(id);
+            showToast('Invoice deleted!');
+            await loadData();
+          }
+        } catch (err) {
+          showToast('Error deleting invoice', 'error');
+        }
+      }
+    });
+  };
+
+  const handleSaveCustomerProfile = async (name, profile) => {
+    try {
+      if (window.api && window.api.saveCustomerProfile) {
+        await window.api.saveCustomerProfile(name, profile);
+        showToast(`Billing profile saved for "${name}"!`);
+        await loadData();
+      }
+    } catch (err) {
+      showToast('Error saving customer profile: ' + err.message, 'error');
+    }
+  };
+
   const titles = {
     new: { title: 'Delivery Challan / Gate Pass', subtitle: 'Create, print, and record outward dispatch challans' },
     list: { title: 'All Delivery Challans', subtitle: 'Search, filter, view, edit, and reprint recorded slips' },
+    bills: { title: 'Customer Bills & Invoices Generator', subtitle: 'Item-wise monthly billing, batch invoices, and A4 print engine' },
     reports: { title: 'Customer Statements & Reports', subtitle: 'Comprehensive statements with amounts and landscape PDF/Print' },
     customers: { title: 'Customer & Party Directory', subtitle: 'Manage customers and view their delivery history' },
     suppliers: { title: 'Suppliers & Mal Inward Management', subtitle: 'Track purchases, weights/units, payments, and print khata reports' },
@@ -335,6 +394,7 @@ function App() {
   const navItems = [
     { id: 'new', label: 'New Challan', icon: PlusCircle },
     { id: 'list', label: 'All Challans', icon: FileText, count: db.challans?.length },
+    { id: 'bills', label: 'Bill Generator', icon: Receipt, count: db.bills?.length },
     { id: 'reports', label: 'Reports & Print', icon: BarChart3 },
     { id: 'customers', label: 'Customers / Parties', icon: Users, count: db.customers?.length },
     { id: 'suppliers', label: 'Suppliers & Khata', icon: Truck, count: db.suppliers?.length },
@@ -457,6 +517,7 @@ function App() {
             <NewChallanForm
               initialChallan={editingChallan}
               customers={db.customers || []}
+              challans={db.challans || []}
               settings={db.settings || {}}
               onSave={handleSaveChallan}
               onCancelEdit={() => setEditingChallan(null)}
@@ -488,9 +549,25 @@ function App() {
             />
           )}
 
+          {activeTab === 'bills' && (
+            <BillGenerator
+              customers={db.customers || []}
+              customerProfiles={db.customerProfiles || {}}
+              challans={db.challans || []}
+              savedBills={db.bills || []}
+              settings={db.settings || {}}
+              onSaveBill={handleSaveBill}
+              onSaveBills={handleSaveBills}
+              onDeleteBill={handleDeleteBill}
+              onSaveCustomerProfile={handleSaveCustomerProfile}
+              onPreviewToggle={(active) => setIsReportPreviewActive(active)}
+            />
+          )}
+
           {activeTab === 'customers' && (
             <Customers
               customers={db.customers || []}
+              customerProfiles={db.customerProfiles || {}}
               challans={db.challans || []}
               onAddCustomer={handleAddCustomer}
               onDeleteCustomer={handleDeleteCustomer}
@@ -498,6 +575,7 @@ function App() {
                 setSelectedCustomerReport(cust);
                 setActiveTab('reports');
               }}
+              onSaveCustomerProfile={handleSaveCustomerProfile}
             />
           )}
 

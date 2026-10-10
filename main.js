@@ -49,6 +49,27 @@ function readDatabase() {
     if (!db.supplierProfiles) {
       db.supplierProfiles = {};
     }
+    if (!db.customerProfiles) {
+      db.customerProfiles = {};
+    }
+    if (!db.bills) {
+      db.bills = [];
+    }
+    if (!db.settings) {
+      db.settings = {};
+    }
+    if (!db.settings.nextInvoiceNo) {
+      db.settings.nextInvoiceNo = 'INV-001083';
+    }
+    if (!db.settings.companyBilling) {
+      db.settings.companyBilling = {
+        name: "Modern Screen Printing",
+        companyId: "MSP",
+        address: "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sind\nPakistan",
+        phone: "03323158939 / 021-36993159",
+        email: "202modrenprint@gmail.com"
+      };
+    }
     if (!db.banks || db.banks.length === 0) {
       db.banks = [
         { id: "bank_bahl", name: "Bank AL Habib Limited", shortCode: "BAHL", accountNo: "1002-0081-002931-01" },
@@ -65,7 +86,7 @@ function readDatabase() {
     return db;
   } catch (err) {
     console.error('Error reading database:', err);
-    return { settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [], supplierProfiles: {}, banks: [] };
+    return { settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [], supplierProfiles: {}, customerProfiles: {}, bills: [], banks: [] };
   }
 }
 
@@ -336,15 +357,125 @@ ipcMain.handle('export:excel', async (event, { title, rows }) => {
   }
 });
 
-ipcMain.on('print:window', (event, options = {}) => {
-  if (!mainWindow) return;
-  mainWindow.webContents.print({
+ipcMain.on('print:window', async (event, options = {}) => {
+  const win = BrowserWindow.fromWebContents(event.sender) || mainWindow;
+  if (!win) return;
+  const isLandscape = options.landscape !== undefined ? options.landscape : false;
+
+  await win.webContents.executeJavaScript(`
+    document.body.classList.add('exporting-pdf');
+    if (!${isLandscape}) {
+      document.body.classList.add('print-portrait');
+      let st = document.getElementById('dynamic-portrait-page-style');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'dynamic-portrait-page-style';
+        st.innerHTML = '@page { size: A4 portrait !important; margin: 0 !important; }';
+        document.head.appendChild(st);
+      }
+    } else {
+      document.body.classList.remove('print-portrait');
+      const st = document.getElementById('dynamic-portrait-page-style');
+      if (st) st.remove();
+    }
+  `).catch(() => {});
+
+  win.webContents.print({
     silent: false,
     printBackground: true,
-    landscape: options.landscape !== undefined ? options.landscape : true,
+    landscape: isLandscape,
     pageSize: options.pageSize || 'A4',
     margins: { marginType: 'none' }
+  }, () => {
+    win.webContents.executeJavaScript(`
+      document.body.classList.remove('exporting-pdf');
+      document.body.classList.remove('print-portrait');
+      const st = document.getElementById('dynamic-portrait-page-style');
+      if (st) st.remove();
+    `).catch(() => {});
   });
+});
+
+ipcMain.handle('db:save-bill', async (event, bill) => {
+  const db = readDatabase();
+  db.bills = db.bills || [];
+  if (!bill.id || String(bill.id).startsWith('temp_')) {
+    bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+  }
+  const idx = db.bills.findIndex(b => b.id === bill.id);
+  if (idx >= 0) {
+    db.bills[idx] = { ...db.bills[idx], ...bill, updatedAt: new Date().toISOString() };
+  } else {
+    bill.createdAt = bill.createdAt || new Date().toISOString();
+    db.bills.unshift(bill);
+  }
+
+  // Auto-increment nextInvoiceNo if applicable
+  if (bill.invoiceNo) {
+    const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+    if (match) {
+      const prefix = match[1];
+      const num = parseInt(match[2], 10);
+      if (!isNaN(num)) {
+        const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+        db.settings.nextInvoiceNo = `${prefix}${nextNum}`;
+      }
+    }
+  }
+
+  writeDatabase(db);
+  return { success: true, bill, nextInvoiceNo: db.settings.nextInvoiceNo };
+});
+
+ipcMain.handle('db:save-bills', async (event, billsArray) => {
+  const db = readDatabase();
+  db.bills = db.bills || [];
+  (billsArray || []).forEach(bill => {
+    if (!bill.id || String(bill.id).startsWith('temp_')) {
+      bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+    }
+    const idx = db.bills.findIndex(b => b.id === bill.id);
+    if (idx >= 0) {
+      db.bills[idx] = { ...db.bills[idx], ...bill, updatedAt: new Date().toISOString() };
+    } else {
+      bill.createdAt = bill.createdAt || new Date().toISOString();
+      db.bills.unshift(bill);
+    }
+
+    if (bill.invoiceNo) {
+      const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+      if (match) {
+        const prefix = match[1];
+        const num = parseInt(match[2], 10);
+        if (!isNaN(num)) {
+          const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+          db.settings.nextInvoiceNo = `${prefix}${nextNum}`;
+        }
+      }
+    }
+  });
+
+  writeDatabase(db);
+  return { success: true, count: billsArray.length, nextInvoiceNo: db.settings.nextInvoiceNo };
+});
+
+ipcMain.handle('db:delete-bill', async (event, id) => {
+  const db = readDatabase();
+  db.bills = (db.bills || []).filter(b => b.id !== id);
+  writeDatabase(db);
+  return { success: true };
+});
+
+ipcMain.handle('db:save-customer-profile', async (event, { name, profile }) => {
+  const db = readDatabase();
+  db.customerProfiles = db.customerProfiles || {};
+  db.customerProfiles[name] = {
+    ...(db.customerProfiles[name] || {}),
+    ...profile,
+    updatedAt: new Date().toISOString()
+  };
+  writeDatabase(db);
+  return { success: true, customerProfiles: db.customerProfiles };
 });
 
 ipcMain.handle('export:pdf', async (event, options) => {
@@ -368,8 +499,17 @@ ipcMain.handle('export:pdf', async (event, options) => {
       document.body.classList.add('exporting-pdf');
       if (!${isLandscape}) {
         document.body.classList.add('print-portrait');
+        let st = document.getElementById('dynamic-portrait-page-style');
+        if (!st) {
+          st = document.createElement('style');
+          st.id = 'dynamic-portrait-page-style';
+          st.innerHTML = '@page { size: A4 portrait !important; margin: 0 !important; }';
+          document.head.appendChild(st);
+        }
       } else {
         document.body.classList.remove('print-portrait');
+        const st = document.getElementById('dynamic-portrait-page-style');
+        if (st) st.remove();
       }
     `).catch(() => {});
 
@@ -390,6 +530,8 @@ ipcMain.handle('export:pdf', async (event, options) => {
     await mainWindow.webContents.executeJavaScript(`
       document.body.classList.remove('exporting-pdf');
       document.body.classList.remove('print-portrait');
+      const st = document.getElementById('dynamic-portrait-page-style');
+      if (st) st.remove();
     `).catch(() => {});
 
     fs.writeFileSync(filePath, data);
@@ -400,6 +542,8 @@ ipcMain.handle('export:pdf', async (event, options) => {
       await mainWindow.webContents.executeJavaScript(`
         document.body.classList.remove('exporting-pdf');
         document.body.classList.remove('print-portrait');
+        const st = document.getElementById('dynamic-portrait-page-style');
+        if (st) st.remove();
       `).catch(() => {});
     } catch (_) {}
     return { error: err.message };
@@ -443,28 +587,5 @@ ipcMain.handle('dialog:restore-backup', async () => {
     return { success: true };
   } catch (err) {
     return { error: err.message };
-  }
-});
-
-ipcMain.on('print:window', async (event, options) => {
-  const win = BrowserWindow.fromWebContents(event.sender);
-  if (win) {
-    await win.webContents.executeJavaScript(`
-      document.body.classList.add('exporting-pdf');
-    `).catch(() => {});
-
-    win.webContents.print({
-      silent: false,
-      printBackground: true,
-      pageSize: 'A4',
-      landscape: options && options.landscape !== undefined ? options.landscape : true,
-      margins: {
-        marginType: 'none'
-      }
-    }, () => {
-      win.webContents.executeJavaScript(`
-        document.body.classList.remove('exporting-pdf');
-      `).catch(() => {});
-    });
   }
 });

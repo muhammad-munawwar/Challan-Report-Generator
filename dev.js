@@ -51,7 +51,11 @@ jsWatcher.stdout.on('data', (d) => {
 jsWatcher.stderr.on('data', (d) => {
   const msg = d.toString().trim();
   if (msg) {
-    console.error('\x1b[31m[esbuild Error]\x1b[0m', msg);
+    if (msg.includes('[watch]') || msg.toLowerCase().includes('build finished')) {
+      console.log('\x1b[35m[esbuild]\x1b[0m', msg);
+    } else {
+      console.error('\x1b[31m[esbuild Error]\x1b[0m', msg);
+    }
   }
 });
 

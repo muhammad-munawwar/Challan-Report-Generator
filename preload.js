@@ -18,5 +18,9 @@ contextBridge.exposeInMainWorld('api', {
   printPage: (options) => ipcRenderer.send('print:window', options),
   saveSupplierProfile: (name, profile) => ipcRenderer.invoke('db:save-supplier-profile', { name, profile }),
   saveBank: (bank) => ipcRenderer.invoke('db:save-bank', bank),
-  deleteBank: (id) => ipcRenderer.invoke('db:delete-bank', id)
+  deleteBank: (id) => ipcRenderer.invoke('db:delete-bank', id),
+  saveBill: (billData) => ipcRenderer.invoke('db:save-bill', billData),
+  saveBills: (billsArray) => ipcRenderer.invoke('db:save-bills', billsArray),
+  deleteBill: (id) => ipcRenderer.invoke('db:delete-bill', id),
+  saveCustomerProfile: (name, profile) => ipcRenderer.invoke('db:save-customer-profile', { name, profile })
 });

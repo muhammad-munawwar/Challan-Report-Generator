@@ -1363,7 +1363,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React22 = require_react(), Internals = {
+        var React23 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1381,7 +1381,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React22.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = /* @__PURE__ */ Symbol.for("react.optimistic_key"), ReactSharedInternals = React23.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -3067,7 +3067,7 @@
           node.defaultValue !== "" + value && (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React22.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React23.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -20215,11 +20215,11 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React22 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React23 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = /* @__PURE__ */ Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
-        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React22.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = /* @__PURE__ */ Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = /* @__PURE__ */ Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React23.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -23411,7 +23411,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React22.version;
+          var isomorphicReactPackageVersion = React23.version;
           if ("19.3.0" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.3.0\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -23552,7 +23552,7 @@
   });
 
   // src/react/App.jsx
-  var import_react24 = __toESM(require_react());
+  var import_react25 = __toESM(require_react());
   var import_client = __toESM(require_client());
 
   // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
@@ -23961,8 +23961,39 @@
   __iconData14.node;
   var Download = createLucideIcon(__iconData14);
 
-  // node_modules/lucide-react/dist/esm/icons/file-check.mjs
+  // node_modules/lucide-react/dist/esm/icons/external-link.mjs
   var __iconData15 = {
+    name: "external-link",
+    size: 24,
+    node: [
+      ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+      ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+      ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+    ]
+  };
+  __iconData15.node;
+  var ExternalLink = createLucideIcon(__iconData15);
+
+  // node_modules/lucide-react/dist/esm/icons/eye.mjs
+  var __iconData16 = {
+    name: "eye",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+          key: "1nclc0"
+        }
+      ],
+      ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+    ]
+  };
+  __iconData16.node;
+  var Eye = createLucideIcon(__iconData16);
+
+  // node_modules/lucide-react/dist/esm/icons/file-check.mjs
+  var __iconData17 = {
     name: "file-check",
     size: 24,
     node: [
@@ -23977,11 +24008,11 @@
       ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
     ]
   };
-  __iconData15.node;
-  var FileCheck = createLucideIcon(__iconData15);
+  __iconData17.node;
+  var FileCheck = createLucideIcon(__iconData17);
 
   // node_modules/lucide-react/dist/esm/icons/file-down.mjs
-  var __iconData16 = {
+  var __iconData18 = {
     name: "file-down",
     size: 24,
     node: [
@@ -23997,11 +24028,11 @@
       ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
     ]
   };
-  __iconData16.node;
-  var FileDown = createLucideIcon(__iconData16);
+  __iconData18.node;
+  var FileDown = createLucideIcon(__iconData18);
 
   // node_modules/lucide-react/dist/esm/icons/file-spreadsheet.mjs
-  var __iconData17 = {
+  var __iconData19 = {
     name: "file-spreadsheet",
     size: 24,
     node: [
@@ -24019,11 +24050,11 @@
       ["path", { d: "M14 17h2", key: "10kma7" }]
     ]
   };
-  __iconData17.node;
-  var FileSpreadsheet = createLucideIcon(__iconData17);
+  __iconData19.node;
+  var FileSpreadsheet = createLucideIcon(__iconData19);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData18 = {
+  var __iconData20 = {
     name: "file-text",
     size: 24,
     node: [
@@ -24040,11 +24071,25 @@
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]
   };
-  __iconData18.node;
-  var FileText = createLucideIcon(__iconData18);
+  __iconData20.node;
+  var FileText = createLucideIcon(__iconData20);
+
+  // node_modules/lucide-react/dist/esm/icons/hash.mjs
+  var __iconData21 = {
+    name: "hash",
+    size: 24,
+    node: [
+      ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+      ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+      ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+      ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+    ]
+  };
+  __iconData21.node;
+  var Hash = createLucideIcon(__iconData21);
 
   // node_modules/lucide-react/dist/esm/icons/landmark.mjs
-  var __iconData19 = {
+  var __iconData22 = {
     name: "landmark",
     size: 24,
     node: [
@@ -24062,11 +24107,11 @@
       ["path", { d: "M6 18v-7", key: "1ivflk" }]
     ]
   };
-  __iconData19.node;
-  var Landmark = createLucideIcon(__iconData19);
+  __iconData22.node;
+  var Landmark = createLucideIcon(__iconData22);
 
   // node_modules/lucide-react/dist/esm/icons/layers.mjs
-  var __iconData20 = {
+  var __iconData23 = {
     name: "layers",
     size: 24,
     node: [
@@ -24094,11 +24139,11 @@
     ],
     aliases: ["layers-3"]
   };
-  __iconData20.node;
-  var Layers = createLucideIcon(__iconData20);
+  __iconData23.node;
+  var Layers = createLucideIcon(__iconData23);
 
   // node_modules/lucide-react/dist/esm/icons/layout-template.mjs
-  var __iconData21 = {
+  var __iconData24 = {
     name: "layout-template",
     size: 24,
     node: [
@@ -24107,11 +24152,29 @@
       ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
     ]
   };
-  __iconData21.node;
-  var LayoutTemplate = createLucideIcon(__iconData21);
+  __iconData24.node;
+  var LayoutTemplate = createLucideIcon(__iconData24);
+
+  // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
+  var __iconData25 = {
+    name: "map-pin",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
+          key: "1r0f0z"
+        }
+      ],
+      ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
+    ]
+  };
+  __iconData25.node;
+  var MapPin = createLucideIcon(__iconData25);
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData22 = {
+  var __iconData26 = {
     name: "pen-line",
     size: 24,
     node: [
@@ -24126,11 +24189,11 @@
     ],
     aliases: ["edit-3"]
   };
-  __iconData22.node;
-  var PenLine = createLucideIcon(__iconData22);
+  __iconData26.node;
+  var PenLine = createLucideIcon(__iconData26);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.mjs
-  var __iconData23 = {
+  var __iconData27 = {
     name: "pencil",
     size: 24,
     node: [
@@ -24144,11 +24207,11 @@
       ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
     ]
   };
-  __iconData23.node;
-  var Pencil = createLucideIcon(__iconData23);
+  __iconData27.node;
+  var Pencil = createLucideIcon(__iconData27);
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData24 = {
+  var __iconData28 = {
     name: "plus",
     size: 24,
     node: [
@@ -24156,11 +24219,11 @@
       ["path", { d: "M12 5v14", key: "s699le" }]
     ]
   };
-  __iconData24.node;
-  var Plus = createLucideIcon(__iconData24);
+  __iconData28.node;
+  var Plus = createLucideIcon(__iconData28);
 
   // node_modules/lucide-react/dist/esm/icons/printer.mjs
-  var __iconData25 = {
+  var __iconData29 = {
     name: "printer",
     size: 24,
     node: [
@@ -24175,11 +24238,11 @@
       ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
     ]
   };
-  __iconData25.node;
-  var Printer = createLucideIcon(__iconData25);
+  __iconData29.node;
+  var Printer = createLucideIcon(__iconData29);
 
   // node_modules/lucide-react/dist/esm/icons/receipt.mjs
-  var __iconData26 = {
+  var __iconData30 = {
     name: "receipt",
     size: 24,
     node: [
@@ -24194,11 +24257,11 @@
       ]
     ]
   };
-  __iconData26.node;
-  var Receipt = createLucideIcon(__iconData26);
+  __iconData30.node;
+  var Receipt = createLucideIcon(__iconData30);
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData27 = {
+  var __iconData31 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24206,11 +24269,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData27.node;
-  var RotateCcw = createLucideIcon(__iconData27);
+  __iconData31.node;
+  var RotateCcw = createLucideIcon(__iconData31);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData28 = {
+  var __iconData32 = {
     name: "save",
     size: 24,
     node: [
@@ -24225,11 +24288,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData28.node;
-  var Save = createLucideIcon(__iconData28);
+  __iconData32.node;
+  var Save = createLucideIcon(__iconData32);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData29 = {
+  var __iconData33 = {
     name: "search",
     size: 24,
     node: [
@@ -24237,11 +24300,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData29.node;
-  var Search = createLucideIcon(__iconData29);
+  __iconData33.node;
+  var Search = createLucideIcon(__iconData33);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData30 = {
+  var __iconData34 = {
     name: "settings",
     size: 24,
     node: [
@@ -24255,11 +24318,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData30.node;
-  var Settings = createLucideIcon(__iconData30);
+  __iconData34.node;
+  var Settings = createLucideIcon(__iconData34);
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData31 = {
+  var __iconData35 = {
     name: "shield-check",
     size: 24,
     node: [
@@ -24273,11 +24336,32 @@
       ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
     ]
   };
-  __iconData31.node;
-  var ShieldCheck = createLucideIcon(__iconData31);
+  __iconData35.node;
+  var ShieldCheck = createLucideIcon(__iconData35);
+
+  // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
+  var __iconData36 = {
+    name: "sparkles",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+          key: "1s2grr"
+        }
+      ],
+      ["path", { d: "M20 2v4", key: "1rf3ol" }],
+      ["path", { d: "M22 4h-4", key: "gwowj6" }],
+      ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
+    ],
+    aliases: ["stars"]
+  };
+  __iconData36.node;
+  var Sparkles = createLucideIcon(__iconData36);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData32 = {
+  var __iconData37 = {
     name: "trash",
     size: 24,
     node: [
@@ -24289,11 +24373,11 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData32.node;
-  var Trash = createLucideIcon(__iconData32);
+  __iconData37.node;
+  var Trash = createLucideIcon(__iconData37);
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData33 = {
+  var __iconData38 = {
     name: "triangle-alert",
     size: 24,
     node: [
@@ -24309,11 +24393,11 @@
     ],
     aliases: ["alert-triangle"]
   };
-  __iconData33.node;
-  var TriangleAlert = createLucideIcon(__iconData33);
+  __iconData38.node;
+  var TriangleAlert = createLucideIcon(__iconData38);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData34 = {
+  var __iconData39 = {
     name: "truck",
     size: 24,
     node: [
@@ -24330,11 +24414,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData34.node;
-  var Truck = createLucideIcon(__iconData34);
+  __iconData39.node;
+  var Truck = createLucideIcon(__iconData39);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData35 = {
+  var __iconData40 = {
     name: "upload",
     size: 24,
     node: [
@@ -24343,11 +24427,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData35.node;
-  var Upload = createLucideIcon(__iconData35);
+  __iconData40.node;
+  var Upload = createLucideIcon(__iconData40);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData36 = {
+  var __iconData41 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24357,11 +24441,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData36.node;
-  var UserPlus = createLucideIcon(__iconData36);
+  __iconData41.node;
+  var UserPlus = createLucideIcon(__iconData41);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData37 = {
+  var __iconData42 = {
     name: "users",
     size: 24,
     node: [
@@ -24371,11 +24455,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData37.node;
-  var Users = createLucideIcon(__iconData37);
+  __iconData42.node;
+  var Users = createLucideIcon(__iconData42);
 
   // node_modules/lucide-react/dist/esm/icons/wallet.mjs
-  var __iconData38 = {
+  var __iconData43 = {
     name: "wallet",
     size: 24,
     node: [
@@ -24389,11 +24473,11 @@
       ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
     ]
   };
-  __iconData38.node;
-  var Wallet = createLucideIcon(__iconData38);
+  __iconData43.node;
+  var Wallet = createLucideIcon(__iconData43);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData39 = {
+  var __iconData44 = {
     name: "x",
     size: 24,
     node: [
@@ -24401,11 +24485,11 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData39.node;
-  var X = createLucideIcon(__iconData39);
+  __iconData44.node;
+  var X = createLucideIcon(__iconData44);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-  var __iconData40 = {
+  var __iconData45 = {
     name: "zoom-in",
     size: 24,
     node: [
@@ -24415,11 +24499,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData40.node;
-  var ZoomIn = createLucideIcon(__iconData40);
+  __iconData45.node;
+  var ZoomIn = createLucideIcon(__iconData45);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-  var __iconData41 = {
+  var __iconData46 = {
     name: "zoom-out",
     size: 24,
     node: [
@@ -24428,11 +24512,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData41.node;
-  var ZoomOut = createLucideIcon(__iconData41);
+  __iconData46.node;
+  var ZoomOut = createLucideIcon(__iconData46);
 
   // src/react/NewChallanForm.jsx
-  var import_react11 = __toESM(require_react());
+  var import_react10 = __toESM(require_react());
 
   // src/react/ui/Card.jsx
   var import_react4 = __toESM(require_react());
@@ -28037,35 +28121,11 @@
     );
   }
 
-  // src/react/ui/Badge.jsx
-  var import_react10 = __toESM(require_react());
-  function Badge({ className, variant = "default", children, ...props }) {
-    const variants = {
-      default: "border-transparent bg-primary text-primary-foreground shadow-xs hover:bg-primary/80",
-      secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-      destructive: "border-transparent bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/80",
-      outline: "text-foreground border-border",
-      success: "border-transparent bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-      warning: "border-transparent bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-    };
-    return /* @__PURE__ */ import_react10.default.createElement(
-      "div",
-      {
-        className: cn(
-          "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-          variants[variant] || variants.default,
-          className
-        ),
-        ...props
-      },
-      children
-    );
-  }
-
   // src/react/NewChallanForm.jsx
   function NewChallanForm({
     initialChallan,
-    customers,
+    customers = [],
+    challans = [],
     settings,
     onSave,
     onCancelEdit
@@ -28110,15 +28170,17 @@
       design: "",
       bodyColour: "",
       yourChallanNo: "",
+      totalQuantity: "",
+      quantityUnit: "Pcs",
       quantityDetails: "",
       amount: "",
       preparedBy: settings?.defaultPreparedBy || "",
       vehicleNo: "",
       receivedBy: ""
     };
-    const [formData, setFormData] = (0, import_react11.useState)(defaultFormData);
-    const [formError, setFormError] = (0, import_react11.useState)("");
-    (0, import_react11.useEffect)(() => {
+    const [formData, setFormData] = (0, import_react10.useState)(defaultFormData);
+    const [formError, setFormError] = (0, import_react10.useState)("");
+    (0, import_react10.useEffect)(() => {
       if (initialChallan) {
         const types = Array.isArray(initialChallan.processTypes) ? initialChallan.processTypes : initialChallan.processType ? initialChallan.processType.split(", ").map((s) => s.trim()) : ["Printing Heat Transfer"];
         setFormData({
@@ -28126,6 +28188,8 @@
           department: initialChallan.department || "TR",
           billType: initialChallan.billType || "Bill Pending",
           billNo: initialChallan.billNo || "",
+          totalQuantity: initialChallan.totalQuantity !== void 0 && initialChallan.totalQuantity !== null && initialChallan.totalQuantity !== 0 ? initialChallan.totalQuantity : "",
+          quantityUnit: initialChallan.quantityUnit || "Pcs",
           amount: initialChallan.amount || "",
           processTypes: types
         });
@@ -28142,6 +28206,61 @@
       setFormData((prev) => ({ ...prev, [name]: value }));
       if (formError) setFormError("");
     };
+    const { customerItemSuggestions, customerStyles, customerDesigns } = (0, import_react10.useMemo)(() => {
+      if (!challans || challans.length === 0) {
+        return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+      }
+      const cust = (formData.customer || "").trim().toLowerCase();
+      if (!cust) {
+        return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+      }
+      const matched = challans.filter((c) => {
+        const cCust = (c.customer || "").trim().toLowerCase();
+        return cCust && (cCust === cust || cCust.includes(cust) || cust.includes(cCust));
+      });
+      const itemsMap = /* @__PURE__ */ new Map();
+      const stylesSet = /* @__PURE__ */ new Set();
+      const designsSet = /* @__PURE__ */ new Set();
+      matched.forEach((c) => {
+        const it = (c.item || "").trim();
+        const st = (c.styleNo || "").trim();
+        const ds = (c.design || "").trim();
+        const col = (c.bodyColour || "").trim();
+        if (it && !itemsMap.has(it.toLowerCase())) {
+          itemsMap.set(it.toLowerCase(), {
+            item: it,
+            styleNo: st,
+            design: ds,
+            bodyColour: col
+          });
+        }
+        if (st) stylesSet.add(st);
+        if (ds) designsSet.add(ds);
+      });
+      return {
+        customerItemSuggestions: Array.from(itemsMap.values()),
+        customerStyles: Array.from(stylesSet),
+        customerDesigns: Array.from(designsSet)
+      };
+    }, [formData.customer, challans]);
+    const handleItemChange = (e) => {
+      const val = e.target.value;
+      const matched = customerItemSuggestions.find(
+        (s) => (s.item || "").trim().toLowerCase() === (val || "").trim().toLowerCase()
+      );
+      if (matched) {
+        setFormData((prev) => ({
+          ...prev,
+          item: val,
+          styleNo: matched.styleNo || prev.styleNo,
+          design: matched.design || prev.design,
+          bodyColour: matched.bodyColour || prev.bodyColour
+        }));
+      } else {
+        setFormData((prev) => ({ ...prev, item: val }));
+      }
+      if (formError) setFormError("");
+    };
     const handleSubmit = (e, shouldPrint = false) => {
       e.preventDefault();
       if (!formData.serialNo.trim()) {
@@ -28156,6 +28275,10 @@
         setFormError("Date is required!");
         return;
       }
+      const numQty = parseFloat(formData.totalQuantity);
+      const validQty = !isNaN(numQty) ? numQty : 0;
+      const unit = (formData.quantityUnit || "Pcs").trim();
+      const details = (formData.quantityDetails || "").trim() || (validQty > 0 ? `Total = ${validQty} ${unit}` : "");
       const types = formData.processTypes && formData.processTypes.length > 0 ? formData.processTypes : ["Printing Heat Transfer"];
       const payload = {
         ...formData,
@@ -28163,9 +28286,10 @@
         billType: formData.billType || "Bill Pending",
         billNo: (formData.billNo || "").trim(),
         amount: parseFloat(formData.amount) || 0,
-        totalQuantity: 0,
-        quantityUnit: "",
-        remarks: "",
+        totalQuantity: validQty,
+        quantityUnit: unit,
+        quantityDetails: details,
+        remarks: formData.remarks || "",
         processTypes: types,
         processType: types.join(", ")
       };
@@ -28195,7 +28319,7 @@
         setFormError("");
       }
     };
-    return /* @__PURE__ */ import_react11.default.createElement(Card, { className: "max-w-4xl mx-auto shadow-sm border border-border" }, /* @__PURE__ */ import_react11.default.createElement(CardHeader, { className: "flex flex-row items-center justify-between border-b border-border pb-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : "New Delivery Challan / Gate Pass"), /* @__PURE__ */ import_react11.default.createElement(CardDescription, null, initialChallan ? "Update challan information and save" : "Fill details below to generate delivery challan slip")), /* @__PURE__ */ import_react11.default.createElement(Button, { variant: "outline", size: "sm", onClick: handleReset }, /* @__PURE__ */ import_react11.default.createElement(RotateCcw, { size: 13 }), /* @__PURE__ */ import_react11.default.createElement("span", null, initialChallan ? "Cancel Edit" : "Clear Form"))), /* @__PURE__ */ import_react11.default.createElement(CardContent, { className: "pt-6" }, formError && /* @__PURE__ */ import_react11.default.createElement("div", { className: "mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react11.default.createElement(CircleAlert, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, formError)), /* @__PURE__ */ import_react11.default.createElement("form", { onSubmit: (e) => handleSubmit(e, false), className: "space-y-5" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "serialNo", required: true }, "Serial Number"), /* @__PURE__ */ import_react11.default.createElement(
+    return /* @__PURE__ */ import_react10.default.createElement(Card, { className: "max-w-4xl mx-auto shadow-sm border border-border" }, /* @__PURE__ */ import_react10.default.createElement(CardHeader, { className: "flex flex-row items-center justify-between border-b border-border pb-4" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : "New Delivery Challan / Gate Pass"), /* @__PURE__ */ import_react10.default.createElement(CardDescription, null, initialChallan ? "Update challan information and save" : "Fill details below to generate delivery challan slip")), /* @__PURE__ */ import_react10.default.createElement(Button, { variant: "outline", size: "sm", onClick: handleReset }, /* @__PURE__ */ import_react10.default.createElement(RotateCcw, { size: 13 }), /* @__PURE__ */ import_react10.default.createElement("span", null, initialChallan ? "Cancel Edit" : "Clear Form"))), /* @__PURE__ */ import_react10.default.createElement(CardContent, { className: "pt-6" }, formError && /* @__PURE__ */ import_react10.default.createElement("div", { className: "mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react10.default.createElement(CircleAlert, { size: 15 }), /* @__PURE__ */ import_react10.default.createElement("span", null, formError)), /* @__PURE__ */ import_react10.default.createElement("form", { onSubmit: (e) => handleSubmit(e, false), className: "space-y-5" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "serialNo", required: true }, "Serial Number"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "serialNo",
@@ -28206,7 +28330,7 @@
         className: "font-mono font-bold text-primary bg-primary/5 border-primary/20",
         required: true
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "date", required: true }, "Date"), /* @__PURE__ */ import_react11.default.createElement(
+    )), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "date", required: true }, "Date"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         type: "date",
@@ -28216,7 +28340,7 @@
         onChange: handleChange,
         required: true
       }
-    ), formData.date && /* @__PURE__ */ import_react11.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(formData.date))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "time" }, "Time"), /* @__PURE__ */ import_react11.default.createElement(
+    ), formData.date && /* @__PURE__ */ import_react10.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(formData.date))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "time" }, "Time"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         type: "text",
@@ -28226,7 +28350,7 @@
         onChange: handleChange,
         placeholder: "e.g. 11:00 AM or 12:30"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "challanNo" }, "Challan No. / M.S"), /* @__PURE__ */ import_react11.default.createElement(
+    )), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "challanNo" }, "Challan No. / M.S"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "challanNo",
@@ -28235,23 +28359,23 @@
         onChange: handleChange,
         placeholder: "e.g. 127 or blank"
       }
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-muted/30 border border-border rounded-lg" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "department", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(BuildingComplex, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Department *")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "mt-1.5 grid grid-cols-2 gap-2" }, /* @__PURE__ */ import_react11.default.createElement(
+    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-muted/30 border border-border rounded-lg" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "department", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(BuildingComplex, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Department *")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "mt-1.5 grid grid-cols-2 gap-2" }, /* @__PURE__ */ import_react10.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setFormData((prev) => ({ ...prev, department: "TR" })),
-        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all ${formData.department === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
       },
       "TR"
-    ), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setFormData((prev) => ({ ...prev, department: "TB" })),
-        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all ${formData.department === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
       },
       "TB"
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "billType", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(Receipt, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Bill Type *")), /* @__PURE__ */ import_react11.default.createElement(
+    ))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "billType", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(Receipt, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Bill Type *")), /* @__PURE__ */ import_react10.default.createElement(
       "select",
       {
         id: "billType",
@@ -28260,19 +28384,19 @@
         onChange: handleChange,
         className: "w-full mt-1.5 text-xs font-semibold border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
       },
-      /* @__PURE__ */ import_react11.default.createElement("option", { value: "Bill Pending" }, "Bill Pending"),
-      /* @__PURE__ */ import_react11.default.createElement("option", { value: "Bill Done" }, "Bill Done")
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "billNo", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react11.default.createElement(FileText, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Bill Number")), /* @__PURE__ */ import_react11.default.createElement(
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Pending" }, "Bill Pending"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Done" }, "Bill Done")
+    )), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "billNo", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(FileText, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Bill Number")), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "billNo",
         name: "billNo",
         value: formData.billNo,
         onChange: handleChange,
-        placeholder: formData.billType === "Bill Done" ? "e.g. INV-2025-01" : "Optional (if billed)",
+        placeholder: formData.billType === "Bill Done" ? "e.g. INV-001081" : "Optional (if billed)",
         className: `mt-1.5 text-xs h-9 font-mono font-medium ${formData.billType === "Bill Done" && !formData.billNo ? "border-amber-400 bg-amber-50/30" : ""}`
       }
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react11.default.createElement(
+    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "customer",
@@ -28280,11 +28404,11 @@
         list: "customer-datalist",
         value: formData.customer,
         onChange: handleChange,
-        placeholder: "e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai...",
+        placeholder: "e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai, Sedimpex...",
         autoComplete: "off",
         required: true
       }
-    ), /* @__PURE__ */ import_react11.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react11.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "processTypes", required: true }, "Printing Type"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "processTypes", required: true }, "Printing Type"), /* @__PURE__ */ import_react10.default.createElement(
       Select,
       {
         id: "processTypes",
@@ -28299,7 +28423,7 @@
         ],
         placeholder: "Select printing types..."
       }
-    ))), formData.processTypes?.includes("Other / Sticker / Return") && /* @__PURE__ */ import_react11.default.createElement("div", { className: "p-3.5 bg-muted/40 border border-border rounded-lg animate-in fade-in" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "otherProcess", required: true }, "Specify Other Process / Sticker Work"), /* @__PURE__ */ import_react11.default.createElement(
+    ))), formData.processTypes?.includes("Other / Sticker / Return") && /* @__PURE__ */ import_react10.default.createElement("div", { className: "p-3.5 bg-muted/40 border border-border rounded-lg animate-in fade-in" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "otherProcess", required: true }, "Specify Other Process / Sticker Work"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "otherProcess",
@@ -28309,54 +28433,79 @@
         placeholder: "e.g. Stickers, H.D Transfer, Paper Return",
         required: true
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "item" }, "Item Description"), /* @__PURE__ */ import_react11.default.createElement(
+    )), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "item" }, "Item Description"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "item",
         name: "item",
+        list: "item-datalist",
         value: formData.item,
-        onChange: handleChange,
-        placeholder: "e.g. LABEL, PAPER, H.D TRANSFER"
+        onChange: handleItemChange,
+        placeholder: "e.g. FRONT + BACK, LABEL, PAPER",
+        autoComplete: "off"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "styleNo" }, "Style #"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "item-datalist" }, customerItemSuggestions.map((sug, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: sug.item }, sug.styleNo || sug.design ? `Style: ${sug.styleNo || "-"} | Design: ${sug.design || "-"}` : "")))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "styleNo" }, "Style #"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "styleNo",
         name: "styleNo",
+        list: "style-datalist",
         value: formData.styleNo,
         onChange: handleChange,
-        placeholder: "e.g. STW-107, V65, E-D"
+        placeholder: "e.g. STW-107, V65, E-D",
+        autoComplete: "off"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "design" }, "Design Name"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "style-datalist" }, customerStyles.map((st, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: st })))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "design" }, "Design Name"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "design",
         name: "design",
+        list: "design-datalist",
         value: formData.design,
         onChange: handleChange,
-        placeholder: "e.g. PANDA, LOS ANGELES"
+        placeholder: "e.g. PANDA, LOS ANGELES",
+        autoComplete: "off"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "bodyColour" }, "Body Colour"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "design-datalist" }, customerDesigns.map((ds, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: ds })))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "bodyColour" }, "Body Colour"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "bodyColour",
         name: "bodyColour",
         value: formData.bodyColour,
         onChange: handleChange,
-        placeholder: "e.g. 09/Yellow, Navy, White, 1-Black"
+        placeholder: "e.g. 09/Yellow, Navy, White, 1-Black",
+        autoComplete: "off"
       }
-    ))), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "quantityDetails", required: true }, "Quantity & Items Breakdown"), /* @__PURE__ */ import_react11.default.createElement(
-      Textarea,
+    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary/5 border border-primary/20 rounded-lg" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "totalQuantity", required: true, className: "flex items-center gap-1.5 font-bold text-primary" }, /* @__PURE__ */ import_react10.default.createElement(Hash, { size: 13 }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Total Quantity *")), /* @__PURE__ */ import_react10.default.createElement(
+      Input,
       {
-        id: "quantityDetails",
-        name: "quantityDetails",
-        rows: 3,
-        value: formData.quantityDetails,
+        type: "number",
+        id: "totalQuantity",
+        name: "totalQuantity",
+        value: formData.totalQuantity,
         onChange: handleChange,
-        placeholder: "e.g. 1 - Navy = 1000 Set, 2 - White = 600 Set\nor 1/3: 1500, 3/4: 1500, 5/6: 1500... Total: 10,500 Pcs\nor 1750 Pcs Paper Return for Replacement",
-        required: true
+        placeholder: "e.g. 1540, 2120, 27268",
+        min: "0",
+        step: "any",
+        required: true,
+        className: "mt-1 font-mono font-bold text-base text-primary bg-background border-primary/30"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "max-w-xs" }, /* @__PURE__ */ import_react11.default.createElement(Label, { htmlFor: "amount" }, "Amount (Rs.)"), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("p", { className: "mt-1 text-[11px] text-muted-foreground" }, "Total item quantity (used for billing & reports)")), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "quantityUnit", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement("span", null, "Quantity Unit")), /* @__PURE__ */ import_react10.default.createElement(
+      "select",
+      {
+        id: "quantityUnit",
+        name: "quantityUnit",
+        value: formData.quantityUnit || "Pcs",
+        onChange: handleChange,
+        className: "w-full mt-1 text-xs font-semibold border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
+      },
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Pcs" }, "Pcs (Pieces)"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Set" }, "Set"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Meter" }, "Meter"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Roll" }, "Roll"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bags" }, "Bags / Bundles"),
+      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Kg" }, "Kg")
+    ), /* @__PURE__ */ import_react10.default.createElement("p", { className: "mt-1 text-[11px] text-muted-foreground" }, "Default: Pcs")), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "amount", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(Coins, { size: 13, className: "text-emerald-600" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Amount (Rs.) - Optional")), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         type: "number",
@@ -28369,7 +28518,32 @@
         step: "any",
         className: "mt-1 font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
       }
-    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "flex justify-end gap-3 pt-5 border-t border-border" }, /* @__PURE__ */ import_react11.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react11.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react11.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("p", { className: "mt-1 text-[11px] text-muted-foreground" }, "Challan value if billed directly"))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "flex items-center justify-between mb-1" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "quantityDetails" }, "Quantity & Items Breakdown (Bundles / Sizes / Front-Back)"), formData.totalQuantity && /* @__PURE__ */ import_react10.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setFormData((prev) => ({
+          ...prev,
+          quantityDetails: `Total = ${prev.totalQuantity} ${prev.quantityUnit || "Pcs"}`
+        })),
+        className: "text-[11px] text-primary hover:underline font-semibold cursor-pointer"
+      },
+      "Auto-fill breakdown (",
+      formData.totalQuantity,
+      " ",
+      formData.quantityUnit || "Pcs",
+      ")"
+    )), /* @__PURE__ */ import_react10.default.createElement(
+      Textarea,
+      {
+        id: "quantityDetails",
+        name: "quantityDetails",
+        rows: 2,
+        value: formData.quantityDetails,
+        onChange: handleChange,
+        placeholder: "e.g. Front = 1540 Pcs, Back = 1540 Pcs | 20 Bags\nor Size: L, XL | 80 Bundle, 10 Bag"
+      }
+    )), /* @__PURE__ */ import_react10.default.createElement("div", { className: "flex justify-end gap-3 pt-5 border-t border-border" }, /* @__PURE__ */ import_react10.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react10.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Save Challan")), /* @__PURE__ */ import_react10.default.createElement(
       Button,
       {
         type: "button",
@@ -28377,13 +28551,40 @@
         size: "default",
         onClick: (e) => handleSubmit(e, true)
       },
-      /* @__PURE__ */ import_react11.default.createElement(Printer, { size: 15 }),
-      /* @__PURE__ */ import_react11.default.createElement("span", null, "Save & Print Slip")
+      /* @__PURE__ */ import_react10.default.createElement(Printer, { size: 15 }),
+      /* @__PURE__ */ import_react10.default.createElement("span", null, "Save & Print Slip")
     )))));
   }
 
   // src/react/ChallanList.jsx
   var import_react12 = __toESM(require_react());
+
+  // src/react/ui/Badge.jsx
+  var import_react11 = __toESM(require_react());
+  function Badge({ className, variant = "default", children, ...props }) {
+    const variants = {
+      default: "border-transparent bg-primary text-primary-foreground shadow-xs hover:bg-primary/80",
+      secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+      destructive: "border-transparent bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/80",
+      outline: "text-foreground border-border",
+      success: "border-transparent bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+      warning: "border-transparent bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+    };
+    return /* @__PURE__ */ import_react11.default.createElement(
+      "div",
+      {
+        className: cn(
+          "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+          variants[variant] || variants.default,
+          className
+        ),
+        ...props
+      },
+      children
+    );
+  }
+
+  // src/react/ChallanList.jsx
   var MONTH_OPTIONS = [
     { value: "1", label: "January" },
     { value: "2", label: "February" },
@@ -29403,14 +29604,17 @@
   // src/react/Customers.jsx
   var import_react15 = __toESM(require_react());
   function Customers({
-    customers,
-    challans,
+    customers = [],
+    customerProfiles = {},
+    challans = [],
     onAddCustomer,
     onDeleteCustomer,
-    onViewStatement
+    onViewStatement,
+    onSaveCustomerProfile
   }) {
     const [newCustomerName, setNewCustomerName] = (0, import_react15.useState)("");
     const [search, setSearch] = (0, import_react15.useState)("");
+    const [editingProfile, setEditingProfile] = (0, import_react15.useState)(null);
     const formatNumber = (num) => {
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
@@ -29425,6 +29629,27 @@
       if (!search.trim()) return true;
       return cust.toLowerCase().includes(search.toLowerCase().trim());
     });
+    const handleOpenEditProfile = (cust) => {
+      const existing = customerProfiles[cust] || {};
+      setEditingProfile({
+        customer: cust,
+        name: existing.name || cust,
+        address: existing.address || "",
+        phone: existing.phone || "",
+        contactPerson: existing.contactPerson || ""
+      });
+    };
+    const handleSaveProfileSubmit = (e) => {
+      e.preventDefault();
+      if (!editingProfile || !onSaveCustomerProfile) return;
+      onSaveCustomerProfile(editingProfile.customer, {
+        name: editingProfile.name || editingProfile.customer,
+        address: editingProfile.address || "",
+        phone: editingProfile.phone || "",
+        contactPerson: editingProfile.contactPerson || ""
+      });
+      setEditingProfile(null);
+    };
     return /* @__PURE__ */ import_react15.default.createElement("div", { className: "space-y-5" }, /* @__PURE__ */ import_react15.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react15.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react15.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Add New Customer / Party"), /* @__PURE__ */ import_react15.default.createElement(CardDescription, null, "Register a new client or contractor party in the system")), /* @__PURE__ */ import_react15.default.createElement(CardContent, { className: "pt-4" }, /* @__PURE__ */ import_react15.default.createElement("form", { onSubmit: handleAdd, className: "flex gap-2.5 max-w-md items-center" }, /* @__PURE__ */ import_react15.default.createElement(
       Input,
       {
@@ -29434,7 +29659,7 @@
         onChange: (e) => setNewCustomerName(e.target.value),
         className: "text-xs"
       }
-    ), /* @__PURE__ */ import_react15.default.createElement(Button, { type: "submit", variant: "default", size: "default", className: "shrink-0" }, /* @__PURE__ */ import_react15.default.createElement(UserPlus, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Add Party"))))), /* @__PURE__ */ import_react15.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react15.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Registered Customers & Parties"), /* @__PURE__ */ import_react15.default.createElement(CardDescription, null, "Summary of all client accounts, total slips, and statements (", filteredCustomers.length, ")")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative w-64" }, /* @__PURE__ */ import_react15.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 14 }), /* @__PURE__ */ import_react15.default.createElement(
+    ), /* @__PURE__ */ import_react15.default.createElement(Button, { type: "submit", variant: "default", size: "default", className: "shrink-0" }, /* @__PURE__ */ import_react15.default.createElement(UserPlus, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Add Party"))))), /* @__PURE__ */ import_react15.default.createElement(Card, { className: "shadow-xs border border-border overflow-hidden" }, /* @__PURE__ */ import_react15.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Registered Customers & Parties"), /* @__PURE__ */ import_react15.default.createElement(CardDescription, null, "Summary of all client accounts, billing addresses, total slips, and statements (", filteredCustomers.length, ")")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative w-64" }, /* @__PURE__ */ import_react15.default.createElement(Search, { className: "absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground", size: 14 }), /* @__PURE__ */ import_react15.default.createElement(
       "input",
       {
         type: "text",
@@ -29443,11 +29668,31 @@
         onChange: (e) => setSearch(e.target.value),
         className: "w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
       }
-    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react15.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react15.default.createElement("thead", null, /* @__PURE__ */ import_react15.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center" }, "#"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Customer Name"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Slips"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Quantity Taken"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Value"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Actions"))), /* @__PURE__ */ import_react15.default.createElement("tbody", { className: "divide-y divide-border" }, filteredCustomers.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement("td", { colSpan: 6, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react15.default.createElement(Users, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), search ? `No customer parties match "${search}".` : "No customer accounts registered yet.")) : filteredCustomers.map((cust, idx) => {
+    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react15.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react15.default.createElement("thead", null, /* @__PURE__ */ import_react15.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center" }, "#"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Customer Name & Billing Info"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Slips"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Quantity Taken"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4" }, "Total Value"), /* @__PURE__ */ import_react15.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Actions"))), /* @__PURE__ */ import_react15.default.createElement("tbody", { className: "divide-y divide-border" }, filteredCustomers.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement("td", { colSpan: 6, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react15.default.createElement(Users, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), search ? `No customer parties match "${search}".` : "No customer accounts registered yet.")) : filteredCustomers.map((cust, idx) => {
       const custChallans = challans.filter((c) => c.customer === cust);
-      const totalQty = custChallans.reduce((acc, c) => acc + (parseInt(c.totalQuantity, 10) || 0), 0);
+      const totalQty = custChallans.reduce((acc, c) => acc + (parseFloat(c.totalQuantity) || 0), 0);
       const totalAmount = custChallans.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
-      return /* @__PURE__ */ import_react15.default.createElement("tr", { key: idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-foreground text-sm" }, cust)), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement(Badge, { variant: "secondary", className: "font-semibold text-[11px]" }, custChallans.length, " Slips")), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-semibold text-foreground" }, formatNumber(totalQty), " Units"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-emerald-600" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "-"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-right" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "inline-flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement(
+      const profile = customerProfiles[cust];
+      return /* @__PURE__ */ import_react15.default.createElement("tr", { key: idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex flex-col gap-0.5" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-foreground text-sm" }, cust), profile?.address ? /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[11px] text-muted-foreground flex items-center gap-1 line-clamp-1" }, /* @__PURE__ */ import_react15.default.createElement(MapPin, { size: 11, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react15.default.createElement("span", { className: "truncate" }, profile.address.replace(/\n/g, ", "))) : /* @__PURE__ */ import_react15.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => handleOpenEditProfile(cust),
+          className: "text-[10px] text-primary hover:underline text-left font-medium cursor-pointer"
+        },
+        "+ Add Billing Address for Invoice"
+      ))), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4" }, /* @__PURE__ */ import_react15.default.createElement(Badge, { variant: "secondary", className: "font-semibold text-[11px]" }, custChallans.length, " Slips")), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-semibold text-foreground" }, formatNumber(totalQty), " Units"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-emerald-600" }, totalAmount ? `Rs. ${formatNumber(totalAmount)}` : "-"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "py-2.5 px-4 text-right" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "inline-flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement(
+        Button,
+        {
+          variant: "outline",
+          size: "sm",
+          onClick: () => handleOpenEditProfile(cust),
+          className: "h-8 text-xs gap-1",
+          title: "Edit Address & Billing Info"
+        },
+        /* @__PURE__ */ import_react15.default.createElement(BuildingComplex, { size: 13 }),
+        /* @__PURE__ */ import_react15.default.createElement("span", null, "Address")
+      ), /* @__PURE__ */ import_react15.default.createElement(
         Button,
         {
           variant: "outline",
@@ -29462,19 +29707,1282 @@
         {
           variant: "ghost",
           size: "icon",
-          className: "h-8 w-8 text-muted-foreground hover:text-destructive",
+          className: "h-8 w-8 text-muted-foreground hover:text-destructive cursor-pointer",
           onClick: () => onDeleteCustomer(cust),
           title: "Delete Customer"
         },
         /* @__PURE__ */ import_react15.default.createElement(Trash, { size: 14 })
       ))));
-    }))))));
+    }))))), editingProfile && /* @__PURE__ */ import_react15.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-2xs" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "w-full max-w-md bg-card border border-border rounded-xl shadow-2xl p-5 space-y-4" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between border-b border-border pb-2.5" }, /* @__PURE__ */ import_react15.default.createElement("h3", { className: "font-bold text-sm text-foreground flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement(BuildingComplex, { size: 15, className: "text-primary" }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Customer Billing Details: ", editingProfile.customer)), /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        variant: "ghost",
+        size: "sm",
+        onClick: () => setEditingProfile(null)
+      },
+      "\u2715"
+    )), /* @__PURE__ */ import_react15.default.createElement("form", { onSubmit: handleSaveProfileSubmit, className: "space-y-3.5" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(Label, { htmlFor: "cust-bill-name", className: "text-xs" }, "Invoice Display Name (e.g. SELIMPEX)"), /* @__PURE__ */ import_react15.default.createElement(
+      Input,
+      {
+        id: "cust-bill-name",
+        value: editingProfile.name,
+        onChange: (e) => setEditingProfile((prev) => ({ ...prev, name: e.target.value })),
+        placeholder: "e.g. SELIMPEX",
+        className: "mt-1 text-xs"
+      }
+    )), /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(Label, { htmlFor: "cust-bill-address", required: true, className: "text-xs" }, "Full Billing Address (Printed on Invoices)"), /* @__PURE__ */ import_react15.default.createElement(
+      Textarea,
+      {
+        id: "cust-bill-address",
+        rows: 4,
+        value: editingProfile.address,
+        onChange: (e) => setEditingProfile((prev) => ({ ...prev, address: e.target.value })),
+        placeholder: "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+        className: "mt-1 text-xs leading-relaxed",
+        required: true
+      }
+    )), /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(Label, { htmlFor: "cust-bill-phone", className: "text-xs" }, "Phone / Mobile"), /* @__PURE__ */ import_react15.default.createElement(
+      Input,
+      {
+        id: "cust-bill-phone",
+        value: editingProfile.phone,
+        onChange: (e) => setEditingProfile((prev) => ({ ...prev, phone: e.target.value })),
+        placeholder: "e.g. 021-36993159",
+        className: "mt-1 text-xs"
+      }
+    )), /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement(Label, { htmlFor: "cust-bill-contact", className: "text-xs" }, "Contact Person"), /* @__PURE__ */ import_react15.default.createElement(
+      Input,
+      {
+        id: "cust-bill-contact",
+        value: editingProfile.contactPerson,
+        onChange: (e) => setEditingProfile((prev) => ({ ...prev, contactPerson: e.target.value })),
+        placeholder: "e.g. Tariq Bhai",
+        className: "mt-1 text-xs"
+      }
+    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "outline",
+        size: "sm",
+        onClick: () => setEditingProfile(null)
+      },
+      "Cancel"
+    ), /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        type: "submit",
+        variant: "default",
+        size: "sm",
+        className: "gap-1 font-bold"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Check, { size: 14 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Save Details")
+    ))))));
+  }
+
+  // src/react/BillGenerator.jsx
+  var import_react16 = __toESM(require_react());
+  function BillGenerator({
+    customers = [],
+    customerProfiles = {},
+    challans = [],
+    savedBills = [],
+    settings = {},
+    onSaveBill,
+    onSaveBills,
+    onDeleteBill,
+    onSaveCustomerProfile,
+    onPreviewToggle
+  }) {
+    const [activeTab, setActiveTab] = (0, import_react16.useState)("create");
+    const [selectedCustomer, setSelectedCustomer] = (0, import_react16.useState)("");
+    const [invoiceDate, setInvoiceDate] = (0, import_react16.useState)(() => (/* @__PURE__ */ new Date()).toISOString().split("T")[0]);
+    const [terms, setTerms] = (0, import_react16.useState)("Net 90");
+    const [dueDate, setDueDate] = (0, import_react16.useState)(() => {
+      const d = /* @__PURE__ */ new Date();
+      d.setDate(d.getDate() + 90);
+      return d.toISOString().split("T")[0];
+    });
+    const [departmentSubject, setDepartmentSubject] = (0, import_react16.useState)("TR");
+    const [formError, setFormError] = (0, import_react16.useState)("");
+    const [billsQueue, setBillsQueue] = (0, import_react16.useState)([
+      {
+        id: "temp_1",
+        invoiceNo: settings?.nextInvoiceNo || "INV-001083",
+        itemDescription: "",
+        quantity: "",
+        unit: "PCS",
+        rate: "",
+        amount: 0,
+        notes: "Thanks for your business.\nChallan Number: ",
+        selectedChallans: []
+      }
+    ]);
+    const [challanPickerModal, setChallanPickerModal] = (0, import_react16.useState)({
+      isOpen: false,
+      billIndex: null,
+      selectedIds: []
+    });
+    const [customerProfileModal, setCustomerProfileModal] = (0, import_react16.useState)({
+      isOpen: false,
+      customer: "",
+      address: "",
+      phone: "",
+      contactPerson: ""
+    });
+    const [previewBills, setPreviewBills] = (0, import_react16.useState)([]);
+    const [previewIndex, setPreviewIndex] = (0, import_react16.useState)(0);
+    const [editablePreviewData, setEditablePreviewData] = (0, import_react16.useState)({});
+    const [zoom, setZoom] = (0, import_react16.useState)(90);
+    const [isEditMode, setIsEditMode] = (0, import_react16.useState)(false);
+    const [showDuplicate, setShowDuplicate] = (0, import_react16.useState)(true);
+    const [reportEdits, setReportEdits] = (0, import_react16.useState)({});
+    const EditableText = ({
+      editKey,
+      value,
+      className = "",
+      style = {},
+      as: Comp = "span",
+      onValueChange
+    }) => {
+      const currentVal = reportEdits[editKey] !== void 0 ? reportEdits[editKey] : value !== null && value !== void 0 ? String(value) : "";
+      if (!isEditMode) {
+        return /* @__PURE__ */ import_react16.default.createElement(Comp, { className, style }, currentVal);
+      }
+      const isEdited = reportEdits[editKey] !== void 0;
+      return /* @__PURE__ */ import_react16.default.createElement(
+        Comp,
+        {
+          contentEditable: true,
+          suppressContentEditableWarning: true,
+          className: `${className} cursor-text transition-colors duration-150 ${isEdited ? "bg-amber-100/90 text-slate-950 font-bold rounded px-1 ring-1 ring-amber-400" : "hover:bg-amber-50/80 focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 rounded px-0.5"}`,
+          style: {
+            ...style,
+            outline: "none",
+            display: Comp === "span" ? "inline-block" : void 0
+          },
+          onBlur: (e) => {
+            const newVal = e.currentTarget.innerText;
+            if (newVal !== String(value || "")) {
+              setReportEdits((prev) => ({ ...prev, [editKey]: newVal }));
+              if (onValueChange) onValueChange(newVal);
+            } else if (reportEdits[editKey] !== void 0) {
+              setReportEdits((prev) => {
+                const copy = { ...prev };
+                delete copy[editKey];
+                return copy;
+              });
+              if (onValueChange) onValueChange(value);
+            }
+          },
+          title: "Directly editable text"
+        },
+        currentVal
+      );
+    };
+    (0, import_react16.useEffect)(() => {
+      if (invoiceDate) {
+        try {
+          const d = new Date(invoiceDate);
+          let days = 90;
+          if (terms && terms.includes("30")) days = 30;
+          else if (terms && terms.includes("60")) days = 60;
+          else if (terms && terms.includes("90")) days = 90;
+          d.setDate(d.getDate() + days);
+          setDueDate(d.toISOString().split("T")[0]);
+        } catch (e) {
+        }
+      }
+    }, [invoiceDate, terms]);
+    const currentCustomerProfile = (0, import_react16.useMemo)(() => {
+      if (!selectedCustomer) return null;
+      return customerProfiles[selectedCustomer] || null;
+    }, [selectedCustomer, customerProfiles]);
+    const customerPreviousItems = (0, import_react16.useMemo)(() => {
+      if (!selectedCustomer || !challans.length) return [];
+      const custLower = selectedCustomer.trim().toLowerCase();
+      const matched = challans.filter((c) => (c.customer || "").trim().toLowerCase() === custLower);
+      const map = /* @__PURE__ */ new Map();
+      matched.forEach((c) => {
+        const it = (c.item || "").trim();
+        const st = (c.styleNo || "").trim();
+        const ds = (c.design || "").trim();
+        if (it && !map.has(it.toLowerCase())) {
+          map.set(it.toLowerCase(), {
+            item: it,
+            styleNo: st,
+            design: ds,
+            sampleFormatted: `${ds ? ds + "\n" : ""}${it}${st ? "\nSTY#" + st : ""}`
+          });
+        }
+      });
+      return Array.from(map.values());
+    }, [selectedCustomer, challans]);
+    const customerChallans = (0, import_react16.useMemo)(() => {
+      if (!selectedCustomer || !challans.length) return [];
+      const custLower = selectedCustomer.trim().toLowerCase();
+      return challans.filter((c) => (c.customer || "").trim().toLowerCase() === custLower);
+    }, [selectedCustomer, challans]);
+    const handleAddMoreBill = () => {
+      const lastBill = billsQueue[billsQueue.length - 1];
+      let nextInv = settings?.nextInvoiceNo || "INV-001083";
+      if (lastBill && lastBill.invoiceNo) {
+        const match = String(lastBill.invoiceNo).match(/(INV-?)(\d+)/i);
+        if (match) {
+          const nextNum = (parseInt(match[2], 10) + 1).toString().padStart(match[2].length, "0");
+          nextInv = `${match[1]}${nextNum}`;
+        }
+      }
+      setBillsQueue((prev) => [
+        ...prev,
+        {
+          id: "temp_" + Date.now(),
+          invoiceNo: nextInv,
+          itemDescription: "",
+          quantity: "",
+          unit: "PCS",
+          rate: "",
+          amount: 0,
+          notes: "Thanks for your business.\nChallan Number: ",
+          selectedChallans: []
+        }
+      ]);
+    };
+    const handleRemoveBill = (index) => {
+      if (billsQueue.length <= 1) return;
+      setBillsQueue((prev) => prev.filter((_, i) => i !== index));
+    };
+    const handleBillChange = (index, field, value) => {
+      setBillsQueue((prev) => {
+        const updated = [...prev];
+        const target = { ...updated[index], [field]: value };
+        if (field === "quantity" || field === "rate") {
+          const q = parseFloat(field === "quantity" ? value : target.quantity) || 0;
+          const r2 = parseFloat(field === "rate" ? value : target.rate) || 0;
+          target.amount = Math.round(q * r2 * 100) / 100;
+        }
+        updated[index] = target;
+        return updated;
+      });
+      if (formError) setFormError("");
+    };
+    const handleOpenChallanPicker = (index) => {
+      if (!selectedCustomer) {
+        setFormError("Please select a Customer first!");
+        return;
+      }
+      const currentSelected = billsQueue[index]?.selectedChallans || [];
+      setChallanPickerModal({
+        isOpen: true,
+        billIndex: index,
+        selectedIds: currentSelected
+      });
+    };
+    const handleApplyPickedChallans = () => {
+      const { billIndex, selectedIds } = challanPickerModal;
+      if (billIndex === null) return;
+      const picked = customerChallans.filter((c) => selectedIds.includes(c.id));
+      const totalQty = picked.reduce((sum, c) => sum + (parseFloat(c.totalQuantity) || 0), 0);
+      const challanNumbers = picked.map((c) => c.serialNo || c.challanNo || "").filter(Boolean).join(", ");
+      setBillsQueue((prev) => {
+        const updated = [...prev];
+        const target = { ...updated[billIndex] };
+        target.selectedChallans = selectedIds;
+        if (totalQty > 0) {
+          target.quantity = totalQty;
+          const rate = parseFloat(target.rate) || 0;
+          target.amount = Math.round(totalQty * rate * 100) / 100;
+        }
+        if (challanNumbers) {
+          target.notes = `Thanks for your business.
+Challan Number: ${challanNumbers}`;
+        }
+        if (!target.itemDescription.trim() && picked.length > 0) {
+          const first = picked[0];
+          const lines = [];
+          if (first.design) lines.push(first.design);
+          if (first.item) lines.push(first.item);
+          if (first.styleNo) lines.push(`STY# ${first.styleNo}`);
+          target.itemDescription = lines.join("\n");
+        }
+        updated[billIndex] = target;
+        return updated;
+      });
+      setChallanPickerModal({ isOpen: false, billIndex: null, selectedIds: [] });
+    };
+    const handleOpenProfileEditor = () => {
+      if (!selectedCustomer) return;
+      const prof = customerProfiles[selectedCustomer] || {};
+      setCustomerProfileModal({
+        isOpen: true,
+        customer: selectedCustomer,
+        address: prof.address || "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+        phone: prof.phone || "",
+        contactPerson: prof.contactPerson || ""
+      });
+    };
+    const handleSaveProfile = async () => {
+      if (!customerProfileModal.customer) return;
+      await onSaveCustomerProfile(customerProfileModal.customer, {
+        name: customerProfileModal.customer,
+        address: customerProfileModal.address,
+        phone: customerProfileModal.phone,
+        contactPerson: customerProfileModal.contactPerson
+      });
+      setCustomerProfileModal((prev) => ({ ...prev, isOpen: false }));
+    };
+    const handleLaunchPreview = () => {
+      if (!selectedCustomer.trim()) {
+        setFormError("Customer / Party Name is required!");
+        return;
+      }
+      for (let i = 0; i < billsQueue.length; i++) {
+        const b = billsQueue[i];
+        if (!b.itemDescription.trim()) {
+          setFormError(`Bill #${i + 1}: Item Description is required!`);
+          return;
+        }
+        if (!b.quantity || parseFloat(b.quantity) <= 0) {
+          setFormError(`Bill #${i + 1}: Please enter a valid Quantity!`);
+          return;
+        }
+        if (!b.rate || parseFloat(b.rate) <= 0) {
+          setFormError(`Bill #${i + 1}: Please enter a valid Rate!`);
+          return;
+        }
+      }
+      const companyInfo = settings?.companyBilling || {
+        name: "Modern Screen Printing",
+        companyId: "MSP",
+        address: "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sind\nPakistan",
+        phone: "03323158939\n202modrenprint@gmail.com"
+      };
+      const prof = customerProfiles[selectedCustomer] || {};
+      const fullCustomerAddress = prof.address || "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan";
+      const preparedBills = billsQueue.map((b, idx) => ({
+        ...b,
+        customer: selectedCustomer,
+        customerAddress: fullCustomerAddress,
+        invoiceDate,
+        terms,
+        dueDate,
+        departmentSubject,
+        companyInfo
+      }));
+      setPreviewBills(preparedBills);
+      setPreviewIndex(0);
+      setEditablePreviewData({ ...preparedBills[0] });
+      setActiveTab("preview");
+      if (onPreviewToggle) onPreviewToggle(true);
+    };
+    const handleDirectSaveFromForm = async () => {
+      if (!selectedCustomer.trim()) {
+        setFormError("Customer / Party Name is required!");
+        return;
+      }
+      for (let i = 0; i < billsQueue.length; i++) {
+        const b = billsQueue[i];
+        if (!b.itemDescription.trim()) {
+          setFormError(`Bill #${i + 1}: Item Description is required!`);
+          return;
+        }
+        if (!b.quantity || parseFloat(b.quantity) <= 0) {
+          setFormError(`Bill #${i + 1}: Please enter a valid Quantity!`);
+          return;
+        }
+        if (!b.rate || parseFloat(b.rate) <= 0) {
+          setFormError(`Bill #${i + 1}: Please enter a valid Rate!`);
+          return;
+        }
+      }
+      const companyInfo = settings?.companyBilling || {
+        name: "Modern Screen Printing",
+        companyId: "MSP",
+        address: "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sind\nPakistan",
+        phone: "03323158939\n202modrenprint@gmail.com"
+      };
+      const prof = customerProfiles[selectedCustomer] || {};
+      const fullCustomerAddress = prof.address || "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan";
+      const preparedBills = billsQueue.map((b, idx) => ({
+        ...b,
+        id: `inv_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}`,
+        customer: selectedCustomer,
+        customerAddress: fullCustomerAddress,
+        invoiceDate,
+        terms,
+        dueDate,
+        departmentSubject,
+        companyInfo
+      }));
+      if (onSaveBills) {
+        await onSaveBills(preparedBills);
+      } else if (onSaveBill) {
+        for (const bill of preparedBills) {
+          await onSaveBill(bill);
+        }
+      }
+      let lastInv = preparedBills[preparedBills.length - 1]?.invoiceNo || "INV-001082";
+      const match = String(lastInv).match(/(INV-?)(\d+)/i);
+      let nextInv = "INV-001083";
+      if (match) {
+        nextInv = `${match[1]}${(parseInt(match[2], 10) + 1).toString().padStart(match[2].length, "0")}`;
+      }
+      setBillsQueue([{
+        id: "temp_" + Date.now(),
+        invoiceNo: nextInv,
+        itemDescription: "",
+        quantity: "",
+        unit: "PCS",
+        rate: "",
+        amount: 0,
+        notes: "Thanks for your business.\nChallan Number: ",
+        selectedChallans: []
+      }]);
+      setActiveTab("history");
+      if (onPreviewToggle) onPreviewToggle(false);
+    };
+    const handleSaveGeneratedBills = async () => {
+      let toSave = [];
+      if (previewBills.length > 0) {
+        toSave = previewBills.map((b, idx) => {
+          if (idx === previewIndex) {
+            const merged = { ...b, ...editablePreviewData };
+            if (reportEdits["invoiceNo"] || reportEdits["inv_invoiceNo"]) merged.invoiceNo = reportEdits["invoiceNo"] || reportEdits["inv_invoiceNo"];
+            if (reportEdits["customer"] || reportEdits["inv_customer"]) merged.customer = reportEdits["customer"] || reportEdits["inv_customer"];
+            if (reportEdits["customerAddress"] || reportEdits["inv_customerAddress"]) merged.customerAddress = reportEdits["customerAddress"] || reportEdits["inv_customerAddress"];
+            if (reportEdits["departmentSubject"] || reportEdits["inv_subject"]) merged.departmentSubject = reportEdits["departmentSubject"] || reportEdits["inv_subject"];
+            if (reportEdits["itemDescription"] || reportEdits["inv_desc"]) merged.itemDescription = reportEdits["itemDescription"] || reportEdits["inv_desc"];
+            if (reportEdits["quantity"] || reportEdits["inv_qty"]) merged.quantity = parseFloat(String(reportEdits["quantity"] || reportEdits["inv_qty"]).replace(/,/g, "")) || merged.quantity;
+            if (reportEdits["rate"] || reportEdits["inv_rate"]) merged.rate = parseFloat(String(reportEdits["rate"] || reportEdits["inv_rate"]).replace(/,/g, "")) || merged.rate;
+            if (reportEdits["amount"] || reportEdits["inv_amount"]) merged.amount = parseFloat(String(reportEdits["amount"] || reportEdits["inv_amount"]).replace(/,/g, "")) || merged.amount;
+            if (reportEdits["notes"] || reportEdits["inv_notes"]) merged.notes = reportEdits["notes"] || reportEdits["inv_notes"];
+            if (reportEdits["terms"]) merged.terms = reportEdits["terms"];
+            if (reportEdits["invoiceDate"]) merged.invoiceDate = reportEdits["invoiceDate"];
+            if (reportEdits["dueDate"]) merged.dueDate = reportEdits["dueDate"];
+            if (reportEdits["companyName"]) merged.companyName = reportEdits["companyName"];
+            return merged;
+          }
+          return b;
+        });
+      } else {
+        toSave = billsQueue.map((b) => ({
+          ...b,
+          customer: selectedCustomer,
+          customerAddress: customerProfiles[selectedCustomer]?.address || "",
+          invoiceDate,
+          terms,
+          dueDate,
+          departmentSubject,
+          companyInfo: settings?.companyBilling || {}
+        }));
+      }
+      toSave = toSave.map((b, idx) => ({
+        ...b,
+        id: !b.id || String(b.id).startsWith("temp_") ? `inv_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}` : b.id
+      }));
+      if (onSaveBills) {
+        await onSaveBills(toSave);
+      } else if (onSaveBill) {
+        for (const bill of toSave) {
+          await onSaveBill(bill);
+        }
+      }
+      setReportEdits({});
+      setIsEditMode(false);
+      setActiveTab("history");
+      if (onPreviewToggle) onPreviewToggle(false);
+    };
+    const handlePrintWindow = () => {
+      document.body.classList.add("exporting-pdf");
+      document.body.classList.add("print-portrait");
+      if (window.api && window.api.printPage) {
+        window.api.printPage({ landscape: false, pageSize: "A4" });
+      } else {
+        window.print();
+      }
+      setTimeout(() => {
+        document.body.classList.remove("exporting-pdf");
+        document.body.classList.remove("print-portrait");
+      }, 1500);
+    };
+    const handleExportPDF = async () => {
+      if (window.api && window.api.exportPDF) {
+        const invNo = editablePreviewData?.invoiceNo || "INV-001081";
+        const custClean = (selectedCustomer || editablePreviewData?.customer || "Invoice").replace(/[^a-zA-Z0-9_-]/g, "_");
+        await window.api.exportPDF({
+          landscape: false,
+          pageSize: "A4",
+          fileName: `Invoice_${invNo}_${custClean}.pdf`
+        });
+      }
+    };
+    const formatNumber = (num) => {
+      if (num === null || num === void 0 || isNaN(num)) return "0.00";
+      return Number(num).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const formatVerboseDateDisplay = (dateStr) => {
+      if (!dateStr) return "";
+      try {
+        const parts = dateStr.split("-");
+        if (parts.length === 3) {
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const mIdx = parseInt(parts[1], 10) - 1;
+          return `${parts[2]} ${months[mIdx] || parts[1]} ${parts[0]}`;
+        }
+      } catch (e) {
+      }
+      return dateStr;
+    };
+    if (activeTab === "preview" && editablePreviewData) {
+      return /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-preview-wrapper h-full flex flex-col" }, /* @__PURE__ */ import_react16.default.createElement("style", null, `
+          @page {
+            size: A4 portrait !important;
+            margin: 0 !important;
+          }
+          @media print {
+            body {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            .no-print {
+              display: none !important;
+            }
+            .report-preview-wrapper {
+              background: transparent !important;
+              padding: 0 !important;
+              margin: 0 !important;
+              height: auto !important;
+              width: 210mm !important;
+            }
+            .zoom-viewport {
+              padding: 0 !important;
+              margin: 0 !important;
+              background: transparent !important;
+              overflow: visible !important;
+              height: auto !important;
+              width: 210mm !important;
+            }
+            .pages-canvas {
+              transform: none !important;
+              width: 210mm !important;
+              margin: 0 auto !important;
+              padding: 0 !important;
+            }
+            .invoice-a4-page {
+              box-shadow: none !important;
+              margin: 0 auto !important;
+              break-inside: avoid !important;
+              page-break-after: auto !important;
+            }
+          }
+        `), /* @__PURE__ */ import_react16.default.createElement("div", { className: "preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2 shrink-0" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: "outline",
+          size: "sm",
+          onClick: () => {
+            setActiveTab("create");
+            if (onPreviewToggle) onPreviewToggle(false);
+          },
+          className: "text-xs gap-1"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(ArrowLeft, { size: 13 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Back to Form")
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        "label",
+        {
+          className: `flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-semibold cursor-pointer select-none transition-colors shadow-2xs ${showDuplicate ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}`,
+          title: "Toggle DUPLICATE badge on invoice"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: showDuplicate,
+            onChange: (e) => setShowDuplicate(e.target.checked),
+            className: "w-3.5 h-3.5 rounded cursor-pointer accent-primary"
+          }
+        ),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Duplicate")
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: isEditMode ? "default" : "outline",
+          size: "sm",
+          onClick: () => setIsEditMode((prev) => !prev),
+          className: isEditMode ? "bg-amber-600 hover:bg-amber-700 text-white shadow-xs text-xs gap-1" : "text-slate-700 font-semibold text-xs gap-1",
+          title: "Click to edit text, party, dates, rate or items directly on the invoice"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(PenLine, { size: 13 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, isEditMode ? "\u2713 Editing Mode" : "Edit Report")
+      ), Object.keys(reportEdits).length > 0 && /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: "outline",
+          size: "sm",
+          onClick: () => setReportEdits({}),
+          className: "text-red-600 hover:text-red-700 border-red-200 hover:bg-red-50 text-xs gap-1",
+          title: "Clear all edits and restore original values"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(RotateCcw, { size: 12 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Clear Edits (", Object.keys(reportEdits).length, ")")
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center bg-slate-100 p-0.5 rounded border border-slate-300" }, /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setZoom((z) => Math.max(50, z - 10)),
+          className: "p-1 text-xs font-black text-slate-700 hover:text-slate-900 rounded hover:bg-slate-200 transition-colors cursor-pointer",
+          title: "Zoom Out"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(ZoomOut, { size: 13 })
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setZoom(90),
+          className: "px-2 py-0.5 text-xs font-mono font-bold text-slate-700 hover:text-slate-900 min-w-[42px] text-center cursor-pointer",
+          title: "Reset Zoom to 90%"
+        },
+        zoom,
+        "%"
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setZoom((z) => Math.min(150, z + 10)),
+          className: "p-1 text-xs font-black text-slate-700 hover:text-slate-900 rounded hover:bg-slate-200 transition-colors cursor-pointer",
+          title: "Zoom In"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(ZoomIn, { size: 13 })
+      )), /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: "outline",
+          size: "sm",
+          onClick: handleExportPDF,
+          className: "text-xs gap-1"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(FileDown, { size: 13 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Save PDF")
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: "default",
+          size: "sm",
+          onClick: handlePrintWindow,
+          className: "text-xs gap-1"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(Printer, { size: 13 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Print Invoice (A4)")
+      ), /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          variant: "default",
+          size: "sm",
+          onClick: handleSaveGeneratedBills,
+          className: "text-xs gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(CircleCheck, { size: 13 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Save to History")
+      ))), previewBills.length > 1 && /* @__PURE__ */ import_react16.default.createElement("div", { className: "bg-slate-800 text-white px-4 py-2 flex items-center justify-between text-xs font-semibold shrink-0 no-print" }, /* @__PURE__ */ import_react16.default.createElement("span", null, "Multiple Invoices Generated (", previewBills.length, " Total)"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-1.5" }, previewBills.map((b, idx) => /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          key: idx,
+          type: "button",
+          onClick: () => {
+            setPreviewIndex(idx);
+            setEditablePreviewData({ ...previewBills[idx] });
+          },
+          className: `px-2.5 py-1 rounded text-xs font-mono font-bold cursor-pointer transition-all ${previewIndex === idx ? "bg-primary text-white shadow-xs" : "bg-slate-700 text-slate-300 hover:bg-slate-600"}`
+        },
+        "#",
+        idx + 1,
+        " (",
+        b.invoiceNo,
+        ")"
+      )))), isEditMode && /* @__PURE__ */ import_react16.default.createElement("div", { className: "bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between text-xs text-amber-900 font-medium shrink-0 no-print" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-extrabold bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide" }, "Edit Mode Active"), /* @__PURE__ */ import_react16.default.createElement("span", null, "Click any text on the invoice (Company, Party, Dates, Rates, Quantities, Notes) to edit directly. Your edits will be saved and printed.")), /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setIsEditMode(false),
+          className: "font-bold underline text-amber-900 hover:text-amber-950 cursor-pointer text-xs"
+        },
+        "Finish Editing"
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "zoom-viewport flex-1 py-4 overflow-y-auto" }, /* @__PURE__ */ import_react16.default.createElement(
+        "div",
+        {
+          className: "pages-canvas",
+          style: {
+            transform: zoom !== 100 ? `scale(${zoom / 100})` : "none",
+            transformOrigin: "top center",
+            transition: "transform 0.15s ease-out",
+            marginBottom: zoom > 100 ? `${Math.max(40, Math.round((zoom - 100) / 100 * 1122 + 80))}px` : "40px"
+          }
+        },
+        /* @__PURE__ */ import_react16.default.createElement("div", { className: "invoice-a4-page shadow-2xl" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-between items-start pb-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-col items-start w-[52%]" }, /* @__PURE__ */ import_react16.default.createElement(
+          "img",
+          {
+            src: "assets/logo.png",
+            alt: "MSP Logo",
+            className: "object-contain filter grayscale contrast-125 mb-5",
+            style: { filter: "grayscale(100%)", width: "200px", height: "200px" },
+            onError: (e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "../assets/logo.png";
+            }
+          }
+        ), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-left space-y-0.5 text-slate-700" }, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "companyName",
+            value: editablePreviewData?.companyName || "Modern Screen Printing",
+            as: "h2",
+            className: "font-bold tracking-wider text-[16px] text-slate-900 leading-tight"
+          }
+        ), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-sm text-slate-600 leading-snug space-y-0.5" }, /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyId", value: "Company ID : MSP", as: "p" }), /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyAddress1", value: "Plot No 58 Sector 12D North Karachi Industrial Area", as: "p" }), /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyCity", value: "Karachi Sind", as: "p" }), /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyCountry", value: "Pakistan", as: "p" }), /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyPhone", value: "03323158939", as: "p" }), /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "companyEmail", value: "202modrenprint@gmail.com", as: "p" }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-5 text-left space-y-0.5" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[16px] font-medium text-slate-500 uppercase tracking-wider block" }, "Bill To"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "customer",
+            value: editablePreviewData?.customer || selectedCustomer || "SELIMPEX",
+            as: "h3",
+            className: "font-bold text-[16px] text-slate-900 uppercase tracking-tight"
+          }
+        ), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "customerAddress",
+            value: editablePreviewData?.customerAddress || "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+            as: "div",
+            className: "text-sm text-slate-600 leading-normal whitespace-pre-line mt-0.5"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-4 text-sm flex items-center gap-1.5 text-slate-700" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-medium text-slate-600" }, "Subject :"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "departmentSubject",
+            value: editablePreviewData?.departmentSubject || "TR",
+            className: "font-medium text-slate-900"
+          }
+        ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-right flex flex-col items-end w-[46%] h-full" }, showDuplicate && /* @__PURE__ */ import_react16.default.createElement("div", { className: "border border-slate-300 rounded px-2.5 py-0.5 inline-block" }, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "duplicateBadge",
+            value: "DUPLICATE",
+            className: "text-[9px] font-bold text-slate-500 uppercase tracking-widest"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "invoiceTitle",
+            value: "INVOICE",
+            as: "h2",
+            className: "text-5xl font-semibold tracking-tight text-slate-900 mt-2"
+          }
+        ), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-sm font-semibold text-slate-600 mt-0.5" }, "# ", /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "invoiceNo",
+            value: editablePreviewData?.invoiceNo || "INV-001082",
+            className: "font-bold text-slate-800"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-4 text-right" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-xs font-medium text-slate-500 block" }, "Balance Due"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-xl font-semibold text-slate-950 mt-0.5" }, "PKR", /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "topBalanceDue",
+            value: formatNumber(editablePreviewData?.amount)
+          }
+        ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-auto mb-10 space-y-1.5 text-right w-full max-w-[400px]" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end items-center text-sm" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-slate-500 font-medium" }, "Invoice Date :"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "invoiceDate",
+            value: formatVerboseDateDisplay(editablePreviewData?.invoiceDate) || "10 Oct 2026",
+            className: "font-semibold w-[160px] text-slate-900 text-right"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end items-center text-sm" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-slate-500 font-medium" }, "Terms :"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "terms",
+            value: editablePreviewData?.terms || "Net 90",
+            className: "font-semibold w-[160px] text-slate-900 text-right"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end items-center text-sm" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-slate-500 font-medium" }, "Due Date :"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "dueDate",
+            value: formatVerboseDateDisplay(editablePreviewData?.dueDate) || "08 Jan 2027",
+            className: "font-semibold w-[160px] text-slate-900 text-right"
+          }
+        ))))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-3" }, /* @__PURE__ */ import_react16.default.createElement("table", { className: "invoice-table" }, /* @__PURE__ */ import_react16.default.createElement("thead", null, /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "40px", textAlign: "center" } }, "#"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { textAlign: "left" } }, "Item & Description"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "120px", textAlign: "right" } }, "Qty"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "90px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react16.default.createElement("th", { style: { width: "120px", textAlign: "right" } }, "Amount"))), /* @__PURE__ */ import_react16.default.createElement("tbody", null, /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("td", { style: { textAlign: "center", fontWeight: "semibold" } }, /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "rowNo_1", value: "1" })), /* @__PURE__ */ import_react16.default.createElement("td", null, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "itemDescription",
+            value: editablePreviewData?.itemDescription || "PETROL (STY#TSR-001)\nUNIT .01\nLABLE\nDSN PETROL\nSTY#TSR-001",
+            as: "div",
+            className: "font-mono text-xs font-semibold text-slate-900 whitespace-pre-line leading-relaxed"
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("td", { className: "qty-col" }, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "quantity",
+            value: formatNumber(editablePreviewData?.quantity),
+            className: "font-mono font-bold text-slate-900",
+            onValueChange: (val) => {
+              const q = parseFloat(String(val).replace(/,/g, "")) || 0;
+              const r2 = parseFloat(editablePreviewData?.rate) || 0;
+              const a = Math.round(q * r2 * 100) / 100;
+              setEditablePreviewData((prev) => ({ ...prev, quantity: q, amount: a }));
+            }
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("td", { className: "rate-col" }, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "rate",
+            value: formatNumber(editablePreviewData?.rate),
+            className: "font-mono font-bold text-slate-900",
+            onValueChange: (val) => {
+              const r2 = parseFloat(String(val).replace(/,/g, "")) || 0;
+              const q = parseFloat(editablePreviewData?.quantity) || 0;
+              const a = Math.round(q * r2 * 100) / 100;
+              setEditablePreviewData((prev) => ({ ...prev, rate: r2, amount: a }));
+            }
+          }
+        )), /* @__PURE__ */ import_react16.default.createElement("td", { className: "amount-col" }, /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "amount",
+            value: formatNumber(editablePreviewData?.amount),
+            className: "font-mono font-bold text-slate-950",
+            onValueChange: (val) => {
+              const a = parseFloat(String(val).replace(/,/g, "")) || 0;
+              setEditablePreviewData((prev) => ({ ...prev, amount: a }));
+            }
+          }
+        ))))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end mt-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "w-[400px] text-xs" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "invoice-due-highlight-no-bg" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-semibold text-slate-600" }, "Sub Total"), /* @__PURE__ */ import_react16.default.createElement("span", { className: "w-[180px] text-right font-semibold text-slate-900" }, /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "subTotal", value: formatNumber(editablePreviewData?.amount) }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "invoice-due-highlight-no-bg" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-semibold text-slate-600" }, "Total"), /* @__PURE__ */ import_react16.default.createElement("span", { className: "w-[180px] text-right font-semibold text-slate-900" }, "PKR", /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "totalAmount", value: formatNumber(editablePreviewData?.amount) }))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "invoice-due-highlight" }, /* @__PURE__ */ import_react16.default.createElement("span", null, "Balance Due"), /* @__PURE__ */ import_react16.default.createElement("span", { className: "w-[180px] text-right font-semibold text-slate-950" }, "PKR", /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "bottomBalanceDue", value: formatNumber(editablePreviewData?.amount) }))))))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "report-bottom-section pt-5 mt-auto" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-2 gap-6 items-end" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[12px] font-semibold text-slate-800 block mb-1" }, "Notes"), /* @__PURE__ */ import_react16.default.createElement(
+          EditableText,
+          {
+            editKey: "notes",
+            value: editablePreviewData?.notes || "Thanks for your business.\nChallan Number: 3706, 3708, 3700, 3721, 3723, 3725, 3728, 3729",
+            as: "div",
+            className: "text-[11px] text-slate-700 whitespace-pre-line"
+          }
+        ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end text-[10px] pt-1 border-t border-slate-800 font-mono text-slate-500 mt-4" }, /* @__PURE__ */ import_react16.default.createElement(EditableText, { editKey: "pageNo", value: "1" }))))
+      )));
+    }
+    return /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-col h-full space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between border-b border-border pb-3 shrink-0 no-print" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: activeTab === "create" ? "default" : "outline",
+        size: "sm",
+        onClick: () => {
+          setActiveTab("create");
+          if (onPreviewToggle) onPreviewToggle(false);
+        },
+        className: "text-xs gap-1.5"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Create Bill(s)")
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: activeTab === "history" ? "default" : "outline",
+        size: "sm",
+        onClick: () => {
+          setActiveTab("history");
+          if (onPreviewToggle) onPreviewToggle(false);
+        },
+        className: "text-xs gap-1.5"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Receipt, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Saved Invoices"),
+      savedBills && savedBills.length > 0 && /* @__PURE__ */ import_react16.default.createElement(Badge, { variant: "secondary", className: "ml-1 text-[10px] px-1.5 py-0 font-mono" }, savedBills.length)
+    ))), activeTab === "create" && /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex-1 overflow-y-auto space-y-5 pb-10" }, /* @__PURE__ */ import_react16.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Customer Bill & Invoice Generation"), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "Configure party, invoice dates, and add one or multiple bill items for A4 invoice printing")), selectedCustomer && /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: handleOpenProfileEditor,
+        className: "text-xs gap-1"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(BuildingComplex, { size: 13 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Customer Address Profile")
+    ))), /* @__PURE__ */ import_react16.default.createElement(CardContent, { className: "pt-4 space-y-5" }, formError && /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react16.default.createElement(CircleAlert, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, formError)), /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "bill-customer", required: true, className: "font-bold" }, "Select Customer / Party Name *"), /* @__PURE__ */ import_react16.default.createElement(
+      Input,
+      {
+        id: "bill-customer",
+        list: "bill-customer-datalist",
+        value: selectedCustomer,
+        onChange: (e) => {
+          setSelectedCustomer(e.target.value);
+          if (formError) setFormError("");
+        },
+        placeholder: "e.g. SELIMPEX, Sedimpex International, A.M. MER (PVT) LTD...",
+        className: "mt-1 font-semibold",
+        autoComplete: "off",
+        required: true
+      }
+    ), /* @__PURE__ */ import_react16.default.createElement("datalist", { id: "bill-customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react16.default.createElement("option", { key: i, value: c }))), selectedCustomer && /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-2 p-2 rounded bg-white border border-slate-200 text-[11px] text-slate-600 flex items-start justify-between" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-bold text-slate-900" }, "Bill To: "), /* @__PURE__ */ import_react16.default.createElement("span", null, currentCustomerProfile?.address ? currentCustomerProfile.address.replace(/\n/g, ", ") : "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan")), /* @__PURE__ */ import_react16.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleOpenProfileEditor,
+        className: "text-primary hover:underline font-bold text-[10px] shrink-0 ml-2 cursor-pointer"
+      },
+      "Edit"
+    ))), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "bill-date", required: true }, "Invoice Date"), /* @__PURE__ */ import_react16.default.createElement(
+      Input,
+      {
+        type: "date",
+        id: "bill-date",
+        value: invoiceDate,
+        onChange: (e) => setInvoiceDate(e.target.value),
+        className: "mt-1"
+      }
+    ), /* @__PURE__ */ import_react16.default.createElement("p", { className: "mt-1 text-[10px] text-muted-foreground font-semibold" }, formatVerboseDateDisplay(invoiceDate))), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "bill-subject" }, "Subject / Dept"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-1 grid grid-cols-2 gap-1.5" }, /* @__PURE__ */ import_react16.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setDepartmentSubject("TR"),
+        className: `h-9 px-2 text-xs font-bold rounded border transition-all cursor-pointer ${departmentSubject === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-white text-muted-foreground border-input"}`
+      },
+      "TR"
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setDepartmentSubject("TB"),
+        className: `h-9 px-2 text-xs font-bold rounded border transition-all cursor-pointer ${departmentSubject === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-white text-muted-foreground border-input"}`
+      },
+      "TB"
+    )))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react16.default.createElement("h3", { className: "text-sm font-bold text-foreground flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(Receipt, { size: 16, className: "text-primary" }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Invoices & Items to Generate (", billsQueue.length, ")")), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "outline",
+        size: "sm",
+        onClick: handleAddMoreBill,
+        className: "text-xs gap-1 border-primary/30 text-primary hover:bg-primary/5 cursor-pointer font-bold"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Add Another Bill / Invoice")
+    )), billsQueue.map((bill, index) => /* @__PURE__ */ import_react16.default.createElement(
+      "div",
+      {
+        key: bill.id || index,
+        className: "p-4 rounded-xl border border-border bg-card shadow-xs space-y-4 relative group"
+      },
+      /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between border-b border-border/70 pb-2.5" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react16.default.createElement(Badge, { variant: "default", className: "text-xs font-mono font-bold px-2 py-0.5" }, "Bill #", index + 1), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `inv-${index}`, className: "text-xs font-semibold text-muted-foreground" }, "Invoice No:"), /* @__PURE__ */ import_react16.default.createElement(
+        Input,
+        {
+          id: `inv-${index}`,
+          value: bill.invoiceNo,
+          onChange: (e) => handleBillChange(index, "invoiceNo", e.target.value),
+          className: "h-7 w-36 text-xs font-mono font-bold bg-primary/5 border-primary/20 text-primary"
+        }
+      ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, customerChallans.length > 0 && /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          type: "button",
+          variant: "outline",
+          size: "sm",
+          onClick: () => handleOpenChallanPicker(index),
+          className: "h-7 text-[11px] gap-1 text-primary border-primary/30 hover:bg-primary/5"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(ExternalLink, { size: 12 }),
+        /* @__PURE__ */ import_react16.default.createElement("span", null, "Select from Recorded Challans (", customerChallans.length, ")")
+      ), billsQueue.length > 1 && /* @__PURE__ */ import_react16.default.createElement(
+        Button,
+        {
+          type: "button",
+          variant: "ghost",
+          size: "icon",
+          onClick: () => handleRemoveBill(index),
+          className: "h-7 w-7 text-muted-foreground hover:text-destructive",
+          title: "Remove Bill"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(Trash, { size: 13 })
+      ))),
+      customerPreviousItems.length > 0 && /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5 pt-0.5" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-[10.5px] font-bold text-muted-foreground flex items-center gap-1" }, /* @__PURE__ */ import_react16.default.createElement(Sparkles, { size: 11, className: "text-amber-500" }), "Quick Item Autofill:"), customerPreviousItems.map((sug, sIdx) => /* @__PURE__ */ import_react16.default.createElement(
+        "button",
+        {
+          key: sIdx,
+          type: "button",
+          onClick: () => handleBillChange(index, "itemDescription", sug.sampleFormatted),
+          className: "text-[10px] px-2 py-0.5 rounded bg-muted hover:bg-primary hover:text-white transition-all font-medium border border-border cursor-pointer"
+        },
+        sug.item,
+        " ",
+        sug.design && `(${sug.design})`
+      ))),
+      /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-3.5" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-5" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `desc-${index}`, required: true, className: "text-xs" }, "Item & Description (Multilines for Invoice) *"), /* @__PURE__ */ import_react16.default.createElement(
+        Textarea,
+        {
+          id: `desc-${index}`,
+          rows: 3,
+          value: bill.itemDescription,
+          onChange: (e) => handleBillChange(index, "itemDescription", e.target.value),
+          placeholder: "e.g.\nPETROL (STY#TSR-001)\nUNIT .01\nLABLE\nDSN PETROL\nSTY#TSR-001",
+          className: "mt-1 font-mono text-xs",
+          required: true
+        }
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `qty-${index}`, required: true, className: "text-xs" }, "Quantity *"), /* @__PURE__ */ import_react16.default.createElement(
+        Input,
+        {
+          type: "number",
+          id: `qty-${index}`,
+          value: bill.quantity,
+          onChange: (e) => handleBillChange(index, "quantity", e.target.value),
+          placeholder: "e.g. 27268",
+          min: "0",
+          step: "any",
+          className: "mt-1 font-mono font-bold text-sm",
+          required: true
+        }
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-1" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `unit-${index}`, className: "text-xs" }, "Unit"), /* @__PURE__ */ import_react16.default.createElement(
+        "select",
+        {
+          id: `unit-${index}`,
+          value: bill.unit || "PCS",
+          onChange: (e) => handleBillChange(index, "unit", e.target.value),
+          className: "w-full mt-1 text-xs font-semibold border border-input rounded-md h-9 px-1.5 bg-background text-foreground"
+        },
+        /* @__PURE__ */ import_react16.default.createElement("option", { value: "PCS" }, "PCS"),
+        /* @__PURE__ */ import_react16.default.createElement("option", { value: "KG" }, "KG"),
+        /* @__PURE__ */ import_react16.default.createElement("option", { value: "SET" }, "SET"),
+        /* @__PURE__ */ import_react16.default.createElement("option", { value: "MTR" }, "MTR"),
+        /* @__PURE__ */ import_react16.default.createElement("option", { value: "ROLL" }, "ROLL")
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `rate-${index}`, required: true, className: "text-xs" }, "Rate (Rs.) *"), /* @__PURE__ */ import_react16.default.createElement(
+        Input,
+        {
+          type: "number",
+          id: `rate-${index}`,
+          value: bill.rate,
+          onChange: (e) => handleBillChange(index, "rate", e.target.value),
+          placeholder: "e.g. 4.50",
+          min: "0",
+          step: "any",
+          className: "mt-1 font-mono font-bold text-sm text-primary",
+          required: true
+        }
+      )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { className: "text-xs font-bold text-emerald-800" }, "Amount (PKR)"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "mt-1 h-9 px-3 flex items-center font-mono font-black text-sm text-emerald-700 bg-emerald-50 rounded-md border border-emerald-200" }, "Rs. ", formatNumber(bill.amount)))),
+      /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: `notes-${index}`, className: "text-xs" }, "Notes & Challan Numbers (Appears at bottom of Invoice)"), /* @__PURE__ */ import_react16.default.createElement(
+        Input,
+        {
+          id: `notes-${index}`,
+          value: bill.notes,
+          onChange: (e) => handleBillChange(index, "notes", e.target.value),
+          placeholder: "e.g. Thanks for your business. Challan Number: 3706, 3708, 3700...",
+          className: "mt-1 text-xs font-mono"
+        }
+      ))
+    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "outline",
+        size: "default",
+        onClick: handleAddMoreBill,
+        className: "gap-1.5 font-bold"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Plus, { size: 15 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Add Another Bill / Item")
+    ), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "outline",
+        size: "default",
+        onClick: () => {
+          setBillsQueue([
+            {
+              id: "temp_1",
+              invoiceNo: settings?.nextInvoiceNo || "INV-001083",
+              itemDescription: "",
+              quantity: "",
+              unit: "PCS",
+              rate: "",
+              amount: 0,
+              notes: "Thanks for your business.\nChallan Number: ",
+              selectedChallans: []
+            }
+          ]);
+          setFormError("");
+        }
+      },
+      /* @__PURE__ */ import_react16.default.createElement(RotateCcw, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Reset")
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "default",
+        size: "default",
+        onClick: handleLaunchPreview,
+        className: "gap-2 font-bold px-5 bg-primary hover:bg-primary/90"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Eye, { size: 15 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Preview & Edit A4 Invoice (", billsQueue.length, ")")
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "default",
+        size: "default",
+        onClick: handleDirectSaveFromForm,
+        className: "gap-2 font-bold px-5 bg-emerald-600 hover:bg-emerald-700 text-white"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(CircleCheck, { size: 15 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Save Bill to History (", billsQueue.length, ")")
+    )))))), activeTab === "history" && /* @__PURE__ */ import_react16.default.createElement(Card, { className: "flex-1 overflow-hidden border border-border shadow-xs" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Saved Customer Invoices (", savedBills.length, ")"), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "View, reprint, or manage all generated customer bills")), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        onClick: () => setActiveTab("create"),
+        className: "text-xs gap-1"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "New Invoice")
+    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react16.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react16.default.createElement("thead", null, /* @__PURE__ */ import_react16.default.createElement("tr", { className: "border-b border-border bg-muted/50 text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center" }, "#"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4" }, "Invoice #"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4" }, "Date"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4" }, "Customer"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4" }, "Item & Description"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Quantity"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Rate"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Amount (PKR)"), /* @__PURE__ */ import_react16.default.createElement("th", { className: "py-2.5 px-4 text-right" }, "Actions"))), /* @__PURE__ */ import_react16.default.createElement("tbody", { className: "divide-y divide-border" }, savedBills.length === 0 ? /* @__PURE__ */ import_react16.default.createElement("tr", null, /* @__PURE__ */ import_react16.default.createElement("td", { colSpan: 9, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react16.default.createElement(Receipt, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), 'No customer invoices generated yet. Click "Create Bill(s)" above to generate one!')) : savedBills.map((bill, idx) => /* @__PURE__ */ import_react16.default.createElement("tr", { key: bill.id || idx, className: "hover:bg-muted/30 transition-colors" }, /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-primary" }, bill.invoiceNo || "INV-001081"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4" }, formatVerboseDateDisplay(bill.invoiceDate)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 font-bold text-foreground" }, bill.customer), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 font-mono text-[11px] max-w-xs truncate" }, bill.itemDescription), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono font-semibold" }, formatNumber(bill.quantity), " ", bill.unit || "PCS"), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono" }, formatNumber(bill.rate)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono font-extrabold text-emerald-600" }, "Rs. ", formatNumber(bill.amount)), /* @__PURE__ */ import_react16.default.createElement("td", { className: "py-2.5 px-4 text-right" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "inline-flex items-center gap-1.5" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: () => {
+          setPreviewBills([bill]);
+          setPreviewIndex(0);
+          setEditablePreviewData({ ...bill });
+          setActiveTab("preview");
+          if (onPreviewToggle) onPreviewToggle(true);
+        },
+        className: "h-7 text-xs gap-1"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Eye, { size: 12 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Preview")
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "ghost",
+        size: "icon",
+        onClick: () => onDeleteBill && onDeleteBill(bill.id),
+        className: "h-7 w-7 text-muted-foreground hover:text-destructive",
+        title: "Delete"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Trash, { size: 13 })
+    ))))))))), challanPickerModal.isOpen && /* @__PURE__ */ import_react16.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-2xs" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "w-full max-w-2xl bg-card border border-border rounded-xl shadow-2xl p-5 space-y-4 max-h-[85vh] flex flex-col" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between border-b border-border pb-2.5" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement("h3", { className: "font-bold text-sm text-foreground" }, "Select Recorded Challans for ", selectedCustomer), /* @__PURE__ */ import_react16.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, "Checkmark challans to auto-calculate total quantity and auto-fill challan numbers")), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "ghost",
+        size: "sm",
+        onClick: () => setChallanPickerModal({ isOpen: false, billIndex: null, selectedIds: [] })
+      },
+      "\u2715"
+    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex-1 overflow-y-auto space-y-1.5 divide-y divide-border" }, customerChallans.map((ch) => {
+      const isChecked = challanPickerModal.selectedIds.includes(ch.id);
+      return /* @__PURE__ */ import_react16.default.createElement(
+        "label",
+        {
+          key: ch.id,
+          className: "flex items-center gap-3 p-2.5 hover:bg-muted/30 rounded cursor-pointer transition-colors"
+        },
+        /* @__PURE__ */ import_react16.default.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: isChecked,
+            onChange: () => {
+              setChallanPickerModal((prev) => {
+                const current = [...prev.selectedIds];
+                const exists = current.includes(ch.id);
+                return {
+                  ...prev,
+                  selectedIds: exists ? current.filter((id) => id !== ch.id) : [...current, ch.id]
+                };
+              });
+            },
+            className: "rounded border-input text-primary focus:ring-primary h-4 w-4"
+          }
+        ),
+        /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex-1 text-xs" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-mono font-bold text-primary" }, "#", ch.serialNo), ch.challanNo && /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-muted-foreground font-mono" }, "(", ch.challanNo, ")"), /* @__PURE__ */ import_react16.default.createElement("span", { className: "font-semibold text-foreground" }, ch.item || "Panel"), ch.design && /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-muted-foreground" }, "(", ch.design, ")")), /* @__PURE__ */ import_react16.default.createElement("div", { className: "text-[11px] text-muted-foreground mt-0.5" }, "Date: ", ch.date, " | Dept: ", ch.department, " | Quantity: ", /* @__PURE__ */ import_react16.default.createElement("strong", { className: "text-foreground" }, ch.totalQuantity, " ", ch.quantityUnit || "Pcs")))
+      );
+    })), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-between items-center pt-3 border-t border-border" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "text-xs text-muted-foreground" }, "Selected: ", /* @__PURE__ */ import_react16.default.createElement("strong", null, challanPickerModal.selectedIds.length), " challan(s)"), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: () => setChallanPickerModal({ isOpen: false, billIndex: null, selectedIds: [] })
+      },
+      "Cancel"
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        onClick: handleApplyPickedChallans,
+        className: "gap-1 font-bold"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Check, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Apply to Bill")
+    ))))), customerProfileModal.isOpen && /* @__PURE__ */ import_react16.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-2xs" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "w-full max-w-md bg-card border border-border rounded-xl shadow-2xl p-5 space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center justify-between border-b border-border pb-2.5" }, /* @__PURE__ */ import_react16.default.createElement("h3", { className: "font-bold text-sm text-foreground" }, "Customer Billing Profile: ", customerProfileModal.customer), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "ghost",
+        size: "sm",
+        onClick: () => setCustomerProfileModal((prev) => ({ ...prev, isOpen: false }))
+      },
+      "\u2715"
+    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "prof-address", required: true, className: "text-xs" }, "Full Billing Address (Printed on Invoices)"), /* @__PURE__ */ import_react16.default.createElement(
+      Textarea,
+      {
+        id: "prof-address",
+        rows: 4,
+        value: customerProfileModal.address,
+        onChange: (e) => setCustomerProfileModal((prev) => ({ ...prev, address: e.target.value })),
+        placeholder: "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+        className: "mt-1 text-xs leading-relaxed"
+      }
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "prof-phone", className: "text-xs" }, "Phone / Mobile"), /* @__PURE__ */ import_react16.default.createElement(
+      Input,
+      {
+        id: "prof-phone",
+        value: customerProfileModal.phone,
+        onChange: (e) => setCustomerProfileModal((prev) => ({ ...prev, phone: e.target.value })),
+        placeholder: "e.g. 021-36993159",
+        className: "mt-1 text-xs"
+      }
+    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "prof-contact", className: "text-xs" }, "Contact Person"), /* @__PURE__ */ import_react16.default.createElement(
+      Input,
+      {
+        id: "prof-contact",
+        value: customerProfileModal.contactPerson,
+        onChange: (e) => setCustomerProfileModal((prev) => ({ ...prev, contactPerson: e.target.value })),
+        placeholder: "e.g. Tariq Bhai",
+        className: "mt-1 text-xs"
+      }
+    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: () => setCustomerProfileModal((prev) => ({ ...prev, isOpen: false }))
+      },
+      "Cancel"
+    ), /* @__PURE__ */ import_react16.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        onClick: handleSaveProfile,
+        className: "gap-1 font-bold"
+      },
+      /* @__PURE__ */ import_react16.default.createElement(Check, { size: 14 }),
+      /* @__PURE__ */ import_react16.default.createElement("span", null, "Save Profile")
+    )))));
   }
 
   // src/react/Settings.jsx
-  var import_react16 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
   function Settings2({ settings, onSaveSettings, onBackup, onRestore }) {
-    const [formData, setFormData] = (0, import_react16.useState)({
+    const [formData, setFormData] = (0, import_react17.useState)({
       companyName: "",
       subtitle: "",
       documentTitle: "DELIVERY CHALLAN / GATE PASS",
@@ -29483,7 +30991,7 @@
       defaultPreparedBy: "",
       nextSerial: "0710"
     });
-    (0, import_react16.useEffect)(() => {
+    (0, import_react17.useEffect)(() => {
       if (settings) {
         setFormData({
           companyName: settings.companyName || "",
@@ -29504,7 +31012,7 @@
       e.preventDefault();
       onSaveSettings(formData);
     };
-    return /* @__PURE__ */ import_react16.default.createElement("div", { className: "space-y-6 max-w-4xl" }, /* @__PURE__ */ import_react16.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(BuildingComplex, { className: "text-primary h-5 w-5" }), /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Company Profile & Slip Header")), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "These details appear on the printed delivery challan slips and landscape reports")), /* @__PURE__ */ import_react16.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react16.default.createElement("form", { onSubmit: handleSubmit, className: "space-y-4" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "companyName", required: true }, "Company Name (Printed on Slips)"), /* @__PURE__ */ import_react16.default.createElement(
+    return /* @__PURE__ */ import_react17.default.createElement("div", { className: "space-y-6 max-w-4xl" }, /* @__PURE__ */ import_react17.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react17.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react17.default.createElement(BuildingComplex, { className: "text-primary h-5 w-5" }), /* @__PURE__ */ import_react17.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Company Profile & Slip Header")), /* @__PURE__ */ import_react17.default.createElement(CardDescription, null, "These details appear on the printed delivery challan slips and landscape reports")), /* @__PURE__ */ import_react17.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react17.default.createElement("form", { onSubmit: handleSubmit, className: "space-y-4" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "companyName", required: true }, "Company Name (Printed on Slips)"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "companyName",
@@ -29513,7 +31021,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "subtitle" }, "Tagline / Subtitle"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "subtitle" }, "Tagline / Subtitle"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "subtitle",
@@ -29521,7 +31029,7 @@
         value: formData.subtitle,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "documentTitle", required: true }, "Document Title"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "documentTitle", required: true }, "Document Title"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "documentTitle",
@@ -29530,7 +31038,7 @@
         onChange: handleChange,
         required: true
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "phone" }, "Phone Numbers"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "phone" }, "Phone Numbers"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "phone",
@@ -29538,7 +31046,7 @@
         value: formData.phone,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "address" }, "Address"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "address" }, "Address"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "address",
@@ -29546,7 +31054,7 @@
         value: formData.address,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "defaultPreparedBy" }, "Default Prepared By Name"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "defaultPreparedBy" }, "Default Prepared By Name"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "defaultPreparedBy",
@@ -29554,7 +31062,7 @@
         value: formData.defaultPreparedBy,
         onChange: handleChange
       }
-    )), /* @__PURE__ */ import_react16.default.createElement("div", null, /* @__PURE__ */ import_react16.default.createElement(Label, { htmlFor: "nextSerial" }, "Next Serial Number (Suggestion)"), /* @__PURE__ */ import_react16.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "nextSerial" }, "Next Serial Number (Suggestion)"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "nextSerial",
@@ -29563,14 +31071,14 @@
         onChange: handleChange,
         className: "font-mono"
       }
-    ))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react16.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react16.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react16.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react16.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react16.default.createElement(ShieldCheck, { className: "text-emerald-600 h-5 w-5" }), /* @__PURE__ */ import_react16.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Database Backup & Portability")), /* @__PURE__ */ import_react16.default.createElement(CardDescription, null, "Safeguard your challan records or transfer data to another computer in the company")), /* @__PURE__ */ import_react16.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "flex flex-wrap gap-3" }, /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "outline", size: "default", onClick: onBackup }, /* @__PURE__ */ import_react16.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react16.default.createElement(Button, { variant: "outline", size: "default", onClick: onRestore }, /* @__PURE__ */ import_react16.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react16.default.createElement("span", null, "Restore from Backup File"))))));
+    ))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react17.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react17.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react17.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react17.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react17.default.createElement(ShieldCheck, { className: "text-emerald-600 h-5 w-5" }), /* @__PURE__ */ import_react17.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Database Backup & Portability")), /* @__PURE__ */ import_react17.default.createElement(CardDescription, null, "Safeguard your challan records or transfer data to another computer in the company")), /* @__PURE__ */ import_react17.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "flex flex-wrap gap-3" }, /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "default", onClick: onBackup }, /* @__PURE__ */ import_react17.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "default", onClick: onRestore }, /* @__PURE__ */ import_react17.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Restore from Backup File"))))));
   }
 
   // src/react/SlipModal.jsx
-  var import_react17 = __toESM(require_react());
+  var import_react18 = __toESM(require_react());
   function SlipModal({ challan, settings, onClose, onPrint }) {
     if (!challan) return null;
-    (0, import_react17.useEffect)(() => {
+    (0, import_react18.useEffect)(() => {
       const handleKeyDown = (e) => {
         if (e.key === "Escape") onClose?.();
       };
@@ -29593,18 +31101,18 @@
     const isHeat = challan.processType === "Printing Heat Transfer";
     const isDirect = challan.processType === "Direct Print";
     const isOther = challan.processType === "Other" || challan.processType === "Other / Sticker / Return";
-    return /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-overlay active fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-container relative w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-header flex items-center justify-between border-b border-border px-5 py-3.5 bg-muted/30" }, /* @__PURE__ */ import_react17.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Delivery Challan Slip Preview"), /* @__PURE__ */ import_react17.default.createElement(
+    return /* @__PURE__ */ import_react18.default.createElement("div", { className: "modal-overlay active fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "modal-container relative w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "modal-header flex items-center justify-between border-b border-border px-5 py-3.5 bg-muted/30" }, /* @__PURE__ */ import_react18.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Delivery Challan Slip Preview"), /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         className: "rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer",
         onClick: onClose
       },
-      /* @__PURE__ */ import_react17.default.createElement(X, { size: 16 })
-    )), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-body overflow-y-auto p-4 bg-slate-100/70" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react17.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react17.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react17.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react17.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react17.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react17.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Department:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.department || "TR"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Bill Status:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.billType || "Bill Pending"), challan.billNo ? ` (Inv: ${challan.billNo})` : "")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react17.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || "-"), challan.amount ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { display: "flex", justifyContent: "flex-end", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react17.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react17.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount)))) : null), challan.remarks ? /* @__PURE__ */ import_react17.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "30px", fontSize: "12px" } }, /* @__PURE__ */ import_react17.default.createElement("b", null, "Remarks:"), " ", challan.remarks) : null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react17.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react17.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react17.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20" }, /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "outline", size: "sm", onClick: onClose }, "Close"), /* @__PURE__ */ import_react17.default.createElement(Button, { variant: "default", size: "sm", onClick: onPrint }, /* @__PURE__ */ import_react17.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react17.default.createElement("span", null, "Print Slip")))));
+      /* @__PURE__ */ import_react18.default.createElement(X, { size: 16 })
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "modal-body overflow-y-auto p-4 bg-slate-100/70" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-container", id: "printable-slip" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-header" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-logo-box" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-emblem" }, "MP"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-company-text" }, /* @__PURE__ */ import_react18.default.createElement("h2", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react18.default.createElement("p", null, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945"))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-title-box" }, /* @__PURE__ */ import_react18.default.createElement("h1", null, settings?.documentTitle || "DELIVERY CHALLAN / GATE PASS"))), /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", paddingBottom: "6px", borderBottom: "2px solid #000" } }, /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "14px", fontWeight: "800", display: "flex", alignItems: "center", gap: "6px" } }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Serial No."), /* @__PURE__ */ import_react18.default.createElement("span", { style: { border: "2px solid #dc2626", color: "#dc2626", padding: "2px 8px", borderRadius: "4px", fontSize: "17px", fontFamily: "monospace" } }, challan.serialNo || "---"), challan.challanNo && /* @__PURE__ */ import_react18.default.createElement("span", { style: { fontSize: "12px", fontWeight: "normal", marginLeft: "8px" } }, "(Challan M.S: ", /* @__PURE__ */ import_react18.default.createElement("b", null, challan.challanNo), ")")), /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "12.5px", textAlign: "right" } }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("b", null, "Date:"), " ", /* @__PURE__ */ import_react18.default.createElement("span", { style: { borderBottom: "1px dotted #000", padding: "0 6px", fontWeight: "bold" } }, formatDateDisplay(challan.date))), challan.time && /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "11px", color: "#333", marginTop: "2px" } }, /* @__PURE__ */ import_react18.default.createElement("b", null, "Time:"), " ", challan.time))), /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", alignItems: "flex-end", marginBottom: "10px", fontSize: "14px", borderBottom: "1.5px dotted #000", paddingBottom: "3px" } }, /* @__PURE__ */ import_react18.default.createElement("span", { style: { fontWeight: "800", width: "45px" } }, "To:"), /* @__PURE__ */ import_react18.default.createElement("span", { style: { fontWeight: "800", color: "#000", fontSize: "15px", flex: 1 } }, challan.customer || "")), /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "10.5px", marginBottom: "6px", fontStyle: "italic", color: "#333" } }, "Kindly Receive the following goods in good condition:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-checkboxes" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-box-check" }, isHeat ? "\u2714" : ""), /* @__PURE__ */ import_react18.default.createElement("span", null, "Printing Heat Transfer")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-box-check" }, isDirect ? "\u2714" : ""), /* @__PURE__ */ import_react18.default.createElement("span", null, "Direct Print")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-checkbox-item" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-box-check" }, isOther ? "\u2714" : ""), /* @__PURE__ */ import_react18.default.createElement("span", null, "Other ", challan.otherProcess ? `(${challan.otherProcess})` : ""))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-meta-grid" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Department:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react18.default.createElement("b", null, challan.department || "TR"))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Bill Status:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react18.default.createElement("b", null, challan.billType || "Bill Pending"), challan.billNo ? ` (Inv: ${challan.billNo})` : "")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Your Challan No.:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, challan.yourChallanNo || "-")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Style #:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, challan.styleNo || "-")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Design:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, /* @__PURE__ */ import_react18.default.createElement("b", null, challan.design || "-"))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Item:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, challan.item || "-")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-field", style: { gridColumn: "1 / -1" } }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-label" }, "Body Colour:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "slip-field-value" }, challan.bodyColour || "-"))), /* @__PURE__ */ import_react18.default.createElement("div", { style: { border: "1.5px solid #000", padding: "10px", margin: "12px 0", background: "#fafafa" } }, /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", marginBottom: "4px", borderBottom: "1px dotted #999", paddingBottom: "2px" } }, "Quantity & Items Breakdown:"), /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "13px", lineHeight: "1.4", whiteSpace: "pre-wrap", marginBottom: "8px" } }, challan.quantityDetails || "-"), challan.amount ? /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", justifyContent: "flex-end", alignItems: "center", borderTop: "1px solid #000", paddingTop: "6px" } }, /* @__PURE__ */ import_react18.default.createElement("div", { style: { fontSize: "13.5px", fontWeight: "bold" } }, "Amount: ", /* @__PURE__ */ import_react18.default.createElement("span", { style: { fontSize: "15px" } }, "Rs. ", formatNumber(challan.amount)))) : null), challan.remarks ? /* @__PURE__ */ import_react18.default.createElement("div", { style: { border: "1px dashed #000", padding: "6px 8px", margin: "10px 0", minHeight: "30px", fontSize: "12px" } }, /* @__PURE__ */ import_react18.default.createElement("b", null, "Remarks:"), " ", challan.remarks) : null, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-signatures" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", null, challan.preparedBy || settings?.defaultPreparedBy || ""), /* @__PURE__ */ import_react18.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Prepare By")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", null, challan.vehicleNo || ""), /* @__PURE__ */ import_react18.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Vehicle No.")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "slip-signature-box" }, /* @__PURE__ */ import_react18.default.createElement("div", null, challan.receivedBy || ""), /* @__PURE__ */ import_react18.default.createElement("div", { style: { marginTop: "4px", borderTop: "1px solid #000", paddingTop: "4px" } }, "Received By"))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "modal-footer flex items-center justify-end gap-2.5 border-t border-border px-5 py-3 bg-muted/20" }, /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "outline", size: "sm", onClick: onClose }, "Close"), /* @__PURE__ */ import_react18.default.createElement(Button, { variant: "default", size: "sm", onClick: onPrint }, /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Print Slip")))));
   }
 
   // src/react/Suppliers/SupplierModule.jsx
-  var import_react22 = __toESM(require_react());
+  var import_react23 = __toESM(require_react());
 
   // src/react/Suppliers/reports/ReportPaginationHelper.js
   function paginateReportEntries({
@@ -29674,7 +31182,7 @@
   }
 
   // src/react/Suppliers/reports/SupplierLedgerReport.jsx
-  var import_react18 = __toESM(require_react());
+  var import_react19 = __toESM(require_react());
   function SupplierLedgerReport({
     pageRows,
     pageIdx,
@@ -29694,63 +31202,63 @@
     const isFirstPage = pageIdx === 0;
     const isLastPage = pageIdx === totalPages - 1;
     const tableModeClass = isPortrait ? "portrait-ledger" : "landscape-ledger";
-    return /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "ledger-header" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "meta-top-left" }, "Print Date & Time : ", /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_printTime", value: todayStr })), /* @__PURE__ */ import_react18.default.createElement("span", { className: "meta-top-right" }, "Page No : Page 1 of ", totalPages), /* @__PURE__ */ import_react18.default.createElement(
+    return /* @__PURE__ */ import_react19.default.createElement(import_react19.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-header" }, /* @__PURE__ */ import_react19.default.createElement("span", { className: "meta-top-left" }, "Print Date & Time : ", /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_printTime", value: todayStr })), /* @__PURE__ */ import_react19.default.createElement("span", { className: "meta-top-right" }, "Page No : Page 1 of ", totalPages), /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_companyTitle",
         value: settings?.companyName || "M.P. TEXTILE INDUSTRY",
         as: "h1"
       }
-    ), /* @__PURE__ */ import_react18.default.createElement("div", { className: "ledger-subtitle" }, /* @__PURE__ */ import_react18.default.createElement(
+    ), /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-subtitle" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_periodTitle",
         value: `Ledger From ${periodStartDate ? formatDateDisplay(periodStartDate) : "01/01/2025"} To ${toDate ? formatDateDisplay(toDate) : formatDateDisplay((/* @__PURE__ */ new Date()).toISOString().split("T")[0])}`
       }
-    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "ledger-account-bar" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Account / Supplier:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs font-bold text-slate-900 tracking-tight" }, /* @__PURE__ */ import_react18.default.createElement(
+    )), /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-account-bar" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react19.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Account / Supplier:"), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-xs font-bold text-slate-900 tracking-tight" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_accountName",
         value: filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - IQRA DYES & CHEMICALS"
       }
-    ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Net Balance:"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs font-bold font-mono text-slate-900" }, /* @__PURE__ */ import_react18.default.createElement(
+    ))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react19.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Net Balance:"), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-xs font-bold font-mono text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_netBalTop",
         value: `Rs. ${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}`
       }
-    ))))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - LEDGER (CONTD.)"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages)), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Supplier: ", filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - IQRA DYES & CHEMICALS"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-mono text-slate-900" }, "Current Balance: Rs. ", formatNumber(Math.abs(stats.netBalance)), " ", stats.netBalance >= 0 ? "DR" : "CR"))), /* @__PURE__ */ import_react18.default.createElement("table", { className: `ledger-table ${tableModeClass}` }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-posting" }, "Posting #"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-voucher" }, "Voucher #"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-date" }, "Voucher Date"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-type" }, "Voucher Type"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-details" }, "Details"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-debit text-right" }, "Debit"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-credit text-right" }, "Credit"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "col-balance text-right" }, "Balance"))), /* @__PURE__ */ import_react18.default.createElement("tbody", null, isFirstPage && /* @__PURE__ */ import_react18.default.createElement("tr", { className: "ledger-opening-row" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 4, className: "text-center italic font-semibold" }, /* @__PURE__ */ import_react18.default.createElement(
+    ))))) : /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - LEDGER (CONTD.)"), /* @__PURE__ */ import_react19.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages)), /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Supplier: ", filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - IQRA DYES & CHEMICALS"), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-mono text-slate-900" }, "Current Balance: Rs. ", formatNumber(Math.abs(stats.netBalance)), " ", stats.netBalance >= 0 ? "DR" : "CR"))), /* @__PURE__ */ import_react19.default.createElement("table", { className: `ledger-table ${tableModeClass}` }, /* @__PURE__ */ import_react19.default.createElement("thead", null, /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-posting" }, "Posting #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-voucher" }, "Voucher #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-date" }, "Voucher Date"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-type" }, "Voucher Type"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-details" }, "Details"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-debit text-right" }, "Debit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-credit text-right" }, "Credit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-balance text-right" }, "Balance"))), /* @__PURE__ */ import_react19.default.createElement("tbody", null, isFirstPage && /* @__PURE__ */ import_react19.default.createElement("tr", { className: "ledger-opening-row" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 4, className: "text-center italic font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_obLabel",
         value: `Opening Balance on ${periodStartDate ? formatDateDisplay(periodStartDate) : "01/01/2025"}`
       }
-    )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-details text-center font-mono" }, "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(
+    )), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-details text-center font-mono" }, "-"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_obDebit",
         value: stats.openingBalance >= 0 ? formatNumber(stats.openingBalance) : "0.00"
       }
-    )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(
+    )), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_obCredit",
         value: stats.openingBalance < 0 ? formatNumber(Math.abs(stats.openingBalance)) : "0.00"
       }
-    )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-balance text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react18.default.createElement(
+    )), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-balance text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_obBalance",
         value: `${formatNumber(Math.abs(stats.openingBalance))} ${stats.openingBalance >= 0 ? "DR" : "CR"}`
       }
-    ))), pageRows.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 8, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No transactions recorded for the selected supplier/period.")) : pageRows.map((entry, rIdx) => {
+    ))), pageRows.length === 0 ? /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 8, style: { textAlign: "center", padding: "30px", color: "#64748b" } }, "No transactions recorded for the selected supplier/period.")) : pageRows.map((entry, rIdx) => {
       const isDebit = !entry.isPayment;
-      return /* @__PURE__ */ import_react18.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-posting text-center font-mono" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_postingNo`, value: entry.postingNo || startIdx + rIdx + 1 })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-voucher text-center font-mono font-semibold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_voucherDisplay`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-date text-center font-mono text-[8px]" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-type text-center" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: `text-[7.5px] font-bold uppercase px-1 py-0.5 rounded ${entry.isPayment ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}` }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_type`, value: entry.isPayment ? "Credit Note" : "Debit Note" }))), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-details text-left" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "ledger-details-cell", title: entry.detailsCol }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_details`, value: entry.detailsCol }))), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_debit`, value: isDebit ? formatNumber(entry.inwardVal) : "0.00" })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_credit`, value: !isDebit ? formatNumber(entry.paidVal) : "0.00" })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-balance text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `${entry.id}_balance`, value: `${formatNumber(Math.abs(entry.runningBalance))} ${entry.runningBalance >= 0 ? "DR" : "CR"}` })));
-    })), isLastPage && /* @__PURE__ */ import_react18.default.createElement("tfoot", null, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "ledger-total-row" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 4, className: "text-right font-bold uppercase pr-3" }, "Total"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-details text-center font-semibold text-slate-600" }, "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_totalPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_totalPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-balance text-right font-mono font-bold" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_totalNetBalance", value: `${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}` }))), /* @__PURE__ */ import_react18.default.createElement("tr", { className: "ledger-grand-total-row" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 4, className: "text-right font-black uppercase pr-3" }, "Grand Total"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-details text-center font-bold text-slate-700" }, "-"), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-debit text-right font-mono font-black" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_gtPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-credit text-right font-mono font-black" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_gtPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react18.default.createElement("td", { className: "col-balance text-right font-mono font-black" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "ledger_gtNetBalance", value: `${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}` }))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL SUPPLIER RECORD` })), /* @__PURE__ */ import_react18.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
+      return /* @__PURE__ */ import_react19.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-posting text-center font-mono" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_postingNo`, value: entry.postingNo || startIdx + rIdx + 1 })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-voucher text-center font-mono font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_voucherDisplay`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-date text-center font-mono text-[8px]" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-type text-center" }, /* @__PURE__ */ import_react19.default.createElement("span", { className: `text-[7.5px] font-bold uppercase px-1 py-0.5 rounded ${entry.isPayment ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}` }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_type`, value: entry.isPayment ? "Credit Note" : "Debit Note" }))), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-details text-left" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-details-cell", title: entry.detailsCol }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_details`, value: entry.detailsCol }))), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_debit`, value: isDebit ? formatNumber(entry.inwardVal) : "0.00" })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_credit`, value: !isDebit ? formatNumber(entry.paidVal) : "0.00" })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-balance text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_balance`, value: `${formatNumber(Math.abs(entry.runningBalance))} ${entry.runningBalance >= 0 ? "DR" : "CR"}` })));
+    })), isLastPage && /* @__PURE__ */ import_react19.default.createElement("tfoot", null, /* @__PURE__ */ import_react19.default.createElement("tr", { className: "ledger-total-row" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 4, className: "text-right font-bold uppercase pr-3" }, "Total"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-details text-center font-semibold text-slate-600" }, "-"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-debit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_totalPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-credit text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_totalPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-balance text-right font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_totalNetBalance", value: `${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}` }))), /* @__PURE__ */ import_react19.default.createElement("tr", { className: "ledger-grand-total-row" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 4, className: "text-right font-black uppercase pr-3" }, "Grand Total"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-details text-center font-bold text-slate-700" }, "-"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-debit text-right font-mono font-black" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_gtPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-credit text-right font-mono font-black" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_gtPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "col-balance text-right font-mono font-black" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "ledger_gtNetBalance", value: `${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}` }))))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react19.default.createElement("div", null, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL SUPPLIER RECORD` })), /* @__PURE__ */ import_react19.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
   }
 
   // src/react/Suppliers/reports/InwardChallanBillReport.jsx
-  var import_react19 = __toESM(require_react());
+  var import_react20 = __toESM(require_react());
   function InwardChallanBillReport({
     pageRows,
     pageIdx,
@@ -29768,7 +31276,7 @@
   }) {
     const isFirstPage = pageIdx === 0;
     const isLastPage = pageIdx === totalPages - 1;
-    return /* @__PURE__ */ import_react19.default.createElement(import_react19.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react19.default.createElement("div", { className: "challan-bill-header" }, /* @__PURE__ */ import_react19.default.createElement("div", null, /* @__PURE__ */ import_react19.default.createElement(
+    return /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react20.default.createElement("div", { className: "challan-bill-header" }, /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_supplierName",
@@ -29776,7 +31284,7 @@
         className: "text-base font-extrabold uppercase text-slate-900",
         as: "h2"
       }
-    ), /* @__PURE__ */ import_react19.default.createElement(
+    ), /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_address",
@@ -29784,7 +31292,7 @@
         className: "text-[9px] text-slate-600 font-medium",
         as: "p"
       }
-    ), /* @__PURE__ */ import_react19.default.createElement(
+    ), /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_contacts",
@@ -29792,32 +31300,32 @@
         className: "text-[9px] text-slate-600 font-medium",
         as: "p"
       }
-    ), /* @__PURE__ */ import_react19.default.createElement("div", { className: "mt-2 text-xs font-bold text-slate-900" }, "Billing To: ", /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "bill_billingTo", value: "MODERN SCREEN PRINT", className: "underline" }))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-right space-y-0.5" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-[10px] font-mono font-bold" }, "Invoice No. : ", /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "bill_invoiceNo", value: pageRows[0]?.billNo || "CST0826-0043" })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-[10px] font-semibold text-slate-700" }, "Invoice Date : ", /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "bill_invoiceDate", value: pageRows[pageRows.length - 1]?.date ? formatDateDisplay(pageRows[pageRows.length - 1].date) : todayStr.split(" ")[0] })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-[9px] font-mono text-slate-600 max-w-xs" }, "Challan No. REF. : ", /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "bill_challanRef", value: pageRows.filter((e) => e.challanRef).map((e) => e.challanRef).slice(0, 10).join(", ") || "C/23, C/24, C/27, C/28, C/29, C/30" })))) : /* @__PURE__ */ import_react19.default.createElement("div", { className: "challan-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Invoice: ", pageRows[0]?.billNo || "CST0826-0043", " (CONTD.)"), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, filterSupplier || "IQRA DYES & CHEMICALS", " - INWARD CHALLAN BILL"), /* @__PURE__ */ import_react19.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react19.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-bill" : "landscape-bill"}` }, /* @__PURE__ */ import_react19.default.createElement("thead", null, /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: "30px" } }, "S.No"), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "45px" : "55px" } }, "Item ID"), /* @__PURE__ */ import_react19.default.createElement("th", null, "Description"), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "75px" : "90px" } }, "Challan No(s)."), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "65px" : "70px", textAlign: "right" } }, "Price Per KG"), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "55px" : "65px", textAlign: "center" } }, "Drums / Balty"), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "55px" : "65px", textAlign: "center" } }, "Total KGs"), /* @__PURE__ */ import_react19.default.createElement("th", { style: { width: isPortrait ? "80px" : "85px", textAlign: "right" } }, "Net Amount"))), /* @__PURE__ */ import_react19.default.createElement("tbody", null, pageRows.map((entry, rIdx) => {
+    ), /* @__PURE__ */ import_react20.default.createElement("div", { className: "mt-2 text-xs font-bold text-slate-900" }, "Billing To: ", /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "bill_billingTo", value: "MODERN SCREEN PRINT", className: "underline" }))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-right space-y-0.5" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-[10px] font-mono font-bold" }, "Invoice No. : ", /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "bill_invoiceNo", value: pageRows[0]?.billNo || "CST0826-0043" })), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-[10px] font-semibold text-slate-700" }, "Invoice Date : ", /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "bill_invoiceDate", value: pageRows[pageRows.length - 1]?.date ? formatDateDisplay(pageRows[pageRows.length - 1].date) : todayStr.split(" ")[0] })), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-[9px] font-mono text-slate-600 max-w-xs" }, "Challan No. REF. : ", /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "bill_challanRef", value: pageRows.filter((e) => e.challanRef).map((e) => e.challanRef).slice(0, 10).join(", ") || "C/23, C/24, C/27, C/28, C/29, C/30" })))) : /* @__PURE__ */ import_react20.default.createElement("div", { className: "challan-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react20.default.createElement("span", null, "Invoice: ", pageRows[0]?.billNo || "CST0826-0043", " (CONTD.)"), /* @__PURE__ */ import_react20.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, filterSupplier || "IQRA DYES & CHEMICALS", " - INWARD CHALLAN BILL"), /* @__PURE__ */ import_react20.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react20.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-bill" : "landscape-bill"}` }, /* @__PURE__ */ import_react20.default.createElement("thead", null, /* @__PURE__ */ import_react20.default.createElement("tr", null, /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: "30px" } }, "S.No"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "45px" : "55px" } }, "Item ID"), /* @__PURE__ */ import_react20.default.createElement("th", null, "Description"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "75px" : "90px" } }, "Challan No(s)."), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "65px" : "70px", textAlign: "right" } }, "Price Per KG"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "55px" : "65px", textAlign: "center" } }, "Drums / Balty"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "55px" : "65px", textAlign: "center" } }, "Total KGs"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "80px" : "85px", textAlign: "right" } }, "Net Amount"))), /* @__PURE__ */ import_react20.default.createElement("tbody", null, pageRows.map((entry, rIdx) => {
       const isPay = entry.isPayment;
-      return /* @__PURE__ */ import_react19.default.createElement(import_react19.default.Fragment, { key: entry.id || rIdx }, (rIdx === 0 || pageRows[rIdx - 1]?.date !== entry.date) && /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 8, className: "challan-date-banner" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `banner_${entry.date}`, value: `Challan Date : ${formatDateDisplay(entry.date)}` }))), /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_sno`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono text-slate-600" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_itemId`, value: entry.itemId || String(rIdx + 10).padStart(4, "0") })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_productName`, value: entry.productName || (isPay ? "Payment Cleared" : "-") })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_challanRef`, value: entry.challanRef || entry.billNo || "-" })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-right font-mono" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_rate`, value: isPay || !entry.rate ? "-" : formatNumber(entry.rate) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_drumsBalty`, value: entry.drumsBalty || "0" })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_quantity`, value: isPay ? "-" : formatNumber(entry.quantity) })), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `${entry.id}_amount`, value: entry.inwardVal ? formatNumber(entry.inwardVal) : isPay ? `(Rs. ${formatNumber(entry.paidVal)})` : "-" }))));
-    })), isLastPage && /* @__PURE__ */ import_react19.default.createElement("tfoot", null, /* @__PURE__ */ import_react19.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 5, className: "text-right font-bold pr-3" }, "Total :"), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(
+      return /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, { key: entry.id || rIdx }, (rIdx === 0 || pageRows[rIdx - 1]?.date !== entry.date) && /* @__PURE__ */ import_react20.default.createElement("tr", null, /* @__PURE__ */ import_react20.default.createElement("td", { colSpan: 8, className: "challan-date-banner" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `banner_${entry.date}`, value: `Challan Date : ${formatDateDisplay(entry.date)}` }))), /* @__PURE__ */ import_react20.default.createElement("tr", null, /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_sno`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono text-slate-600" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_itemId`, value: entry.itemId || String(rIdx + 10).padStart(4, "0") })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_productName`, value: entry.productName || (isPay ? "Payment Cleared" : "-") })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_challanRef`, value: entry.challanRef || entry.billNo || "-" })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_rate`, value: isPay || !entry.rate ? "-" : formatNumber(entry.rate) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_drumsBalty`, value: entry.drumsBalty || "0" })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_quantity`, value: isPay ? "-" : formatNumber(entry.quantity) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_amount`, value: entry.inwardVal ? formatNumber(entry.inwardVal) : isPay ? `(Rs. ${formatNumber(entry.paidVal)})` : "-" }))));
+    })), isLastPage && /* @__PURE__ */ import_react20.default.createElement("tfoot", null, /* @__PURE__ */ import_react20.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react20.default.createElement("td", { colSpan: 5, className: "text-right font-bold pr-3" }, "Total :"), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_totalDrums",
         value: filteredEntries.reduce((acc, r2) => acc + (parseInt(r2.drumsBalty, 10) || 0), 0)
       }
-    )), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react19.default.createElement(
+    )), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono font-bold" }, /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_totalKgs",
         value: formatNumber(filteredEntries.reduce((acc, r2) => acc + (parseFloat(r2.quantity) || 0), 0))
       }
-    )), /* @__PURE__ */ import_react19.default.createElement("td", { className: "text-right font-mono font-extrabold" }, /* @__PURE__ */ import_react19.default.createElement(
+    )), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-extrabold" }, /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
         editKey: "bill_totalAmount",
         value: `Rs. ${formatNumber(stats.totalPurchases)}`
       }
-    ))))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react19.default.createElement("div", null, /* @__PURE__ */ import_react19.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL PURCHASE RECORD` })), /* @__PURE__ */ import_react19.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
+    ))))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL PURCHASE RECORD` })), /* @__PURE__ */ import_react20.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
   }
 
   // src/react/Suppliers/reports/WeeklyRoznamchaReport.jsx
-  var import_react20 = __toESM(require_react());
+  var import_react21 = __toESM(require_react());
   function WeeklyRoznamchaReport({
     pageRows,
     pageIdx,
@@ -29836,14 +31344,14 @@
   }) {
     const isFirstPage = pageIdx === 0;
     const isLastPage = pageIdx === totalPages - 1;
-    return /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react20.default.createElement("span", { className: "title-tag" }, "SUPPLIERS ROZNAMCHA / PURCHASE & PAYMENT REGISTER"), /* @__PURE__ */ import_react20.default.createElement(
+    return /* @__PURE__ */ import_react21.default.createElement(import_react21.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react21.default.createElement("span", { className: "title-tag" }, "SUPPLIERS ROZNAMCHA / PURCHASE & PAYMENT REGISTER"), /* @__PURE__ */ import_react21.default.createElement(
       EditableText,
       {
         editKey: "roz_companyName",
         value: settings?.companyName || "M.P. TEXTILE INDUSTRY",
         as: "h1"
       }
-    ), /* @__PURE__ */ import_react20.default.createElement(
+    ), /* @__PURE__ */ import_react21.default.createElement(
       EditableText,
       {
         editKey: "roz_subtitle",
@@ -29851,11 +31359,11 @@
         as: "p",
         className: "company-subtitle"
       }
-    ), /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Account:"), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_account", value: filterSupplier || "ALL SUPPLIERS CONSOLIDATED" }))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Period:"), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_period", value: periodLabel }))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Total Net Balance:"), /* @__PURE__ */ import_react20.default.createElement("div", { className: "text-xs font-bold font-mono text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_netBalance", value: `Rs. ${formatNumber(stats.netBalance)} DR` }))))) : /* @__PURE__ */ import_react20.default.createElement("div", { className: "roznamcha-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react20.default.createElement("span", null, "Generated: ", todayStr), /* @__PURE__ */ import_react20.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - ROZNAMCHA (CONTD.)"), /* @__PURE__ */ import_react20.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react20.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-roznamcha" : "landscape-roznamcha"}` }, /* @__PURE__ */ import_react20.default.createElement("thead", null, /* @__PURE__ */ import_react20.default.createElement("tr", null, /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "55px" : "70px" } }, "Date"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "55px" : "70px" } }, "Type"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "110px" : "130px" } }, "Supplier / Company"), /* @__PURE__ */ import_react20.default.createElement("th", null, "Particulars / Product / Mode"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "70px" : "85px" } }, "Ref / Bill #"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "50px" : "65px" } }, "Qty"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "50px" : "55px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px", textAlign: "right" } }, "Inward (Rs.)"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px", textAlign: "right" } }, "Paid (Rs.)"), /* @__PURE__ */ import_react20.default.createElement("th", { style: { width: isPortrait ? "80px" : "90px", textAlign: "right" } }, "Balance"))), /* @__PURE__ */ import_react20.default.createElement("tbody", null, pageRows.map((entry, rIdx) => /* @__PURE__ */ import_react20.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_no`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: `text-[8px] font-bold uppercase px-1 py-0.5 rounded ${entry.isPayment ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}` }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_type`, value: entry.isPayment ? "Payment" : "Inward" }))), /* @__PURE__ */ import_react20.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_supplier`, value: clampText(entry.supplierName, 26) })), /* @__PURE__ */ import_react20.default.createElement("td", null, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_product`, value: clampText(entry.productName || entry.narrationCol, 38) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_voucher`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_qty`, value: entry.isPayment ? "-" : `${entry.quantity} ${entry.unit || ""}` })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_rate`, value: entry.isPayment || !entry.rate ? "-" : formatNumber(entry.rate) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-bold" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_inward`, value: entry.inwardVal ? formatNumber(entry.inwardVal) : "-" })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-bold text-emerald-700" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_paid`, value: entry.paidVal ? formatNumber(entry.paidVal) : "-" })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `${entry.id}_roz_bal`, value: formatNumber(entry.runningBalance) }))))), isLastPage && /* @__PURE__ */ import_react20.default.createElement("tfoot", null, /* @__PURE__ */ import_react20.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react20.default.createElement("td", { colSpan: 8, className: "text-right font-bold pr-3" }, "Grand Totals:"), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-extrabold" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_totPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-extrabold text-emerald-800" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_totPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react20.default.createElement("td", { className: "text-right font-mono font-extrabold text-slate-900" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "roz_totNet", value: `${formatNumber(stats.netBalance)} DR` }))))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react20.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL ROZNAMCHA` })), /* @__PURE__ */ import_react20.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
+    ), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Account:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_account", value: filterSupplier || "ALL SUPPLIERS CONSOLIDATED" }))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Period:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_period", value: periodLabel }))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Total Net Balance:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-xs font-bold font-mono text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_netBalance", value: `Rs. ${formatNumber(stats.netBalance)} DR` }))))) : /* @__PURE__ */ import_react21.default.createElement("div", { className: "roznamcha-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react21.default.createElement("span", null, "Generated: ", todayStr), /* @__PURE__ */ import_react21.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - ROZNAMCHA (CONTD.)"), /* @__PURE__ */ import_react21.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react21.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-roznamcha" : "landscape-roznamcha"}` }, /* @__PURE__ */ import_react21.default.createElement("thead", null, /* @__PURE__ */ import_react21.default.createElement("tr", null, /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: "32px" } }, "#"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "55px" : "70px" } }, "Date"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "55px" : "70px" } }, "Type"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "110px" : "130px" } }, "Supplier / Company"), /* @__PURE__ */ import_react21.default.createElement("th", null, "Particulars / Product / Mode"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "70px" : "85px" } }, "Ref / Bill #"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "50px" : "65px" } }, "Qty"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "50px" : "55px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px", textAlign: "right" } }, "Inward (Rs.)"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px", textAlign: "right" } }, "Paid (Rs.)"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "80px" : "90px", textAlign: "right" } }, "Balance"))), /* @__PURE__ */ import_react21.default.createElement("tbody", null, pageRows.map((entry, rIdx) => /* @__PURE__ */ import_react21.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_no`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: `text-[8px] font-bold uppercase px-1 py-0.5 rounded ${entry.isPayment ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}` }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_type`, value: entry.isPayment ? "Payment" : "Inward" }))), /* @__PURE__ */ import_react21.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_supplier`, value: clampText(entry.supplierName, 26) })), /* @__PURE__ */ import_react21.default.createElement("td", null, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_product`, value: clampText(entry.productName || entry.narrationCol, 38) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_voucher`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_qty`, value: entry.isPayment ? "-" : `${entry.quantity} ${entry.unit || ""}` })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_rate`, value: entry.isPayment || !entry.rate ? "-" : formatNumber(entry.rate) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-bold" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_inward`, value: entry.inwardVal ? formatNumber(entry.inwardVal) : "-" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-bold text-emerald-700" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_paid`, value: entry.paidVal ? formatNumber(entry.paidVal) : "-" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-bold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_roz_bal`, value: formatNumber(entry.runningBalance) }))))), isLastPage && /* @__PURE__ */ import_react21.default.createElement("tfoot", null, /* @__PURE__ */ import_react21.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react21.default.createElement("td", { colSpan: 8, className: "text-right font-bold pr-3" }, "Grand Totals:"), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-extrabold" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_totPurchases", value: formatNumber(stats.totalPurchases) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-extrabold text-emerald-800" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_totPaid", value: formatNumber(stats.totalPaid) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-extrabold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "roz_totNet", value: `${formatNumber(stats.netBalance)} DR` }))))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react21.default.createElement("div", null, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL ROZNAMCHA` })), /* @__PURE__ */ import_react21.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
   }
 
   // src/react/Suppliers/reports/VoucherRegisterReport.jsx
-  var import_react21 = __toESM(require_react());
+  var import_react22 = __toESM(require_react());
   function VoucherRegisterReport({
     pageRows,
     pageIdx,
@@ -29874,14 +31382,14 @@
   }) {
     const isFirstPage = pageIdx === 0;
     const isLastPage = pageIdx === totalPages - 1;
-    return /* @__PURE__ */ import_react21.default.createElement(import_react21.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react21.default.createElement("span", { className: "title-tag" }, "PAYMENT & RECEIPT VOUCHER REGISTER"), /* @__PURE__ */ import_react21.default.createElement(
+    return /* @__PURE__ */ import_react22.default.createElement(import_react22.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-header" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "date-top" }, "Generated: ", todayStr), /* @__PURE__ */ import_react22.default.createElement("span", { className: "title-tag" }, "PAYMENT & RECEIPT VOUCHER REGISTER"), /* @__PURE__ */ import_react22.default.createElement(
       EditableText,
       {
         editKey: "vouch_companyName",
         value: settings?.companyName || "M.P. TEXTILE INDUSTRY",
         as: "h1"
       }
-    ), /* @__PURE__ */ import_react21.default.createElement("p", { className: "company-subtitle" }, "BANK & CASH TRANSACTION JOURNAL"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Filter Mode:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "vouch_filterBank", value: filterBank !== "all" ? `Bank: ${filterBank}` : "All Banks & Cash" }))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Period:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "vouch_period", value: periodLabel }))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react21.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Total Payments:"), /* @__PURE__ */ import_react21.default.createElement("div", { className: "text-xs font-bold font-mono text-emerald-700" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "vouch_totPaidTop", value: `Rs. ${formatNumber(stats.totalPaid)}` }))))) : /* @__PURE__ */ import_react21.default.createElement("div", { className: "voucher-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react21.default.createElement("span", null, "Generated: ", todayStr), /* @__PURE__ */ import_react21.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - VOUCHER REGISTER (CONTD.)"), /* @__PURE__ */ import_react21.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react21.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-voucher" : "landscape-voucher"}` }, /* @__PURE__ */ import_react21.default.createElement("thead", null, /* @__PURE__ */ import_react21.default.createElement("tr", null, /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: "36px" } }, "#"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "70px" : "85px" } }, "Voucher #"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "60px" : "70px" } }, "Date"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "110px" : "130px" } }, "Supplier / Party"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "65px" : "75px" } }, "Payment Mode"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "75px" : "90px" } }, "Bank"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px" } }, "Cheque / Ref #"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "65px" : "75px" } }, "Clear Date"), /* @__PURE__ */ import_react21.default.createElement("th", { style: { width: isPortrait ? "80px" : "90px", textAlign: "right" } }, "Amount Paid"), /* @__PURE__ */ import_react21.default.createElement("th", null, "Narration / Remarks"))), /* @__PURE__ */ import_react21.default.createElement("tbody", null, pageRows.map((entry, rIdx) => /* @__PURE__ */ import_react21.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_no`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono font-semibold" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_vouch`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_supplier`, value: clampText(entry.supplierName, 26) })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-semibold" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_mode`, value: entry.paymentMode || "Cash" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono font-bold text-slate-700" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_bank`, value: entry.bankShortCode || entry.bankName || "-" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_cheque`, value: entry.chequeNo || entry.receiptNo || "-" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_clrdate`, value: entry.chequeDate ? formatDateDisplay(entry.chequeDate) : "-" })), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-bold text-emerald-700" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_amount`, value: entry.paidVal ? `Rs. ${formatNumber(entry.paidVal)}` : "-" })), /* @__PURE__ */ import_react21.default.createElement("td", null, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `${entry.id}_v_remarks`, value: clampText(entry.narrationCol || entry.remarks, 38) }))))), isLastPage && /* @__PURE__ */ import_react21.default.createElement("tfoot", null, /* @__PURE__ */ import_react21.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react21.default.createElement("td", { colSpan: 8, className: "text-right font-bold pr-3" }, "Total Paid Amount:"), /* @__PURE__ */ import_react21.default.createElement("td", { className: "text-right font-mono font-black text-emerald-900" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "vouch_totPaidFoot", value: `Rs. ${formatNumber(stats.totalPaid)}` })), /* @__PURE__ */ import_react21.default.createElement("td", null)))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react21.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react21.default.createElement("div", null, /* @__PURE__ */ import_react21.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL VOUCHER RECORD` })), /* @__PURE__ */ import_react21.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
+    ), /* @__PURE__ */ import_react22.default.createElement("p", { className: "company-subtitle" }, "BANK & CASH TRANSACTION JOURNAL"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-sub-bar" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Filter Mode:"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-sm font-bold text-slate-900" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: "vouch_filterBank", value: filterBank !== "all" ? `Bank: ${filterBank}` : "All Banks & Cash" }))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Period:"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: "vouch_period", value: periodLabel }))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "text-[10px] uppercase font-bold text-slate-500" }, "Total Payments:"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-xs font-bold font-mono text-emerald-700" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: "vouch_totPaidTop", value: `Rs. ${formatNumber(stats.totalPaid)}` }))))) : /* @__PURE__ */ import_react22.default.createElement("div", { className: "voucher-continuation-header pb-1 mb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Generated: ", todayStr), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - VOUCHER REGISTER (CONTD.)"), /* @__PURE__ */ import_react22.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages))), /* @__PURE__ */ import_react22.default.createElement("table", { className: `report-table ${isPortrait ? "portrait-voucher" : "landscape-voucher"}` }, /* @__PURE__ */ import_react22.default.createElement("thead", null, /* @__PURE__ */ import_react22.default.createElement("tr", null, /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: "36px" } }, "#"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "70px" : "85px" } }, "Voucher #"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "60px" : "70px" } }, "Date"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "110px" : "130px" } }, "Supplier / Party"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "65px" : "75px" } }, "Payment Mode"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "75px" : "90px" } }, "Bank"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "75px" : "85px" } }, "Cheque / Ref #"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "65px" : "75px" } }, "Clear Date"), /* @__PURE__ */ import_react22.default.createElement("th", { style: { width: isPortrait ? "80px" : "90px", textAlign: "right" } }, "Amount Paid"), /* @__PURE__ */ import_react22.default.createElement("th", null, "Narration / Remarks"))), /* @__PURE__ */ import_react22.default.createElement("tbody", null, pageRows.map((entry, rIdx) => /* @__PURE__ */ import_react22.default.createElement("tr", { key: entry.id || rIdx }, /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_no`, value: startIdx + rIdx + 1 })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center font-mono font-semibold" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_vouch`, value: entry.voucherDisplay })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_date`, value: formatDateDisplay(entry.date) })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "font-semibold text-slate-900" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_supplier`, value: clampText(entry.supplierName, 26) })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center font-semibold" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_mode`, value: entry.paymentMode || "Cash" })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center font-mono font-bold text-slate-700" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_bank`, value: entry.bankShortCode || entry.bankName || "-" })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center font-mono" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_cheque`, value: entry.chequeNo || entry.receiptNo || "-" })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-center" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_clrdate`, value: entry.chequeDate ? formatDateDisplay(entry.chequeDate) : "-" })), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-right font-mono font-bold text-emerald-700" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_amount`, value: entry.paidVal ? `Rs. ${formatNumber(entry.paidVal)}` : "-" })), /* @__PURE__ */ import_react22.default.createElement("td", null, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `${entry.id}_v_remarks`, value: clampText(entry.narrationCol || entry.remarks, 38) }))))), isLastPage && /* @__PURE__ */ import_react22.default.createElement("tfoot", null, /* @__PURE__ */ import_react22.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react22.default.createElement("td", { colSpan: 8, className: "text-right font-bold pr-3" }, "Total Paid Amount:"), /* @__PURE__ */ import_react22.default.createElement("td", { className: "text-right font-mono font-black text-emerald-900" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: "vouch_totPaidFoot", value: `Rs. ${formatNumber(stats.totalPaid)}` })), /* @__PURE__ */ import_react22.default.createElement("td", null)))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-bottom-section" }, !isLastPage && /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-continuation-note" }, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: `cont_note_${pageIdx}`, value: `* Continued on Page ${pageIdx + 2}...` })), /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-page-footer" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(EditableText, { editKey: "footer_conf", value: `${settings?.companyName || "M.P. TEXTILE INDUSTRY"} - CONFIDENTIAL VOUCHER RECORD` })), /* @__PURE__ */ import_react22.default.createElement("div", null, "Page ", pageIdx + 1, " of ", totalPages))));
   }
 
   // src/react/Suppliers/SupplierModule.jsx
@@ -29921,14 +31429,14 @@
     onDeleteBank,
     onPreviewToggle
   }) {
-    const [subTab, setSubTab] = (0, import_react22.useState)("list");
-    const [editingEntry, setEditingEntry] = (0, import_react22.useState)(null);
-    const [formError, setFormError] = (0, import_react22.useState)("");
-    const [reportFormat, setReportFormat] = (0, import_react22.useState)("ledger");
-    const [orientation, setOrientation] = (0, import_react22.useState)("landscape");
-    const [zoom, setZoom] = (0, import_react22.useState)(100);
-    const [isEditMode, setIsEditMode] = (0, import_react22.useState)(false);
-    const [reportEdits, setReportEdits] = (0, import_react22.useState)({});
+    const [subTab, setSubTab] = (0, import_react23.useState)("list");
+    const [editingEntry, setEditingEntry] = (0, import_react23.useState)(null);
+    const [formError, setFormError] = (0, import_react23.useState)("");
+    const [reportFormat, setReportFormat] = (0, import_react23.useState)("ledger");
+    const [orientation, setOrientation] = (0, import_react23.useState)("landscape");
+    const [zoom, setZoom] = (0, import_react23.useState)(100);
+    const [isEditMode, setIsEditMode] = (0, import_react23.useState)(false);
+    const [reportEdits, setReportEdits] = (0, import_react23.useState)({});
     const handleClearEdits = () => {
       const count = Object.keys(reportEdits).length;
       if (count === 0) return;
@@ -29952,7 +31460,7 @@
         onPreviewToggle(newTab === "preview");
       }
     };
-    (0, import_react22.useEffect)(() => {
+    (0, import_react23.useEffect)(() => {
       if (onPreviewToggle) {
         onPreviewToggle(subTab === "preview");
       }
@@ -30010,10 +31518,10 @@
       narration: "",
       remarks: ""
     };
-    const [inwardForm, setInwardForm] = (0, import_react22.useState)(defaultInwardForm);
-    const [paymentForm, setPaymentForm] = (0, import_react22.useState)(defaultPaymentForm);
-    const [profileModalSupplier, setProfileModalSupplier] = (0, import_react22.useState)(null);
-    const [profileFormData, setProfileFormData] = (0, import_react22.useState)({
+    const [inwardForm, setInwardForm] = (0, import_react23.useState)(defaultInwardForm);
+    const [paymentForm, setPaymentForm] = (0, import_react23.useState)(defaultPaymentForm);
+    const [profileModalSupplier, setProfileModalSupplier] = (0, import_react23.useState)(null);
+    const [profileFormData, setProfileFormData] = (0, import_react23.useState)({
       openingBalance: "0",
       openingBalanceDate: "2025-01-01",
       openingBalanceType: "DR",
@@ -30022,28 +31530,28 @@
       contactPerson: "",
       ntn: ""
     });
-    const [bankModalOpen, setBankModalOpen] = (0, import_react22.useState)(false);
-    const [editingBank, setEditingBank] = (0, import_react22.useState)(null);
-    const [bankFormData, setBankFormData] = (0, import_react22.useState)({
+    const [bankModalOpen, setBankModalOpen] = (0, import_react23.useState)(false);
+    const [editingBank, setEditingBank] = (0, import_react23.useState)(null);
+    const [bankFormData, setBankFormData] = (0, import_react23.useState)({
       id: "",
       name: "",
       shortCode: "",
       accountNo: "",
       branch: ""
     });
-    const [search, setSearch] = (0, import_react22.useState)("");
-    const [directorySearch, setDirectorySearch] = (0, import_react22.useState)("");
-    const [filterSupplier, setFilterSupplier] = (0, import_react22.useState)("");
-    const [filterType, setFilterType] = (0, import_react22.useState)("all");
-    const [filterBank, setFilterBank] = (0, import_react22.useState)("all");
-    const [datePreset, setDatePreset] = (0, import_react22.useState)("all");
-    const [selectedYear, setSelectedYear] = (0, import_react22.useState)("2025");
-    const [selectedMonth, setSelectedMonth] = (0, import_react22.useState)("1");
-    const [singleDate, setSingleDate] = (0, import_react22.useState)(
+    const [search, setSearch] = (0, import_react23.useState)("");
+    const [directorySearch, setDirectorySearch] = (0, import_react23.useState)("");
+    const [filterSupplier, setFilterSupplier] = (0, import_react23.useState)("");
+    const [filterType, setFilterType] = (0, import_react23.useState)("all");
+    const [filterBank, setFilterBank] = (0, import_react23.useState)("all");
+    const [datePreset, setDatePreset] = (0, import_react23.useState)("all");
+    const [selectedYear, setSelectedYear] = (0, import_react23.useState)("2025");
+    const [selectedMonth, setSelectedMonth] = (0, import_react23.useState)("1");
+    const [singleDate, setSingleDate] = (0, import_react23.useState)(
       (/* @__PURE__ */ new Date()).toISOString().split("T")[0]
     );
-    const [fromDate, setFromDate] = (0, import_react22.useState)("");
-    const [toDate, setToDate] = (0, import_react22.useState)("");
+    const [fromDate, setFromDate] = (0, import_react23.useState)("");
+    const [toDate, setToDate] = (0, import_react23.useState)("");
     const formatNumber = (num) => {
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
@@ -30152,7 +31660,7 @@
       }
       return true;
     };
-    const periodStartDate = (0, import_react22.useMemo)(() => {
+    const periodStartDate = (0, import_react23.useMemo)(() => {
       if (datePreset === "month") {
         return `${selectedYear}-${String(selectedMonth).padStart(2, "0")}-01`;
       }
@@ -30184,7 +31692,7 @@
       filterSupplier,
       supplierProfiles
     ]);
-    const effectiveToDate = (0, import_react22.useMemo)(() => {
+    const effectiveToDate = (0, import_react23.useMemo)(() => {
       if (datePreset === "month") {
         const lastDay = new Date(
           Number(selectedYear),
@@ -30211,7 +31719,7 @@
       if (datePreset === "custom" && toDate) return toDate;
       return toDate || (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
     }, [datePreset, selectedYear, selectedMonth, singleDate, toDate]);
-    const { filteredEntries, stats, supplierSummaryList } = (0, import_react22.useMemo)(() => {
+    const { filteredEntries, stats, supplierSummaryList } = (0, import_react23.useMemo)(() => {
       const list = supplierEntries.filter((entry) => {
         const isPayment = entry.entryType === "payment" || !entry.productName && (parseFloat(entry.paidAmount) || 0) > 0;
         const eType = isPayment ? "payment" : "inward";
@@ -30353,7 +31861,7 @@
       toDate,
       periodStartDate
     ]);
-    const ledgerGroupedEntries = (0, import_react22.useMemo)(() => {
+    const ledgerGroupedEntries = (0, import_react23.useMemo)(() => {
       if (filteredEntries.length === 0) return [];
       const openingBal = stats.openingBalance || 0;
       const groups = [];
@@ -30424,7 +31932,7 @@
       });
     }, [filteredEntries, stats.openingBalance]);
     const isPortrait = orientation === "portrait";
-    const pages = (0, import_react22.useMemo)(() => {
+    const pages = (0, import_react23.useMemo)(() => {
       const targetList = reportFormat === "ledger" ? ledgerGroupedEntries : filteredEntries;
       return paginateReportEntries({
         reportFormat,
@@ -30484,7 +31992,7 @@
         changeSubTab("inward");
       }
     };
-    const suggestedProducts = (0, import_react22.useMemo)(() => {
+    const suggestedProducts = (0, import_react23.useMemo)(() => {
       const supplier = inwardForm.supplierName?.trim();
       const productsMap = /* @__PURE__ */ new Map();
       supplierEntries.forEach((e) => {
@@ -30543,7 +32051,7 @@
       }
       setInwardForm(nextForm);
     };
-    const suggestedChallans = (0, import_react22.useMemo)(() => {
+    const suggestedChallans = (0, import_react23.useMemo)(() => {
       const supplier = inwardForm.supplierName?.trim().toLowerCase();
       if (!supplier) return [];
       const map = /* @__PURE__ */ new Map();
@@ -30561,7 +32069,7 @@
       });
       return Array.from(map.values());
     }, [supplierEntries, inwardForm.supplierName]);
-    const suggestedBills = (0, import_react22.useMemo)(() => {
+    const suggestedBills = (0, import_react23.useMemo)(() => {
       const supplier = inwardForm.supplierName?.trim().toLowerCase();
       if (!supplier) return [];
       const map = /* @__PURE__ */ new Map();
@@ -30845,7 +32353,7 @@
         }
       }
     };
-    const periodLabel = (0, import_react22.useMemo)(() => {
+    const periodLabel = (0, import_react23.useMemo)(() => {
       if (datePreset === "all") return "All Recorded Dates";
       if (datePreset === "month") {
         const monthObj = MONTH_OPTIONS2.find(
@@ -30874,7 +32382,7 @@
       }
       return "All Dates";
     }, [datePreset, selectedYear, selectedMonth, singleDate, fromDate, toDate]);
-    const todayStr = (0, import_react22.useMemo)(() => {
+    const todayStr = (0, import_react23.useMemo)(() => {
       const d = /* @__PURE__ */ new Date();
       const day = String(d.getDate()).padStart(2, "0");
       const month = String(d.getMonth() + 1).padStart(2, "0");
@@ -30895,10 +32403,10 @@
     }) => {
       const currentVal = reportEdits[editKey] !== void 0 ? reportEdits[editKey] : value !== null && value !== void 0 ? String(value) : "";
       if (!isEditMode) {
-        return /* @__PURE__ */ import_react22.default.createElement(Comp, { className, style }, currentVal);
+        return /* @__PURE__ */ import_react23.default.createElement(Comp, { className, style }, currentVal);
       }
       const isEdited = reportEdits[editKey] !== void 0;
-      return /* @__PURE__ */ import_react22.default.createElement(
+      return /* @__PURE__ */ import_react23.default.createElement(
         Comp,
         {
           contentEditable: true,
@@ -30928,21 +32436,21 @@
       );
     };
     if (subTab === "preview") {
-      return /* @__PURE__ */ import_react22.default.createElement(import_react22.default.Fragment, null, /* @__PURE__ */ import_react22.default.createElement("style", null, `
+      return /* @__PURE__ */ import_react23.default.createElement(import_react23.default.Fragment, null, /* @__PURE__ */ import_react23.default.createElement("style", null, `
           @page { size: ${isPortrait ? "A4 portrait" : "A4 landscape"}; margin: 0; }
           @media print {
             body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           }
-        `), /* @__PURE__ */ import_react22.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react22.default.createElement(
+        `), /* @__PURE__ */ import_react23.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center gap-3" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "secondary",
           size: "sm",
           onClick: () => changeSubTab("list")
         },
-        /* @__PURE__ */ import_react22.default.createElement(ArrowLeft, { size: 15 }),
-        /* @__PURE__ */ import_react22.default.createElement("span", null, "Back to Entries")
-      ), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2 border-l border-slate-300 pl-3" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "text-xs font-bold text-slate-700 whitespace-nowrap" }, "Report Format:"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "w-80" }, /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(ArrowLeft, { size: 15 }),
+        /* @__PURE__ */ import_react23.default.createElement("span", null, "Back to Entries")
+      ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2 border-l border-slate-300 pl-3" }, /* @__PURE__ */ import_react23.default.createElement("span", { className: "text-xs font-bold text-slate-700 whitespace-nowrap" }, "Report Format:"), /* @__PURE__ */ import_react23.default.createElement("div", { className: "w-80" }, /* @__PURE__ */ import_react23.default.createElement(
         Select,
         {
           value: reportFormat,
@@ -30968,7 +32476,7 @@
           searchable: false,
           className: "text-xs"
         }
-      ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center bg-slate-100 p-0.5 rounded border border-slate-300" }, /* @__PURE__ */ import_react22.default.createElement(
+      ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center bg-slate-100 p-0.5 rounded border border-slate-300" }, /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           type: "button",
@@ -30977,7 +32485,7 @@
           title: "A4 Portrait (Vertical 210mm x 297mm) - Recommended for Inward Challan Bill"
         },
         "Portrait (A4)"
-      ), /* @__PURE__ */ import_react22.default.createElement(
+      ), /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           type: "button",
@@ -30986,7 +32494,7 @@
           title: "A4 Landscape (Horizontal 297mm x 210mm) - Recommended for Accounting Ledgers"
         },
         "Landscape (A4)"
-      )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center bg-slate-100 p-0.5 rounded border border-slate-300" }, /* @__PURE__ */ import_react22.default.createElement(
+      )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center bg-slate-100 p-0.5 rounded border border-slate-300" }, /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           type: "button",
@@ -30994,8 +32502,8 @@
           className: "p-1 text-xs font-black text-slate-700 hover:text-slate-900 rounded hover:bg-slate-200 transition-colors",
           title: "Zoom Out"
         },
-        /* @__PURE__ */ import_react22.default.createElement(ZoomOut, { size: 13 })
-      ), /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(ZoomOut, { size: 13 })
+      ), /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           type: "button",
@@ -31005,7 +32513,7 @@
         },
         zoom,
         "%"
-      ), /* @__PURE__ */ import_react22.default.createElement(
+      ), /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           type: "button",
@@ -31013,8 +32521,8 @@
           className: "p-1 text-xs font-black text-slate-700 hover:text-slate-900 rounded hover:bg-slate-200 transition-colors",
           title: "Zoom In"
         },
-        /* @__PURE__ */ import_react22.default.createElement(ZoomIn, { size: 13 })
-      )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-1.5 border-l border-slate-300 pl-3" }, /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(ZoomIn, { size: 13 })
+      )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-1.5 border-l border-slate-300 pl-3" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: isEditMode ? "default" : "outline",
@@ -31023,9 +32531,9 @@
           className: isEditMode ? "bg-amber-600 hover:bg-amber-700 text-white shadow-xs" : "text-slate-700 font-semibold",
           title: "Click to edit text, items or amounts directly on the report"
         },
-        /* @__PURE__ */ import_react22.default.createElement(PenLine, { size: 14 }),
-        /* @__PURE__ */ import_react22.default.createElement("span", null, isEditMode ? "\u2713 Editing Mode" : "Edit Report")
-      ), Object.keys(reportEdits).length > 0 && /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(PenLine, { size: 14 }),
+        /* @__PURE__ */ import_react23.default.createElement("span", null, isEditMode ? "\u2713 Editing Mode" : "Edit Report")
+      ), Object.keys(reportEdits).length > 0 && /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "outline",
@@ -31034,16 +32542,16 @@
           className: "text-red-600 hover:text-red-700 border-red-200 hover:bg-red-50 text-xs",
           title: "Clear all edits and restore original values"
         },
-        /* @__PURE__ */ import_react22.default.createElement(RotateCcw, { size: 13 }),
-        /* @__PURE__ */ import_react22.default.createElement("span", null, "Clear Edits (", Object.keys(reportEdits).length, ")")
-      )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-xs text-slate-600 pl-2" }, /* @__PURE__ */ import_react22.default.createElement("strong", null, filterSupplier ? filterSupplier : "All Suppliers"), " ", "(", reportFormat === "ledger" ? ledgerGroupedEntries.length : filteredEntries.length, " ", reportFormat === "ledger" ? "Vouchers" : "Records", ",", " ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react22.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react22.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react22.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react22.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react22.default.createElement("span", null, "Save PDF (", isPortrait ? "Portrait" : "Landscape", ")")), /* @__PURE__ */ import_react22.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react22.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react22.default.createElement("span", null, "Print (", isPortrait ? "Portrait" : "Landscape", ")")))), isEditMode && /* @__PURE__ */ import_react22.default.createElement("div", { className: "bg-amber-500/10 border-b border-amber-500/30 px-6 py-2 flex items-center justify-between text-xs text-amber-950 no-print" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-extrabold bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide" }, "Edit Mode Active"), /* @__PURE__ */ import_react22.default.createElement("span", null, "Click any cell, title, item, or amount on the report to edit it directly. Your edits will be included in", " ", /* @__PURE__ */ import_react22.default.createElement("strong", null, "Print"), ", ", /* @__PURE__ */ import_react22.default.createElement("strong", null, "PDF Export"), ", and", " ", /* @__PURE__ */ import_react22.default.createElement("strong", null, "Excel"), ".")), Object.keys(reportEdits).length > 0 && /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-bold text-amber-900" }, Object.keys(reportEdits).length, " field(s) edited"), /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(RotateCcw, { size: 13 }),
+        /* @__PURE__ */ import_react23.default.createElement("span", null, "Clear Edits (", Object.keys(reportEdits).length, ")")
+      )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "text-xs text-slate-600 pl-2" }, /* @__PURE__ */ import_react23.default.createElement("strong", null, filterSupplier ? filterSupplier : "All Suppliers"), " ", "(", reportFormat === "ledger" ? ledgerGroupedEntries.length : filteredEntries.length, " ", reportFormat === "ledger" ? "Vouchers" : "Records", ",", " ", pages.length, " ", pages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react23.default.createElement(FileSpreadsheet, { size: 15 }), /* @__PURE__ */ import_react23.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react23.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react23.default.createElement(FileDown, { size: 15 }), /* @__PURE__ */ import_react23.default.createElement("span", null, "Save PDF (", isPortrait ? "Portrait" : "Landscape", ")")), /* @__PURE__ */ import_react23.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react23.default.createElement(Printer, { size: 15 }), /* @__PURE__ */ import_react23.default.createElement("span", null, "Print (", isPortrait ? "Portrait" : "Landscape", ")")))), isEditMode && /* @__PURE__ */ import_react23.default.createElement("div", { className: "bg-amber-500/10 border-b border-amber-500/30 px-6 py-2 flex items-center justify-between text-xs text-amber-950 no-print" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-extrabold bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide" }, "Edit Mode Active"), /* @__PURE__ */ import_react23.default.createElement("span", null, "Click any cell, title, item, or amount on the report to edit it directly. Your edits will be included in", " ", /* @__PURE__ */ import_react23.default.createElement("strong", null, "Print"), ", ", /* @__PURE__ */ import_react23.default.createElement("strong", null, "PDF Export"), ", and", " ", /* @__PURE__ */ import_react23.default.createElement("strong", null, "Excel"), ".")), Object.keys(reportEdits).length > 0 && /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-amber-900" }, Object.keys(reportEdits).length, " field(s) edited"), /* @__PURE__ */ import_react23.default.createElement(
         "button",
         {
           onClick: handleClearEdits,
           className: "text-[11px] bg-red-600 hover:bg-red-700 text-white px-2 py-0.5 rounded font-bold transition-colors"
         },
         "Restore Original"
-      ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react22.default.createElement(
+      ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react23.default.createElement(
         "div",
         {
           className: "pages-canvas",
@@ -31056,13 +32564,13 @@
         },
         pages.map((pageRows, pageIdx) => {
           const startIdx = pages.slice(0, pageIdx).reduce((acc, p) => acc + p.length, 0);
-          return /* @__PURE__ */ import_react22.default.createElement(
+          return /* @__PURE__ */ import_react23.default.createElement(
             "div",
             {
               key: pageIdx,
               className: isPortrait ? "a4-portrait-page" : "a4-landscape-page"
             },
-            reportFormat === "ledger" && /* @__PURE__ */ import_react22.default.createElement(
+            reportFormat === "ledger" && /* @__PURE__ */ import_react23.default.createElement(
               SupplierLedgerReport,
               {
                 pageRows,
@@ -31081,7 +32589,7 @@
                 formatNumber
               }
             ),
-            reportFormat === "challan_summary" && /* @__PURE__ */ import_react22.default.createElement(
+            reportFormat === "challan_summary" && /* @__PURE__ */ import_react23.default.createElement(
               InwardChallanBillReport,
               {
                 pageRows,
@@ -31099,7 +32607,7 @@
                 filteredEntries
               }
             ),
-            reportFormat === "roznamcha" && /* @__PURE__ */ import_react22.default.createElement(
+            reportFormat === "roznamcha" && /* @__PURE__ */ import_react23.default.createElement(
               WeeklyRoznamchaReport,
               {
                 pageRows,
@@ -31118,7 +32626,7 @@
                 clampText
               }
             ),
-            reportFormat === "vouchers" && /* @__PURE__ */ import_react22.default.createElement(
+            reportFormat === "vouchers" && /* @__PURE__ */ import_react23.default.createElement(
               VoucherRegisterReport,
               {
                 pageRows,
@@ -31141,16 +32649,16 @@
         })
       ))));
     }
-    return /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex flex-wrap items-center justify-between border-b border-border pb-3 gap-3" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+    return /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center justify-between border-b border-border pb-3 gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: subTab === "list" ? "default" : "outline",
         size: "sm",
         onClick: () => changeSubTab("list")
       },
-      /* @__PURE__ */ import_react22.default.createElement(FileText, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "Roznamcha / All Entries (", supplierEntries.length, ")")
-    ), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(FileText, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "Roznamcha / All Entries (", supplierEntries.length, ")")
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: subTab === "inward" ? "default" : "outline",
@@ -31162,9 +32670,9 @@
           changeSubTab("inward");
         }
       },
-      /* @__PURE__ */ import_react22.default.createElement(CirclePlus, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "+ New Inward / Purchase (Maal Aaya)")
-    ), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(CirclePlus, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "+ New Inward / Purchase (Maal Aaya)")
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: subTab === "payment" ? "default" : "outline",
@@ -31176,27 +32684,27 @@
           changeSubTab("payment");
         }
       },
-      /* @__PURE__ */ import_react22.default.createElement(DollarSign, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "+ Record Payment (Paise Diye)")
-    ), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(DollarSign, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "+ Record Payment (Paise Diye)")
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: subTab === "directory" ? "default" : "outline",
         size: "sm",
         onClick: () => changeSubTab("directory")
       },
-      /* @__PURE__ */ import_react22.default.createElement(BuildingComplex, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "Suppliers & Opening Balances (", suppliers.length, ")")
-    ), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(BuildingComplex, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "Suppliers & Opening Balances (", suppliers.length, ")")
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: subTab === "banks" ? "default" : "outline",
         size: "sm",
         onClick: () => changeSubTab("banks")
       },
-      /* @__PURE__ */ import_react22.default.createElement(Landmark, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "Bank Accounts (", banks.length, ")")
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(Landmark, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "Bank Accounts (", banks.length, ")")
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "default",
@@ -31204,9 +32712,9 @@
         onClick: () => changeSubTab("preview"),
         className: "shadow-sm"
       },
-      /* @__PURE__ */ import_react22.default.createElement(Printer, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "Reports & Print Center")
-    ))), subTab === "list" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" }, /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Total Inward Purchases"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xl font-bold font-mono text-foreground mt-0.5" }, "Rs. ", formatNumber(stats.totalPurchases))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center" }, /* @__PURE__ */ import_react22.default.createElement(Truck, { size: 18 })))), /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Total Payments Made"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xl font-bold font-mono text-emerald-700 mt-0.5" }, "Rs. ", formatNumber(stats.totalPaid))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center" }, /* @__PURE__ */ import_react22.default.createElement(DollarSign, { size: 18 })))), /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, filterSupplier ? `${filterSupplier} Net Balance` : "Consolidated Net Payable"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(Printer, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "Reports & Print Center")
+    ))), subTab === "list" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Total Inward Purchases"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xl font-bold font-mono text-foreground mt-0.5" }, "Rs. ", formatNumber(stats.totalPurchases))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center" }, /* @__PURE__ */ import_react23.default.createElement(Truck, { size: 18 })))), /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Total Payments Made"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xl font-bold font-mono text-emerald-700 mt-0.5" }, "Rs. ", formatNumber(stats.totalPaid))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center" }, /* @__PURE__ */ import_react23.default.createElement(DollarSign, { size: 18 })))), /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, filterSupplier ? `${filterSupplier} Net Balance` : "Consolidated Net Payable"), /* @__PURE__ */ import_react23.default.createElement(
       "p",
       {
         className: `text-xl font-bold font-mono mt-0.5 ${stats.netBalance > 0 ? "text-red-600" : "text-foreground"}`
@@ -31215,20 +32723,20 @@
       formatNumber(Math.abs(stats.netBalance)),
       " ",
       stats.netBalance >= 0 ? "DR" : "CR"
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center" }, /* @__PURE__ */ import_react22.default.createElement(Wallet, { size: 18 })))), /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Filtered Records"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xl font-bold font-mono text-foreground mt-0.5" }, filteredEntries.length, " Transactions")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center" }, /* @__PURE__ */ import_react22.default.createElement(Receipt, { size: 18 }))))), /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-4 bg-card shadow-xs border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center" }, /* @__PURE__ */ import_react23.default.createElement(Wallet, { size: 18 })))), /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-3 bg-gradient-to-br from-card to-muted/20 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] font-semibold text-muted-foreground uppercase" }, "Filtered Records"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xl font-bold font-mono text-foreground mt-0.5" }, filteredEntries.length, " Transactions")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center" }, /* @__PURE__ */ import_react23.default.createElement(Receipt, { size: 18 }))))), /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-4 bg-card shadow-xs border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "search-entries",
         className: "text-xs font-semibold mb-1 block"
       },
       "Search Entries"
-    ), /* @__PURE__ */ import_react22.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react23.default.createElement(
       Search,
       {
         size: 14,
         className: "absolute left-2.5 top-2.5 text-muted-foreground pointer-events-none"
       }
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         id: "search-entries",
@@ -31237,14 +32745,14 @@
         onChange: (e) => setSearch(e.target.value),
         className: "pl-8 text-xs h-9 bg-background"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react22.default.createElement(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-supplier",
         className: "text-xs font-semibold mb-1 block"
       },
       "Filter Supplier"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Select,
       {
         id: "filter-supplier",
@@ -31258,14 +32766,14 @@
         searchable: true,
         className: "text-xs"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-type",
         className: "text-xs font-semibold mb-1 block"
       },
       "Transaction Type"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Select,
       {
         id: "filter-type",
@@ -31279,14 +32787,14 @@
         searchable: false,
         className: "text-xs"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "md:col-span-3" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-date-preset",
         className: "text-xs font-semibold mb-1 block"
       },
       "Date Range"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Select,
       {
         id: "filter-date-preset",
@@ -31308,14 +32816,14 @@
         searchable: false,
         className: "text-xs"
       }
-    ))), datePreset === "month" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-4 bg-primary/5 p-3 rounded-lg border border-primary/20" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+    ))), datePreset === "month" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-4 bg-primary/5 p-3 rounded-lg border border-primary/20" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-year",
         className: "text-xs font-bold text-slate-800"
       },
       "Year:"
-    ), /* @__PURE__ */ import_react22.default.createElement("div", { className: "w-32" }, /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "w-32" }, /* @__PURE__ */ import_react23.default.createElement(
       Select,
       {
         id: "filter-year",
@@ -31325,14 +32833,14 @@
         searchable: false,
         className: "text-xs"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-month",
         className: "text-xs font-bold text-slate-800"
       },
       "Month:"
-    ), /* @__PURE__ */ import_react22.default.createElement("div", { className: "w-48" }, /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "w-48" }, /* @__PURE__ */ import_react23.default.createElement(
       Select,
       {
         id: "filter-month",
@@ -31342,20 +32850,20 @@
         searchable: true,
         className: "text-xs"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-xs text-slate-700 font-semibold flex items-center gap-1.5 ml-auto bg-white px-3 py-1.5 rounded-md border border-slate-200 shadow-2xs" }, /* @__PURE__ */ import_react22.default.createElement(Calendar, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react22.default.createElement("span", null, "Period Range:", " ", /* @__PURE__ */ import_react22.default.createElement("strong", null, "01/", String(selectedMonth).padStart(2, "0"), "/", selectedYear), " ", "to", " ", /* @__PURE__ */ import_react22.default.createElement("strong", null, String(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "text-xs text-slate-700 font-semibold flex items-center gap-1.5 ml-auto bg-white px-3 py-1.5 rounded-md border border-slate-200 shadow-2xs" }, /* @__PURE__ */ import_react23.default.createElement(Calendar, { size: 14, className: "text-primary" }), /* @__PURE__ */ import_react23.default.createElement("span", null, "Period Range:", " ", /* @__PURE__ */ import_react23.default.createElement("strong", null, "01/", String(selectedMonth).padStart(2, "0"), "/", selectedYear), " ", "to", " ", /* @__PURE__ */ import_react23.default.createElement("strong", null, String(
       new Date(
         Number(selectedYear),
         Number(selectedMonth),
         0
       ).getDate()
-    ).padStart(2, "0"), "/", String(selectedMonth).padStart(2, "0"), "/", selectedYear)))), datePreset === "single" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex items-center gap-3 bg-muted/20 p-2.5 rounded-md" }, /* @__PURE__ */ import_react22.default.createElement(
+    ).padStart(2, "0"), "/", String(selectedMonth).padStart(2, "0"), "/", selectedYear)))), datePreset === "single" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex items-center gap-3 bg-muted/20 p-2.5 rounded-md" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-single-date",
         className: "text-xs font-semibold"
       },
       "Select Day:"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         id: "filter-single-date",
@@ -31364,14 +32872,14 @@
         onChange: (e) => setSingleDate(e.target.value),
         className: "w-48 text-xs h-9 bg-background"
       }
-    )), datePreset === "custom" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex items-center gap-4 bg-muted/20 p-2.5 rounded-md" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), datePreset === "custom" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-3.5 pt-3 border-t border-border flex items-center gap-4 bg-muted/20 p-2.5 rounded-md" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-from-date",
         className: "text-xs font-semibold"
       },
       "From:"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         id: "filter-from-date",
@@ -31380,14 +32888,14 @@
         onChange: (e) => setFromDate(e.target.value),
         className: "w-40 text-xs h-9 bg-background"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
       Label,
       {
         htmlFor: "filter-to-date",
         className: "text-xs font-semibold"
       },
       "To:"
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         id: "filter-to-date",
@@ -31396,22 +32904,22 @@
         onChange: (e) => setToDate(e.target.value),
         className: "w-40 text-xs h-9 bg-background"
       }
-    )))), /* @__PURE__ */ import_react22.default.createElement(Card, { className: "overflow-hidden border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react22.default.createElement("table", { className: "w-full text-xs text-left" }, /* @__PURE__ */ import_react22.default.createElement("thead", { className: "bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] font-bold" }, /* @__PURE__ */ import_react22.default.createElement("tr", null, /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-center" }, "#"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5" }, "Date"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-center" }, "Type"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5" }, "Supplier Name"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5" }, "Particulars / Details"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5" }, "Voucher / Bill #"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-right" }, "Debit (Inward)"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-right" }, "Credit (Paid)"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-right" }, "Running Bal"), /* @__PURE__ */ import_react22.default.createElement("th", { className: "p-2.5 text-center" }, "Actions"))), /* @__PURE__ */ import_react22.default.createElement("tbody", { className: "divide-y divide-border" }, filteredEntries.length === 0 ? /* @__PURE__ */ import_react22.default.createElement("tr", null, /* @__PURE__ */ import_react22.default.createElement(
+    )))), /* @__PURE__ */ import_react23.default.createElement(Card, { className: "overflow-hidden border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "overflow-x-auto" }, /* @__PURE__ */ import_react23.default.createElement("table", { className: "w-full text-xs text-left" }, /* @__PURE__ */ import_react23.default.createElement("thead", { className: "bg-muted/50 border-b border-border text-muted-foreground uppercase text-[10px] font-bold" }, /* @__PURE__ */ import_react23.default.createElement("tr", null, /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-center" }, "#"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5" }, "Date"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-center" }, "Type"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5" }, "Supplier Name"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5" }, "Particulars / Details"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5" }, "Voucher / Bill #"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-right" }, "Debit (Inward)"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-right" }, "Credit (Paid)"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-right" }, "Running Bal"), /* @__PURE__ */ import_react23.default.createElement("th", { className: "p-2.5 text-center" }, "Actions"))), /* @__PURE__ */ import_react23.default.createElement("tbody", { className: "divide-y divide-border" }, filteredEntries.length === 0 ? /* @__PURE__ */ import_react23.default.createElement("tr", null, /* @__PURE__ */ import_react23.default.createElement(
       "td",
       {
         colSpan: 10,
         className: "p-8 text-center text-muted-foreground"
       },
       "No transactions found for the selected criteria."
-    )) : filteredEntries.map((e, idx) => /* @__PURE__ */ import_react22.default.createElement(
+    )) : filteredEntries.map((e, idx) => /* @__PURE__ */ import_react23.default.createElement(
       "tr",
       {
         key: e.id || idx,
         className: "hover:bg-muted/30 transition-colors"
       },
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-center font-mono text-muted-foreground" }, idx + 1),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 font-medium whitespace-nowrap" }, formatDateDisplay(e.date)),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-center" }, /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-center font-mono text-muted-foreground" }, idx + 1),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 font-medium whitespace-nowrap" }, formatDateDisplay(e.date)),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-center" }, /* @__PURE__ */ import_react23.default.createElement(
         Badge,
         {
           variant: e.isPayment ? "success" : "default",
@@ -31419,21 +32927,21 @@
         },
         e.isPayment ? "Payment" : "Inward"
       )),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 font-bold text-foreground" }, e.supplierName),
-      /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 font-bold text-foreground" }, e.supplierName),
+      /* @__PURE__ */ import_react23.default.createElement(
         "td",
         {
           className: "p-2.5 max-w-xs truncate",
           title: e.narrationCol || e.productName
         },
-        /* @__PURE__ */ import_react22.default.createElement("div", { className: "font-medium text-foreground" }, e.productName || e.narrationCol),
-        e.detailsCol && /* @__PURE__ */ import_react22.default.createElement("div", { className: "text-[10px] text-muted-foreground font-mono" }, e.detailsCol)
+        /* @__PURE__ */ import_react23.default.createElement("div", { className: "font-medium text-foreground" }, e.productName || e.narrationCol),
+        e.detailsCol && /* @__PURE__ */ import_react23.default.createElement("div", { className: "text-[10px] text-muted-foreground font-mono" }, e.detailsCol)
       ),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 font-mono text-xs" }, e.voucherDisplay),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-foreground" }, e.inwardVal ? `Rs. ${formatNumber(e.inwardVal)}` : "-"),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-emerald-700" }, e.paidVal ? `Rs. ${formatNumber(e.paidVal)}` : "-"),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-foreground" }, "Rs. ", formatNumber(Math.abs(e.runningBalance)), " ", e.runningBalance >= 0 ? "DR" : "CR"),
-      /* @__PURE__ */ import_react22.default.createElement("td", { className: "p-2.5 text-center whitespace-nowrap" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-center gap-1" }, /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 font-mono text-xs" }, e.voucherDisplay),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-foreground" }, e.inwardVal ? `Rs. ${formatNumber(e.inwardVal)}` : "-"),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-emerald-700" }, e.paidVal ? `Rs. ${formatNumber(e.paidVal)}` : "-"),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-right font-mono font-bold text-foreground" }, "Rs. ", formatNumber(Math.abs(e.runningBalance)), " ", e.runningBalance >= 0 ? "DR" : "CR"),
+      /* @__PURE__ */ import_react23.default.createElement("td", { className: "p-2.5 text-center whitespace-nowrap" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-center gap-1" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "ghost",
@@ -31441,8 +32949,8 @@
           onClick: () => handleStartEdit(e),
           className: "h-7 w-7 p-0"
         },
-        /* @__PURE__ */ import_react22.default.createElement(Pencil, { size: 13 })
-      ), /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(Pencil, { size: 13 })
+      ), /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "ghost",
@@ -31450,17 +32958,17 @@
           onClick: () => onDeleteEntry(e),
           className: "h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
         },
-        /* @__PURE__ */ import_react22.default.createElement(Trash, { size: 13 })
+        /* @__PURE__ */ import_react23.default.createElement(Trash, { size: 13 })
       )))
-    ))))))), subTab === "inward" && /* @__PURE__ */ import_react22.default.createElement(Card, { className: "max-w-3xl mx-auto p-6 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between pb-4 border-b border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h2", { className: "text-base font-bold text-foreground" }, editingEntry ? "Edit Inward / Purchase Entry" : "Record New Inward Entry (Maal Aaya)"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, "Record raw materials, inks, chemicals, fabrics, or paper received from suppliers")), /* @__PURE__ */ import_react22.default.createElement(
+    ))))))), subTab === "inward" && /* @__PURE__ */ import_react23.default.createElement(Card, { className: "max-w-3xl mx-auto p-6 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-4 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h2", { className: "text-base font-bold text-foreground" }, editingEntry ? "Edit Inward / Purchase Entry" : "Record New Inward Entry (Maal Aaya)"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, "Record raw materials, inks, chemicals, fabrics, or paper received from suppliers")), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "ghost",
         size: "sm",
         onClick: () => changeSubTab("list")
       },
-      /* @__PURE__ */ import_react22.default.createElement(X, { size: 16 })
-    )), formError && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react22.default.createElement("form", { onSubmit: handleSubmitInward, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(X, { size: 16 })
+    )), formError && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSubmitInward, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: inwardForm.supplierName,
@@ -31470,9 +32978,9 @@
         }),
         className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
-      suppliers.map((s) => /* @__PURE__ */ import_react22.default.createElement("option", { key: s, value: s }, s))
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Inward Date *"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
+      suppliers.map((s) => /* @__PURE__ */ import_react23.default.createElement("option", { key: s, value: s }, s))
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Inward Date *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "date",
@@ -31481,7 +32989,7 @@
         className: "mt-1.5 text-xs h-9",
         required: true
       }
-    ), inwardForm.date && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(inwardForm.date)))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Bill / Invoice # (e.g. CST0126-0015)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), inwardForm.date && /* @__PURE__ */ import_react23.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(inwardForm.date)))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Bill / Invoice # (e.g. CST0126-0015)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         list: "supplier-bill-suggestions",
@@ -31491,7 +32999,7 @@
         className: "mt-1.5 text-xs h-9 font-mono",
         autoComplete: "off"
       }
-    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-bill-suggestions" }, suggestedBills.map((b, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: b.billNo }, b.date ? `Date: ${formatDateDisplay(b.date)}` : "")))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Challan No. REF (e.g. C/73, C/75, C/82)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("datalist", { id: "supplier-bill-suggestions" }, suggestedBills.map((b, idx) => /* @__PURE__ */ import_react23.default.createElement("option", { key: idx, value: b.billNo }, b.date ? `Date: ${formatDateDisplay(b.date)}` : "")))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Challan No. REF (e.g. C/73, C/75, C/82)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         list: "supplier-challan-suggestions",
@@ -31501,7 +33009,7 @@
         className: "mt-1.5 text-xs h-9 font-mono",
         autoComplete: "off"
       }
-    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-challan-suggestions" }, suggestedChallans.map((c, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: c.challanRef }, c.billNo ? `Bill: ${c.billNo}` : "", " ", c.date ? `(${formatDateDisplay(c.date)})` : "")))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Item ID / Code (e.g. 0054, 0190)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("datalist", { id: "supplier-challan-suggestions" }, suggestedChallans.map((c, idx) => /* @__PURE__ */ import_react23.default.createElement("option", { key: idx, value: c.challanRef }, c.billNo ? `Bill: ${c.billNo}` : "", " ", c.date ? `(${formatDateDisplay(c.date)})` : "")))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Item ID / Code (e.g. 0054, 0190)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         list: "supplier-itemid-suggestions",
@@ -31511,7 +33019,7 @@
         className: "mt-1.5 text-xs h-9 font-mono",
         autoComplete: "off"
       }
-    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-itemid-suggestions" }, suggestedProducts.filter((p) => p.itemId).map((p, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: p.itemId }, p.name))))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Product / Particulars Description *"), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("datalist", { id: "supplier-itemid-suggestions" }, suggestedProducts.filter((p) => p.itemId).map((p, idx) => /* @__PURE__ */ import_react23.default.createElement("option", { key: idx, value: p.itemId }, p.name))))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Product / Particulars Description *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         list: "supplier-product-suggestions",
@@ -31522,7 +33030,7 @@
         autoComplete: "off",
         required: true
       }
-    ), /* @__PURE__ */ import_react22.default.createElement("datalist", { id: "supplier-product-suggestions" }, suggestedProducts.map((p, idx) => /* @__PURE__ */ import_react22.default.createElement("option", { key: idx, value: p.name }, p.isCurrentSupplier && inwardForm.supplierName ? `(${inwardForm.supplierName})` : ""))), suggestedProducts.filter((p) => p.isCurrentSupplier).length > 0 && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-2 flex flex-wrap items-center gap-1.5" }, /* @__PURE__ */ import_react22.default.createElement("span", { className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider" }, "Past Items:"), suggestedProducts.filter((p) => p.isCurrentSupplier).slice(0, 8).map((p, idx) => /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement("datalist", { id: "supplier-product-suggestions" }, suggestedProducts.map((p, idx) => /* @__PURE__ */ import_react23.default.createElement("option", { key: idx, value: p.name }, p.isCurrentSupplier && inwardForm.supplierName ? `(${inwardForm.supplierName})` : ""))), suggestedProducts.filter((p) => p.isCurrentSupplier).length > 0 && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-2 flex flex-wrap items-center gap-1.5" }, /* @__PURE__ */ import_react23.default.createElement("span", { className: "text-[10px] font-bold text-slate-500 uppercase tracking-wider" }, "Past Items:"), suggestedProducts.filter((p) => p.isCurrentSupplier).slice(0, 8).map((p, idx) => /* @__PURE__ */ import_react23.default.createElement(
       "button",
       {
         key: idx,
@@ -31532,7 +33040,7 @@
         title: `Click to fill ${p.name}`
       },
       p.name
-    )))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Drums / Balty Count"), /* @__PURE__ */ import_react22.default.createElement(
+    )))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Drums / Balty Count"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31541,7 +33049,7 @@
         onChange: (e) => setInwardForm({ ...inwardForm, drumsBalty: e.target.value }),
         className: "mt-1.5 text-xs h-9"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Total Quantity / KGs *"), /* @__PURE__ */ import_react22.default.createElement(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Total Quantity / KGs *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31561,22 +33069,22 @@
         className: "mt-1.5 text-xs h-9 font-mono",
         required: true
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Unit"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Unit"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: inwardForm.unit,
         onChange: (e) => setInwardForm({ ...inwardForm, unit: e.target.value }),
         className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-medium"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "KG" }, "KG (Kilograms)"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Meters" }, "Meters"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Rolls" }, "Rolls"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Bags" }, "Bags"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Cartons" }, "Cartons"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Pcs" }, "Pcs"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Liters" }, "Liters"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Custom" }, "Custom Unit...")
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Rate / Price Per Unit (Rs.)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "KG" }, "KG (Kilograms)"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Meters" }, "Meters"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Rolls" }, "Rolls"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Bags" }, "Bags"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Cartons" }, "Cartons"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Pcs" }, "Pcs"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Liters" }, "Liters"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Custom" }, "Custom Unit...")
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Rate / Price Per Unit (Rs.)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31595,7 +33103,7 @@
         },
         className: "mt-1.5 text-xs h-9 font-mono"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Total Inward Net Amount (Rs.) *"), /* @__PURE__ */ import_react22.default.createElement(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Total Inward Net Amount (Rs.) *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31605,7 +33113,7 @@
         className: "mt-1.5 text-sm h-10 font-mono font-bold",
         required: true
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Remarks / Gate Pass Inward Reference"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Remarks / Gate Pass Inward Reference"), /* @__PURE__ */ import_react23.default.createElement(
       Textarea,
       {
         placeholder: "Gate Pass GP-955, quality checks, lot remarks...",
@@ -31613,7 +33121,7 @@
         onChange: (e) => setInwardForm({ ...inwardForm, remarks: e.target.value }),
         className: "mt-1.5 text-xs h-20 resize-none"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-4 border-t border-border" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-4 border-t border-border" }, /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         type: "button",
@@ -31622,15 +33130,15 @@
         onClick: () => changeSubTab("list")
       },
       "Cancel"
-    ), /* @__PURE__ */ import_react22.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingEntry ? "Update Inward Entry" : "Save Inward Entry")))), subTab === "payment" && /* @__PURE__ */ import_react22.default.createElement(Card, { className: "max-w-3xl mx-auto p-6 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between pb-4 border-b border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h2", { className: "text-base font-bold text-foreground" }, editingEntry ? "Edit Payment Voucher" : "Record Supplier Payment Voucher (Paise Diye)"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, "Issue cheque, bank online transfer, or cash payment to clear supplier khata")), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingEntry ? "Update Inward Entry" : "Save Inward Entry")))), subTab === "payment" && /* @__PURE__ */ import_react23.default.createElement(Card, { className: "max-w-3xl mx-auto p-6 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-4 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h2", { className: "text-base font-bold text-foreground" }, editingEntry ? "Edit Payment Voucher" : "Record Supplier Payment Voucher (Paise Diye)"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, "Issue cheque, bank online transfer, or cash payment to clear supplier khata")), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "ghost",
         size: "sm",
         onClick: () => changeSubTab("list")
       },
-      /* @__PURE__ */ import_react22.default.createElement(X, { size: 16 })
-    )), formError && /* @__PURE__ */ import_react22.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react22.default.createElement("form", { onSubmit: handleSubmitPayment, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(X, { size: 16 })
+    )), formError && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSubmitPayment, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: paymentForm.supplierName,
@@ -31640,9 +33148,9 @@
         }),
         className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
-      suppliers.map((s) => /* @__PURE__ */ import_react22.default.createElement("option", { key: s, value: s }, s))
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Payment Voucher Date *"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
+      suppliers.map((s) => /* @__PURE__ */ import_react23.default.createElement("option", { key: s, value: s }, s))
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Payment Voucher Date *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "date",
@@ -31651,7 +33159,7 @@
         className: "mt-1.5 text-xs h-9",
         required: true
       }
-    ), paymentForm.date && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.date)))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Voucher # (e.g. V-000138)"), /* @__PURE__ */ import_react22.default.createElement(
+    ), paymentForm.date && /* @__PURE__ */ import_react23.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.date)))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Voucher # (e.g. V-000138)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "V-000138",
@@ -31662,7 +33170,7 @@
         }),
         className: "mt-1.5 text-xs h-9 font-mono"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Payment Mode *"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Payment Mode *"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: paymentForm.paymentMode,
@@ -31672,11 +33180,11 @@
         }),
         className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Cheque" }, "Cheque (Cross Cheque)"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Bank Transfer" }, "Bank Transfer / Online (Raast/IBFT)"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Cash" }, "Cash Payment"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "Pay Order" }, "Pay Order / Demand Draft")
-    ))), (paymentForm.paymentMode === "Cheque" || paymentForm.paymentMode === "Bank Transfer" || paymentForm.paymentMode === "Pay Order") && /* @__PURE__ */ import_react22.default.createElement("div", { className: "p-3.5 bg-muted/20 border border-border rounded-lg space-y-3" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2 text-xs font-bold text-primary" }, /* @__PURE__ */ import_react22.default.createElement(Landmark, { size: 15 }), /* @__PURE__ */ import_react22.default.createElement("span", null, "Bank & Cheque Details")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Select Bank"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Cheque" }, "Cheque (Cross Cheque)"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Bank Transfer" }, "Bank Transfer / Online (Raast/IBFT)"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Cash" }, "Cash Payment"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "Pay Order" }, "Pay Order / Demand Draft")
+    ))), (paymentForm.paymentMode === "Cheque" || paymentForm.paymentMode === "Bank Transfer" || paymentForm.paymentMode === "Pay Order") && /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-3.5 bg-muted/20 border border-border rounded-lg space-y-3" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2 text-xs font-bold text-primary" }, /* @__PURE__ */ import_react23.default.createElement(Landmark, { size: 15 }), /* @__PURE__ */ import_react23.default.createElement("span", null, "Bank & Cheque Details")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Select Bank"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: paymentForm.bankId,
@@ -31692,9 +33200,9 @@
         },
         className: "w-full mt-1 text-xs border border-input rounded-md h-8 px-2 bg-background font-medium"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "" }, "-- Choose Bank --"),
-      banks.map((b) => /* @__PURE__ */ import_react22.default.createElement("option", { key: b.id, value: b.id }, b.name, " (", b.shortCode, ")"))
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Cheque # / Ref # (e.g. 11605192)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "" }, "-- Choose Bank --"),
+      banks.map((b) => /* @__PURE__ */ import_react23.default.createElement("option", { key: b.id, value: b.id }, b.name, " (", b.shortCode, ")"))
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Cheque # / Ref # (e.g. 11605192)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "Cheque # 11689664",
@@ -31705,7 +33213,7 @@
         }),
         className: "mt-1 text-xs h-8 font-mono"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Cheque / Clearing Date"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Cheque / Clearing Date"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "date",
@@ -31716,7 +33224,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    ), paymentForm.chequeDate && /* @__PURE__ */ import_react22.default.createElement("p", { className: "mt-0.5 text-[10px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.chequeDate))))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Paid Amount (Rs.) *"), /* @__PURE__ */ import_react22.default.createElement(
+    ), paymentForm.chequeDate && /* @__PURE__ */ import_react23.default.createElement("p", { className: "mt-0.5 text-[10px] font-semibold text-primary" }, "Selected: ", formatVerboseDate(paymentForm.chequeDate))))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Paid Amount (Rs.) *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31726,7 +33234,7 @@
         className: "mt-1.5 text-sm h-10 font-mono font-bold text-emerald-700",
         required: true
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Narration / Description (Shows on Ledger Statement)"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Narration / Description (Shows on Ledger Statement)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "e.g. CHQ RCVD/ISSUED FROM MODERN (Cheque # 11689664 BAHL)",
@@ -31734,7 +33242,7 @@
         onChange: (e) => setPaymentForm({ ...paymentForm, narration: e.target.value }),
         className: "mt-1.5 text-xs h-9"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Internal Remarks / Notes"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Internal Remarks / Notes"), /* @__PURE__ */ import_react23.default.createElement(
       Textarea,
       {
         placeholder: "Cheque cleared by bank, payment memo reference...",
@@ -31742,7 +33250,7 @@
         onChange: (e) => setPaymentForm({ ...paymentForm, remarks: e.target.value }),
         className: "mt-1.5 text-xs h-16 resize-none"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-4 border-t border-border" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-4 border-t border-border" }, /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         type: "button",
@@ -31751,13 +33259,13 @@
         onClick: () => changeSubTab("list")
       },
       "Cancel"
-    ), /* @__PURE__ */ import_react22.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingEntry ? "Update Payment" : "Save Payment Voucher")))), subTab === "directory" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Suppliers & Opening Balances"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Set prior year opening balances, phone, and view live payable net positions")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingEntry ? "Update Payment" : "Save Payment Voucher")))), subTab === "directory" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Suppliers & Opening Balances"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Set prior year opening balances, phone, and view live payable net positions")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react23.default.createElement(
       Search,
       {
         size: 14,
         className: "absolute left-2.5 top-2.5 text-muted-foreground"
       }
-    ), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "Search supplier...",
@@ -31765,15 +33273,15 @@
         onChange: (e) => setDirectorySearch(e.target.value),
         className: "pl-8 text-xs h-8 w-60"
       }
-    ))))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, supplierSummaryList.filter(
+    ))))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, supplierSummaryList.filter(
       (s) => !directorySearch.trim() || s.name.toLowerCase().includes(directorySearch.toLowerCase())
-    ).map((s) => /* @__PURE__ */ import_react22.default.createElement(
+    ).map((s) => /* @__PURE__ */ import_react23.default.createElement(
       Card,
       {
         key: s.name,
         className: "p-4 border-border flex flex-col justify-between hover:shadow-md transition-shadow"
       },
-      /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-sm" }, s.name.substring(0, 2).toUpperCase()), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h4", { className: "text-sm font-bold text-foreground leading-snug" }, s.name), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, s.contactPerson || s.phone || "Supplier Account"))), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-9 w-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-sm" }, s.name.substring(0, 2).toUpperCase()), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h4", { className: "text-sm font-bold text-foreground leading-snug" }, s.name), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, s.contactPerson || s.phone || "Supplier Account"))), /* @__PURE__ */ import_react23.default.createElement(
         Badge,
         {
           variant: s.currentBalance > 0 ? "destructive" : "secondary",
@@ -31783,8 +33291,8 @@
         formatNumber(Math.abs(s.currentBalance)),
         " ",
         s.currentBalance >= 0 ? "DR" : "CR"
-      )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "p-2.5 bg-muted/30 rounded-lg space-y-1.5 text-xs font-mono" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Opening Balance:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-bold text-foreground" }, "Rs. ", formatNumber(s.openingBalance), " ", s.openingBalanceType, " (", formatDateDisplay(s.openingBalanceDate), ")")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Total Inwards:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-bold text-blue-700" }, "Rs. ", formatNumber(s.totalPurchases))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Total Paid:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-bold text-emerald-700" }, "Rs. ", formatNumber(s.totalPaid))))),
-      /* @__PURE__ */ import_react22.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react22.default.createElement(
+      )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-2.5 bg-muted/30 rounded-lg space-y-1.5 text-xs font-mono" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Opening Balance:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-foreground" }, "Rs. ", formatNumber(s.openingBalance), " ", s.openingBalanceType, " (", formatDateDisplay(s.openingBalanceDate), ")")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Total Inwards:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-blue-700" }, "Rs. ", formatNumber(s.totalPurchases))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Total Paid:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-emerald-700" }, "Rs. ", formatNumber(s.totalPaid))))),
+      /* @__PURE__ */ import_react23.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "outline",
@@ -31792,9 +33300,9 @@
           onClick: () => handleOpenProfileModal(s.name),
           className: "text-xs h-7 gap-1"
         },
-        /* @__PURE__ */ import_react22.default.createElement(Pencil, { size: 12 }),
-        /* @__PURE__ */ import_react22.default.createElement("span", null, "Opening Bal & Info")
-      ), /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement(Pencil, { size: 12 }),
+        /* @__PURE__ */ import_react23.default.createElement("span", null, "Opening Bal & Info")
+      ), /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "default",
@@ -31806,10 +33314,10 @@
           },
           className: "text-xs h-7 gap-1"
         },
-        /* @__PURE__ */ import_react22.default.createElement(FileCheck, { size: 12 }),
-        /* @__PURE__ */ import_react22.default.createElement("span", null, "View Khata")
+        /* @__PURE__ */ import_react23.default.createElement(FileCheck, { size: 12 }),
+        /* @__PURE__ */ import_react23.default.createElement("span", null, "View Khata")
       ))
-    ))), profileModalSupplier && /* @__PURE__ */ import_react22.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react22.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react22.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Supplier Profile & Opening Balance: ", profileModalSupplier), /* @__PURE__ */ import_react22.default.createElement(
+    ))), profileModalSupplier && /* @__PURE__ */ import_react23.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Supplier Profile & Opening Balance: ", profileModalSupplier), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "ghost",
@@ -31817,8 +33325,8 @@
         onClick: () => setProfileModalSupplier(null),
         className: "h-7 w-7 p-0"
       },
-      /* @__PURE__ */ import_react22.default.createElement(X, { size: 15 })
-    )), /* @__PURE__ */ import_react22.default.createElement("form", { onSubmit: handleSaveProfile, className: "mt-4 space-y-3.5" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "p-3 bg-muted/20 border border-border rounded-lg space-y-2" }, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-bold text-primary" }, "Opening Balance Setting"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, "Balance from 2024 or earlier before system recorded transactions"), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Amount (Rs.)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(X, { size: 15 })
+    )), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSaveProfile, className: "mt-4 space-y-3.5" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-3 bg-muted/20 border border-border rounded-lg space-y-2" }, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-bold text-primary" }, "Opening Balance Setting"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, "Balance from 2024 or earlier before system recorded transactions"), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Amount (Rs.)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -31830,7 +33338,7 @@
         className: "mt-1 text-xs h-8 font-mono font-bold",
         placeholder: "584066"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Balance Type"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Balance Type"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
       {
         value: profileFormData.openingBalanceType,
@@ -31840,9 +33348,9 @@
         }),
         className: "w-full mt-1 text-xs border border-input rounded-md h-8 px-2 bg-background font-semibold"
       },
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "DR" }, "DR (Payable - We Owe)"),
-      /* @__PURE__ */ import_react22.default.createElement("option", { value: "CR" }, "CR (Advance Paid)")
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Opening Balance Date"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "DR" }, "DR (Payable - We Owe)"),
+      /* @__PURE__ */ import_react23.default.createElement("option", { value: "CR" }, "CR (Advance Paid)")
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Opening Balance Date"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "date",
@@ -31853,7 +33361,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Contact Person"), /* @__PURE__ */ import_react22.default.createElement(
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Contact Person"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "e.g. Imran Bhai, Tariq Sahab",
@@ -31864,7 +33372,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Phone #"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Phone #"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "0300-XXXXXXX",
@@ -31875,7 +33383,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Address / Location"), /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Address / Location"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         placeholder: "New Karachi Industrial Area",
@@ -31886,7 +33394,7 @@
         }),
         className: "mt-1 text-xs h-8"
       }
-    )), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react22.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         type: "button",
@@ -31895,16 +33403,16 @@
         onClick: () => setProfileModalSupplier(null)
       },
       "Cancel"
-    ), /* @__PURE__ */ import_react22.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, "Save Profile & Balance")))))), subTab === "banks" && /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react22.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Bank Accounts"), /* @__PURE__ */ import_react22.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Banks and short codes used in cheques, vouchers, and payment records (e.g. BAHL, MEBL, HBL)")), /* @__PURE__ */ import_react22.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, "Save Profile & Balance")))))), subTab === "banks" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Bank Accounts"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Banks and short codes used in cheques, vouchers, and payment records (e.g. BAHL, MEBL, HBL)")), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "default",
         size: "sm",
         onClick: () => handleOpenBankModal(null)
       },
-      /* @__PURE__ */ import_react22.default.createElement(CirclePlus, { size: 14 }),
-      /* @__PURE__ */ import_react22.default.createElement("span", null, "+ Add Bank Account")
-    ))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, banks.map((b) => {
+      /* @__PURE__ */ import_react23.default.createElement(CirclePlus, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "+ Add Bank Account")
+    ))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, banks.map((b) => {
       const bankPayments = supplierEntries.filter(
         (e) => e.bankShortCode && e.bankShortCode === b.shortCode || e.bankId && e.bankId === b.id
       );
@@ -31912,13 +33420,13 @@
         (acc, e) => acc + (parseFloat(e.paidAmount || e.totalAmount) || 0),
         0
       );
-      return /* @__PURE__ */ import_react22.default.createElement(
+      return /* @__PURE__ */ import_react23.default.createElement(
         Card,
         {
           key: b.id,
           className: "p-4 border-border flex flex-col justify-between hover:shadow-md transition-shadow"
         },
-        /* @__PURE__ */ import_react22.default.createElement("div", { className: "space-y-2.5" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-black text-xs font-mono" }, b.shortCode || b.name.substring(0, 4).toUpperCase()), /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement("h4", { className: "text-sm font-bold text-foreground leading-snug" }, b.name), /* @__PURE__ */ import_react22.default.createElement(
+        /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-2.5" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-start justify-between" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-black text-xs font-mono" }, b.shortCode || b.name.substring(0, 4).toUpperCase()), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h4", { className: "text-sm font-bold text-foreground leading-snug" }, b.name), /* @__PURE__ */ import_react23.default.createElement(
           Badge,
           {
             variant: "outline",
@@ -31926,8 +33434,8 @@
           },
           "Code: ",
           b.shortCode
-        )))), /* @__PURE__ */ import_react22.default.createElement("div", { className: "p-2.5 bg-muted/30 rounded-lg space-y-1 text-xs" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Account #:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-mono font-semibold text-foreground" }, b.accountNo || "Not Specified")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Branch:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-medium text-foreground" }, b.branch || "Karachi Branch")), /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex justify-between text-muted-foreground pt-1 border-t border-border/50" }, /* @__PURE__ */ import_react22.default.createElement("span", null, "Total Paid Through Bank:"), /* @__PURE__ */ import_react22.default.createElement("span", { className: "font-mono font-bold text-emerald-700" }, "Rs. ", formatNumber(totalCleared))))),
-        /* @__PURE__ */ import_react22.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between" }, /* @__PURE__ */ import_react22.default.createElement(
+        )))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-2.5 bg-muted/30 rounded-lg space-y-1 text-xs" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Account #:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-mono font-semibold text-foreground" }, b.accountNo || "Not Specified")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Branch:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-medium text-foreground" }, b.branch || "Karachi Branch")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground pt-1 border-t border-border/50" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Total Paid Through Bank:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-mono font-bold text-emerald-700" }, "Rs. ", formatNumber(totalCleared))))),
+        /* @__PURE__ */ import_react23.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between" }, /* @__PURE__ */ import_react23.default.createElement(
           Button,
           {
             variant: "outline",
@@ -31935,9 +33443,9 @@
             onClick: () => handleOpenBankModal(b),
             className: "text-xs h-7 gap-1"
           },
-          /* @__PURE__ */ import_react22.default.createElement(Pencil, { size: 12 }),
-          /* @__PURE__ */ import_react22.default.createElement("span", null, "Edit Bank")
-        ), /* @__PURE__ */ import_react22.default.createElement(
+          /* @__PURE__ */ import_react23.default.createElement(Pencil, { size: 12 }),
+          /* @__PURE__ */ import_react23.default.createElement("span", null, "Edit Bank")
+        ), /* @__PURE__ */ import_react23.default.createElement(
           Button,
           {
             variant: "ghost",
@@ -31945,10 +33453,10 @@
             onClick: () => onDeleteBank(b),
             className: "text-xs h-7 text-destructive hover:bg-destructive/10"
           },
-          /* @__PURE__ */ import_react22.default.createElement(Trash, { size: 12 })
+          /* @__PURE__ */ import_react23.default.createElement(Trash, { size: 12 })
         ))
       );
-    })), bankModalOpen && /* @__PURE__ */ import_react22.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react22.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react22.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, editingBank ? "Edit Bank Account" : "Add New Bank Account"), /* @__PURE__ */ import_react22.default.createElement(
+    })), bankModalOpen && /* @__PURE__ */ import_react23.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, editingBank ? "Edit Bank Account" : "Add New Bank Account"), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "ghost",
@@ -31956,14 +33464,14 @@
         onClick: () => setBankModalOpen(false),
         className: "h-7 w-7 p-0"
       },
-      /* @__PURE__ */ import_react22.default.createElement(X, { size: 15 })
-    )), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement(X, { size: 15 })
+    )), /* @__PURE__ */ import_react23.default.createElement(
       "form",
       {
         onSubmit: handleSaveBankForm,
         className: "mt-4 space-y-3.5"
       },
-      /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Bank Full Name * (e.g. Bank AL Habib Limited)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Bank Full Name * (e.g. Bank AL Habib Limited)"), /* @__PURE__ */ import_react23.default.createElement(
         Input,
         {
           placeholder: "Bank AL Habib Limited",
@@ -31976,7 +33484,7 @@
           required: true
         }
       )),
-      /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Short Code / Abbreviation * (e.g. BAHL, MEBL, HBL)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Short Code / Abbreviation * (e.g. BAHL, MEBL, HBL)"), /* @__PURE__ */ import_react23.default.createElement(
         Input,
         {
           placeholder: "BAHL",
@@ -31989,7 +33497,7 @@
           required: true
         }
       )),
-      /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Account Number (Optional)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Account Number (Optional)"), /* @__PURE__ */ import_react23.default.createElement(
         Input,
         {
           placeholder: "1002-0081-002931-01",
@@ -32001,7 +33509,7 @@
           className: "mt-1 text-xs h-8 font-mono"
         }
       )),
-      /* @__PURE__ */ import_react22.default.createElement("div", null, /* @__PURE__ */ import_react22.default.createElement(Label, { className: "text-xs font-semibold" }, "Branch Name / Location (Optional)"), /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Branch Name / Location (Optional)"), /* @__PURE__ */ import_react23.default.createElement(
         Input,
         {
           placeholder: "New Karachi Industrial Branch",
@@ -32013,7 +33521,7 @@
           className: "mt-1 text-xs h-8"
         }
       )),
-      /* @__PURE__ */ import_react22.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react22.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-end gap-2 pt-3 border-t border-border" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           type: "button",
@@ -32022,12 +33530,12 @@
           onClick: () => setBankModalOpen(false)
         },
         "Cancel"
-      ), /* @__PURE__ */ import_react22.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingBank ? "Update Bank" : "Save Bank"))
+      ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, editingBank ? "Update Bank" : "Save Bank"))
     )))));
   }
 
   // src/react/ui/AlertDialog.jsx
-  var import_react23 = __toESM(require_react());
+  var import_react24 = __toESM(require_react());
   function AlertDialog({
     isOpen,
     title = "Are you sure?",
@@ -32041,17 +33549,17 @@
   }) {
     if (!isOpen) return null;
     const icons = {
-      destructive: /* @__PURE__ */ import_react23.default.createElement(TriangleAlert, { className: "h-6 w-6 text-destructive" }),
-      warning: /* @__PURE__ */ import_react23.default.createElement(TriangleAlert, { className: "h-6 w-6 text-amber-500" }),
-      default: /* @__PURE__ */ import_react23.default.createElement(CircleQuestionMark, { className: "h-6 w-6 text-primary" })
+      destructive: /* @__PURE__ */ import_react24.default.createElement(TriangleAlert, { className: "h-6 w-6 text-destructive" }),
+      warning: /* @__PURE__ */ import_react24.default.createElement(TriangleAlert, { className: "h-6 w-6 text-amber-500" }),
+      default: /* @__PURE__ */ import_react24.default.createElement(CircleQuestionMark, { className: "h-6 w-6 text-primary" })
     };
-    return /* @__PURE__ */ import_react23.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4" }, /* @__PURE__ */ import_react23.default.createElement(
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4" }, /* @__PURE__ */ import_react24.default.createElement(
       "div",
       {
         className: "fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in",
         onClick: onCancel
       }
-    ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "relative z-50 w-full max-w-md overflow-hidden rounded-xl border border-border bg-card p-6 shadow-xl animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-start gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "rounded-full bg-muted p-2.5 shrink-0" }, icons[variant] || icons.default), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex-1 space-y-2" }, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-base font-semibold leading-none tracking-tight text-foreground" }, title), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-sm text-muted-foreground leading-relaxed" }, description))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-6 flex items-center justify-end gap-2.5" }, /* @__PURE__ */ import_react23.default.createElement(Button, { variant: "outline", size: "sm", onClick: onCancel }, cancelText), /* @__PURE__ */ import_react23.default.createElement(
+    ), /* @__PURE__ */ import_react24.default.createElement("div", { className: "relative z-50 w-full max-w-md overflow-hidden rounded-xl border border-border bg-card p-6 shadow-xl animate-in zoom-in-95 duration-200" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex items-start gap-4" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "rounded-full bg-muted p-2.5 shrink-0" }, icons[variant] || icons.default), /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex-1 space-y-2" }, /* @__PURE__ */ import_react24.default.createElement("h3", { className: "text-base font-semibold leading-none tracking-tight text-foreground" }, title), /* @__PURE__ */ import_react24.default.createElement("p", { className: "text-sm text-muted-foreground leading-relaxed" }, description))), /* @__PURE__ */ import_react24.default.createElement("div", { className: "mt-6 flex items-center justify-end gap-2.5" }, /* @__PURE__ */ import_react24.default.createElement(Button, { variant: "outline", size: "sm", onClick: onCancel }, cancelText), /* @__PURE__ */ import_react24.default.createElement(
       Button,
       {
         variant: variant === "destructive" ? "destructive" : "default",
@@ -32064,14 +33572,14 @@
 
   // src/react/App.jsx
   function App() {
-    const [activeTab, setActiveTab] = (0, import_react24.useState)("new");
-    const [db, setDb] = (0, import_react24.useState)({ settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] });
-    const [editingChallan, setEditingChallan] = (0, import_react24.useState)(null);
-    const [viewingSlip, setViewingSlip] = (0, import_react24.useState)(null);
-    const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react24.useState)("");
-    const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react24.useState)(false);
-    const [toast, setToast] = (0, import_react24.useState)(null);
-    const [confirmDialog, setConfirmDialog] = (0, import_react24.useState)({
+    const [activeTab, setActiveTab] = (0, import_react25.useState)("new");
+    const [db, setDb] = (0, import_react25.useState)({ settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] });
+    const [editingChallan, setEditingChallan] = (0, import_react25.useState)(null);
+    const [viewingSlip, setViewingSlip] = (0, import_react25.useState)(null);
+    const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react25.useState)("");
+    const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react25.useState)(false);
+    const [toast, setToast] = (0, import_react25.useState)(null);
+    const [confirmDialog, setConfirmDialog] = (0, import_react25.useState)({
       isOpen: false,
       title: "",
       description: "",
@@ -32118,7 +33626,7 @@
         showToast("Failed to load database records", "error");
       }
     };
-    (0, import_react24.useEffect)(() => {
+    (0, import_react25.useEffect)(() => {
       loadData();
     }, []);
     const handleSaveChallan = async (challanData, shouldPrint = false) => {
@@ -32337,9 +33845,62 @@
         }
       });
     };
+    const handleSaveBill = async (bill) => {
+      try {
+        if (window.api && window.api.saveBill) {
+          await window.api.saveBill(bill);
+          showToast(`Invoice #${bill.invoiceNo || ""} saved!`);
+          await loadData();
+        }
+      } catch (err) {
+        showToast("Error saving invoice: " + err.message, "error");
+      }
+    };
+    const handleSaveBills = async (billsArray) => {
+      try {
+        if (window.api && window.api.saveBills) {
+          await window.api.saveBills(billsArray);
+          showToast(`${billsArray.length} Invoices saved to history!`);
+          await loadData();
+        }
+      } catch (err) {
+        showToast("Error saving invoices: " + err.message, "error");
+      }
+    };
+    const handleDeleteBill = (id) => {
+      askConfirm({
+        title: "Delete Customer Invoice",
+        description: "Are you sure you want to permanently delete this customer invoice from records?",
+        confirmText: "Delete",
+        variant: "destructive",
+        onConfirm: async () => {
+          try {
+            if (window.api && window.api.deleteBill) {
+              await window.api.deleteBill(id);
+              showToast("Invoice deleted!");
+              await loadData();
+            }
+          } catch (err) {
+            showToast("Error deleting invoice", "error");
+          }
+        }
+      });
+    };
+    const handleSaveCustomerProfile = async (name, profile) => {
+      try {
+        if (window.api && window.api.saveCustomerProfile) {
+          await window.api.saveCustomerProfile(name, profile);
+          showToast(`Billing profile saved for "${name}"!`);
+          await loadData();
+        }
+      } catch (err) {
+        showToast("Error saving customer profile: " + err.message, "error");
+      }
+    };
     const titles = {
       new: { title: "Delivery Challan / Gate Pass", subtitle: "Create, print, and record outward dispatch challans" },
       list: { title: "All Delivery Challans", subtitle: "Search, filter, view, edit, and reprint recorded slips" },
+      bills: { title: "Customer Bills & Invoices Generator", subtitle: "Item-wise monthly billing, batch invoices, and A4 print engine" },
       reports: { title: "Customer Statements & Reports", subtitle: "Comprehensive statements with amounts and landscape PDF/Print" },
       customers: { title: "Customer & Party Directory", subtitle: "Manage customers and view their delivery history" },
       suppliers: { title: "Suppliers & Mal Inward Management", subtitle: "Track purchases, weights/units, payments, and print khata reports" },
@@ -32348,15 +33909,16 @@
     const navItems = [
       { id: "new", label: "New Challan", icon: CirclePlus },
       { id: "list", label: "All Challans", icon: FileText, count: db.challans?.length },
+      { id: "bills", label: "Bill Generator", icon: Receipt, count: db.bills?.length },
       { id: "reports", label: "Reports & Print", icon: ChartColumn },
       { id: "customers", label: "Customers / Parties", icon: Users, count: db.customers?.length },
       { id: "suppliers", label: "Suppliers & Khata", icon: Truck, count: db.suppliers?.length },
       { id: "settings", label: "Settings & Backup", icon: Settings }
     ];
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "app-layout-root flex h-screen w-screen overflow-hidden bg-background" }, /* @__PURE__ */ import_react24.default.createElement("aside", { className: "app-sidebar no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "p-5 border-b border-border flex items-center gap-3" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-primary/20" }, "MP"), /* @__PURE__ */ import_react24.default.createElement("div", null, /* @__PURE__ */ import_react24.default.createElement("h1", { className: "text-sm font-bold text-foreground leading-tight tracking-tight" }, "Challan Manager"), /* @__PURE__ */ import_react24.default.createElement("p", { className: "text-[11px] text-muted-foreground font-medium" }, "Textile & Printing"))), /* @__PURE__ */ import_react24.default.createElement("nav", { className: "p-3 space-y-1" }, navItems.map((item) => {
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: "app-layout-root flex h-screen w-screen overflow-hidden bg-background" }, /* @__PURE__ */ import_react25.default.createElement("aside", { className: "app-sidebar no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none" }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "p-5 border-b border-border flex items-center gap-3" }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-primary/20" }, "MP"), /* @__PURE__ */ import_react25.default.createElement("div", null, /* @__PURE__ */ import_react25.default.createElement("h1", { className: "text-sm font-bold text-foreground leading-tight tracking-tight" }, "Challan Manager"), /* @__PURE__ */ import_react25.default.createElement("p", { className: "text-[11px] text-muted-foreground font-medium" }, "Textile & Printing"))), /* @__PURE__ */ import_react25.default.createElement("nav", { className: "p-3 space-y-1" }, navItems.map((item) => {
       const Icon2 = item.icon;
       const isActive = activeTab === item.id;
-      return /* @__PURE__ */ import_react24.default.createElement(
+      return /* @__PURE__ */ import_react25.default.createElement(
         "button",
         {
           key: item.id,
@@ -32370,8 +33932,8 @@
             isActive ? "bg-primary text-primary-foreground shadow-xs font-bold" : "text-muted-foreground hover:bg-accent hover:text-foreground"
           )
         },
-        /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react24.default.createElement(Icon2, { size: 16, className: isActive ? "text-primary-foreground" : "text-muted-foreground" }), /* @__PURE__ */ import_react24.default.createElement("span", null, item.label)),
-        item.count !== void 0 && item.count > 0 && /* @__PURE__ */ import_react24.default.createElement(
+        /* @__PURE__ */ import_react25.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react25.default.createElement(Icon2, { size: 16, className: isActive ? "text-primary-foreground" : "text-muted-foreground" }), /* @__PURE__ */ import_react25.default.createElement("span", null, item.label)),
+        item.count !== void 0 && item.count > 0 && /* @__PURE__ */ import_react25.default.createElement(
           "span",
           {
             className: cn(
@@ -32382,7 +33944,7 @@
           item.count
         )
       );
-    }))), /* @__PURE__ */ import_react24.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react24.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react24.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react24.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v2.1"))), /* @__PURE__ */ import_react24.default.createElement("main", { className: cn("app-main-content flex-1 flex flex-col h-screen bg-background", isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto") }, !isReportPreviewActive && /* @__PURE__ */ import_react24.default.createElement("header", { className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react24.default.createElement("div", null, /* @__PURE__ */ import_react24.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react24.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react24.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react24.default.createElement(
+    }))), /* @__PURE__ */ import_react25.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react25.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react25.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react25.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v2.1"))), /* @__PURE__ */ import_react25.default.createElement("main", { className: cn("app-main-content flex-1 flex flex-col h-screen bg-background", isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto") }, !isReportPreviewActive && /* @__PURE__ */ import_react25.default.createElement("header", { className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react25.default.createElement("div", null, /* @__PURE__ */ import_react25.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react25.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react25.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react25.default.createElement(
       Button,
       {
         variant: "outline",
@@ -32393,9 +33955,9 @@
           setIsReportPreviewActive(false);
         }
       },
-      /* @__PURE__ */ import_react24.default.createElement(Plus, { size: 14 }),
-      /* @__PURE__ */ import_react24.default.createElement("span", null, "New Challan")
-    ), /* @__PURE__ */ import_react24.default.createElement(
+      /* @__PURE__ */ import_react25.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react25.default.createElement("span", null, "New Challan")
+    ), /* @__PURE__ */ import_react25.default.createElement(
       Button,
       {
         variant: "default",
@@ -32405,18 +33967,19 @@
           setIsReportPreviewActive(false);
         }
       },
-      /* @__PURE__ */ import_react24.default.createElement(ChartColumn, { size: 14 }),
-      /* @__PURE__ */ import_react24.default.createElement("span", null, "Reports")
-    ))), /* @__PURE__ */ import_react24.default.createElement("div", { className: cn("app-content-view flex-1 min-h-0 flex flex-col", isReportPreviewActive ? "p-0 h-full overflow-hidden" : "p-6") }, activeTab === "new" && /* @__PURE__ */ import_react24.default.createElement(
+      /* @__PURE__ */ import_react25.default.createElement(ChartColumn, { size: 14 }),
+      /* @__PURE__ */ import_react25.default.createElement("span", null, "Reports")
+    ))), /* @__PURE__ */ import_react25.default.createElement("div", { className: cn("app-content-view flex-1 min-h-0 flex flex-col", isReportPreviewActive ? "p-0 h-full overflow-hidden" : "p-6") }, activeTab === "new" && /* @__PURE__ */ import_react25.default.createElement(
       NewChallanForm,
       {
         initialChallan: editingChallan,
         customers: db.customers || [],
+        challans: db.challans || [],
         settings: db.settings || {},
         onSave: handleSaveChallan,
         onCancelEdit: () => setEditingChallan(null)
       }
-    ), activeTab === "list" && /* @__PURE__ */ import_react24.default.createElement(
+    ), activeTab === "list" && /* @__PURE__ */ import_react25.default.createElement(
       ChallanList,
       {
         challans: db.challans || [],
@@ -32428,7 +33991,7 @@
         onDelete: handleDeleteChallan,
         onViewSlip: (challan) => setViewingSlip(challan)
       }
-    ), activeTab === "reports" && /* @__PURE__ */ import_react24.default.createElement(
+    ), activeTab === "reports" && /* @__PURE__ */ import_react25.default.createElement(
       Reports,
       {
         challans: db.challans || [],
@@ -32439,19 +34002,35 @@
         onViewSlip: (challan) => setViewingSlip(challan),
         onPreviewToggle: (active) => setIsReportPreviewActive(active)
       }
-    ), activeTab === "customers" && /* @__PURE__ */ import_react24.default.createElement(
+    ), activeTab === "bills" && /* @__PURE__ */ import_react25.default.createElement(
+      BillGenerator,
+      {
+        customers: db.customers || [],
+        customerProfiles: db.customerProfiles || {},
+        challans: db.challans || [],
+        savedBills: db.bills || [],
+        settings: db.settings || {},
+        onSaveBill: handleSaveBill,
+        onSaveBills: handleSaveBills,
+        onDeleteBill: handleDeleteBill,
+        onSaveCustomerProfile: handleSaveCustomerProfile,
+        onPreviewToggle: (active) => setIsReportPreviewActive(active)
+      }
+    ), activeTab === "customers" && /* @__PURE__ */ import_react25.default.createElement(
       Customers,
       {
         customers: db.customers || [],
+        customerProfiles: db.customerProfiles || {},
         challans: db.challans || [],
         onAddCustomer: handleAddCustomer,
         onDeleteCustomer: handleDeleteCustomer,
         onViewStatement: (cust) => {
           setSelectedCustomerReport(cust);
           setActiveTab("reports");
-        }
+        },
+        onSaveCustomerProfile: handleSaveCustomerProfile
       }
-    ), activeTab === "suppliers" && /* @__PURE__ */ import_react24.default.createElement(
+    ), activeTab === "suppliers" && /* @__PURE__ */ import_react25.default.createElement(
       SupplierModule,
       {
         suppliers: db.suppliers || [],
@@ -32468,7 +34047,7 @@
         onDeleteBank: handleDeleteBank,
         onPreviewToggle: (active) => setIsReportPreviewActive(active)
       }
-    ), activeTab === "settings" && /* @__PURE__ */ import_react24.default.createElement(
+    ), activeTab === "settings" && /* @__PURE__ */ import_react25.default.createElement(
       Settings2,
       {
         settings: db.settings || {},
@@ -32476,7 +34055,7 @@
         onBackup: handleBackup,
         onRestore: handleRestore
       }
-    ))), viewingSlip && /* @__PURE__ */ import_react24.default.createElement(
+    ))), viewingSlip && /* @__PURE__ */ import_react25.default.createElement(
       SlipModal,
       {
         challan: viewingSlip,
@@ -32494,7 +34073,7 @@
           }
         }
       }
-    ), /* @__PURE__ */ import_react24.default.createElement(
+    ), /* @__PURE__ */ import_react25.default.createElement(
       AlertDialog,
       {
         isOpen: confirmDialog.isOpen,
@@ -32506,7 +34085,7 @@
         onConfirm: confirmDialog.onConfirm,
         onCancel: () => setConfirmDialog((prev) => ({ ...prev, isOpen: false }))
       }
-    ), toast && /* @__PURE__ */ import_react24.default.createElement("div", { className: "fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-5 duration-200" }, /* @__PURE__ */ import_react24.default.createElement(
+    ), toast && /* @__PURE__ */ import_react25.default.createElement("div", { className: "fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-5 duration-200" }, /* @__PURE__ */ import_react25.default.createElement(
       "div",
       {
         className: cn(
@@ -32514,14 +34093,14 @@
           toast.type === "success" ? "bg-slate-900 border-slate-700" : "bg-destructive border-destructive/80"
         )
       },
-      toast.type === "success" ? /* @__PURE__ */ import_react24.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react24.default.createElement(CircleAlert, { size: 16, className: "text-white shrink-0" }),
-      /* @__PURE__ */ import_react24.default.createElement("span", null, toast.message)
+      toast.type === "success" ? /* @__PURE__ */ import_react25.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react25.default.createElement(CircleAlert, { size: 16, className: "text-white shrink-0" }),
+      /* @__PURE__ */ import_react25.default.createElement("span", null, toast.message)
     )));
   }
   var rootElement = document.getElementById("root");
   if (rootElement) {
     const root = (0, import_client.createRoot)(rootElement);
-    root.render(/* @__PURE__ */ import_react24.default.createElement(App, null));
+    root.render(/* @__PURE__ */ import_react25.default.createElement(App, null));
   }
 })();
 /*! Bundled license information:
@@ -32596,13 +34175,17 @@ lucide-react/dist/esm/icons/clock.mjs:
 lucide-react/dist/esm/icons/coins.mjs:
 lucide-react/dist/esm/icons/dollar-sign.mjs:
 lucide-react/dist/esm/icons/download.mjs:
+lucide-react/dist/esm/icons/external-link.mjs:
+lucide-react/dist/esm/icons/eye.mjs:
 lucide-react/dist/esm/icons/file-check.mjs:
 lucide-react/dist/esm/icons/file-down.mjs:
 lucide-react/dist/esm/icons/file-spreadsheet.mjs:
 lucide-react/dist/esm/icons/file-text.mjs:
+lucide-react/dist/esm/icons/hash.mjs:
 lucide-react/dist/esm/icons/landmark.mjs:
 lucide-react/dist/esm/icons/layers.mjs:
 lucide-react/dist/esm/icons/layout-template.mjs:
+lucide-react/dist/esm/icons/map-pin.mjs:
 lucide-react/dist/esm/icons/pen-line.mjs:
 lucide-react/dist/esm/icons/pencil.mjs:
 lucide-react/dist/esm/icons/plus.mjs:
@@ -32613,6 +34196,7 @@ lucide-react/dist/esm/icons/save.mjs:
 lucide-react/dist/esm/icons/search.mjs:
 lucide-react/dist/esm/icons/settings.mjs:
 lucide-react/dist/esm/icons/shield-check.mjs:
+lucide-react/dist/esm/icons/sparkles.mjs:
 lucide-react/dist/esm/icons/trash.mjs:
 lucide-react/dist/esm/icons/triangle-alert.mjs:
 lucide-react/dist/esm/icons/truck.mjs:
