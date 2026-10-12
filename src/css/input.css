@@ -1351,6 +1351,20 @@ body.exporting-pdf .invoice-preview-container {
   break-after: auto !important;
 }
 
+.invoice-sheet-container:not(:last-child) .invoice-a4-page,
+.invoice-a4-page:not(:last-child) {
+  page-break-after: always !important;
+  break-after: page !important;
+}
+
+body.exporting-pdf .invoice-sheet-container:not(:last-child) .invoice-a4-page,
+body.exporting-pdf .invoice-a4-page:not(:last-child),
+body.print-portrait .invoice-sheet-container:not(:last-child) .invoice-a4-page,
+body.print-portrait .invoice-a4-page:not(:last-child) {
+  page-break-after: always !important;
+  break-after: page !important;
+}
+
 body.exporting-pdf .invoice-a4-page,
 body.print-portrait .invoice-a4-page {
   box-shadow: none !important;
@@ -1364,8 +1378,6 @@ body.print-portrait .invoice-a4-page {
   min-height: 297mm !important;
   max-height: 297mm !important;
   background: #ffffff !important;
-  page-break-after: auto !important;
-  break-after: auto !important;
   page-break-before: avoid !important;
   break-before: avoid !important;
 }
@@ -1383,10 +1395,14 @@ body.print-portrait .invoice-a4-page {
     min-height: 297mm !important;
     max-height: 297mm !important;
     background: #ffffff !important;
-    page-break-after: auto !important;
-    break-after: auto !important;
     page-break-before: avoid !important;
     break-before: avoid !important;
+  }
+
+  .invoice-sheet-container:not(:last-child) .invoice-a4-page,
+  .invoice-a4-page:not(:last-child) {
+    page-break-after: always !important;
+    break-after: page !important;
   }
 }
 
