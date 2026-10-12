@@ -30808,7 +30808,7 @@ Challan Number: ${challanNumbers}`.trim();
             EditableText,
             {
               editKey: `${editPrefix}_customer`,
-              value: bill.customer || selectedCustomer || "SELIMPEX",
+              value: bill.customer || selectedCustomer || "SEDIMPEX",
               as: "h3",
               className: "font-bold text-[16px] text-slate-900 uppercase tracking-tight",
               onValueChange: (val) => handleUpdateBillField(billIndex, "customer", val)
