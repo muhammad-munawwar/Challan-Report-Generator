@@ -1265,7 +1265,7 @@ export default function BillGenerator({
                             <div className="text-sm text-slate-600 leading-snug space-y-0.5">
                               <EditableText editKey="companyId" value="Company ID : MSP" as="p" />
                               <EditableText editKey="companyAddress1" value="Plot No 58 Sector 12D North Karachi Industrial Area" as="p" />
-                              <EditableText editKey="companyCity" value="Karachi Sind" as="p" />
+                              <EditableText editKey="companyCity" value="Karachi Sindh" as="p" />
                               <EditableText editKey="companyCountry" value="Pakistan" as="p" />
                               <EditableText editKey="companyPhone" value="03323158939" as="p" />
                               <EditableText editKey="companyEmail" value="202modrenprint@gmail.com" as="p" />

@@ -2263,6 +2263,10 @@ body{
   font-size: 12px;
 }
 
+.text-\[15px\]{
+  font-size: 15px;
+}
+
 .text-\[16px\]{
   font-size: 16px;
 }
@@ -2310,10 +2314,6 @@ body{
 .text-xs{
   font-size: 0.75rem;
   line-height: 1rem;
-}
-
-.text-\[15px\]{
-  font-size: 15px;
 }
 
 .font-black{

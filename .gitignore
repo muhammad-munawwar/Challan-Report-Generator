@@ -16,8 +16,6 @@ out/
 *.tar.gz
 
 # Local data & databases
-data/*.json
-!data/.gitkeep
 *.sqlite
 *.sqlite3
 *.db
