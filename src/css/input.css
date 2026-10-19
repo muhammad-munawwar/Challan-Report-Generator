@@ -1233,6 +1233,24 @@ body.exporting-pdf .a4-portrait-page:last-child {
   overflow: hidden !important;
 }
 
+.a4-portrait-page .report-table tbody tr.dept-divider-row,
+.a4-portrait-page .report-table tbody tr.dept-divider-row td,
+.a4-landscape-page .report-table tbody tr.dept-divider-row,
+.a4-landscape-page .report-table tbody tr.dept-divider-row td {
+  height: 22px !important;
+  max-height: 22px !important;
+  line-height: 20px !important;
+}
+
+.a4-portrait-page .report-table tbody tr.customer-subtotal-row,
+.a4-portrait-page .report-table tbody tr.customer-subtotal-row td,
+.a4-landscape-page .report-table tbody tr.customer-subtotal-row,
+.a4-landscape-page .report-table tbody tr.customer-subtotal-row td {
+  height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+}
+
 .a4-portrait-page .challan-date-banner,
 .a4-landscape-page .challan-date-banner {
   height: 22px !important;

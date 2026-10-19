@@ -6,7 +6,7 @@
     "address": "Industrial Area, Karachi, Pakistan",
     "phone": "021-36993159 / 36991224",
     "defaultPreparedBy": "Muhammad Munawwar",
-    "nextSerial": "0753",
+    "nextSerial": "0688",
     "nextInvoiceNo": "INV-001084",
     "companyBilling": {
       "name": "Modern Screen Printing",
@@ -1559,7 +1559,7 @@
       "department": "TB",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "A.M. MERCHANDISING",
+      "customer": "A.M. MER (PVT) LTD",
       "processTypes": [
         "Direct Print"
       ],
@@ -1571,11 +1571,11 @@
       "bodyColour": "WHITE",
       "quantityDetails": "FRONT = 1540 Pcs | BACK = 1540 Pcs | Total = 3080 Pcs (20 Bags)",
       "amount": 0,
-      "totalQuantity": 0,
-      "quantityUnit": "",
+      "totalQuantity": 3080,
+      "quantityUnit": "Pcs",
       "remarks": "",
       "createdAt": "2026-10-09T04:20:00.010Z",
-      "updatedAt": "2026-10-09T04:30:45.807Z",
+      "updatedAt": "2026-10-19T05:50:41.349Z",
       "unit": ""
     },
     {

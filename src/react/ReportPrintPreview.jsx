@@ -8,12 +8,15 @@ import {
   ZoomOut,
   RotateCcw,
   LayoutTemplate,
+  SlidersHorizontal,
+  X,
+  Check,
 } from "lucide-react";
 import { Button } from "./ui/Button";
 import { formatCustomerWithUnit } from "./lib/utils";
 
 export default function ReportPrintPreview({
-  filteredChallans,
+  filteredChallans = [],
   selectedCustomer,
   departmentFilter = "all",
   billTypeFilter = "all",
@@ -28,6 +31,14 @@ export default function ReportPrintPreview({
 }) {
   const [orientation, setOrientation] = useState("landscape"); // 'landscape' or 'portrait'
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // Layout & Grouping preferences
+  const [groupBy, setGroupBy] = useState("none"); // 'none' (consolidated) | 'customer' (by company)
+  const [customerPageBreak, setCustomerPageBreak] = useState("continuous"); // 'continuous' | 'newPage'
+  const [deptOrdering, setDeptOrdering] = useState("all"); // 'all' (chronological) | 'separate' (TR first, then TB)
+  const [showSubtotals, setShowSubtotals] = useState(true);
+
   const isPortrait = orientation === "portrait";
 
   const formatDateDisplay = (dateStr) => {
@@ -59,9 +70,11 @@ export default function ReportPrintPreview({
     let tbCount = 0;
     let billedCount = 0;
     let pendingCount = 0;
+    let totalQty = 0;
 
     filteredChallans.forEach((c) => {
       amount += parseFloat(c.amount) || 0;
+      totalQty += parseFloat(c.totalQuantity) || 0;
       const dept = c.department || "TR";
       if (dept === "TB") tbCount++;
       else trCount++;
@@ -74,6 +87,7 @@ export default function ReportPrintPreview({
     return {
       totalAmount: amount,
       totalCount: filteredChallans.length,
+      totalQty,
       trCount,
       tbCount,
       billedCount,
@@ -81,28 +95,293 @@ export default function ReportPrintPreview({
     };
   }, [filteredChallans]);
 
-  // Exact mathematical page capacities matching SupplierLedgerReport:
-  // Landscape: Page 1 = 14 rows, Page 2+ = 16 rows.
-  // Portrait: Page 1 = 20 rows, Page 2+ = 25 rows.
+  // Mathematical dynamic pagination engine
+  // Accurately budgets vertical space in pixels for A4 pages to eliminate cut-offs and orphans
   const pages = useMemo(() => {
-    if (filteredChallans.length === 0) return [[]];
-
-    const page1Capacity = isPortrait ? 20 : 14;
-    const page2Capacity = isPortrait ? 25 : 16;
-
-    const chunked = [];
-    const p1 = filteredChallans.slice(0, page1Capacity);
-    chunked.push(p1);
-
-    let curr = page1Capacity;
-    while (curr < filteredChallans.length) {
-      const nextP = filteredChallans.slice(curr, curr + page2Capacity);
-      chunked.push(nextP);
-      curr += page2Capacity;
+    if (!filteredChallans || filteredChallans.length === 0) {
+      return [
+        {
+          pageIndex: 0,
+          sections: [
+            {
+              companyName: selectedCustomer || "ALL CUSTOMERS",
+              showBanner: groupBy === "customer",
+              isContinuation: false,
+              bannerStats: { count: 0, totalQty: 0, totalAmount: 0, units: [] },
+              tableRows: [],
+              showGrandTotals: true,
+            },
+          ],
+        },
+      ];
     }
 
-    return chunked;
-  }, [filteredChallans, isPortrait]);
+    // Usable heights per page (in pixels)
+    // A4 Landscape usable content: Page 1 = ~530px, Page 2+ = ~635px
+    // A4 Portrait usable content: Page 1 = ~830px, Page 2+ = ~940px
+    const USABLE_P1 = isPortrait ? 830 : 530;
+    const USABLE_P2 = isPortrait ? 940 : 635;
+
+    const ROW_HEIGHT = 31;
+    const THEAD_HEIGHT = 28;
+    const DEPT_DIVIDER_HEIGHT = 22;
+    const SUBTOTAL_HEIGHT = 24;
+    const COMPANY_BANNER_HEIGHT = 34;
+    const COMPANY_BANNER_GAP = 10;
+
+    // 1. Group records
+    let rawGroups = [];
+    if (groupBy === "customer") {
+      const map = {};
+      filteredChallans.forEach((c) => {
+        const name = (c.customer || "Unspecified Customer").trim();
+        if (!map[name]) map[name] = [];
+        map[name].push(c);
+      });
+      // Sort alphabetically by company name
+      const sortedNames = Object.keys(map).sort((a, b) => a.localeCompare(b));
+      rawGroups = sortedNames.map((name) => ({
+        companyName: name,
+        challans: map[name],
+      }));
+    } else {
+      rawGroups = [
+        {
+          companyName: selectedCustomer || "ALL CUSTOMERS (CONSOLIDATED)",
+          challans: [...filteredChallans],
+        },
+      ];
+    }
+
+    // 2. Prepare items with sub-stats & department ordering
+    let globalCounter = 0;
+    const preparedGroups = rawGroups.map((group) => {
+      let totalAmount = 0;
+      let totalQty = 0;
+      const unitsSet = new Set();
+
+      group.challans.forEach((c) => {
+        totalAmount += parseFloat(c.amount) || 0;
+        totalQty += parseFloat(c.totalQuantity) || 0;
+        if (c.unit && String(c.unit).trim()) {
+          unitsSet.add(String(c.unit).trim());
+        }
+      });
+
+      const bannerStats = {
+        count: group.challans.length,
+        totalQty,
+        totalAmount,
+        units: Array.from(unitsSet).sort(),
+      };
+
+      const items = [];
+
+      if (deptOrdering === "separate") {
+        const trList = group.challans.filter((c) => (c.department || "TR") === "TR");
+        const tbList = group.challans.filter((c) => (c.department || "TR") === "TB");
+        const otherList = group.challans.filter(
+          (c) => (c.department || "TR") !== "TR" && (c.department || "TR") !== "TB"
+        );
+
+        if (trList.length > 0) {
+          let trAmt = 0;
+          let trQty = 0;
+          trList.forEach((c) => {
+            trAmt += parseFloat(c.amount) || 0;
+            trQty += parseFloat(c.totalQuantity) || 0;
+          });
+          items.push({
+            type: "dept_divider",
+            dept: "TR",
+            count: trList.length,
+            qty: trQty,
+            amount: trAmt,
+          });
+          trList.forEach((c, idx) => {
+            items.push({
+              type: "data",
+              challan: c,
+              rowIdx: idx,
+              globalIdx: globalCounter++,
+            });
+          });
+        }
+
+        if (tbList.length > 0) {
+          let tbAmt = 0;
+          let tbQty = 0;
+          tbList.forEach((c) => {
+            tbAmt += parseFloat(c.amount) || 0;
+            tbQty += parseFloat(c.totalQuantity) || 0;
+          });
+          items.push({
+            type: "dept_divider",
+            dept: "TB",
+            count: tbList.length,
+            qty: tbQty,
+            amount: tbAmt,
+          });
+          tbList.forEach((c, idx) => {
+            items.push({
+              type: "data",
+              challan: c,
+              rowIdx: idx,
+              globalIdx: globalCounter++,
+            });
+          });
+        }
+
+        if (otherList.length > 0) {
+          otherList.forEach((c, idx) => {
+            items.push({
+              type: "data",
+              challan: c,
+              rowIdx: idx,
+              globalIdx: globalCounter++,
+            });
+          });
+        }
+      } else {
+        // Chronological order
+        group.challans.forEach((c, idx) => {
+          items.push({
+            type: "data",
+            challan: c,
+            rowIdx: idx,
+            globalIdx: globalCounter++,
+          });
+        });
+      }
+
+      if (groupBy === "customer" && showSubtotals) {
+        items.push({
+          type: "subtotal",
+          companyName: group.companyName,
+          count: group.challans.length,
+          qty: totalQty,
+          amount: totalAmount,
+        });
+      }
+
+      return {
+        companyName: group.companyName,
+        bannerStats,
+        items,
+      };
+    });
+
+    // 3. Assemble sections into pages mathematically
+    const assembledPages = [];
+    let currentSections = [];
+    let remaining = USABLE_P1;
+
+    const pushPage = () => {
+      assembledPages.push({
+        pageIndex: assembledPages.length,
+        sections: currentSections,
+      });
+      currentSections = [];
+      remaining = USABLE_P2;
+    };
+
+    preparedGroups.forEach((group) => {
+      // Check customer page break preference
+      if (groupBy === "customer" && customerPageBreak === "newPage") {
+        if (currentSections.length > 0) {
+          pushPage();
+        }
+      } else if (currentSections.length > 0) {
+        // Continuous mode: ensure there is enough vertical space to start this company
+        const minSpaceToStart =
+          COMPANY_BANNER_HEIGHT +
+          COMPANY_BANNER_GAP +
+          THEAD_HEIGHT +
+          ROW_HEIGHT +
+          (deptOrdering === "separate" ? DEPT_DIVIDER_HEIGHT : 0);
+        if (remaining < minSpaceToStart) {
+          pushPage();
+        }
+      }
+
+      // Start section
+      const isSubsequentOnPage = currentSections.length > 0;
+      let initialOverhead = THEAD_HEIGHT;
+      if (groupBy === "customer") {
+        initialOverhead +=
+          COMPANY_BANNER_HEIGHT + (isSubsequentOnPage ? COMPANY_BANNER_GAP : 0);
+      }
+      remaining -= initialOverhead;
+
+      let currentSection = {
+        companyName: group.companyName,
+        showBanner: groupBy === "customer",
+        isContinuation: false,
+        bannerStats: group.bannerStats,
+        tableRows: [],
+      };
+      currentSections.push(currentSection);
+
+      // Iterate items
+      group.items.forEach((item) => {
+        let itemHeight = ROW_HEIGHT;
+        if (item.type === "dept_divider") itemHeight = DEPT_DIVIDER_HEIGHT;
+        else if (item.type === "subtotal") itemHeight = SUBTOTAL_HEIGHT;
+
+        const needed =
+          item.type === "dept_divider" ? itemHeight + ROW_HEIGHT : itemHeight;
+
+        if (remaining < needed) {
+          // Push current page
+          pushPage();
+
+          // New continuation section on next page
+          let contOverhead = THEAD_HEIGHT;
+          if (groupBy === "customer") {
+            contOverhead += COMPANY_BANNER_HEIGHT;
+          }
+          remaining -= contOverhead;
+
+          currentSection = {
+            companyName: group.companyName,
+            showBanner: groupBy === "customer",
+            isContinuation: true,
+            bannerStats: group.bannerStats,
+            tableRows: [],
+          };
+          currentSections.push(currentSection);
+        }
+
+        currentSection.tableRows.push(item);
+        remaining -= itemHeight;
+      });
+    });
+
+    if (currentSections.length > 0) {
+      assembledPages.push({
+        pageIndex: assembledPages.length,
+        sections: currentSections,
+      });
+    }
+
+    // Flag grand totals on the last section of the last page
+    if (assembledPages.length > 0) {
+      const lastPage = assembledPages[assembledPages.length - 1];
+      if (lastPage.sections && lastPage.sections.length > 0) {
+        lastPage.sections[lastPage.sections.length - 1].showGrandTotals = true;
+      }
+    }
+
+    return assembledPages;
+  }, [
+    filteredChallans,
+    selectedCustomer,
+    isPortrait,
+    groupBy,
+    customerPageBreak,
+    deptOrdering,
+    showSubtotals,
+  ]);
 
   const todayStr = useMemo(() => {
     const d = new Date();
@@ -157,6 +436,8 @@ export default function ReportPrintPreview({
     document.body.classList.remove("printing-slip");
     const safeTitle = selectedCustomer
       ? `${selectedCustomer.replace(/[^a-zA-Z0-9_-]/g, "_")}_Challan_Report_${new Date().toISOString().split("T")[0]}.pdf`
+      : groupBy === "customer"
+      ? `Customer_Wise_Challan_Report_${new Date().toISOString().split("T")[0]}.pdf`
       : `Challan_Register_Report_${new Date().toISOString().split("T")[0]}.pdf`;
 
     try {
@@ -184,7 +465,29 @@ export default function ReportPrintPreview({
       return;
     }
 
-    const rows = filteredChallans.map((c, idx) => ({
+    // Sort matching current layout choices
+    let exportList = [...filteredChallans];
+    if (groupBy === "customer") {
+      exportList.sort((a, b) => {
+        const cA = (a.customer || "").localeCompare(b.customer || "");
+        if (cA !== 0) return cA;
+        if (deptOrdering === "separate") {
+          const deptA = a.department || "TR";
+          const deptB = b.department || "TR";
+          if (deptA !== deptB) return deptA.localeCompare(deptB);
+        }
+        return (a.serialNo || "").localeCompare(b.serialNo || "");
+      });
+    } else if (deptOrdering === "separate") {
+      exportList.sort((a, b) => {
+        const deptA = a.department || "TR";
+        const deptB = b.department || "TR";
+        if (deptA !== deptB) return deptA.localeCompare(deptB);
+        return (a.serialNo || "").localeCompare(b.serialNo || "");
+      });
+    }
+
+    const rows = exportList.map((c, idx) => ({
       "#": idx + 1,
       Date: c.date || "",
       Time: c.time || "",
@@ -192,7 +495,11 @@ export default function ReportPrintPreview({
       Department: c.department || "TR",
       "Challan No": c.challanNo || "",
       "Customer / Party": formatCustomerWithUnit(c.customer, c.unit),
-      Unit: c.unit || "",
+      Unit: c.unit
+        ? c.unit.toLowerCase().startsWith("unit")
+          ? c.unit
+          : `Unit ${c.unit}`
+        : "",
       "Style #": c.styleNo || "",
       Design: c.design || "",
       Item: c.item || "",
@@ -209,10 +516,13 @@ export default function ReportPrintPreview({
     }));
 
     if (window.api && window.api.exportExcel) {
+      const title = selectedCustomer
+        ? `${selectedCustomer}_Challan_Report`
+        : groupBy === "customer"
+        ? "Customer_Wise_Challan_Report"
+        : "Challan_Register_Report";
       const res = await window.api.exportExcel({
-        title: selectedCustomer
-          ? `${selectedCustomer}_Challan_Report`
-          : "Challan_Register_Report",
+        title,
         rows: rows,
       });
       if (res.success) {
@@ -258,11 +568,106 @@ export default function ReportPrintPreview({
             page-break-after: always !important;
             break-after: page !important;
           }
+          .company-group-banner {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .dept-divider-row td {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          .customer-subtotal-row td {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+        }
+
+        /* Company Group Header Banner */
+        .company-group-banner {
+          background-color: #f1f5f9 !important;
+          border: 1.5px solid #0f172a !important;
+          border-bottom: 2px solid #0f172a !important;
+          padding: 3px 6px !important;
+          margin-top: 6px !important;
+          margin-bottom: 2px !important;
+          height: 32px !important;
+          box-sizing: border-box !important;
+          display: flex !important;
+          align-items: center !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        .company-group-banner.continuation {
+          background-color: #f8fafc !important;
+          border-style: dashed !important;
+          margin-top: 4px !important;
+          height: 28px !important;
+        }
+        .company-group-banner .company-badge {
+          font-size: 8px !important;
+          font-weight: 800 !important;
+          color: #475569 !important;
+          text-transform: uppercase !important;
+        }
+        .company-group-banner .company-name {
+          font-size: 11px !important;
+          font-weight: 800 !important;
+          color: #0f172a !important;
+          letter-spacing: -0.2px !important;
+        }
+        .company-group-banner .company-units-tag {
+          font-size: 8px !important;
+          font-weight: 700 !important;
+          background-color: #e2e8f0 !important;
+          color: #1e293b !important;
+          padding: 1px 5px !important;
+          border-radius: 3px !important;
+          font-family: monospace !important;
+          border: 1px solid #cbd5e1 !important;
+        }
+        .company-group-banner .company-stats {
+          font-size: 8.5px !important;
+          font-weight: 600 !important;
+          color: #1e293b !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: 6px !important;
+        }
+        .company-group-banner .stats-sep {
+          color: #94a3b8 !important;
+        }
+
+        /* In-table Department Divider Row */
+        .report-table tbody tr.dept-divider-row,
+        .report-table tbody tr.dept-divider-row td {
+          height: 22px !important;
+          max-height: 22px !important;
+          line-height: 20px !important;
+          padding: 0 6px !important;
+          background-color: #e2e8f0 !important;
+          border-top: 1.5px solid #0f172a !important;
+          border-bottom: 1.5px solid #0f172a !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        /* Customer Subtotal Row */
+        .report-table tbody tr.customer-subtotal-row,
+        .report-table tbody tr.customer-subtotal-row td {
+          height: 24px !important;
+          max-height: 24px !important;
+          line-height: 22px !important;
+          padding: 0 6px !important;
+          background-color: #f8fafc !important;
+          border-top: 1px solid #0f172a !important;
+          border-bottom: 1.5px solid #0f172a !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
         }
       `}</style>
 
       <div className="report-preview-wrapper">
-        {/* Sticky Action Toolbar on Screen */}
+        {/* Sticky Action Toolbar */}
         <div className="preview-toolbar no-print">
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={onBack}>
@@ -293,6 +698,220 @@ export default function ReportPrintPreview({
               <LayoutTemplate size={13} />
               <span>Landscape</span>
             </Button>
+
+            <div className="h-5 w-px bg-slate-300 mx-1" />
+
+            {/* Print & Layout Options Popover Button */}
+            <div className="relative">
+              <Button
+                variant={isSettingsOpen ? "default" : "secondary"}
+                size="sm"
+                onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                className="text-xs h-8 flex items-center gap-1.5 font-semibold"
+                title="Configure Grouping, Unit Display, Department Ordering & Pagination"
+              >
+                <SlidersHorizontal size={13} />
+                <span>Print Options</span>
+                {(groupBy !== "none" ||
+                  deptOrdering !== "all" ||
+                  customerPageBreak !== "continuous") && (
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                )}
+              </Button>
+
+              {/* Backdrop */}
+              {isSettingsOpen && (
+                <div
+                  className="fixed inset-0 z-40 bg-black/10 backdrop-blur-[0.5px]"
+                  onClick={() => setIsSettingsOpen(false)}
+                />
+              )}
+
+              {/* Popover Panel */}
+              {isSettingsOpen && (
+                <div className="absolute left-0 mt-2 w-96 bg-white rounded-xl shadow-2xl border border-slate-300 p-4 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <div className="flex items-center gap-2">
+                      <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+                        <SlidersHorizontal size={15} />
+                      </div>
+                      <div>
+                        <h3 className="text-xs font-bold text-slate-900 leading-none">
+                          Print & Layout Options
+                        </h3>
+                        <p className="text-[10px] text-slate-500 mt-0.5">
+                          Configure statement grouping, units & page flow
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsSettingsOpen(false)}
+                      className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+
+                  <div className="py-3 space-y-3.5 text-xs">
+                    {/* 1. Grouping Mode */}
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
+                        1. Table Organization
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setGroupBy("none")}
+                          className={`p-2.5 rounded-lg border text-left transition-all ${
+                            groupBy === "none"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
+                          }`}
+                        >
+                          <div className="text-[11px] font-bold">Consolidated Table</div>
+                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
+                            Single unified table with Customer / Party column
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setGroupBy("customer")}
+                          className={`p-2.5 rounded-lg border text-left transition-all ${
+                            groupBy === "customer"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
+                          }`}
+                        >
+                          <div className="text-[11px] font-bold">By Customer / Company</div>
+                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
+                            Company banner header + dedicated Unit column
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* 2. Page Break Flow (Active when By Customer) */}
+                    {groupBy === "customer" && (
+                      <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1.5">
+                        <label className="block text-[10.5px] font-bold text-slate-700 uppercase tracking-wider">
+                          2. Company Page Flow
+                        </label>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setCustomerPageBreak("continuous")}
+                            className={`p-2 rounded-md border text-left text-[11px] transition-all ${
+                              customerPageBreak === "continuous"
+                                ? "border-indigo-600 bg-white font-bold text-indigo-950 shadow-sm"
+                                : "border-slate-200 text-slate-600 hover:bg-white"
+                            }`}
+                          >
+                            <div className="font-bold">Continuous Flow</div>
+                            <div className="text-[8.5px] text-slate-500 font-normal">
+                              Fit on same page if space remains
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setCustomerPageBreak("newPage")}
+                            className={`p-2 rounded-md border text-left text-[11px] transition-all ${
+                              customerPageBreak === "newPage"
+                                ? "border-indigo-600 bg-white font-bold text-indigo-950 shadow-sm"
+                                : "border-slate-200 text-slate-600 hover:bg-white"
+                            }`}
+                          >
+                            <div className="font-bold">New Page per Company</div>
+                            <div className="text-[8.5px] text-slate-500 font-normal">
+                              Each company on fresh A4 page
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* 3. Department Separation */}
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
+                        {groupBy === "customer" ? "3." : "2."} Department Ordering (TR & TB)
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setDeptOrdering("all")}
+                          className={`p-2.5 rounded-lg border text-left transition-all ${
+                            deptOrdering === "all"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
+                          }`}
+                        >
+                          <div className="text-[11px] font-bold">Chronological / All</div>
+                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
+                            All departments in recorded order
+                          </div>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setDeptOrdering("separate")}
+                          className={`p-2.5 rounded-lg border text-left transition-all ${
+                            deptOrdering === "separate"
+                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
+                          }`}
+                        >
+                          <div className="text-[11px] font-bold">Group by Dept (TR & TB)</div>
+                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
+                            TR slips first, TB slips second with divider row
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* 4. Subtotals toggle */}
+                    {groupBy === "customer" && (
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          Show Customer Subtotal Rows
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={showSubtotals}
+                          onChange={(e) => setShowSubtotals(e.target.checked)}
+                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Popover Footer */}
+                  <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setGroupBy("none");
+                        setCustomerPageBreak("continuous");
+                        setDeptOrdering("all");
+                        setShowSubtotals(true);
+                      }}
+                      className="text-[11px] text-slate-500 hover:text-slate-800 flex items-center gap-1 font-semibold"
+                    >
+                      <RotateCcw size={11} />
+                      <span>Reset Defaults</span>
+                    </button>
+                    <Button
+                      size="sm"
+                      onClick={() => setIsSettingsOpen(false)}
+                      className="text-xs h-7 px-3 bg-indigo-600 hover:bg-indigo-700 text-white"
+                    >
+                      <span>Apply & Close</span>
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <div className="h-5 w-px bg-slate-300 mx-1" />
 
@@ -354,17 +973,9 @@ export default function ReportPrintPreview({
               transition: "transform 0.15s ease",
             }}
           >
-            {pages.map((pageRows, pageIdx) => {
+            {pages.map((page, pageIdx) => {
               const isFirstPage = pageIdx === 0;
               const isLastPage = pageIdx === pages.length - 1;
-
-              // Calculate start index for numbering
-              let startIdx = 0;
-              const page1Capacity = isPortrait ? 20 : 14;
-              const page2Capacity = isPortrait ? 25 : 16;
-              if (pageIdx > 0) {
-                startIdx = page1Capacity + (pageIdx - 1) * page2Capacity;
-              }
 
               return (
                 <div key={pageIdx} className={pageContainerClass}>
@@ -397,6 +1008,8 @@ export default function ReportPrintPreview({
                             <div className="text-xs font-bold text-slate-900 tracking-tight">
                               {selectedCustomer
                                 ? selectedCustomer.toUpperCase()
+                                : groupBy === "customer"
+                                ? "GROUPED BY CUSTOMER / COMPANY"
                                 : "ALL CUSTOMERS (CONSOLIDATED)"}
                             </div>
                           </div>
@@ -408,7 +1021,9 @@ export default function ReportPrintPreview({
                             <div className="text-xs font-bold text-slate-800">
                               Dept:{" "}
                               {departmentFilter === "all"
-                                ? "All (TR & TB)"
+                                ? deptOrdering === "separate"
+                                  ? "All (TR & TB Separated)"
+                                  : "All (TR & TB)"
                                 : departmentFilter}{" "}
                               | Status:{" "}
                               {billTypeFilter === "all"
@@ -453,6 +1068,8 @@ export default function ReportPrintPreview({
                             Customer:{" "}
                             {selectedCustomer
                               ? selectedCustomer.toUpperCase()
+                              : groupBy === "customer"
+                              ? "BY CUSTOMER / COMPANY"
                               : "ALL PARTIES"}{" "}
                             (Dept: {departmentFilter.toUpperCase()})
                           </span>
@@ -463,188 +1080,407 @@ export default function ReportPrintPreview({
                       </div>
                     )}
 
-                    {/* Data Table */}
-                    <table className="report-table">
-                      <thead>
-                        <tr>
-                          <th style={{ width: "28px", textAlign: "center" }}>
-                            #
-                          </th>
-                          <th style={{ width: "64px", textAlign: "center" }}>
-                            Date
-                          </th>
-                          <th style={{ width: "48px", textAlign: "center" }}>
-                            Serial #
-                          </th>
-                          <th style={{ width: "38px", textAlign: "center" }}>
-                            Dept
-                          </th>
-                          <th style={{ width: isPortrait ? "60px" : "68px", textAlign: "center" }}>
-                            Challan #
-                          </th>
-                          <th style={{ width: isPortrait ? "95px" : "110px" }}>
-                            Customer / Party
-                          </th>
-                          <th style={{ width: isPortrait ? "110px" : "140px" }}>
-                            Style & Design
-                          </th>
-                          <th style={{ width: isPortrait ? "70px" : "85px" }}>
-                            Item
-                          </th>
-                          <th
-                            style={{ minWidth: isPortrait ? "130px" : "170px" }}
-                          >
-                            Quantity & Breakdown
-                          </th>
-                          <th style={{ width: isPortrait ? "72px" : "80px", textAlign: "center" }}>
-                            Bill Status
-                          </th>
-                          <th style={{ width: "76px", textAlign: "right" }}>
-                            Amount
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {pageRows.length === 0 ? (
-                          <tr>
-                            <td
-                              colSpan={11}
-                              style={{
-                                textAlign: "center",
-                                padding: "30px",
-                                color: "#64748b",
-                              }}
+                    {/* Render each section on this page */}
+                    {page.sections.map((section, secIdx) => {
+                      return (
+                        <div
+                          key={`${pageIdx}-sec-${secIdx}`}
+                          className="report-section-block"
+                          style={{
+                            marginTop: secIdx > 0 ? "10px" : "0px",
+                          }}
+                        >
+                          {/* Company Banner (shown if Group by Customer is enabled) */}
+                          {section.showBanner && (
+                            <div
+                              className={`company-group-banner ${
+                                section.isContinuation ? "continuation" : ""
+                              }`}
                             >
-                              No delivery challans recorded for the selected
-                              criteria.
-                            </td>
-                          </tr>
-                        ) : (
-                          pageRows.map((c, rowIdx) => {
-                            const dept = c.department || "TR";
-                            const isDone =
-                              (c.billType || "Bill Pending") === "Bill Done";
-
-                            return (
-                              <tr key={c.id || rowIdx}>
-                                <td className="text-center font-mono whitespace-nowrap text-slate-500">
-                                  {startIdx + rowIdx + 1}
-                                </td>
-                                <td className="text-center whitespace-nowrap font-medium text-slate-800">
-                                  <div>{formatDateDisplay(c.date)}</div>
-                                  {c.time && (
-                                    <div className="text-[7.5px] font-mono text-slate-500 leading-tight mt-0.5">
-                                      {c.time}
-                                    </div>
-                                  )}
-                                </td>
-                                <td className="text-center font-mono font-bold whitespace-nowrap text-slate-900">
-                                  {c.serialNo || "-"}
-                                </td>
-                                <td className="text-center font-bold font-mono text-slate-900">
-                                  {dept}
-                                </td>
-                                <td className="text-center font-mono whitespace-nowrap text-slate-800">
-                                  {c.challanNo || "-"}
-                                </td>
-                                <td title={formatCustomerWithUnit(c.customer, c.unit)}>
-                                  <div className="report-cell-2lines font-bold text-slate-900">
-                                    {clampText(formatCustomerWithUnit(c.customer, c.unit), 50)}
-                                  </div>
-                                </td>
-                                <td
-                                  title={`${c.design || ""} ${c.styleNo ? "(Style: " + c.styleNo + ")" : ""}`}
-                                >
-                                  <div className="report-cell-2lines">
-                                    <span className="font-bold text-slate-900">
-                                      {clampText(c.design, 50)}
-                                    </span>
-                                    {c.styleNo && (
-                                      <span className="text-[7.5px] font-mono text-slate-500 block">
-                                        Style: {c.styleNo}
+                              <div className="flex items-center justify-between w-full">
+                                <div className="flex items-center gap-2">
+                                  <span className="company-badge">
+                                    {section.isContinuation ? "CONT." : "M/S:"}
+                                  </span>
+                                  <span className="company-name">
+                                    {section.companyName}
+                                    {section.isContinuation && " (CONTD.)"}
+                                  </span>
+                                  {!section.isContinuation &&
+                                    section.bannerStats?.units?.length > 0 && (
+                                      <span className="company-units-tag">
+                                        Unit
+                                        {section.bannerStats.units.length > 1
+                                          ? "s"
+                                          : ""}
+                                        : {section.bannerStats.units.join(", ")}
                                       </span>
                                     )}
-                                  </div>
-                                </td>
-                                <td title={c.item}>
-                                  <div className="report-cell-2lines text-slate-800">
-                                    {clampText(c.item, 40)}
-                                  </div>
-                                </td>
-                                <td
-                                  className="col-breakdown font-medium text-slate-800"
-                                  title={c.quantityDetails}
-                                >
-                                  <div className="report-cell-2lines">
-                                    {c.quantityDetails || "-"}
-                                  </div>
-                                </td>
-                                <td className="text-center whitespace-nowrap text-[8.5px] font-medium text-slate-900">
-                                  {isDone ? (
-                                    <span>Bill Done{c.billNo ? ` (#${c.billNo})` : ""}</span>
-                                  ) : (
-                                    <span>Bill Pending</span>
-                                  )}
-                                </td>
-                                <td className="text-right font-mono font-bold whitespace-nowrap text-slate-900">
-                                  {c.amount
-                                    ? `Rs. ${formatNumber(c.amount)}`
-                                    : "-"}
-                                </td>
-                              </tr>
-                            );
-                          })
-                        )}
-                      </tbody>
+                                </div>
+                                <div className="company-stats">
+                                  <span>
+                                    <b>Slips:</b> {section.bannerStats.count}
+                                  </span>
+                                  <span className="stats-sep">|</span>
+                                  <span>
+                                    <b>Total Qty:</b>{" "}
+                                    {formatNumber(section.bannerStats.totalQty)}
+                                  </span>
+                                  <span className="stats-sep">|</span>
+                                  <span className="font-mono text-emerald-900 font-bold">
+                                    <b>Net:</b> Rs.{" "}
+                                    {formatNumber(section.bannerStats.totalAmount)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          )}
 
-                      {/* Grand totals on last page */}
-                      {isLastPage && (
-                        <tfoot>
-                          <tr className="tfoot-totals">
-                            <td
-                              colSpan={6}
-                              style={{ textAlign: "right", fontWeight: "bold" }}
-                            >
-                              GRAND TOTALS: ({totals.totalCount} Slips | TR:{" "}
-                              {totals.trCount} | TB: {totals.tbCount} | Billed:{" "}
-                              {totals.billedCount} | Pending:{" "}
-                              {totals.pendingCount})
-                            </td>
-                            <td
-                              colSpan={4}
-                              style={{ textAlign: "right", fontWeight: "bold" }}
-                            >
-                              TOTAL AMOUNT:
-                            </td>
-                            <td
-                              style={{ textAlign: "right" }}
-                              className="font-bold font-mono text-slate-900"
-                            >
-                              Rs. {formatNumber(totals.totalAmount)}
-                            </td>
-                          </tr>
-                        </tfoot>
-                      )}
-                    </table>
+                          {/* Data Table */}
+                          <table className="report-table">
+                            <thead>
+                              <tr>
+                                <th style={{ width: "28px", textAlign: "center" }}>
+                                  #
+                                </th>
+                                <th style={{ width: "64px", textAlign: "center" }}>
+                                  Date
+                                </th>
+                                <th style={{ width: "48px", textAlign: "center" }}>
+                                  Serial #
+                                </th>
+                                <th style={{ width: "38px", textAlign: "center" }}>
+                                  Dept
+                                </th>
+                                <th
+                                  style={{
+                                    width: isPortrait ? "60px" : "68px",
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  Challan #
+                                </th>
+
+                                {/* Swap Customer column for Unit column when Group by Customer is active */}
+                                {groupBy === "customer" ? (
+                                  <th
+                                    style={{
+                                      width: isPortrait ? "55px" : "65px",
+                                      textAlign: "center",
+                                    }}
+                                  >
+                                    Unit
+                                  </th>
+                                ) : (
+                                  <th style={{ width: isPortrait ? "95px" : "110px" }}>
+                                    Customer / Party
+                                  </th>
+                                )}
+
+                                <th
+                                  style={{
+                                    width: isPortrait
+                                      ? groupBy === "customer"
+                                        ? "130px"
+                                        : "110px"
+                                      : groupBy === "customer"
+                                      ? "165px"
+                                      : "140px",
+                                  }}
+                                >
+                                  Style & Design
+                                </th>
+                                <th
+                                  style={{
+                                    width: isPortrait
+                                      ? groupBy === "customer"
+                                        ? "80px"
+                                        : "70px"
+                                      : groupBy === "customer"
+                                      ? "95px"
+                                      : "85px",
+                                  }}
+                                >
+                                  Item
+                                </th>
+                                <th
+                                  style={{
+                                    minWidth: isPortrait
+                                      ? groupBy === "customer"
+                                        ? "150px"
+                                        : "130px"
+                                      : groupBy === "customer"
+                                      ? "190px"
+                                      : "170px",
+                                  }}
+                                >
+                                  Quantity & Breakdown
+                                </th>
+                                <th
+                                  style={{
+                                    width: isPortrait ? "72px" : "80px",
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  Bill Status
+                                </th>
+                                <th style={{ width: "76px", textAlign: "right" }}>
+                                  Amount
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {section.tableRows.length === 0 ? (
+                                <tr>
+                                  <td
+                                    colSpan={11}
+                                    style={{
+                                      textAlign: "center",
+                                      padding: "30px",
+                                      color: "#64748b",
+                                    }}
+                                  >
+                                    No delivery challans recorded for the selected criteria.
+                                  </td>
+                                </tr>
+                              ) : (
+                                section.tableRows.map((rowItem, rIdx) => {
+                                  // Department Divider Sub-header Row
+                                  if (rowItem.type === "dept_divider") {
+                                    return (
+                                      <tr
+                                        key={`dept-${rowItem.dept}-${rIdx}`}
+                                        className="dept-divider-row"
+                                      >
+                                        <td colSpan={11}>
+                                          <div className="flex items-center justify-between px-2">
+                                            <span className="font-extrabold uppercase tracking-wider text-[9px] text-slate-900 flex items-center gap-1.5">
+                                              <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 inline-block" />
+                                              DEPARTMENT:{" "}
+                                              {rowItem.dept === "TR"
+                                                ? "TR (TOWEL / PRINTING)"
+                                                : rowItem.dept === "TB"
+                                                ? "TB (TOWEL BLEACHING)"
+                                                : rowItem.dept}
+                                            </span>
+                                            <span className="text-[8.5px] font-mono font-bold text-slate-700">
+                                              [{rowItem.count} Slips | Qty:{" "}
+                                              {formatNumber(rowItem.qty)} | Rs.{" "}
+                                              {formatNumber(rowItem.amount)}]
+                                            </span>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    );
+                                  }
+
+                                  // Customer Subtotal Row
+                                  if (rowItem.type === "subtotal") {
+                                    return (
+                                      <tr
+                                        key={`subtotal-${rIdx}`}
+                                        className="customer-subtotal-row"
+                                      >
+                                        <td
+                                          colSpan={5}
+                                          className="text-right font-extrabold uppercase tracking-tight text-slate-800 pr-2"
+                                        >
+                                          TOTAL FOR {rowItem.companyName}:
+                                        </td>
+                                        <td
+                                          colSpan={4}
+                                          className="font-bold text-slate-700"
+                                        >
+                                          {rowItem.count} Slips | Total Qty:{" "}
+                                          {formatNumber(rowItem.qty)}
+                                        </td>
+                                        <td className="text-right font-bold text-slate-700">
+                                          Subtotal:
+                                        </td>
+                                        <td className="text-right font-bold font-mono text-emerald-900">
+                                          Rs. {formatNumber(rowItem.amount)}
+                                        </td>
+                                      </tr>
+                                    );
+                                  }
+
+                                  // Standard Data Row
+                                  const c = rowItem.challan;
+                                  const dept = c.department || "TR";
+                                  const isDone =
+                                    (c.billType || "Bill Pending") === "Bill Done";
+                                  const rowNumber =
+                                    groupBy === "customer"
+                                      ? rowItem.rowIdx + 1
+                                      : (rowItem.globalIdx !== undefined
+                                          ? rowItem.globalIdx + 1
+                                          : rIdx + 1);
+
+                                  return (
+                                    <tr key={c.id || rIdx}>
+                                      <td className="text-center font-mono whitespace-nowrap text-slate-500">
+                                        {rowNumber}
+                                      </td>
+                                      <td className="text-center whitespace-nowrap font-medium text-slate-800">
+                                        <div>{formatDateDisplay(c.date)}</div>
+                                        {c.time && (
+                                          <div className="text-[7.5px] font-mono text-slate-500 leading-tight mt-0.5">
+                                            {c.time}
+                                          </div>
+                                        )}
+                                      </td>
+                                      <td className="text-center font-mono font-bold whitespace-nowrap text-slate-900">
+                                        {c.serialNo || "-"}
+                                      </td>
+                                      <td className="text-center font-bold font-mono text-slate-900">
+                                        {dept}
+                                      </td>
+                                      <td className="text-center font-mono whitespace-nowrap text-slate-800">
+                                        {c.challanNo || "-"}
+                                      </td>
+
+                                      {/* Unit or Customer Column */}
+                                      {groupBy === "customer" ? (
+                                        <td className="text-center font-mono whitespace-nowrap text-slate-800">
+                                          {c.unit ? (
+                                            <span className="font-bold text-[8.5px] bg-slate-100 text-slate-800 px-1 py-0.5 rounded border border-slate-300">
+                                              {c.unit.toLowerCase().startsWith("unit")
+                                                ? c.unit
+                                                : `Unit ${c.unit}`}
+                                            </span>
+                                          ) : (
+                                            <span className="text-slate-400 font-medium">
+                                              -
+                                            </span>
+                                          )}
+                                        </td>
+                                      ) : (
+                                        <td
+                                          title={formatCustomerWithUnit(
+                                            c.customer,
+                                            c.unit
+                                          )}
+                                        >
+                                          <div className="report-cell-2lines font-bold text-slate-900">
+                                            {clampText(
+                                              formatCustomerWithUnit(
+                                                c.customer,
+                                                c.unit
+                                              ),
+                                              50
+                                            )}
+                                          </div>
+                                        </td>
+                                      )}
+
+                                      <td
+                                        title={`${c.design || ""} ${
+                                          c.styleNo
+                                            ? "(Style: " + c.styleNo + ")"
+                                            : ""
+                                        }`}
+                                      >
+                                        <div className="report-cell-2lines">
+                                          <span className="font-bold text-slate-900">
+                                            {clampText(c.design, 50)}
+                                          </span>
+                                          {c.styleNo && (
+                                            <span className="text-[7.5px] font-mono text-slate-500 block">
+                                              Style: {c.styleNo}
+                                            </span>
+                                          )}
+                                        </div>
+                                      </td>
+                                      <td title={c.item}>
+                                        <div className="report-cell-2lines text-slate-800">
+                                          {clampText(c.item, 40)}
+                                        </div>
+                                      </td>
+                                      <td
+                                        className="col-breakdown font-medium text-slate-800"
+                                        title={c.quantityDetails}
+                                      >
+                                        <div className="report-cell-2lines">
+                                          {c.quantityDetails || "-"}
+                                        </div>
+                                      </td>
+                                      <td className="text-center whitespace-nowrap text-[8.5px] font-medium text-slate-900">
+                                        {isDone ? (
+                                          <span>
+                                            Bill Done
+                                            {c.billNo ? ` (#${c.billNo})` : ""}
+                                          </span>
+                                        ) : (
+                                          <span>Bill Pending</span>
+                                        )}
+                                      </td>
+                                      <td className="text-right font-mono font-bold whitespace-nowrap text-slate-900">
+                                        {c.amount
+                                          ? `Rs. ${formatNumber(c.amount)}`
+                                          : "-"}
+                                      </td>
+                                    </tr>
+                                  );
+                                })
+                              )}
+                            </tbody>
+
+                            {/* Grand totals rendered on the very last section of the last page */}
+                            {section.showGrandTotals && (
+                              <tfoot>
+                                <tr className="tfoot-totals">
+                                  <td
+                                    colSpan={6}
+                                    style={{
+                                      textAlign: "right",
+                                      fontWeight: "bold",
+                                    }}
+                                  >
+                                    GRAND TOTALS: ({totals.totalCount} Slips |
+                                    TR: {totals.trCount} | TB: {totals.tbCount}{" "}
+                                    | Billed: {totals.billedCount} | Pending:{" "}
+                                    {totals.pendingCount})
+                                  </td>
+                                  <td
+                                    colSpan={4}
+                                    style={{
+                                      textAlign: "right",
+                                      fontWeight: "bold",
+                                    }}
+                                  >
+                                    TOTAL NET AMOUNT:
+                                  </td>
+                                  <td
+                                    style={{ textAlign: "right" }}
+                                    className="font-bold font-mono text-slate-900"
+                                  >
+                                    Rs. {formatNumber(totals.totalAmount)}
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            )}
+                          </table>
+                        </div>
+                      );
+                    })}
                   </div>
 
-                  {/* Bottom Section: Pinned cleanly at bottom, zero void, zero cut-off */}
-                  <div className="report-bottom-section">
+                  {/* Bottom Section: Clean minimal continuation indicator */}
+                  <div className="report-bottom-section" style={{ minHeight: "14px", paddingTop: "2px" }}>
                     {!isLastPage && (
-                      <div className="report-continuation-note">
-                        * Continued on Page {pageIdx + 2}...
+                      <div
+                        className="report-continuation-note"
+                        style={{
+                          margin: 0,
+                          fontSize: "8px",
+                          fontStyle: "italic",
+                          textAlign: "right",
+                          color: "#64748b",
+                        }}
+                      >
+                        * Continue...
                       </div>
                     )}
-
-                    <div className="report-page-footer">
-                      <div>
-                        {settings?.companyName || "M.P. TEXTILE INDUSTRY"} -
-                        CONFIDENTIAL STATEMENT
-                      </div>
-                      <div>
-                        Page {pageIdx + 1} of {pages.length}
-                      </div>
-                    </div>
                   </div>
                 </div>
               );
