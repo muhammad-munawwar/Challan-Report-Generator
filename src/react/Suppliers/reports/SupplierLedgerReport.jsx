@@ -50,7 +50,7 @@ export default function SupplierLedgerReport({
               <div className="text-xs font-bold text-slate-900 tracking-tight">
                 <EditableText
                   editKey="ledger_accountName"
-                  value={filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : '300200100002 - IQRA DYES & CHEMICALS'}
+                  value={filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : '300200100002 - ALL REGISTERED SUPPLIERS'}
                 />
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function SupplierLedgerReport({
             <span>Page No : Page {pageIdx + 1} of {totalPages}</span>
           </div>
           <div className="flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800">
-            <span>Supplier: {filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : '300200100002 - IQRA DYES & CHEMICALS'}</span>
+            <span>Supplier: {filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : '300200100002 - ALL REGISTERED SUPPLIERS'}</span>
             <span className="font-mono text-slate-900">Current Balance: Rs. {formatNumber(Math.abs(stats.netBalance))} {stats.netBalance >= 0 ? 'DR' : 'CR'}</span>
           </div>
         </div>

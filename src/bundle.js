@@ -31769,7 +31769,7 @@ Challan Number: ${challanNumbers}`.trim();
       EditableText,
       {
         editKey: "ledger_accountName",
-        value: filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - IQRA DYES & CHEMICALS"
+        value: filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - ALL REGISTERED SUPPLIERS"
       }
     ))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react19.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Net Balance:"), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-xs font-bold font-mono text-slate-900" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
@@ -31777,7 +31777,7 @@ Challan Number: ${challanNumbers}`.trim();
         editKey: "ledger_netBalTop",
         value: `Rs. ${formatNumber(Math.abs(stats.netBalance))} ${stats.netBalance >= 0 ? "DR" : "CR"}`
       }
-    ))))) : /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - LEDGER (CONTD.)"), /* @__PURE__ */ import_react19.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages)), /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Supplier: ", filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - IQRA DYES & CHEMICALS"), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-mono text-slate-900" }, "Current Balance: Rs. ", formatNumber(Math.abs(stats.netBalance)), " ", stats.netBalance >= 0 ? "DR" : "CR"))), /* @__PURE__ */ import_react19.default.createElement("table", { className: `ledger-table ${tableModeClass}` }, /* @__PURE__ */ import_react19.default.createElement("thead", null, /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-posting" }, "Posting #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-voucher" }, "Voucher #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-date" }, "Voucher Date"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-type" }, "Voucher Type"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-details" }, "Details"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-debit text-right" }, "Debit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-credit text-right" }, "Credit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-balance text-right" }, "Balance"))), /* @__PURE__ */ import_react19.default.createElement("tbody", null, isFirstPage && /* @__PURE__ */ import_react19.default.createElement("tr", { className: "ledger-opening-row" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 4, className: "text-center italic font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(
+    ))))) : /* @__PURE__ */ import_react19.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - LEDGER (CONTD.)"), /* @__PURE__ */ import_react19.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", totalPages)), /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react19.default.createElement("span", null, "Supplier: ", filterSupplier ? `300200100002 - ${filterSupplier.toUpperCase()}` : "300200100002 - ALL REGISTERED SUPPLIERS"), /* @__PURE__ */ import_react19.default.createElement("span", { className: "font-mono text-slate-900" }, "Current Balance: Rs. ", formatNumber(Math.abs(stats.netBalance)), " ", stats.netBalance >= 0 ? "DR" : "CR"))), /* @__PURE__ */ import_react19.default.createElement("table", { className: `ledger-table ${tableModeClass}` }, /* @__PURE__ */ import_react19.default.createElement("thead", null, /* @__PURE__ */ import_react19.default.createElement("tr", null, /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-posting" }, "Posting #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-voucher" }, "Voucher #"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-date" }, "Voucher Date"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-type" }, "Voucher Type"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-details" }, "Details"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-debit text-right" }, "Debit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-credit text-right" }, "Credit"), /* @__PURE__ */ import_react19.default.createElement("th", { className: "col-balance text-right" }, "Balance"))), /* @__PURE__ */ import_react19.default.createElement("tbody", null, isFirstPage && /* @__PURE__ */ import_react19.default.createElement("tr", { className: "ledger-opening-row" }, /* @__PURE__ */ import_react19.default.createElement("td", { colSpan: 4, className: "text-center italic font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(
       EditableText,
       {
         editKey: "ledger_obLabel",
@@ -31817,6 +31817,7 @@ Challan Number: ${challanNumbers}`.trim();
     startIdx,
     stats,
     filterSupplier,
+    supplierProfiles = {},
     todayStr,
     settings,
     EditableText,
@@ -31826,6 +31827,7 @@ Challan Number: ${challanNumbers}`.trim();
   }) {
     const isFirstPage = pageIdx === 0;
     const isLastPage = pageIdx === totalPages - 1;
+    const currentProfile = supplierProfiles[filterSupplier] || {};
     return /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, null, isFirstPage ? /* @__PURE__ */ import_react20.default.createElement("div", { className: "challan-bill-header" }, /* @__PURE__ */ import_react20.default.createElement("div", null, /* @__PURE__ */ import_react20.default.createElement(
       EditableText,
       {
@@ -31838,7 +31840,7 @@ Challan Number: ${challanNumbers}`.trim();
       EditableText,
       {
         editKey: "bill_address",
-        value: "SHOP NO# L-37 11 G NEAR USMAN PUBLIC SCHOOL 7 NO NEW KARACHI",
+        value: currentProfile.address || (filterSupplier ? "Karachi, Pakistan" : "SHOP NO# L-37 11 G NEAR USMAN PUBLIC SCHOOL 7 NO NEW KARACHI"),
         className: "text-[9px] text-slate-600 font-medium",
         as: "p"
       }
@@ -31846,7 +31848,7 @@ Challan Number: ${challanNumbers}`.trim();
       EditableText,
       {
         editKey: "bill_contacts",
-        value: "Contact No(s): 03452966794 / 021-36993159",
+        value: currentProfile.phone ? `Contact No(s): ${currentProfile.phone}` : filterSupplier ? "" : "Contact No(s): 03452966794 / 021-36993159",
         className: "text-[9px] text-slate-600 font-medium",
         as: "p"
       }
@@ -31964,6 +31966,143 @@ Challan Number: ${challanNumbers}`.trim();
     { value: "2027", label: "2027" },
     { value: "2028", label: "2028" }
   ];
+  function SupplierAutocomplete({
+    value,
+    onChange,
+    suppliers = [],
+    supplierProfiles = {},
+    onAddSupplier,
+    placeholder = "Type to search or enter Supplier / Company Name...",
+    required = false,
+    className = ""
+  }) {
+    const [isOpen, setIsOpen] = (0, import_react23.useState)(false);
+    const [searchTerm, setSearchTerm] = (0, import_react23.useState)(value || "");
+    const wrapperRef = import_react23.default.useRef(null);
+    (0, import_react23.useEffect)(() => {
+      setSearchTerm(value || "");
+    }, [value]);
+    (0, import_react23.useEffect)(() => {
+      function handleClickOutside(event) {
+        if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+          setIsOpen(false);
+        }
+      }
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+    const trimmed = searchTerm.trim();
+    const lowerSearch = trimmed.toLowerCase();
+    const filteredSuppliers = (0, import_react23.useMemo)(() => {
+      if (!trimmed) return suppliers;
+      return suppliers.filter((s) => s.toLowerCase().includes(lowerSearch));
+    }, [suppliers, lowerSearch, trimmed]);
+    const exactMatchExists = suppliers.some(
+      (s) => s.toLowerCase() === lowerSearch
+    );
+    const handleSelect = (name) => {
+      setSearchTerm(name);
+      onChange(name);
+      setIsOpen(false);
+    };
+    const handleAddNew = (nameToAdd) => {
+      const finalName = nameToAdd.trim();
+      if (!finalName) return;
+      if (onAddSupplier && !suppliers.includes(finalName)) {
+        onAddSupplier(finalName);
+      }
+      setSearchTerm(finalName);
+      onChange(finalName);
+      setIsOpen(false);
+    };
+    const handleInputChange = (e) => {
+      const newVal = e.target.value;
+      setSearchTerm(newVal);
+      onChange(newVal);
+      if (!isOpen) setIsOpen(true);
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Enter") {
+        if (filteredSuppliers.length === 1) {
+          e.preventDefault();
+          handleSelect(filteredSuppliers[0]);
+        } else if (trimmed && !exactMatchExists) {
+          e.preventDefault();
+          handleAddNew(trimmed);
+        }
+      } else if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    return /* @__PURE__ */ import_react23.default.createElement("div", { ref: wrapperRef, className: `relative w-full ${className}` }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "relative flex items-center" }, /* @__PURE__ */ import_react23.default.createElement(
+      BuildingComplex,
+      {
+        size: 15,
+        className: "absolute left-2.5 text-muted-foreground pointer-events-none"
+      }
+    ), /* @__PURE__ */ import_react23.default.createElement(
+      "input",
+      {
+        type: "text",
+        value: searchTerm,
+        onChange: handleInputChange,
+        onFocus: () => setIsOpen(true),
+        onKeyDown: handleKeyDown,
+        placeholder,
+        required,
+        className: "w-full pl-8 pr-16 text-xs border border-input rounded-md h-9 bg-background font-semibold focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+      }
+    ), /* @__PURE__ */ import_react23.default.createElement("div", { className: "absolute right-1.5 flex items-center gap-0.5" }, searchTerm && /* @__PURE__ */ import_react23.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setSearchTerm("");
+          onChange("");
+          setIsOpen(true);
+        },
+        className: "p-1 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full transition-colors",
+        title: "Clear"
+      },
+      /* @__PURE__ */ import_react23.default.createElement(X, { size: 13 })
+    ), /* @__PURE__ */ import_react23.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setIsOpen(!isOpen),
+        className: "p-1 hover:bg-muted text-muted-foreground hover:text-foreground rounded transition-colors",
+        title: "Toggle list"
+      },
+      /* @__PURE__ */ import_react23.default.createElement(
+        ChevronDown,
+        {
+          size: 14,
+          className: `transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`
+        }
+      )
+    ))), isOpen && /* @__PURE__ */ import_react23.default.createElement("div", { className: "absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-popover border border-border rounded-md shadow-lg py-1 text-xs animate-in fade-in-50 zoom-in-95" }, trimmed && !exactMatchExists && /* @__PURE__ */ import_react23.default.createElement(
+      "div",
+      {
+        onClick: () => handleAddNew(trimmed),
+        className: "px-3 py-2 bg-primary/10 hover:bg-primary/20 text-primary cursor-pointer border-b border-border/50 flex items-center justify-between font-bold transition-colors"
+      },
+      /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react23.default.createElement(Plus, { size: 14, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react23.default.createElement("span", null, 'Add "', trimmed, '" as New Supplier')),
+      /* @__PURE__ */ import_react23.default.createElement("span", { className: "text-[10px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded font-mono uppercase" }, "New")
+    ), filteredSuppliers.length === 0 && !trimmed && /* @__PURE__ */ import_react23.default.createElement("div", { className: "px-3 py-3 text-center text-muted-foreground italic" }, "No registered suppliers found. Type to add a new supplier."), filteredSuppliers.length === 0 && trimmed && exactMatchExists && /* @__PURE__ */ import_react23.default.createElement("div", { className: "px-3 py-3 text-center text-muted-foreground italic" }, "No matching suppliers found."), filteredSuppliers.map((supp) => {
+      const isSelected = supp.toLowerCase() === (value || "").toLowerCase();
+      const prof = supplierProfiles[supp] || {};
+      return /* @__PURE__ */ import_react23.default.createElement(
+        "div",
+        {
+          key: supp,
+          onClick: () => handleSelect(supp),
+          className: `px-3 py-2 cursor-pointer flex items-center justify-between transition-colors ${isSelected ? "bg-primary/15 text-primary font-bold" : "hover:bg-muted/70 text-foreground"}`
+        },
+        /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-semibold text-xs flex items-center gap-1.5" }, supp, isSelected && /* @__PURE__ */ import_react23.default.createElement(Check, { size: 13, className: "text-primary shrink-0" })), (prof.phone || prof.contactPerson) && /* @__PURE__ */ import_react23.default.createElement("span", { className: "text-[10px] text-muted-foreground" }, [prof.contactPerson, prof.phone].filter(Boolean).join(" \u2022 "))),
+        prof.openingBalance ? /* @__PURE__ */ import_react23.default.createElement("span", { className: "text-[10px] font-mono font-medium text-muted-foreground" }, "Bal: Rs. ", Number(prof.openingBalance).toLocaleString(), " ", prof.openingBalanceType || "DR") : null
+      );
+    })));
+  }
   function SupplierModule({
     suppliers = [],
     supplierEntries = [],
@@ -32071,6 +32210,8 @@ Challan Number: ${challanNumbers}`.trim();
     const [inwardForm, setInwardForm] = (0, import_react23.useState)(defaultInwardForm);
     const [paymentForm, setPaymentForm] = (0, import_react23.useState)(defaultPaymentForm);
     const [profileModalSupplier, setProfileModalSupplier] = (0, import_react23.useState)(null);
+    const [isCreatingNewSupplier, setIsCreatingNewSupplier] = (0, import_react23.useState)(false);
+    const [newSupplierName, setNewSupplierName] = (0, import_react23.useState)("");
     const [profileFormData, setProfileFormData] = (0, import_react23.useState)({
       openingBalance: "0",
       openingBalanceDate: "2025-01-01",
@@ -32665,7 +32806,8 @@ Challan Number: ${challanNumbers}`.trim();
     };
     const handleSubmitInward = (e) => {
       e.preventDefault();
-      if (!inwardForm.supplierName.trim()) {
+      const sName = inwardForm.supplierName.trim();
+      if (!sName) {
         setFormError("Please select or enter Supplier / Company Name");
         return;
       }
@@ -32679,12 +32821,16 @@ Challan Number: ${challanNumbers}`.trim();
         setFormError("Please enter valid Quantity");
         return;
       }
+      if (onAddSupplier && !suppliers.includes(sName)) {
+        onAddSupplier(sName);
+      }
       const finalUnit = inwardForm.unit === "Custom" ? inwardForm.customUnit.trim() || "Unit" : inwardForm.unit;
       const q = parseFloat(inwardForm.quantity) || 0;
       const r2 = parseFloat(inwardForm.rate) || 0;
       const total = parseFloat(inwardForm.totalAmount) || q * r2;
       const payload = {
         ...inwardForm,
+        supplierName: sName,
         entryType: "inward",
         quantity: q,
         rate: r2,
@@ -32701,13 +32847,17 @@ Challan Number: ${challanNumbers}`.trim();
     };
     const handleSubmitPayment = (e) => {
       e.preventDefault();
-      if (!paymentForm.supplierName.trim()) {
+      const sName = paymentForm.supplierName.trim();
+      if (!sName) {
         setFormError("Please select or enter Supplier / Company Name");
         return;
       }
       if (!paymentForm.paidAmount || parseFloat(paymentForm.paidAmount) <= 0) {
         setFormError("Please enter valid Paid Amount");
         return;
+      }
+      if (onAddSupplier && !suppliers.includes(sName)) {
+        onAddSupplier(sName);
       }
       const paid = parseFloat(paymentForm.paidAmount) || 0;
       const bankObj = banks.find((b) => b.id === paymentForm.bankId) || {};
@@ -32725,6 +32875,7 @@ Challan Number: ${challanNumbers}`.trim();
       }
       const payload = {
         ...paymentForm,
+        supplierName: sName,
         entryType: "payment",
         bankShortCode: shortCode,
         bankName: bName,
@@ -32744,6 +32895,8 @@ Challan Number: ${challanNumbers}`.trim();
       changeSubTab("list");
     };
     const handleOpenProfileModal = (supplierName) => {
+      setIsCreatingNewSupplier(false);
+      setNewSupplierName("");
       setProfileModalSupplier(supplierName);
       const existing = supplierProfiles[supplierName] || {};
       setProfileFormData({
@@ -32756,16 +32909,49 @@ Challan Number: ${challanNumbers}`.trim();
         ntn: existing.ntn || ""
       });
     };
+    const handleOpenNewSupplierModal = () => {
+      setIsCreatingNewSupplier(true);
+      setNewSupplierName("");
+      setProfileModalSupplier("NEW");
+      setProfileFormData({
+        openingBalance: "0",
+        openingBalanceDate: (/* @__PURE__ */ new Date()).toISOString().split("T")[0],
+        openingBalanceType: "DR",
+        phone: "",
+        address: "",
+        contactPerson: "",
+        ntn: ""
+      });
+    };
     const handleSaveProfile = (e) => {
       e.preventDefault();
-      if (!profileModalSupplier) return;
-      if (onSaveSupplierProfile) {
-        onSaveSupplierProfile(profileModalSupplier, {
-          ...profileFormData,
-          openingBalance: parseFloat(profileFormData.openingBalance) || 0
-        });
+      if (isCreatingNewSupplier) {
+        const sName = newSupplierName.trim();
+        if (!sName) {
+          alert("Please enter Supplier / Company Name");
+          return;
+        }
+        if (onAddSupplier && !suppliers.includes(sName)) {
+          onAddSupplier(sName);
+        }
+        if (onSaveSupplierProfile) {
+          onSaveSupplierProfile(sName, {
+            ...profileFormData,
+            openingBalance: parseFloat(profileFormData.openingBalance) || 0
+          });
+        }
+      } else {
+        if (!profileModalSupplier) return;
+        if (onSaveSupplierProfile) {
+          onSaveSupplierProfile(profileModalSupplier, {
+            ...profileFormData,
+            openingBalance: parseFloat(profileFormData.openingBalance) || 0
+          });
+        }
       }
       setProfileModalSupplier(null);
+      setIsCreatingNewSupplier(false);
+      setNewSupplierName("");
     };
     const handleOpenBankModal = (bank = null) => {
       if (bank) {
@@ -33149,6 +33335,7 @@ Challan Number: ${challanNumbers}`.trim();
                 startIdx,
                 stats,
                 filterSupplier,
+                supplierProfiles,
                 todayStr,
                 settings,
                 EditableText,
@@ -33519,17 +33706,20 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react23.default.createElement(X, { size: 16 })
     )), formError && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSubmitInward, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react23.default.createElement(
-      "select",
+      SupplierAutocomplete,
       {
         value: inwardForm.supplierName,
-        onChange: (e) => setInwardForm({
+        onChange: (val) => setInwardForm({
           ...inwardForm,
-          supplierName: e.target.value
+          supplierName: val
         }),
-        className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
-      },
-      /* @__PURE__ */ import_react23.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
-      suppliers.map((s) => /* @__PURE__ */ import_react23.default.createElement("option", { key: s, value: s }, s))
+        suppliers,
+        supplierProfiles,
+        onAddSupplier,
+        placeholder: "Type to search or enter Supplier / Company Name...",
+        required: true,
+        className: "mt-1.5"
+      }
     )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Inward Date *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
@@ -33689,17 +33879,20 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react23.default.createElement(X, { size: 16 })
     )), formError && /* @__PURE__ */ import_react23.default.createElement("div", { className: "mt-4 p-2.5 bg-destructive/10 border border-destructive/20 text-destructive text-xs rounded-md" }, formError), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSubmitPayment, className: "mt-5 space-y-4" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-4" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react23.default.createElement(
-      "select",
+      SupplierAutocomplete,
       {
         value: paymentForm.supplierName,
-        onChange: (e) => setPaymentForm({
+        onChange: (val) => setPaymentForm({
           ...paymentForm,
-          supplierName: e.target.value
+          supplierName: val
         }),
-        className: "w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
-      },
-      /* @__PURE__ */ import_react23.default.createElement("option", { value: "" }, "-- Select Registered Supplier --"),
-      suppliers.map((s) => /* @__PURE__ */ import_react23.default.createElement("option", { key: s, value: s }, s))
+        suppliers,
+        supplierProfiles,
+        onAddSupplier,
+        placeholder: "Type to search or enter Supplier / Company Name...",
+        required: true,
+        className: "mt-1.5"
+      }
     )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-semibold" }, "Payment Voucher Date *"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
@@ -33823,7 +34016,16 @@ Challan Number: ${challanNumbers}`.trim();
         onChange: (e) => setDirectorySearch(e.target.value),
         className: "pl-8 text-xs h-8 w-60"
       }
-    ))))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, supplierSummaryList.filter(
+    )), /* @__PURE__ */ import_react23.default.createElement(
+      Button,
+      {
+        size: "sm",
+        onClick: handleOpenNewSupplierModal,
+        className: "h-8 gap-1.5 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs"
+      },
+      /* @__PURE__ */ import_react23.default.createElement(Plus, { size: 14 }),
+      /* @__PURE__ */ import_react23.default.createElement("span", null, "Add New Supplier")
+    )))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, supplierSummaryList.filter(
       (s) => !directorySearch.trim() || s.name.toLowerCase().includes(directorySearch.toLowerCase())
     ).map((s) => /* @__PURE__ */ import_react23.default.createElement(
       Card,
@@ -33842,7 +34044,7 @@ Challan Number: ${challanNumbers}`.trim();
         " ",
         s.currentBalance >= 0 ? "DR" : "CR"
       )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-2.5 bg-muted/30 rounded-lg space-y-1.5 text-xs font-mono" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Opening Balance:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-foreground" }, "Rs. ", formatNumber(s.openingBalance), " ", s.openingBalanceType, " (", formatDateDisplay(s.openingBalanceDate), ")")), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Total Inwards:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-blue-700" }, "Rs. ", formatNumber(s.totalPurchases))), /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex justify-between text-muted-foreground" }, /* @__PURE__ */ import_react23.default.createElement("span", null, "Total Paid:"), /* @__PURE__ */ import_react23.default.createElement("span", { className: "font-bold text-emerald-700" }, "Rs. ", formatNumber(s.totalPaid))))),
-      /* @__PURE__ */ import_react23.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react23.default.createElement(
+      /* @__PURE__ */ import_react23.default.createElement("div", { className: "pt-3 mt-3 border-t border-border flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "outline",
@@ -33852,7 +34054,23 @@ Challan Number: ${challanNumbers}`.trim();
         },
         /* @__PURE__ */ import_react23.default.createElement(Pencil, { size: 12 }),
         /* @__PURE__ */ import_react23.default.createElement("span", null, "Opening Bal & Info")
-      ), /* @__PURE__ */ import_react23.default.createElement(
+      ), onDeleteSupplier && /* @__PURE__ */ import_react23.default.createElement(
+        Button,
+        {
+          variant: "ghost",
+          size: "sm",
+          onClick: () => {
+            if (window.confirm(
+              `Are you sure you want to remove supplier "${s.name}" from registered suppliers?`
+            )) {
+              onDeleteSupplier(s.name);
+            }
+          },
+          className: "text-xs h-7 w-7 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10",
+          title: "Remove Supplier"
+        },
+        /* @__PURE__ */ import_react23.default.createElement(Trash, { size: 13 })
+      )), /* @__PURE__ */ import_react23.default.createElement(
         Button,
         {
           variant: "default",
@@ -33867,16 +34085,31 @@ Challan Number: ${challanNumbers}`.trim();
         /* @__PURE__ */ import_react23.default.createElement(FileCheck, { size: 12 }),
         /* @__PURE__ */ import_react23.default.createElement("span", null, "View Khata")
       ))
-    ))), profileModalSupplier && /* @__PURE__ */ import_react23.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Supplier Profile & Opening Balance: ", profileModalSupplier), /* @__PURE__ */ import_react23.default.createElement(
+    ))), profileModalSupplier && /* @__PURE__ */ import_react23.default.createElement("div", { className: "fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "w-full max-w-md p-6 bg-card border-border shadow-2xl" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex items-center justify-between pb-3 border-b border-border" }, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, isCreatingNewSupplier ? "Register New Supplier / Company" : `Supplier Profile & Opening Balance: ${profileModalSupplier}`), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "ghost",
         size: "sm",
-        onClick: () => setProfileModalSupplier(null),
+        onClick: () => {
+          setProfileModalSupplier(null);
+          setIsCreatingNewSupplier(false);
+          setNewSupplierName("");
+        },
         className: "h-7 w-7 p-0"
       },
       /* @__PURE__ */ import_react23.default.createElement(X, { size: 15 })
-    )), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSaveProfile, className: "mt-4 space-y-3.5" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-3 bg-muted/20 border border-border rounded-lg space-y-2" }, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-bold text-primary" }, "Opening Balance Setting"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, "Balance from 2024 or earlier before system recorded transactions"), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Amount (Rs.)"), /* @__PURE__ */ import_react23.default.createElement(
+    )), /* @__PURE__ */ import_react23.default.createElement("form", { onSubmit: handleSaveProfile, className: "mt-4 space-y-3.5" }, isCreatingNewSupplier && /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-bold text-foreground" }, "Supplier / Company Name *"), /* @__PURE__ */ import_react23.default.createElement(
+      Input,
+      {
+        type: "text",
+        required: true,
+        value: newSupplierName,
+        onChange: (e) => setNewSupplierName(e.target.value),
+        placeholder: "e.g. Crescent Dyes & Chemicals",
+        className: "mt-1 text-xs h-9 font-semibold",
+        autoFocus: true
+      }
+    )), /* @__PURE__ */ import_react23.default.createElement("div", { className: "p-3 bg-muted/20 border border-border rounded-lg space-y-2" }, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-xs font-bold text-primary" }, "Opening Balance Setting"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-[11px] text-muted-foreground" }, "Balance from 2024 or earlier before system recorded transactions"), /* @__PURE__ */ import_react23.default.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Amount (Rs.)"), /* @__PURE__ */ import_react23.default.createElement(
       Input,
       {
         type: "number",
@@ -33886,7 +34119,7 @@ Challan Number: ${challanNumbers}`.trim();
           openingBalance: e.target.value
         }),
         className: "mt-1 text-xs h-8 font-mono font-bold",
-        placeholder: "584066"
+        placeholder: "0"
       }
     )), /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement(Label, { className: "text-[11px] font-semibold" }, "Balance Type"), /* @__PURE__ */ import_react23.default.createElement(
       "select",
@@ -33950,10 +34183,14 @@ Challan Number: ${challanNumbers}`.trim();
         type: "button",
         variant: "outline",
         size: "sm",
-        onClick: () => setProfileModalSupplier(null)
+        onClick: () => {
+          setProfileModalSupplier(null);
+          setIsCreatingNewSupplier(false);
+          setNewSupplierName("");
+        }
       },
       "Cancel"
-    ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, "Save Profile & Balance")))))), subTab === "banks" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Bank Accounts"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Banks and short codes used in cheques, vouchers, and payment records (e.g. BAHL, MEBL, HBL)")), /* @__PURE__ */ import_react23.default.createElement(
+    ), /* @__PURE__ */ import_react23.default.createElement(Button, { type: "submit", variant: "default", size: "sm" }, isCreatingNewSupplier ? "Register Supplier" : "Save Profile & Balance")))))), subTab === "banks" && /* @__PURE__ */ import_react23.default.createElement("div", { className: "space-y-4" }, /* @__PURE__ */ import_react23.default.createElement(Card, { className: "p-4 border-border" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3" }, /* @__PURE__ */ import_react23.default.createElement("div", null, /* @__PURE__ */ import_react23.default.createElement("h3", { className: "text-sm font-bold text-foreground" }, "Registered Bank Accounts"), /* @__PURE__ */ import_react23.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Banks and short codes used in cheques, vouchers, and payment records (e.g. BAHL, MEBL, HBL)")), /* @__PURE__ */ import_react23.default.createElement(
       Button,
       {
         variant: "default",

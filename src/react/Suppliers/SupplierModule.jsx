@@ -26,6 +26,8 @@ import {
   ZoomOut,
   Edit3,
   Check,
+  Plus,
+  ChevronDown,
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "../ui/Card";
 import { Button } from "../ui/Button";
@@ -62,6 +64,213 @@ const YEAR_OPTIONS = [
   { value: "2027", label: "2027" },
   { value: "2028", label: "2028" },
 ];
+
+/**
+ * Searchable Autocomplete Combobox for Supplier Selection
+ * Allows typing to search existing suppliers, choosing from dropdown,
+ * or typing / adding a brand new company/supplier seamlessly.
+ */
+function SupplierAutocomplete({
+  value,
+  onChange,
+  suppliers = [],
+  supplierProfiles = {},
+  onAddSupplier,
+  placeholder = "Type to search or enter Supplier / Company Name...",
+  required = false,
+  className = "",
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState(value || "");
+  const wrapperRef = React.useRef(null);
+
+  // Synchronize internal text if external value changes
+  useEffect(() => {
+    setSearchTerm(value || "");
+  }, [value]);
+
+  // Handle click outside to close dropdown
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const trimmed = searchTerm.trim();
+  const lowerSearch = trimmed.toLowerCase();
+
+  // Filter existing registered suppliers
+  const filteredSuppliers = useMemo(() => {
+    if (!trimmed) return suppliers;
+    return suppliers.filter((s) => s.toLowerCase().includes(lowerSearch));
+  }, [suppliers, lowerSearch, trimmed]);
+
+  // Check if current search matches an existing supplier exactly
+  const exactMatchExists = suppliers.some(
+    (s) => s.toLowerCase() === lowerSearch
+  );
+
+  const handleSelect = (name) => {
+    setSearchTerm(name);
+    onChange(name);
+    setIsOpen(false);
+  };
+
+  const handleAddNew = (nameToAdd) => {
+    const finalName = nameToAdd.trim();
+    if (!finalName) return;
+    if (onAddSupplier && !suppliers.includes(finalName)) {
+      onAddSupplier(finalName);
+    }
+    setSearchTerm(finalName);
+    onChange(finalName);
+    setIsOpen(false);
+  };
+
+  const handleInputChange = (e) => {
+    const newVal = e.target.value;
+    setSearchTerm(newVal);
+    onChange(newVal);
+    if (!isOpen) setIsOpen(true);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      if (filteredSuppliers.length === 1) {
+        e.preventDefault();
+        handleSelect(filteredSuppliers[0]);
+      } else if (trimmed && !exactMatchExists) {
+        e.preventDefault();
+        handleAddNew(trimmed);
+      }
+    } else if (e.key === "Escape") {
+      setIsOpen(false);
+    }
+  };
+
+  return (
+    <div ref={wrapperRef} className={`relative w-full ${className}`}>
+      <div className="relative flex items-center">
+        <Building2
+          size={15}
+          className="absolute left-2.5 text-muted-foreground pointer-events-none"
+        />
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={handleInputChange}
+          onFocus={() => setIsOpen(true)}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          required={required}
+          className="w-full pl-8 pr-16 text-xs border border-input rounded-md h-9 bg-background font-semibold focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+        />
+        <div className="absolute right-1.5 flex items-center gap-0.5">
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm("");
+                onChange("");
+                setIsOpen(true);
+              }}
+              className="p-1 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full transition-colors"
+              title="Clear"
+            >
+              <X size={13} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-1 hover:bg-muted text-muted-foreground hover:text-foreground rounded transition-colors"
+            title="Toggle list"
+          >
+            <ChevronDown
+              size={14}
+              className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-popover border border-border rounded-md shadow-lg py-1 text-xs animate-in fade-in-50 zoom-in-95">
+          {/* Quick Create Prompt if typed name doesn't match existing */}
+          {trimmed && !exactMatchExists && (
+            <div
+              onClick={() => handleAddNew(trimmed)}
+              className="px-3 py-2 bg-primary/10 hover:bg-primary/20 text-primary cursor-pointer border-b border-border/50 flex items-center justify-between font-bold transition-colors"
+            >
+              <div className="flex items-center gap-1.5">
+                <Plus size={14} className="text-primary shrink-0" />
+                <span>Add "{trimmed}" as New Supplier</span>
+              </div>
+              <span className="text-[10px] bg-primary text-primary-foreground px-1.5 py-0.5 rounded font-mono uppercase">
+                New
+              </span>
+            </div>
+          )}
+
+          {filteredSuppliers.length === 0 && !trimmed && (
+            <div className="px-3 py-3 text-center text-muted-foreground italic">
+              No registered suppliers found. Type to add a new supplier.
+            </div>
+          )}
+
+          {filteredSuppliers.length === 0 && trimmed && exactMatchExists && (
+            <div className="px-3 py-3 text-center text-muted-foreground italic">
+              No matching suppliers found.
+            </div>
+          )}
+
+          {filteredSuppliers.map((supp) => {
+            const isSelected =
+              supp.toLowerCase() === (value || "").toLowerCase();
+            const prof = supplierProfiles[supp] || {};
+            return (
+              <div
+                key={supp}
+                onClick={() => handleSelect(supp)}
+                className={`px-3 py-2 cursor-pointer flex items-center justify-between transition-colors ${
+                  isSelected
+                    ? "bg-primary/15 text-primary font-bold"
+                    : "hover:bg-muted/70 text-foreground"
+                }`}
+              >
+                <div className="flex flex-col">
+                  <span className="font-semibold text-xs flex items-center gap-1.5">
+                    {supp}
+                    {isSelected && (
+                      <Check size={13} className="text-primary shrink-0" />
+                    )}
+                  </span>
+                  {(prof.phone || prof.contactPerson) && (
+                    <span className="text-[10px] text-muted-foreground">
+                      {[prof.contactPerson, prof.phone]
+                        .filter(Boolean)
+                        .join(" • ")}
+                    </span>
+                  )}
+                </div>
+                {prof.openingBalance ? (
+                  <span className="text-[10px] font-mono font-medium text-muted-foreground">
+                    Bal: Rs. {Number(prof.openingBalance).toLocaleString()}{" "}
+                    {prof.openingBalanceType || "DR"}
+                  </span>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function SupplierModule({
   suppliers = [],
@@ -180,6 +389,8 @@ export default function SupplierModule({
 
   // Supplier Profile / Opening Balance Modal State
   const [profileModalSupplier, setProfileModalSupplier] = useState(null);
+  const [isCreatingNewSupplier, setIsCreatingNewSupplier] = useState(false);
+  const [newSupplierName, setNewSupplierName] = useState("");
   const [profileFormData, setProfileFormData] = useState({
     openingBalance: "0",
     openingBalanceDate: "2025-01-01",
@@ -922,7 +1133,8 @@ export default function SupplierModule({
 
   const handleSubmitInward = (e) => {
     e.preventDefault();
-    if (!inwardForm.supplierName.trim()) {
+    const sName = inwardForm.supplierName.trim();
+    if (!sName) {
       setFormError("Please select or enter Supplier / Company Name");
       return;
     }
@@ -937,6 +1149,11 @@ export default function SupplierModule({
       return;
     }
 
+    // Auto-register new supplier if not already in registered list
+    if (onAddSupplier && !suppliers.includes(sName)) {
+      onAddSupplier(sName);
+    }
+
     const finalUnit =
       inwardForm.unit === "Custom"
         ? inwardForm.customUnit.trim() || "Unit"
@@ -948,6 +1165,7 @@ export default function SupplierModule({
 
     const payload = {
       ...inwardForm,
+      supplierName: sName,
       entryType: "inward",
       quantity: q,
       rate: r,
@@ -970,13 +1188,19 @@ export default function SupplierModule({
 
   const handleSubmitPayment = (e) => {
     e.preventDefault();
-    if (!paymentForm.supplierName.trim()) {
+    const sName = paymentForm.supplierName.trim();
+    if (!sName) {
       setFormError("Please select or enter Supplier / Company Name");
       return;
     }
     if (!paymentForm.paidAmount || parseFloat(paymentForm.paidAmount) <= 0) {
       setFormError("Please enter valid Paid Amount");
       return;
+    }
+
+    // Auto-register new supplier if not already in registered list
+    if (onAddSupplier && !suppliers.includes(sName)) {
+      onAddSupplier(sName);
     }
 
     const paid = parseFloat(paymentForm.paidAmount) || 0;
@@ -998,6 +1222,7 @@ export default function SupplierModule({
 
     const payload = {
       ...paymentForm,
+      supplierName: sName,
       entryType: "payment",
       bankShortCode: shortCode,
       bankName: bName,
@@ -1022,6 +1247,8 @@ export default function SupplierModule({
   // SUPPLIER PROFILE & OPENING BALANCE HANDLERS
   // -------------------------------------------------------------
   const handleOpenProfileModal = (supplierName) => {
+    setIsCreatingNewSupplier(false);
+    setNewSupplierName("");
     setProfileModalSupplier(supplierName);
     const existing = supplierProfiles[supplierName] || {};
     setProfileFormData({
@@ -1038,16 +1265,50 @@ export default function SupplierModule({
     });
   };
 
+  const handleOpenNewSupplierModal = () => {
+    setIsCreatingNewSupplier(true);
+    setNewSupplierName("");
+    setProfileModalSupplier("NEW");
+    setProfileFormData({
+      openingBalance: "0",
+      openingBalanceDate: new Date().toISOString().split("T")[0],
+      openingBalanceType: "DR",
+      phone: "",
+      address: "",
+      contactPerson: "",
+      ntn: "",
+    });
+  };
+
   const handleSaveProfile = (e) => {
     e.preventDefault();
-    if (!profileModalSupplier) return;
-    if (onSaveSupplierProfile) {
-      onSaveSupplierProfile(profileModalSupplier, {
-        ...profileFormData,
-        openingBalance: parseFloat(profileFormData.openingBalance) || 0,
-      });
+    if (isCreatingNewSupplier) {
+      const sName = newSupplierName.trim();
+      if (!sName) {
+        alert("Please enter Supplier / Company Name");
+        return;
+      }
+      if (onAddSupplier && !suppliers.includes(sName)) {
+        onAddSupplier(sName);
+      }
+      if (onSaveSupplierProfile) {
+        onSaveSupplierProfile(sName, {
+          ...profileFormData,
+          openingBalance: parseFloat(profileFormData.openingBalance) || 0,
+        });
+      }
+    } else {
+      if (!profileModalSupplier) return;
+      if (onSaveSupplierProfile) {
+        onSaveSupplierProfile(profileModalSupplier, {
+          ...profileFormData,
+          openingBalance: parseFloat(profileFormData.openingBalance) || 0,
+        });
+      }
     }
     setProfileModalSupplier(null);
+    setIsCreatingNewSupplier(false);
+    setNewSupplierName("");
   };
 
   // -------------------------------------------------------------
@@ -1592,6 +1853,7 @@ export default function SupplierModule({
                         startIdx={startIdx}
                         stats={stats}
                         filterSupplier={filterSupplier}
+                        supplierProfiles={supplierProfiles}
                         todayStr={todayStr}
                         settings={settings}
                         EditableText={EditableText}
@@ -2166,23 +2428,21 @@ export default function SupplierModule({
                 <Label className="text-xs font-semibold">
                   Supplier / Company Name *
                 </Label>
-                <select
+                <SupplierAutocomplete
                   value={inwardForm.supplierName}
-                  onChange={(e) =>
+                  onChange={(val) =>
                     setInwardForm({
                       ...inwardForm,
-                      supplierName: e.target.value,
+                      supplierName: val,
                     })
                   }
-                  className="w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
-                >
-                  <option value="">-- Select Registered Supplier --</option>
-                  {suppliers.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                  suppliers={suppliers}
+                  supplierProfiles={supplierProfiles}
+                  onAddSupplier={onAddSupplier}
+                  placeholder="Type to search or enter Supplier / Company Name..."
+                  required
+                  className="mt-1.5"
+                />
               </div>
 
               <div>
@@ -2499,23 +2759,21 @@ export default function SupplierModule({
                 <Label className="text-xs font-semibold">
                   Supplier / Company Name *
                 </Label>
-                <select
+                <SupplierAutocomplete
                   value={paymentForm.supplierName}
-                  onChange={(e) =>
+                  onChange={(val) =>
                     setPaymentForm({
                       ...paymentForm,
-                      supplierName: e.target.value,
+                      supplierName: val,
                     })
                   }
-                  className="w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
-                >
-                  <option value="">-- Select Registered Supplier --</option>
-                  {suppliers.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                  suppliers={suppliers}
+                  supplierProfiles={supplierProfiles}
+                  onAddSupplier={onAddSupplier}
+                  placeholder="Type to search or enter Supplier / Company Name..."
+                  required
+                  className="mt-1.5"
+                />
               </div>
 
               <div>
@@ -2750,6 +3008,14 @@ export default function SupplierModule({
                     className="pl-8 text-xs h-8 w-60"
                   />
                 </div>
+                <Button
+                  size="sm"
+                  onClick={handleOpenNewSupplierModal}
+                  className="h-8 gap-1.5 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs"
+                >
+                  <Plus size={14} />
+                  <span>Add New Supplier</span>
+                </Button>
               </div>
             </div>
           </Card>
@@ -2818,15 +3084,36 @@ export default function SupplierModule({
                   </div>
 
                   <div className="pt-3 mt-3 border-t border-border flex items-center justify-between gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleOpenProfileModal(s.name)}
-                      className="text-xs h-7 gap-1"
-                    >
-                      <Pencil size={12} />
-                      <span>Opening Bal & Info</span>
-                    </Button>
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleOpenProfileModal(s.name)}
+                        className="text-xs h-7 gap-1"
+                      >
+                        <Pencil size={12} />
+                        <span>Opening Bal & Info</span>
+                      </Button>
+                      {onDeleteSupplier && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            if (
+                              window.confirm(
+                                `Are you sure you want to remove supplier "${s.name}" from registered suppliers?`
+                              )
+                            ) {
+                              onDeleteSupplier(s.name);
+                            }
+                          }}
+                          className="text-xs h-7 w-7 p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                          title="Remove Supplier"
+                        >
+                          <Trash2 size={13} />
+                        </Button>
+                      )}
+                    </div>
 
                     <Button
                       variant="default"
@@ -2852,12 +3139,18 @@ export default function SupplierModule({
               <Card className="w-full max-w-md p-6 bg-card border-border shadow-2xl">
                 <div className="flex items-center justify-between pb-3 border-b border-border">
                   <h3 className="text-sm font-bold text-foreground">
-                    Supplier Profile & Opening Balance: {profileModalSupplier}
+                    {isCreatingNewSupplier
+                      ? "Register New Supplier / Company"
+                      : `Supplier Profile & Opening Balance: ${profileModalSupplier}`}
                   </h3>
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setProfileModalSupplier(null)}
+                    onClick={() => {
+                      setProfileModalSupplier(null);
+                      setIsCreatingNewSupplier(false);
+                      setNewSupplierName("");
+                    }}
                     className="h-7 w-7 p-0"
                   >
                     <X size={15} />
@@ -2865,6 +3158,23 @@ export default function SupplierModule({
                 </div>
 
                 <form onSubmit={handleSaveProfile} className="mt-4 space-y-3.5">
+                  {isCreatingNewSupplier && (
+                    <div>
+                      <Label className="text-xs font-bold text-foreground">
+                        Supplier / Company Name *
+                      </Label>
+                      <Input
+                        type="text"
+                        required
+                        value={newSupplierName}
+                        onChange={(e) => setNewSupplierName(e.target.value)}
+                        placeholder="e.g. Crescent Dyes & Chemicals"
+                        className="mt-1 text-xs h-9 font-semibold"
+                        autoFocus
+                      />
+                    </div>
+                  )}
+
                   <div className="p-3 bg-muted/20 border border-border rounded-lg space-y-2">
                     <Label className="text-xs font-bold text-primary">
                       Opening Balance Setting
@@ -2889,7 +3199,7 @@ export default function SupplierModule({
                             })
                           }
                           className="mt-1 text-xs h-8 font-mono font-bold"
-                          placeholder="584066"
+                          placeholder="0"
                         />
                       </div>
 
@@ -2985,12 +3295,18 @@ export default function SupplierModule({
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => setProfileModalSupplier(null)}
+                      onClick={() => {
+                        setProfileModalSupplier(null);
+                        setIsCreatingNewSupplier(false);
+                        setNewSupplierName("");
+                      }}
                     >
                       Cancel
                     </Button>
                     <Button type="submit" variant="default" size="sm">
-                      Save Profile & Balance
+                      {isCreatingNewSupplier
+                        ? "Register Supplier"
+                        : "Save Profile & Balance"}
                     </Button>
                   </div>
                 </form>

@@ -8,6 +8,7 @@ export default function InwardChallanBillReport({
   startIdx,
   stats,
   filterSupplier,
+  supplierProfiles = {},
   todayStr,
   settings,
   EditableText,
@@ -17,6 +18,8 @@ export default function InwardChallanBillReport({
 }) {
   const isFirstPage = pageIdx === 0;
   const isLastPage = pageIdx === totalPages - 1;
+
+  const currentProfile = supplierProfiles[filterSupplier] || {};
 
   return (
     <>
@@ -34,13 +37,13 @@ export default function InwardChallanBillReport({
             />
             <EditableText
               editKey="bill_address"
-              value="SHOP NO# L-37 11 G NEAR USMAN PUBLIC SCHOOL 7 NO NEW KARACHI"
+              value={currentProfile.address || (filterSupplier ? 'Karachi, Pakistan' : 'SHOP NO# L-37 11 G NEAR USMAN PUBLIC SCHOOL 7 NO NEW KARACHI')}
               className="text-[9px] text-slate-600 font-medium"
               as="p"
             />
             <EditableText
               editKey="bill_contacts"
-              value="Contact No(s): 03452966794 / 021-36993159"
+              value={currentProfile.phone ? `Contact No(s): ${currentProfile.phone}` : (filterSupplier ? '' : 'Contact No(s): 03452966794 / 021-36993159')}
               className="text-[9px] text-slate-600 font-medium"
               as="p"
             />
