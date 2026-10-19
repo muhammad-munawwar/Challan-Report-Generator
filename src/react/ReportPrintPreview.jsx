@@ -10,6 +10,7 @@ import {
   LayoutTemplate,
 } from "lucide-react";
 import { Button } from "./ui/Button";
+import { formatCustomerWithUnit } from "./lib/utils";
 
 export default function ReportPrintPreview({
   filteredChallans,
@@ -190,7 +191,8 @@ export default function ReportPrintPreview({
       "Serial No": c.serialNo || "",
       Department: c.department || "TR",
       "Challan No": c.challanNo || "",
-      "Customer / Party": c.customer || "",
+      "Customer / Party": formatCustomerWithUnit(c.customer, c.unit),
+      Unit: c.unit || "",
       "Style #": c.styleNo || "",
       Design: c.design || "",
       Item: c.item || "",
@@ -545,9 +547,9 @@ export default function ReportPrintPreview({
                                 <td className="text-center font-mono whitespace-nowrap text-slate-800">
                                   {c.challanNo || "-"}
                                 </td>
-                                <td title={c.customer}>
+                                <td title={formatCustomerWithUnit(c.customer, c.unit)}>
                                   <div className="report-cell-2lines font-bold text-slate-900">
-                                    {clampText(c.customer, 50)}
+                                    {clampText(formatCustomerWithUnit(c.customer, c.unit), 50)}
                                   </div>
                                 </td>
                                 <td

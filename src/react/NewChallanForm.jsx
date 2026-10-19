@@ -56,6 +56,7 @@ export default function NewChallanForm({
     billType: 'Bill Pending', // 'Bill Pending' or 'Bill Done'
     billNo: '',
     customer: '',
+    unit: '',
     challanNo: '',
     processTypes: ['Printing Heat Transfer'],
     otherProcess: '',
@@ -84,6 +85,7 @@ export default function NewChallanForm({
 
       setFormData({
         ...initialChallan,
+        unit: initialChallan.unit || '',
         department: initialChallan.department || 'TR',
         billType: initialChallan.billType || 'Bill Pending',
         billNo: initialChallan.billNo || '',
@@ -192,8 +194,8 @@ export default function NewChallanForm({
 
     const numQty = parseFloat(formData.totalQuantity);
     const validQty = !isNaN(numQty) ? numQty : 0;
-    const unit = (formData.quantityUnit || 'Pcs').trim();
-    const details = (formData.quantityDetails || '').trim() || (validQty > 0 ? `Total = ${validQty} ${unit}` : '');
+    const qUnit = (formData.quantityUnit || 'Pcs').trim();
+    const details = (formData.quantityDetails || '').trim() || (validQty > 0 ? `Total = ${validQty} ${qUnit}` : '');
 
     const types = (formData.processTypes && formData.processTypes.length > 0)
       ? formData.processTypes
@@ -201,12 +203,13 @@ export default function NewChallanForm({
 
     const payload = {
       ...formData,
+      unit: (formData.unit || '').trim(),
       department: formData.department || 'TR',
       billType: formData.billType || 'Bill Pending',
       billNo: (formData.billNo || '').trim(),
       amount: parseFloat(formData.amount) || 0,
       totalQuantity: validQty,
-      quantityUnit: unit,
+      quantityUnit: qUnit,
       quantityDetails: details,
       remarks: formData.remarks || '',
       processTypes: types,
@@ -403,9 +406,9 @@ export default function NewChallanForm({
             </div>
           </div>
 
-          {/* Row 3: Customer Name, Printing Type Dropdown */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2">
+          {/* Row 3: Customer Name, Unit, Printing Type Dropdown */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div className="md:col-span-6">
               <Label htmlFor="customer" required>
                 Customer / Party Name
               </Label>
@@ -415,7 +418,7 @@ export default function NewChallanForm({
                 list="customer-datalist"
                 value={formData.customer}
                 onChange={handleChange}
-                placeholder="e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai, Sedimpex..."
+                placeholder="e.g. Billal Bhai, Adil Bhai, SS, Acer Bhai, Selimpex International..."
                 autoComplete="off"
                 required
               />
@@ -426,7 +429,29 @@ export default function NewChallanForm({
               </datalist>
             </div>
 
-            <div>
+            <div className="md:col-span-2">
+              <Label htmlFor="unit">
+                Unit <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
+              </Label>
+              <Input
+                id="unit"
+                name="unit"
+                list="unit-suggestions"
+                value={formData.unit || ''}
+                onChange={handleChange}
+                placeholder="e.g. 01, 02"
+                autoComplete="off"
+              />
+              <datalist id="unit-suggestions">
+                <option value="01" />
+                <option value="02" />
+                <option value="03" />
+                <option value="Unit 01" />
+                <option value="Unit 02" />
+              </datalist>
+            </div>
+
+            <div className="md:col-span-4">
               <Label htmlFor="processTypes" required>
                 Printing Type
               </Label>

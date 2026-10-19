@@ -37,8 +37,7 @@
     "S.S INIL",
     "SS",
     "Sail Imperx",
-    "Selimpex  International",
-    "Selimpex  International Unit 01"
+    "Selimpex  International"
   ],
   "challans": [
     {
@@ -69,7 +68,9 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-19T05:04:04.543Z"
+      "createdAt": "2026-10-19T05:04:04.543Z",
+      "unit": "02",
+      "updatedAt": "2026-10-19T05:23:15.371Z"
     },
     {
       "id": "ch_1792385822910",
@@ -99,7 +100,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-19T04:57:02.910Z"
+      "createdAt": "2026-10-19T04:57:02.910Z",
+      "unit": ""
     },
     {
       "id": "ch_1792384964999",
@@ -109,7 +111,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Selimpex  International Unit 01",
+      "customer": "Selimpex  International",
       "challanNo": "5184",
       "processTypes": [
         "Printing Heat Transfer",
@@ -130,7 +132,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer, Direct Print",
-      "createdAt": "2026-10-19T04:42:44.999Z"
+      "createdAt": "2026-10-19T04:42:44.999Z",
+      "unit": "01"
     },
     {
       "id": "ch_1792384818276",
@@ -160,7 +163,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Other / Sticker / Return",
-      "createdAt": "2026-10-19T04:40:18.276Z"
+      "createdAt": "2026-10-19T04:40:18.276Z",
+      "unit": ""
     },
     {
       "id": "ch_1792212081986",
@@ -191,7 +195,8 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-10-17T04:41:21.986Z",
-      "updatedAt": "2026-10-19T04:53:53.844Z"
+      "updatedAt": "2026-10-19T04:53:53.844Z",
+      "unit": ""
     },
     {
       "id": "ch_1792211759614",
@@ -222,7 +227,8 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-17T04:35:59.614Z",
-      "updatedAt": "2026-10-19T04:53:45.169Z"
+      "updatedAt": "2026-10-19T04:53:45.169Z",
+      "unit": ""
     },
     {
       "id": "ch_1792211380195",
@@ -253,7 +259,8 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-10-17T04:29:40.195Z",
-      "updatedAt": "2026-10-19T04:53:36.082Z"
+      "updatedAt": "2026-10-19T04:53:36.082Z",
+      "unit": ""
     },
     {
       "id": "ch_1792210958537",
@@ -283,7 +290,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-17T04:22:38.537Z"
+      "createdAt": "2026-10-17T04:22:38.537Z",
+      "unit": ""
     },
     {
       "id": "ch_1792210874817",
@@ -293,7 +301,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Selimpex  International Unit 01",
+      "customer": "Selimpex  International",
       "challanNo": "5262",
       "processTypes": [
         "Printing Heat Transfer"
@@ -313,7 +321,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-17T04:21:14.817Z"
+      "createdAt": "2026-10-17T04:21:14.817Z",
+      "unit": "01"
     },
     {
       "id": "ch_1792210594334",
@@ -343,7 +352,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-17T04:16:34.334Z"
+      "createdAt": "2026-10-17T04:16:34.334Z",
+      "unit": ""
     },
     {
       "id": "ch_1792124793451",
@@ -353,7 +363,7 @@
       "department": "TB",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Selimpex  International Unit 01",
+      "customer": "Selimpex  International",
       "challanNo": "5180",
       "processTypes": [
         "Direct Print"
@@ -373,7 +383,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-16T04:26:33.451Z"
+      "createdAt": "2026-10-16T04:26:33.451Z",
+      "unit": "01"
     },
     {
       "id": "ch_1792124561685",
@@ -403,7 +414,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-16T04:22:41.685Z"
+      "createdAt": "2026-10-16T04:22:41.685Z",
+      "unit": ""
     },
     {
       "id": "ch_1792124351473",
@@ -433,7 +445,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Other / Sticker / Return",
-      "createdAt": "2026-10-16T04:19:11.473Z"
+      "createdAt": "2026-10-16T04:19:11.473Z",
+      "unit": ""
     },
     {
       "id": "ch_1792037953309",
@@ -443,7 +456,7 @@
       "department": "TB",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Selimpex  International Unit 01",
+      "customer": "Selimpex  International",
       "challanNo": "5180",
       "processTypes": [
         "Direct Print"
@@ -463,7 +476,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-15T04:19:13.309Z"
+      "createdAt": "2026-10-15T04:19:13.309Z",
+      "unit": "01"
     },
     {
       "id": "ch_1791953122904",
@@ -494,7 +508,8 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-10-14T04:45:22.904Z",
-      "updatedAt": "2026-10-15T04:14:54.886Z"
+      "updatedAt": "2026-10-15T04:14:54.886Z",
+      "unit": ""
     },
     {
       "id": "ch_1791952891696",
@@ -524,7 +539,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-14T04:41:31.696Z"
+      "createdAt": "2026-10-14T04:41:31.696Z",
+      "unit": ""
     },
     {
       "id": "ch_1791952724468",
@@ -554,7 +570,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-14T04:38:44.468Z"
+      "createdAt": "2026-10-14T04:38:44.468Z",
+      "unit": ""
     },
     {
       "id": "ch_1791952379396",
@@ -584,7 +601,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Other / Sticker / Return",
-      "createdAt": "2026-10-14T04:32:59.396Z"
+      "createdAt": "2026-10-14T04:32:59.396Z",
+      "unit": ""
     },
     {
       "id": "ch_1791952092971",
@@ -614,7 +632,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-14T04:28:12.971Z"
+      "createdAt": "2026-10-14T04:28:12.971Z",
+      "unit": ""
     },
     {
       "id": "ch_1791951823319",
@@ -645,7 +664,8 @@
       "remarks": "",
       "processType": "Other / Sticker / Return",
       "createdAt": "2026-10-14T04:23:43.320Z",
-      "updatedAt": "2026-10-14T04:33:10.448Z"
+      "updatedAt": "2026-10-14T04:33:10.448Z",
+      "unit": ""
     },
     {
       "id": "ch_1791780397397",
@@ -675,7 +695,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-12T04:46:37.397Z"
+      "createdAt": "2026-10-12T04:46:37.397Z",
+      "unit": ""
     },
     {
       "id": "ch_1791780209815",
@@ -706,7 +727,8 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-10-12T04:43:29.815Z",
-      "updatedAt": "2026-10-12T04:43:50.154Z"
+      "updatedAt": "2026-10-12T04:43:50.154Z",
+      "unit": ""
     },
     {
       "id": "ch_1791780067847",
@@ -736,7 +758,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-12T04:41:07.847Z"
+      "createdAt": "2026-10-12T04:41:07.847Z",
+      "unit": ""
     },
     {
       "id": "ch_1791779652221",
@@ -766,7 +789,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-12T04:34:12.221Z"
+      "createdAt": "2026-10-12T04:34:12.221Z",
+      "unit": ""
     },
     {
       "id": "ch_1791525967843",
@@ -796,7 +820,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-09T06:06:07.843Z"
+      "createdAt": "2026-10-09T06:06:07.843Z",
+      "unit": ""
     },
     {
       "id": "ch_1791525771786",
@@ -826,7 +851,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-09T06:02:51.786Z"
+      "createdAt": "2026-10-09T06:02:51.786Z",
+      "unit": ""
     },
     {
       "id": "ch_1791525563780",
@@ -856,7 +882,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-09T05:59:23.780Z"
+      "createdAt": "2026-10-09T05:59:23.780Z",
+      "unit": ""
     },
     {
       "id": "ch_1791525347012",
@@ -886,7 +913,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-09T05:55:47.012Z"
+      "createdAt": "2026-10-09T05:55:47.012Z",
+      "unit": ""
     },
     {
       "id": "ch_1791525164125",
@@ -916,7 +944,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-09T05:52:44.125Z"
+      "createdAt": "2026-10-09T05:52:44.125Z",
+      "unit": ""
     },
     {
       "id": "ch_1791522804876",
@@ -947,7 +976,8 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-09T05:13:24.876Z",
-      "updatedAt": "2026-10-09T05:45:43.831Z"
+      "updatedAt": "2026-10-09T05:45:43.831Z",
+      "unit": ""
     },
     {
       "id": "ch_1791520052046",
@@ -978,7 +1008,8 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-09T04:27:32.046Z",
-      "updatedAt": "2026-10-09T05:39:27.063Z"
+      "updatedAt": "2026-10-09T05:39:27.063Z",
+      "unit": ""
     },
     {
       "id": "ch_0678_1791355000001_1",
@@ -1005,7 +1036,8 @@
       "totalQuantity": 1274,
       "quantityUnit": "Pcs",
       "remarks": "Prepare By: M.A",
-      "createdAt": "2026-10-08T05:30:00.001Z"
+      "createdAt": "2026-10-08T05:30:00.001Z",
+      "unit": ""
     },
     {
       "id": "ch_0711_1791354644114_1",
@@ -1032,7 +1064,8 @@
       "totalQuantity": 10500,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.114Z"
+      "createdAt": "2026-10-07T06:30:44.114Z",
+      "unit": ""
     },
     {
       "id": "ch_0679_1791355000002_2",
@@ -1060,7 +1093,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-08T05:30:00.002Z",
-      "updatedAt": "2026-10-08T05:55:42.835Z"
+      "updatedAt": "2026-10-08T05:55:42.835Z",
+      "unit": ""
     },
     {
       "id": "ch_0712_1791354644116_2",
@@ -1088,7 +1122,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T07:15:50.904Z"
+      "updatedAt": "2026-10-07T07:15:50.904Z",
+      "unit": ""
     },
     {
       "id": "ch_0713_1791354644116_3",
@@ -1116,7 +1151,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T07:16:00.421Z"
+      "updatedAt": "2026-10-07T07:16:00.421Z",
+      "unit": ""
     },
     {
       "id": "ch_0714_1791354644116_4",
@@ -1143,7 +1179,8 @@
       "totalQuantity": 1,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0680_1791355000003_3",
@@ -1171,7 +1208,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-08T05:30:00.003Z",
-      "updatedAt": "2026-10-08T05:57:04.402Z"
+      "updatedAt": "2026-10-08T05:57:04.402Z",
+      "unit": ""
     },
     {
       "id": "ch_0681_1791355000004_4",
@@ -1199,7 +1237,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-08T05:30:00.004Z",
-      "updatedAt": "2026-10-08T06:02:02.518Z"
+      "updatedAt": "2026-10-08T06:02:02.518Z",
+      "unit": ""
     },
     {
       "id": "ch_0715_1791354644116_5",
@@ -1226,7 +1265,8 @@
       "totalQuantity": 7500,
       "quantityUnit": "Set",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0716_1791354644116_6",
@@ -1253,7 +1293,8 @@
       "totalQuantity": 7500,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0717_1791354644116_7",
@@ -1280,7 +1321,8 @@
       "totalQuantity": 2000,
       "quantityUnit": "Set",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0682_1791355000005_5",
@@ -1307,7 +1349,8 @@
       "totalQuantity": 10,
       "quantityUnit": "kg",
       "remarks": "",
-      "createdAt": "2026-10-08T05:30:00.005Z"
+      "createdAt": "2026-10-08T05:30:00.005Z",
+      "unit": ""
     },
     {
       "id": "ch_0718_1791354644116_8",
@@ -1334,7 +1377,8 @@
       "totalQuantity": 500,
       "quantityUnit": "Set",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0683_1791355000006_6",
@@ -1361,7 +1405,8 @@
       "totalQuantity": 4916,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-08T05:30:00.006Z"
+      "createdAt": "2026-10-08T05:30:00.006Z",
+      "unit": ""
     },
     {
       "id": "ch_0684_1791355000007_7",
@@ -1388,7 +1433,8 @@
       "totalQuantity": 3838,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-08T05:30:00.007Z"
+      "createdAt": "2026-10-08T05:30:00.007Z",
+      "unit": ""
     },
     {
       "id": "ch_0685_1791355000008_8",
@@ -1415,7 +1461,8 @@
       "totalQuantity": 1920,
       "quantityUnit": "Pcs",
       "remarks": "Received By: انجمن",
-      "createdAt": "2026-10-08T05:30:00.008Z"
+      "createdAt": "2026-10-08T05:30:00.008Z",
+      "unit": ""
     },
     {
       "id": "ch_0719_1791354644116_9",
@@ -1442,7 +1489,8 @@
       "totalQuantity": 850,
       "quantityUnit": "Pcs",
       "remarks": "",
-      "createdAt": "2026-10-07T06:30:44.116Z"
+      "createdAt": "2026-10-07T06:30:44.116Z",
+      "unit": ""
     },
     {
       "id": "ch_0720_1791354644116_10",
@@ -1470,7 +1518,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T06:54:15.700Z"
+      "updatedAt": "2026-10-07T06:54:15.700Z",
+      "unit": ""
     },
     {
       "id": "ch_0686_1791355000009_9",
@@ -1497,7 +1546,8 @@
       "totalQuantity": 1727,
       "quantityUnit": "Pcs",
       "remarks": "Received By: Shahzaib",
-      "createdAt": "2026-10-08T05:30:00.009Z"
+      "createdAt": "2026-10-08T05:30:00.009Z",
+      "unit": ""
     },
     {
       "id": "ch_0687_1791355000010_10",
@@ -1525,7 +1575,8 @@
       "quantityUnit": "",
       "remarks": "",
       "createdAt": "2026-10-09T04:20:00.010Z",
-      "updatedAt": "2026-10-09T04:30:45.807Z"
+      "updatedAt": "2026-10-09T04:30:45.807Z",
+      "unit": ""
     },
     {
       "id": "ch_0688_1791355000011_11",
@@ -1552,7 +1603,8 @@
       "totalQuantity": 2120,
       "quantityUnit": "Pcs",
       "remarks": "WAQAS | KP-2113",
-      "createdAt": "2026-10-09T04:20:00.011Z"
+      "createdAt": "2026-10-09T04:20:00.011Z",
+      "unit": ""
     },
     {
       "id": "ch_0689_1791355000012_12",
@@ -1579,7 +1631,8 @@
       "totalQuantity": 3782,
       "quantityUnit": "Pcs",
       "remarks": "Prepare By: M.A | Received By: سجاد",
-      "createdAt": "2026-10-09T04:20:00.012Z"
+      "createdAt": "2026-10-09T04:20:00.012Z",
+      "unit": ""
     }
   ],
   "suppliers": [

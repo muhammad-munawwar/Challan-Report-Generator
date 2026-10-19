@@ -20,6 +20,7 @@ import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Label } from './ui/Label';
 import { Badge } from './ui/Badge';
+import { formatCustomerWithUnit } from './lib/utils';
 
 const MONTH_OPTIONS = [
   { value: '1', label: 'January' },
@@ -140,6 +141,8 @@ export default function ChallanList({
           (c.serialNo || '').toLowerCase().includes(q) ||
           (c.challanNo || '').toLowerCase().includes(q) ||
           (c.customer || '').toLowerCase().includes(q) ||
+          (c.unit || '').toLowerCase().includes(q) ||
+          formatCustomerWithUnit(c.customer, c.unit).toLowerCase().includes(q) ||
           (c.department || '').toLowerCase().includes(q) ||
           (c.billType || '').toLowerCase().includes(q) ||
           (c.billNo || '').toLowerCase().includes(q) ||
@@ -561,7 +564,7 @@ export default function ChallanList({
                       </td>
 
                       <td className="py-2.5 px-3 font-semibold text-foreground">
-                        {c.customer || '-'}
+                        {formatCustomerWithUnit(c.customer, c.unit) || '-'}
                       </td>
 
                       <td className="py-2.5 px-3">

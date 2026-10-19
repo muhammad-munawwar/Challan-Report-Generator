@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Printer, X } from 'lucide-react';
 import { Button } from './ui/Button';
+import { formatCustomerWithUnit } from './lib/utils';
 
 export default function SlipModal({ challan, settings, onClose, onPrint }) {
   if (!challan) return null;
@@ -87,7 +88,7 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
             {/* Customer / To */}
             <div style={{ display: 'flex', alignItems: 'flex-end', marginBottom: '10px', fontSize: '14px', borderBottom: '1.5px dotted #000', paddingBottom: '3px' }}>
               <span style={{ fontWeight: '800', width: '45px' }}>To:</span>
-              <span style={{ fontWeight: '800', color: '#000', fontSize: '15px', flex: 1 }}>{challan.customer || ''}</span>
+              <span style={{ fontWeight: '800', color: '#000', fontSize: '15px', flex: 1 }}>{formatCustomerWithUnit(challan.customer, challan.unit) || ''}</span>
             </div>
 
             <div style={{ fontSize: '10.5px', marginBottom: '6px', fontStyle: 'italic', color: '#333' }}>

@@ -18,6 +18,7 @@ import { Badge } from './ui/Badge';
 import { Label } from './ui/Label';
 import { Input } from './ui/Input';
 import ReportPrintPreview from './ReportPrintPreview';
+import { formatCustomerWithUnit } from './lib/utils';
 
 export default function Reports({
   challans,
@@ -127,6 +128,8 @@ export default function Reports({
           (c.serialNo || '').toLowerCase().includes(q) ||
           (c.challanNo || '').toLowerCase().includes(q) ||
           (c.customer || '').toLowerCase().includes(q) ||
+          (c.unit || '').toLowerCase().includes(q) ||
+          formatCustomerWithUnit(c.customer, c.unit).toLowerCase().includes(q) ||
           (c.department || '').toLowerCase().includes(q) ||
           (c.billType || '').toLowerCase().includes(q) ||
           (c.billNo || '').toLowerCase().includes(q) ||
@@ -558,7 +561,7 @@ export default function Reports({
                         {c.challanNo || '-'}
                       </td>
                       <td className="py-2 px-3 font-semibold text-foreground">
-                        {c.customer || '-'}
+                        {formatCustomerWithUnit(c.customer, c.unit) || '-'}
                       </td>
                       <td className="py-2 px-3">
                         <div className="font-semibold text-foreground">{c.design || '-'}</div>

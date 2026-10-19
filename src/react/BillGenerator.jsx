@@ -2365,6 +2365,7 @@ export default function BillGenerator({
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-primary">#{ch.serialNo}</span>
                         {ch.challanNo && <span className="text-muted-foreground font-mono">({ch.challanNo})</span>}
+                        {ch.unit && <span className="text-[10px] font-semibold bg-primary/10 text-primary px-1.5 py-0.5 rounded">Unit {ch.unit.replace(/^unit\s*/i, '')}</span>}
                         <span className="font-semibold text-foreground">{ch.item || 'Panel'}</span>
                         {ch.design && <span className="text-muted-foreground">({ch.design})</span>}
                       </div>
