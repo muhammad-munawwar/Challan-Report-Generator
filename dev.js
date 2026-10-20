@@ -6,16 +6,12 @@ console.log('\x1b[32m%s\x1b[0m', '   Starting Challan Manager Dev Environment...
 console.log('\x1b[33m%s\x1b[0m', '   [Auto Hot-Reload & Fast Rebuild Enabled]     ');
 console.log('\x1b[36m%s\x1b[0m', '================================================');
 
-const isWin = process.platform === 'win32';
-const npxCmd = isWin ? 'npx.cmd' : 'npx';
 
 // 1. Start Tailwind CSS Watcher
-const cssWatcher = spawn(npxCmd, [
-  'tailwindcss',
-  '-i', 'src/css/input.css',
-  '-o', 'src/css/style.css',
-  '--watch'
-], { stdio: 'pipe', shell: true });
+const cssWatcher = spawn('npx tailwindcss -i src/css/input.css -o src/css/style.css --watch', {
+  shell: true,
+  stdio: 'pipe'
+});
 
 const handleTailwindOutput = (d) => {
   const msg = d.toString().trim();
@@ -32,17 +28,15 @@ const handleTailwindOutput = (d) => {
 
 cssWatcher.stdout.on('data', handleTailwindOutput);
 cssWatcher.stderr.on('data', handleTailwindOutput);
+cssWatcher.on('error', (err) => {
+  console.error('\x1b[31m[Tailwind Process Error]\x1b[0m', err.message);
+});
 
 // 2. Start esbuild Watcher
-const jsWatcher = spawn(npxCmd, [
-  'esbuild',
-  'src/react/App.jsx',
-  '--bundle',
-  '--outfile=src/bundle.js',
-  '--loader:.js=jsx',
-  '--loader:.jsx=jsx',
-  '--watch=forever'
-], { stdio: 'pipe', shell: true });
+const jsWatcher = spawn('npx esbuild src/react/App.jsx --bundle --outfile=src/bundle.js --loader:.js=jsx --loader:.jsx=jsx --watch=forever', {
+  shell: true,
+  stdio: 'pipe'
+});
 
 jsWatcher.stdout.on('data', (d) => {
   const msg = d.toString().trim();
@@ -58,13 +52,23 @@ jsWatcher.stderr.on('data', (d) => {
     }
   }
 });
+jsWatcher.on('error', (err) => {
+  console.error('\x1b[31m[esbuild Process Error]\x1b[0m', err.message);
+});
 
 // Give initial build a moment before launching Electron
 setTimeout(() => {
   console.log('\x1b[32m%s\x1b[0m', '[Dev Server] Launching Electron App...');
-  const electronProcess = spawn(npxCmd, ['electron', '.'], {
+  const electronProcess = spawn('npx electron .', {
     stdio: 'inherit',
     shell: true
+  });
+
+  electronProcess.on('error', (err) => {
+    console.error('\x1b[31m[Electron Process Error]\x1b[0m', err.message);
+    if (err.message && err.message.includes('UNKNOWN')) {
+      console.error('\x1b[33m[Hint]\x1b[0m This error is caused by Windows Smart App Control blocking unsigned node_modules binaries. Disable Smart App Control in Windows Security.');
+    }
   });
 
   electronProcess.on('close', (code) => {
