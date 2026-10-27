@@ -253,29 +253,38 @@ ipcMain.handle('db:delete-customer', async (event, customerName) => {
   return { success: true, customers: db.customers };
 });
 
-ipcMain.handle('db:save-supplier-entry', async (event, entry) => {
+ipcMain.handle('db:save-supplier-entry', async (event, entryOrEntries) => {
   const db = readDatabase();
-  const existingIdx = db.supplierEntries.findIndex(e => e.id === entry.id);
-  if (existingIdx >= 0) {
-    db.supplierEntries[existingIdx] = { ...db.supplierEntries[existingIdx], ...entry, updatedAt: new Date().toISOString() };
-  } else {
-    if (!entry.id) {
-      entry.id = 'sup_' + Date.now();
-    }
-    entry.createdAt = entry.createdAt || new Date().toISOString();
-    db.supplierEntries.unshift(entry);
-  }
+  const entries = Array.isArray(entryOrEntries) ? entryOrEntries : [entryOrEntries];
+  const now = Date.now();
 
-  if (entry.supplierName && entry.supplierName.trim()) {
-    const sName = entry.supplierName.trim();
-    if (!db.suppliers.includes(sName)) {
-      db.suppliers.push(sName);
-      db.suppliers.sort();
+  entries.forEach((entry, idx) => {
+    const existingIdx = entry.id ? db.supplierEntries.findIndex(e => e.id === entry.id) : -1;
+    if (existingIdx >= 0) {
+      db.supplierEntries[existingIdx] = { ...db.supplierEntries[existingIdx], ...entry, updatedAt: new Date().toISOString() };
+    } else {
+      if (!entry.id) {
+        entry.id = 'sup_' + (now + idx);
+      }
+      entry.createdAt = entry.createdAt || new Date().toISOString();
+      db.supplierEntries.unshift(entry);
     }
-  }
 
+    if (entry.supplierName && entry.supplierName.trim()) {
+      const sName = entry.supplierName.trim();
+      if (!db.suppliers.includes(sName)) {
+        db.suppliers.push(sName);
+      }
+    }
+  });
+
+  db.suppliers.sort();
   writeDatabase(db);
-  return { success: true, entry };
+  return {
+    success: true,
+    entry: Array.isArray(entryOrEntries) ? entries : entries[0],
+    count: entries.length,
+  };
 });
 
 ipcMain.handle('db:delete-supplier-entry', async (event, id) => {

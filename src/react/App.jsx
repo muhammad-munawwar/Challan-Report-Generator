@@ -180,8 +180,12 @@ function App() {
       if (window.api && window.api.saveSupplierEntry) {
         const res = await window.api.saveSupplierEntry(entry);
         if (res.success) {
-          showToast(`Supplier entry saved for ${entry.supplierName}!`);
+          const isArr = Array.isArray(entry);
+          const count = isArr ? entry.length : 1;
+          const sName = isArr ? (entry[0]?.supplierName || 'supplier') : (entry.supplierName || 'supplier');
+          showToast(count > 1 ? `${count} inward entries saved for ${sName}!` : `Supplier entry saved for ${sName}!`);
           await loadData();
+          return res;
         }
       }
     } catch (err) {

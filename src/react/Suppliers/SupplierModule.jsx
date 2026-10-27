@@ -349,23 +349,31 @@ export default function SupplierModule({
   // -------------------------------------------------------------
   // FORMS STATE
   // -------------------------------------------------------------
-  const defaultInwardForm = {
+  const createEmptyInwardItem = () => ({
+    key: "item_" + Math.random().toString(36).substring(2, 9),
+    id: "",
+    itemId: "",
+    productName: "",
+    drumsBalty: "0",
+    quantity: "",
+    unit: "KG",
+    customUnit: "",
+    rate: "",
+    totalAmount: "",
+  });
+
+  const getDefaultInwardForm = () => ({
     id: "",
     entryType: "inward",
     supplierName: "",
     date: new Date().toISOString().split("T")[0],
     billNo: "", // Invoice / Bill # e.g. CST0126-0015
     challanRef: "", // Challan No. REF e.g. C/73, C/75, C/82
-    itemId: "", // Item Code / ID e.g. 0054, 0190
-    productName: "", // Description e.g. SUPER WHITE
-    drumsBalty: "0", // Drums / Balty count
-    quantity: "", // Total KGs / Quantity
-    unit: "KG",
-    customUnit: "",
-    rate: "", // Price Per KG
-    totalAmount: "", // Total Amount (Qty * Rate)
     remarks: "",
-  };
+    items: [createEmptyInwardItem()],
+  });
+
+  const defaultInwardForm = getDefaultInwardForm();
 
   const defaultPaymentForm = {
     id: "",
@@ -965,15 +973,21 @@ export default function SupplierModule({
         date: entry.date || new Date().toISOString().split("T")[0],
         billNo: entry.billNo || "",
         challanRef: entry.challanRef || "",
-        itemId: entry.itemId || "",
-        productName: entry.productName || "",
-        drumsBalty: entry.drumsBalty || "0",
-        quantity: entry.quantity || "",
-        unit: isStandard ? entry.unit || "KG" : "Custom",
-        customUnit: isStandard ? "" : entry.unit || "",
-        rate: entry.rate || "",
-        totalAmount: entry.totalAmount || "",
         remarks: entry.remarks || "",
+        items: [
+          {
+            key: "item_edit_" + (entry.id || "1"),
+            id: entry.id,
+            itemId: entry.itemId || "",
+            productName: entry.productName || "",
+            drumsBalty: entry.drumsBalty !== undefined && entry.drumsBalty !== null ? String(entry.drumsBalty) : "0",
+            quantity: entry.quantity !== undefined && entry.quantity !== null ? String(entry.quantity) : "",
+            unit: isStandard ? entry.unit || "KG" : "Custom",
+            customUnit: isStandard ? "" : entry.unit || "",
+            rate: entry.rate !== undefined && entry.rate !== null ? String(entry.rate) : "",
+            totalAmount: entry.totalAmount !== undefined && entry.totalAmount !== null ? String(entry.totalAmount) : "",
+          },
+        ],
       });
       changeSubTab("inward");
     }
@@ -1025,30 +1039,77 @@ export default function SupplierModule({
     return list;
   }, [supplierEntries, inwardForm.supplierName]);
 
-  const handleSelectProduct = (productName) => {
+  const handleSelectProduct = (index, productName) => {
     const found = suggestedProducts.find(
-      (p) => p.name.toLowerCase() === productName.trim().toLowerCase(),
+      (p) => p.name.toLowerCase() === (productName || "").trim().toLowerCase(),
     );
 
-    const nextForm = { ...inwardForm, productName };
-    if (found) {
-      if (!inwardForm.itemId && found.itemId) {
-        nextForm.itemId = found.itemId;
-      }
-      if ((!inwardForm.unit || inwardForm.unit === "KG") && found.unit) {
-        nextForm.unit = found.unit;
-      }
-      if (!inwardForm.rate && found.rate) {
-        nextForm.rate = found.rate;
-        const q = parseFloat(inwardForm.quantity) || 0;
-        const r = parseFloat(found.rate) || 0;
-        if (q > 0 && r > 0) {
-          nextForm.totalAmount = String(Math.round(q * r));
+    setInwardForm((prev) => {
+      const nextItems = [...(prev.items || [])];
+      const item = { ...(nextItems[index] || createEmptyInwardItem()), productName };
+      if (found) {
+        if (!item.itemId && found.itemId) {
+          item.itemId = found.itemId;
+        }
+        if ((!item.unit || item.unit === "KG") && found.unit) {
+          item.unit = found.unit;
+        }
+        if (!item.rate && found.rate) {
+          item.rate = String(found.rate);
+          const q = parseFloat(item.quantity) || 0;
+          const r = parseFloat(found.rate) || 0;
+          if (q > 0 && r > 0) {
+            item.totalAmount = String(Math.round(q * r));
+          }
         }
       }
-    }
-    setInwardForm(nextForm);
+      nextItems[index] = item;
+      return { ...prev, items: nextItems };
+    });
   };
+
+  const handleUpdateInwardItem = (index, patch) => {
+    setInwardForm((prev) => {
+      const nextItems = [...(prev.items || [])];
+      nextItems[index] = { ...nextItems[index], ...patch };
+      return { ...prev, items: nextItems };
+    });
+  };
+
+  const handleAddInwardItem = () => {
+    setInwardForm((prev) => ({
+      ...prev,
+      items: [...(prev.items || []), createEmptyInwardItem()],
+    }));
+  };
+
+  const handleRemoveInwardItem = (index) => {
+    setInwardForm((prev) => {
+      if ((prev.items || []).length <= 1) return prev;
+      return {
+        ...prev,
+        items: prev.items.filter((_, i) => i !== index),
+      };
+    });
+  };
+
+  const inwardItemsTotals = useMemo(() => {
+    const items = inwardForm.items || [];
+    let totalQty = 0;
+    let totalAmount = 0;
+    let totalDrums = 0;
+    items.forEach((it) => {
+      totalQty += parseFloat(it.quantity) || 0;
+      totalAmount += parseFloat(it.totalAmount) || 0;
+      totalDrums += parseFloat(it.drumsBalty) || 0;
+    });
+    return {
+      count: items.length,
+      totalQty,
+      totalAmount,
+      totalDrums,
+    };
+  }, [inwardForm.items]);
 
   // Dynamic Challan and Bill Suggestions based on past entries for selected supplier
   const suggestedChallans = useMemo(() => {
@@ -1133,20 +1194,36 @@ export default function SupplierModule({
 
   const handleSubmitInward = (e) => {
     e.preventDefault();
-    const sName = inwardForm.supplierName.trim();
+    const sName = inwardForm.supplierName?.trim();
     if (!sName) {
       setFormError("Please select or enter Supplier / Company Name");
       return;
     }
-    if (!inwardForm.productName.trim()) {
-      setFormError(
-        "Please enter Product Description (e.g. SUPER WHITE, FLOCK GELL, RED PHF)",
-      );
+    if (!inwardForm.date) {
+      setFormError("Please select Inward Date");
       return;
     }
-    if (!inwardForm.quantity || parseFloat(inwardForm.quantity) <= 0) {
-      setFormError("Please enter valid Quantity");
+
+    const items = inwardForm.items || [];
+    if (items.length === 0) {
+      setFormError("Please add at least one item");
       return;
+    }
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (!it.productName || !it.productName.trim()) {
+        setFormError(
+          `Item #${i + 1}: Please enter Product Description (e.g. SUPER WHITE, FLOCK GELL)`
+        );
+        return;
+      }
+      if (!it.quantity || parseFloat(it.quantity) <= 0) {
+        setFormError(
+          `Item #${i + 1} (${it.productName}): Please enter valid Quantity`
+        );
+        return;
+      }
     }
 
     // Auto-register new supplier if not already in registered list
@@ -1154,33 +1231,49 @@ export default function SupplierModule({
       onAddSupplier(sName);
     }
 
-    const finalUnit =
-      inwardForm.unit === "Custom"
-        ? inwardForm.customUnit.trim() || "Unit"
-        : inwardForm.unit;
+    const detailsStr = inwardForm.challanRef
+      ? inwardForm.challanRef.toLowerCase().includes("challan")
+        ? inwardForm.challanRef
+        : `M.Challan No. ${inwardForm.challanRef}`
+      : "";
 
-    const q = parseFloat(inwardForm.quantity) || 0;
-    const r = parseFloat(inwardForm.rate) || 0;
-    const total = parseFloat(inwardForm.totalAmount) || q * r;
+    const payloads = items.map((it) => {
+      const finalUnit =
+        it.unit === "Custom"
+          ? (it.customUnit || "").trim() || "Unit"
+          : it.unit || "KG";
 
-    const payload = {
-      ...inwardForm,
-      supplierName: sName,
-      entryType: "inward",
-      quantity: q,
-      rate: r,
-      totalAmount: total,
-      paidAmount: 0,
-      unit: finalUnit,
-      details: inwardForm.challanRef
-        ? inwardForm.challanRef.toLowerCase().includes("challan")
-          ? inwardForm.challanRef
-          : `M.Challan No. ${inwardForm.challanRef}`
-        : "",
-    };
+      const q = parseFloat(it.quantity) || 0;
+      const r = parseFloat(it.rate) || 0;
+      const total = parseFloat(it.totalAmount) || q * r;
 
-    onSaveEntry(payload);
-    setInwardForm(defaultInwardForm);
+      return {
+        id: editingEntry && it.id ? it.id : undefined,
+        supplierName: sName,
+        entryType: "inward",
+        date: inwardForm.date,
+        billNo: inwardForm.billNo ? inwardForm.billNo.trim() : "",
+        challanRef: inwardForm.challanRef ? inwardForm.challanRef.trim() : "",
+        remarks: inwardForm.remarks ? inwardForm.remarks.trim() : "",
+        itemId: it.itemId ? it.itemId.trim() : "",
+        productName: it.productName.trim(),
+        drumsBalty: it.drumsBalty || "0",
+        quantity: q,
+        unit: finalUnit,
+        rate: r,
+        totalAmount: total,
+        paidAmount: 0,
+        details: detailsStr,
+      };
+    });
+
+    if (editingEntry) {
+      onSaveEntry(payloads[0]);
+    } else {
+      onSaveEntry(payloads);
+    }
+
+    setInwardForm(getDefaultInwardForm());
     setEditingEntry(null);
     setFormError("");
     changeSubTab("list");
@@ -1932,7 +2025,7 @@ export default function SupplierModule({
             size="sm"
             onClick={() => {
               setEditingEntry(null);
-              setInwardForm(defaultInwardForm);
+              setInwardForm(getDefaultInwardForm());
               setFormError("");
               changeSubTab("inward");
             }}
@@ -2394,7 +2487,7 @@ export default function SupplierModule({
       {/* TAB 2: NEW INWARD / PURCHASE ENTRY (MAAL AAYA)            */}
       {/* ========================================================= */}
       {subTab === "inward" && (
-        <Card className="max-w-3xl mx-auto p-6 border-border">
+        <Card className="max-w-4xl mx-auto p-6 border-border shadow-xs">
           <div className="flex items-center justify-between pb-4 border-b border-border">
             <div>
               <h2 className="text-base font-bold text-foreground">
@@ -2403,8 +2496,7 @@ export default function SupplierModule({
                   : "Record New Inward Entry (Maal Aaya)"}
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Record raw materials, inks, chemicals, fabrics, or paper
-                received from suppliers
+                Record raw materials, inks, chemicals, fabrics, or paper received from suppliers
               </p>
             </div>
             <Button
@@ -2423,11 +2515,10 @@ export default function SupplierModule({
           )}
 
           <form onSubmit={handleSubmitInward} className="mt-5 space-y-4">
+            {/* Header Information: Supplier, Date */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs font-semibold">
-                  Supplier / Company Name *
-                </Label>
+                <Label required>Supplier / Company Name</Label>
                 <SupplierAutocomplete
                   value={inwardForm.supplierName}
                   onChange={(val) =>
@@ -2441,20 +2532,20 @@ export default function SupplierModule({
                   onAddSupplier={onAddSupplier}
                   placeholder="Type to search or enter Supplier / Company Name..."
                   required
-                  className="mt-1.5"
+                  className="mt-1"
                 />
               </div>
 
               <div>
-                <Label className="text-xs font-semibold">Inward Date *</Label>
+                <Label required>Inward Date</Label>
                 <Input
                   type="date"
                   value={inwardForm.date}
                   onChange={(e) =>
                     setInwardForm({ ...inwardForm, date: e.target.value })
                   }
-                  className="mt-1.5 text-xs h-9"
                   required
+                  className="mt-1 font-medium"
                 />
                 {inwardForm.date && (
                   <p className="mt-1 text-[11px] font-semibold text-primary">
@@ -2464,17 +2555,16 @@ export default function SupplierModule({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Bill / Invoice # and Challan No. REF */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs font-semibold">
-                  Bill / Invoice # (e.g. CST0126-0015)
-                </Label>
+                <Label>Bill / Invoice #</Label>
                 <Input
                   list="supplier-bill-suggestions"
-                  placeholder="INV-XXXX or Bill #"
+                  placeholder="e.g. CST0126-0015, 612"
                   value={inwardForm.billNo}
                   onChange={(e) => handleSelectBill(e.target.value)}
-                  className="mt-1.5 text-xs h-9 font-mono"
+                  className="mt-1 font-mono"
                   autoComplete="off"
                 />
                 <datalist id="supplier-bill-suggestions">
@@ -2487,220 +2577,336 @@ export default function SupplierModule({
               </div>
 
               <div>
-                <Label className="text-xs font-semibold">
-                  Challan No. REF (e.g. C/73, C/75, C/82)
-                </Label>
+                <Label>Challan No. REF</Label>
                 <Input
                   list="supplier-challan-suggestions"
-                  placeholder="C/73, C/75..."
+                  placeholder="e.g. C/73, C/75, C/82, C/612"
                   value={inwardForm.challanRef}
                   onChange={(e) => handleSelectChallan(e.target.value)}
-                  className="mt-1.5 text-xs h-9 font-mono"
+                  className="mt-1 font-mono"
                   autoComplete="off"
                 />
                 <datalist id="supplier-challan-suggestions">
                   {suggestedChallans.map((c, idx) => (
                     <option key={idx} value={c.challanRef}>
-                      {c.billNo ? `Bill: ${c.billNo}` : ""} {c.date ? `(${formatDateDisplay(c.date)})` : ""}
+                      {c.billNo ? `Bill: ${c.billNo}` : ""}{" "}
+                      {c.date ? `(${formatDateDisplay(c.date)})` : ""}
                     </option>
                   ))}
-                </datalist>
-              </div>
-
-              <div>
-                <Label className="text-xs font-semibold">
-                  Item ID / Code (e.g. 0054, 0190)
-                </Label>
-                <Input
-                  list="supplier-itemid-suggestions"
-                  placeholder="Item code (optional)"
-                  value={inwardForm.itemId}
-                  onChange={(e) =>
-                    setInwardForm({ ...inwardForm, itemId: e.target.value })
-                  }
-                  className="mt-1.5 text-xs h-9 font-mono"
-                  autoComplete="off"
-                />
-                <datalist id="supplier-itemid-suggestions">
-                  {suggestedProducts
-                    .filter((p) => p.itemId)
-                    .map((p, idx) => (
-                      <option key={idx} value={p.itemId}>
-                        {p.name}
-                      </option>
-                    ))}
                 </datalist>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label className="text-xs font-semibold">
-                  Product / Particulars Description *
-                </Label>
-                <Input
-                  list="supplier-product-suggestions"
-                  placeholder="e.g. SUPER WHITE, FLOCK GELL, RED PHF, SINGLE JERSEY"
-                  value={inwardForm.productName}
-                  onChange={(e) => handleSelectProduct(e.target.value)}
-                  className="mt-1.5 text-xs h-9 font-semibold"
-                  autoComplete="off"
-                  required
-                />
-                <datalist id="supplier-product-suggestions">
-                  {suggestedProducts.map((p, idx) => (
-                    <option key={idx} value={p.name}>
-                      {p.isCurrentSupplier && inwardForm.supplierName
-                        ? `(${inwardForm.supplierName})`
-                        : ""}
-                    </option>
-                  ))}
-                </datalist>
-
-                {/* Quick Selection Tags for Selected Supplier */}
-                {suggestedProducts.filter((p) => p.isCurrentSupplier).length > 0 && (
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                      Past Items:
-                    </span>
-                    {suggestedProducts
-                      .filter((p) => p.isCurrentSupplier)
-                      .slice(0, 8)
-                      .map((p, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => handleSelectProduct(p.name)}
-                          className={`text-[11px] px-2 py-0.5 rounded border transition-colors ${
-                            inwardForm.productName === p.name
-                              ? "bg-primary text-white border-primary font-bold shadow-2xs"
-                              : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 font-medium hover:border-slate-400"
-                          }`}
-                          title={`Click to fill ${p.name}`}
-                        >
-                          {p.name}
-                        </button>
-                      ))}
-                  </div>
+            {/* ======================================================= */}
+            {/* DYNAMIC ITEMS / PRODUCTS SECTION                        */}
+            {/* ======================================================= */}
+            <div className="pt-2">
+              <div className="flex items-center justify-between pb-2 mb-3 border-b border-border">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+                    Items & Quantities Received
+                  </span>
+                  <span className="bg-primary/10 text-primary font-bold text-[11px] px-2 py-0.5 rounded-full">
+                    {inwardForm.items.length}{" "}
+                    {inwardForm.items.length === 1 ? "Item" : "Items"}
+                  </span>
+                </div>
+                {!editingEntry && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleAddInwardItem}
+                    className="h-8 px-3 text-xs text-primary border-primary/30 hover:bg-primary/10 gap-1.5 font-semibold"
+                  >
+                    <Plus size={14} />
+                    Add Another Item
+                  </Button>
                 )}
               </div>
 
-              <div>
-                <Label className="text-xs font-semibold">
-                  Drums / Balty Count
-                </Label>
-                <Input
-                  type="number"
-                  placeholder="0"
-                  value={inwardForm.drumsBalty}
-                  onChange={(e) =>
-                    setInwardForm({ ...inwardForm, drumsBalty: e.target.value })
-                  }
-                  className="mt-1.5 text-xs h-9"
-                />
-              </div>
-            </div>
+              <div className="space-y-3">
+                {inwardForm.items.map((item, idx) => (
+                  <div
+                    key={item.key || idx}
+                    className="p-4 rounded-lg border border-border bg-slate-50/70 dark:bg-slate-900/40 relative space-y-3 shadow-xs"
+                  >
+                    <div className="flex items-center justify-between pb-2 border-b border-border/60">
+                      <div className="flex items-center gap-2">
+                        <span className="bg-primary text-white text-[11px] font-bold px-2 py-0.5 rounded shadow-2xs">
+                          Item #{idx + 1}
+                        </span>
+                        {item.productName && (
+                          <span className="text-xs font-semibold text-foreground truncate max-w-[280px]">
+                            {item.productName}
+                          </span>
+                        )}
+                      </div>
+                      {!editingEntry && inwardForm.items.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveInwardItem(idx)}
+                          className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-destructive/10 transition-colors"
+                          title="Remove this item"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      )}
+                    </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <Label className="text-xs font-semibold">
-                  Total Quantity / KGs *
-                </Label>
-                <Input
-                  type="number"
-                  step="any"
-                  placeholder="0.00"
-                  value={inwardForm.quantity}
-                  onChange={(e) => {
-                    const q = e.target.value;
-                    const r = inwardForm.rate;
-                    const tot = (parseFloat(q) || 0) * (parseFloat(r) || 0);
-                    setInwardForm({
-                      ...inwardForm,
-                      quantity: q,
-                      totalAmount: tot
-                        ? String(tot.toFixed(0))
-                        : inwardForm.totalAmount,
-                    });
-                  }}
-                  className="mt-1.5 text-xs h-9 font-mono"
-                  required
-                />
+                    {/* Row 1: Product Name, Item ID, Drums/Balty */}
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                      <div className="sm:col-span-7">
+                        <Label required>Product / Particulars Description</Label>
+                        <Input
+                          list={`supplier-product-suggestions-${idx}`}
+                          placeholder="e.g. SUPER WHITE, FLOCK GELL, RED PHF, SINGLE JERSEY"
+                          value={item.productName}
+                          onChange={(e) =>
+                            handleSelectProduct(idx, e.target.value)
+                          }
+                          className="mt-1 font-semibold"
+                          autoComplete="off"
+                          required
+                        />
+                        <datalist id={`supplier-product-suggestions-${idx}`}>
+                          {suggestedProducts.map((p, pIdx) => (
+                            <option key={pIdx} value={p.name}>
+                              {p.isCurrentSupplier && inwardForm.supplierName
+                                ? `(${inwardForm.supplierName})`
+                                : ""}
+                            </option>
+                          ))}
+                        </datalist>
+
+                        {/* Past items chips for this supplier */}
+                        {suggestedProducts.filter((p) => p.isCurrentSupplier).length > 0 && (
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mr-0.5">
+                              Past:
+                            </span>
+                            {suggestedProducts
+                              .filter((p) => p.isCurrentSupplier)
+                              .slice(0, 6)
+                              .map((p, pIdx) => (
+                                <button
+                                  key={pIdx}
+                                  type="button"
+                                  onClick={() =>
+                                    handleSelectProduct(idx, p.name)
+                                  }
+                                  className={`text-[10px] px-2 py-0.5 rounded border transition-colors ${
+                                    item.productName === p.name
+                                      ? "bg-primary text-white border-primary font-bold shadow-2xs"
+                                      : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 font-medium hover:border-slate-400"
+                                  }`}
+                                  title={`Click to fill ${p.name}`}
+                                >
+                                  {p.name}
+                                </button>
+                              ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="sm:col-span-3">
+                        <Label>Item ID / Code</Label>
+                        <Input
+                          placeholder="e.g. 0054, 0190"
+                          value={item.itemId}
+                          onChange={(e) =>
+                            handleUpdateInwardItem(idx, {
+                              itemId: e.target.value,
+                            })
+                          }
+                          className="mt-1 font-mono"
+                        />
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <Label>Drums / Balty</Label>
+                        <Input
+                          type="number"
+                          placeholder="0"
+                          value={item.drumsBalty}
+                          onChange={(e) =>
+                            handleUpdateInwardItem(idx, {
+                              drumsBalty: e.target.value,
+                            })
+                          }
+                          className="mt-1"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 2: Quantity, Unit, Rate, Total Net Amount */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                      <div>
+                        <Label required>Quantity</Label>
+                        <Input
+                          type="number"
+                          step="any"
+                          placeholder="0.00"
+                          value={item.quantity}
+                          onChange={(e) => {
+                            const q = e.target.value;
+                            const r = item.rate;
+                            const tot =
+                              (parseFloat(q) || 0) * (parseFloat(r) || 0);
+                            handleUpdateInwardItem(idx, {
+                              quantity: q,
+                              totalAmount: tot
+                                ? String(Math.round(tot))
+                                : item.totalAmount,
+                            });
+                          }}
+                          className="mt-1 font-mono font-bold"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <Label>Unit</Label>
+                        <Select
+                          value={item.unit || "KG"}
+                          onChange={(val) =>
+                            handleUpdateInwardItem(idx, {
+                              unit: val,
+                            })
+                          }
+                          options={[
+                            { value: "KG", label: "KG (Kilograms)" },
+                            { value: "Meters", label: "Meters" },
+                            { value: "Rolls", label: "Rolls" },
+                            { value: "Bags", label: "Bags" },
+                            { value: "Cartons", label: "Cartons" },
+                            { value: "Pcs", label: "Pcs (Pieces)" },
+                            { value: "Liters", label: "Liters" },
+                            { value: "Custom", label: "Custom Unit..." },
+                          ]}
+                          placeholder="Select Unit..."
+                          searchable={false}
+                          className="mt-1"
+                        />
+                        {item.unit === "Custom" && (
+                          <Input
+                            placeholder="e.g. Drum, Bundle"
+                            value={item.customUnit || ""}
+                            onChange={(e) =>
+                              handleUpdateInwardItem(idx, {
+                                customUnit: e.target.value,
+                              })
+                            }
+                            className="mt-1.5 text-xs"
+                          />
+                        )}
+                      </div>
+
+                      <div>
+                        <Label>Rate / Price (Rs.)</Label>
+                        <Input
+                          type="number"
+                          step="any"
+                          placeholder="0.00"
+                          value={item.rate}
+                          onChange={(e) => {
+                            const r = e.target.value;
+                            const q = item.quantity;
+                            const tot =
+                              (parseFloat(q) || 0) * (parseFloat(r) || 0);
+                            handleUpdateInwardItem(idx, {
+                              rate: r,
+                              totalAmount: tot
+                                ? String(Math.round(tot))
+                                : item.totalAmount,
+                            });
+                          }}
+                          className="mt-1 font-mono font-medium"
+                        />
+                      </div>
+
+                      <div>
+                        <Label required>Total Amount (Rs.)</Label>
+                        <Input
+                          type="number"
+                          placeholder="0"
+                          value={item.totalAmount}
+                          onChange={(e) =>
+                            handleUpdateInwardItem(idx, {
+                              totalAmount: e.target.value,
+                            })
+                          }
+                          className="mt-1 font-mono font-bold text-primary bg-primary/5 border-primary/30"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              <div>
-                <Label className="text-xs font-semibold">Unit</Label>
-                <select
-                  value={inwardForm.unit}
-                  onChange={(e) =>
-                    setInwardForm({ ...inwardForm, unit: e.target.value })
-                  }
-                  className="w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-medium"
+              {/* Add item button */}
+              {!editingEntry && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleAddInwardItem}
+                  className="w-full mt-3 py-2.5 border-dashed border-2 border-primary/30 text-primary hover:bg-primary/5 hover:border-primary flex items-center justify-center gap-2 font-semibold text-xs"
                 >
-                  <option value="KG">KG (Kilograms)</option>
-                  <option value="Meters">Meters</option>
-                  <option value="Rolls">Rolls</option>
-                  <option value="Bags">Bags</option>
-                  <option value="Cartons">Cartons</option>
-                  <option value="Pcs">Pcs</option>
-                  <option value="Liters">Liters</option>
-                  <option value="Custom">Custom Unit...</option>
-                </select>
-              </div>
+                  <Plus size={15} />
+                  + Add Another Item (Same Date, Bill & Challan)
+                </Button>
+              )}
 
-              <div>
-                <Label className="text-xs font-semibold">
-                  Rate / Price Per Unit (Rs.)
-                </Label>
-                <Input
-                  type="number"
-                  step="any"
-                  placeholder="0.00"
-                  value={inwardForm.rate}
-                  onChange={(e) => {
-                    const r = e.target.value;
-                    const q = inwardForm.quantity;
-                    const tot = (parseFloat(q) || 0) * (parseFloat(r) || 0);
-                    setInwardForm({
-                      ...inwardForm,
-                      rate: r,
-                      totalAmount: tot
-                        ? String(tot.toFixed(0))
-                        : inwardForm.totalAmount,
-                    });
-                  }}
-                  className="mt-1.5 text-xs h-9 font-mono"
-                />
+              {/* Totals Summary Card */}
+              <div className="mt-4 p-3.5 bg-primary/5 border border-primary/20 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-4 text-muted-foreground">
+                  <div>
+                    <span className="font-semibold text-foreground">Items:</span>{" "}
+                    <span className="font-bold text-foreground font-mono">
+                      {inwardItemsTotals.count}
+                    </span>
+                  </div>
+                  {inwardItemsTotals.totalDrums > 0 && (
+                    <div>
+                      <span className="font-semibold text-foreground">
+                        Drums/Balty:
+                      </span>{" "}
+                      <span className="font-bold text-foreground font-mono">
+                        {inwardItemsTotals.totalDrums}
+                      </span>
+                    </div>
+                  )}
+                  <div>
+                    <span className="font-semibold text-foreground">
+                      Total Qty:
+                    </span>{" "}
+                    <span className="font-bold text-foreground font-mono">
+                      {inwardItemsTotals.totalQty.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground font-semibold">
+                    Grand Total Amount:
+                  </span>
+                  <span className="text-sm font-extrabold text-primary font-mono">
+                    Rs. {Math.round(inwardItemsTotals.totalAmount).toLocaleString()}
+                  </span>
+                </div>
               </div>
             </div>
 
             <div>
-              <Label className="text-xs font-semibold">
-                Total Inward Net Amount (Rs.) *
-              </Label>
-              <Input
-                type="number"
-                placeholder="Total Amount"
-                value={inwardForm.totalAmount}
-                onChange={(e) =>
-                  setInwardForm({ ...inwardForm, totalAmount: e.target.value })
-                }
-                className="mt-1.5 text-sm h-10 font-mono font-bold"
-                required
-              />
-            </div>
-
-            <div>
-              <Label className="text-xs font-semibold">
-                Remarks / Gate Pass Inward Reference
-              </Label>
+              <Label>Remarks / Gate Pass Inward Reference</Label>
               <Textarea
                 placeholder="Gate Pass GP-955, quality checks, lot remarks..."
                 value={inwardForm.remarks}
                 onChange={(e) =>
                   setInwardForm({ ...inwardForm, remarks: e.target.value })
                 }
-                className="mt-1.5 text-xs h-20 resize-none"
+                className="mt-1"
               />
             </div>
 
@@ -2714,7 +2920,11 @@ export default function SupplierModule({
                 Cancel
               </Button>
               <Button type="submit" variant="default" size="sm">
-                {editingEntry ? "Update Inward Entry" : "Save Inward Entry"}
+                {editingEntry
+                  ? "Update Inward Entry"
+                  : inwardForm.items.length > 1
+                  ? `Save All ${inwardForm.items.length} Inward Entries`
+                  : "Save Inward Entry"}
               </Button>
             </div>
           </form>
@@ -2816,24 +3026,27 @@ export default function SupplierModule({
               </div>
 
               <div>
-                <Label className="text-xs font-semibold">Payment Mode *</Label>
-                <select
+                <Label required>Payment Mode</Label>
+                <Select
                   value={paymentForm.paymentMode}
-                  onChange={(e) =>
+                  onChange={(val) =>
                     setPaymentForm({
                       ...paymentForm,
-                      paymentMode: e.target.value,
+                      paymentMode: val,
                     })
                   }
-                  className="w-full mt-1.5 text-xs border border-input rounded-md h-9 px-2.5 bg-background font-semibold"
-                >
-                  <option value="Cheque">Cheque (Cross Cheque)</option>
-                  <option value="Bank Transfer">
-                    Bank Transfer / Online (Raast/IBFT)
-                  </option>
-                  <option value="Cash">Cash Payment</option>
-                  <option value="Pay Order">Pay Order / Demand Draft</option>
-                </select>
+                  options={[
+                    { value: "Cheque", label: "Cheque (Cross Cheque)" },
+                    {
+                      value: "Bank Transfer",
+                      label: "Bank Transfer / Online (Raast/IBFT)",
+                    },
+                    { value: "Cash", label: "Cash Payment" },
+                    { value: "Pay Order", label: "Pay Order / Demand Draft" },
+                  ]}
+                  searchable={false}
+                  className="mt-1"
+                />
               </div>
             </div>
 
@@ -2849,13 +3062,10 @@ export default function SupplierModule({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <Label className="text-[11px] font-semibold">
-                      Select Bank
-                    </Label>
-                    <select
+                    <Label>Select Bank</Label>
+                    <Select
                       value={paymentForm.bankId}
-                      onChange={(e) => {
-                        const bId = e.target.value;
+                      onChange={(bId) => {
                         const b = banks.find((item) => item.id === bId);
                         setPaymentForm({
                           ...paymentForm,
@@ -2864,15 +3074,16 @@ export default function SupplierModule({
                           bankName: b?.name || "",
                         });
                       }}
-                      className="w-full mt-1 text-xs border border-input rounded-md h-8 px-2 bg-background font-medium"
-                    >
-                      <option value="">-- Choose Bank --</option>
-                      {banks.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.name} ({b.shortCode})
-                        </option>
-                      ))}
-                    </select>
+                      options={[
+                        { value: "", label: "-- Choose Bank --" },
+                        ...banks.map((b) => ({
+                          value: b.id,
+                          label: `${b.name} (${b.shortCode})`,
+                        })),
+                      ]}
+                      placeholder="-- Choose Bank --"
+                      className="mt-1"
+                    />
                   </div>
 
                   <div>
@@ -3204,22 +3415,22 @@ export default function SupplierModule({
                       </div>
 
                       <div>
-                        <Label className="text-[11px] font-semibold">
-                          Balance Type
-                        </Label>
-                        <select
+                        <Label>Balance Type</Label>
+                        <Select
                           value={profileFormData.openingBalanceType}
-                          onChange={(e) =>
+                          onChange={(val) =>
                             setProfileFormData({
                               ...profileFormData,
-                              openingBalanceType: e.target.value,
+                              openingBalanceType: val,
                             })
                           }
-                          className="w-full mt-1 text-xs border border-input rounded-md h-8 px-2 bg-background font-semibold"
-                        >
-                          <option value="DR">DR (Payable - We Owe)</option>
-                          <option value="CR">CR (Advance Paid)</option>
-                        </select>
+                          options={[
+                            { value: "DR", label: "DR (Payable - We Owe)" },
+                            { value: "CR", label: "CR (Advance Paid)" },
+                          ]}
+                          searchable={false}
+                          className="mt-1"
+                        />
                       </div>
                     </div>
 
