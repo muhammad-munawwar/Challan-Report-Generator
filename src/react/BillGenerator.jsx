@@ -21,7 +21,10 @@ import {
   ChevronRight,
   ExternalLink,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
+  Settings,
+  X,
+  Clock
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from './ui/Card';
 import { Button } from './ui/Button';
@@ -51,7 +54,8 @@ export default function BillGenerator({
     d.setDate(d.getDate() + 90);
     return d.toISOString().split('T')[0];
   });
-  const [departmentSubject, setDepartmentSubject] = useState('TR'); // 'TR' or 'TB'
+  const [departmentSubject, setDepartmentSubject] = useState('TR'); // 'TR', 'TB', or custom
+  const [isCustomSubject, setIsCustomSubject] = useState(false);
   const [formError, setFormError] = useState('');
   const [editingBillId, setEditingBillId] = useState(null);
   const [historySearch, setHistorySearch] = useState('');
@@ -166,6 +170,21 @@ export default function BillGenerator({
   const [selectedBillIds, setSelectedBillIds] = useState([]);
   const [printMode, setPrintMode] = useState('both'); // 'both' (Real + Duplicate), 'original' (Real only), 'duplicate' (Duplicate only)
   const [previewSource, setPreviewSource] = useState('create'); // 'create' or 'history'
+
+  // Modal for Invoice Preview Settings (Due Date, Terms, Bulk Party Bill To)
+  const [previewSettingsModal, setPreviewSettingsModal] = useState({
+    isOpen: false,
+    showDueDate: true,
+    dueDateOption: 'days', // 'days' | 'fixed'
+    dueDays: 90,
+    fixedDueDate: '',
+    showTerms: true,
+    termsValue: 'Net 90',
+    departmentSubject: 'TR',
+    billToCustomer: '',
+    billToAddress: '',
+    saveToCustomerProfile: true
+  });
 
   // In-place editable text helper component (same as SupplierLedgerReport)
   const EditableText = ({
@@ -283,6 +302,156 @@ export default function BillGenerator({
         }));
       }
     }
+  };
+
+  // Open Preview Settings modal with currently previewed bill defaults
+  const handleOpenPreviewSettings = () => {
+    const currentBill = previewBills[0] || editablePreviewData || {};
+    const currentTerms = currentBill.terms !== undefined ? currentBill.terms : (terms || 'Net 90');
+    const currentDueDate = currentBill.dueDate || dueDate || '';
+    const currentCust = currentBill.customer || selectedCustomer || '';
+    const currentAddr = currentBill.customerAddress || customerProfiles[currentCust]?.address || '';
+
+    let initialDays = 90;
+    if (currentBill.invoiceDate && currentDueDate) {
+      try {
+        const d1 = new Date(currentBill.invoiceDate);
+        const d2 = new Date(currentDueDate);
+        const diffTime = d2.getTime() - d1.getTime();
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+        if (!isNaN(diffDays) && diffDays > 0) initialDays = diffDays;
+      } catch (e) {}
+    } else if (currentTerms && currentTerms.includes('30')) {
+      initialDays = 30;
+    } else if (currentTerms && currentTerms.includes('60')) {
+      initialDays = 60;
+    } else if (currentTerms && currentTerms.includes('90')) {
+      initialDays = 90;
+    }
+
+    const currentDept = currentBill.departmentSubject || departmentSubject || 'TR';
+
+    setPreviewSettingsModal({
+      isOpen: true,
+      showDueDate: currentBill.showDueDate !== false,
+      dueDateOption: 'days',
+      dueDays: initialDays,
+      fixedDueDate: currentDueDate || new Date().toISOString().split('T')[0],
+      showTerms: currentBill.showTerms !== false,
+      termsValue: currentTerms,
+      departmentSubject: currentDept,
+      billToCustomer: currentCust,
+      billToAddress: currentAddr,
+      saveToCustomerProfile: true
+    });
+  };
+
+  // Apply settings across all previewed bills
+  const handleApplyPreviewSettings = async () => {
+    const {
+      showDueDate,
+      dueDateOption,
+      dueDays,
+      fixedDueDate,
+      showTerms,
+      termsValue,
+      departmentSubject: modalDept,
+      billToCustomer,
+      billToAddress,
+      saveToCustomerProfile
+    } = previewSettingsModal;
+
+    const computeDueDateForBill = (billInvDate) => {
+      if (dueDateOption === 'fixed' && fixedDueDate) {
+        return fixedDueDate;
+      }
+      const days = parseInt(dueDays, 10) || 0;
+      try {
+        const d = billInvDate ? new Date(billInvDate) : new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().split('T')[0];
+      } catch (e) {
+        return fixedDueDate || '';
+      }
+    };
+
+    const finalDept = modalDept ? modalDept.trim() : 'TR';
+
+    // Update all bills in preview
+    setPreviewBills(prev => {
+      return prev.map((b) => {
+        const nextDueDate = showDueDate ? computeDueDateForBill(b.invoiceDate) : b.dueDate;
+        return {
+          ...b,
+          showDueDate,
+          showTerms,
+          dueDate: showDueDate ? nextDueDate : b.dueDate,
+          terms: showTerms ? termsValue : b.terms,
+          departmentSubject: finalDept,
+          customer: billToCustomer.trim() ? billToCustomer.trim() : b.customer,
+          customerAddress: billToAddress !== undefined ? billToAddress : b.customerAddress
+        };
+      });
+    });
+
+    setEditablePreviewData(prev => {
+      const nextDueDate = showDueDate ? computeDueDateForBill(prev?.invoiceDate) : prev?.dueDate;
+      return {
+        ...prev,
+        showDueDate,
+        showTerms,
+        dueDate: showDueDate ? nextDueDate : prev?.dueDate,
+        terms: showTerms ? termsValue : prev?.terms,
+        departmentSubject: finalDept,
+        customer: billToCustomer.trim() ? billToCustomer.trim() : prev?.customer,
+        customerAddress: billToAddress !== undefined ? billToAddress : prev?.customerAddress
+      };
+    });
+
+    // Clear stale in-place text edits that would conflict with newly applied settings
+    setReportEdits(prev => {
+      const next = { ...prev };
+      Object.keys(next).forEach(k => {
+        if (
+          k.endsWith('_customer') || k === 'customer' ||
+          k.endsWith('_customerAddress') || k === 'customerAddress' ||
+          k.endsWith('_dueDate') || k === 'dueDate' ||
+          k.endsWith('_terms') || k === 'terms' ||
+          k.endsWith('_departmentSubject') || k === 'departmentSubject'
+        ) {
+          delete next[k];
+        }
+      });
+      return next;
+    });
+
+    // Also update parent state so if user navigates back to create tab, changes are kept
+    if (billToCustomer.trim()) {
+      setSelectedCustomer(billToCustomer.trim());
+    }
+    if (showTerms && termsValue) {
+      setTerms(termsValue);
+    }
+    if (finalDept) {
+      setDepartmentSubject(finalDept);
+      setIsCustomSubject(finalDept !== 'TR' && finalDept !== 'TB');
+    }
+
+    // Save to customer address profile if requested
+    if (saveToCustomerProfile && billToCustomer.trim() && onSaveCustomerProfile) {
+      const existingProf = customerProfiles[billToCustomer.trim()] || {};
+      try {
+        await onSaveCustomerProfile(billToCustomer.trim(), {
+          ...existingProf,
+          name: billToCustomer.trim(),
+          address: billToAddress
+        });
+      } catch (err) {
+        console.error('Failed to update customer profile:', err);
+      }
+    }
+
+    setPreviewSettingsModal(prev => ({ ...prev, isOpen: false }));
   };
 
   // Auto calculate due date when invoice date or terms change
@@ -434,9 +603,14 @@ export default function BillGenerator({
     if (selectedBillIds.length === 0) return;
     const selected = savedBills.filter(b => selectedBillIds.includes(b.id));
     if (selected.length === 0) return;
-    setPreviewBills(selected);
+    const preparedSelected = selected.map(b => ({
+      ...b,
+      showDueDate: b.showDueDate !== false,
+      showTerms: b.showTerms !== false
+    }));
+    setPreviewBills(preparedSelected);
     setPreviewIndex(0);
-    setEditablePreviewData({ ...selected[0] });
+    setEditablePreviewData({ ...preparedSelected[0] });
     setReportEdits({});
     setIsEditMode(false);
     setPreviewSource('history');
@@ -639,7 +813,9 @@ export default function BillGenerator({
     setInvoiceDate(bill.invoiceDate || new Date().toISOString().split('T')[0]);
     setTerms(bill.terms || 'Net 90');
     setDueDate(bill.dueDate || '');
-    setDepartmentSubject(bill.departmentSubject || 'TR');
+    const dept = bill.departmentSubject || 'TR';
+    setDepartmentSubject(dept);
+    setIsCustomSubject(Boolean(dept && dept !== 'TR' && dept !== 'TB'));
 
     const items = getBillItems(bill);
     const { totalQty, totalAmount } = calculateBillTotals(items);
@@ -664,6 +840,8 @@ export default function BillGenerator({
   // Cancel edit mode and reset to fresh bill
   const handleCancelEdit = () => {
     setEditingBillId(null);
+    setDepartmentSubject('TR');
+    setIsCustomSubject(false);
     setBillsQueue([createNewBill(settings?.nextInvoiceNo || 'INV-001083')]);
     setFormError('');
   };
@@ -728,6 +906,8 @@ export default function BillGenerator({
         invoiceDate: invoiceDate,
         terms: terms,
         dueDate: dueDate,
+        showDueDate: true,
+        showTerms: true,
         departmentSubject: departmentSubject,
         companyInfo: companyInfo
       };
@@ -803,6 +983,8 @@ export default function BillGenerator({
         invoiceDate: invoiceDate,
         terms: terms,
         dueDate: dueDate,
+        showDueDate: true,
+        showTerms: true,
         departmentSubject: departmentSubject,
         companyInfo: companyInfo
       };
@@ -870,6 +1052,8 @@ export default function BillGenerator({
         merged.amount = totalAmount;
         merged.itemDescription = currentItems.map(it => it.itemDescription).filter(Boolean).join('\n---\n');
         merged.rate = currentItems.length === 1 ? currentItems[0].rate : 'Multiple';
+        merged.showDueDate = b.showDueDate !== false;
+        merged.showTerms = b.showTerms !== false;
         return merged;
       });
     } else {
@@ -888,6 +1072,8 @@ export default function BillGenerator({
           invoiceDate,
           terms,
           dueDate,
+          showDueDate: true,
+          showTerms: true,
           departmentSubject,
           companyInfo: settings?.companyBilling || {}
         };
@@ -1087,6 +1273,18 @@ export default function BillGenerator({
             >
               <Edit3 size={13} />
               <span>{isEditMode ? '✓ Editing Mode' : 'Edit Report'}</span>
+            </Button>
+
+            {/* Invoice Preview Settings Button */}
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleOpenPreviewSettings}
+              className="bg-slate-900 hover:bg-slate-800 text-white text-xs gap-1.5 cursor-pointer font-semibold shadow-xs"
+              title="Invoice Settings (Due Date, Payment Terms & Bill To Party Details)"
+            >
+              <Settings size={13} className="text-amber-400" />
+              <span>Invoice Settings</span>
             </Button>
 
             {Object.keys(reportEdits).length > 0 && (
@@ -1356,24 +1554,28 @@ export default function BillGenerator({
                                 onValueChange={(val) => handleUpdateBillField(billIndex, 'invoiceDate', val)}
                               />
                             </div>
-                            <div className="flex justify-end items-center text-sm">
-                              <span className="text-slate-500 font-medium">Terms :</span>
-                              <EditableText
-                                editKey={`${editPrefix}_terms`}
-                                value={bill.terms || 'Net 90'}
-                                className="font-semibold w-[160px] text-slate-900 text-right"
-                                onValueChange={(val) => handleUpdateBillField(billIndex, 'terms', val)}
-                              />
-                            </div>
-                            <div className="flex justify-end items-center text-sm">
-                              <span className="text-slate-500 font-medium">Due Date :</span>
-                              <EditableText
-                                editKey={`${editPrefix}_dueDate`}
-                                value={formatVerboseDateDisplay(bill.dueDate) || '08 Jan 2027'}
-                                className="font-semibold w-[160px] text-slate-900 text-right"
-                                onValueChange={(val) => handleUpdateBillField(billIndex, 'dueDate', val)}
-                              />
-                            </div>
+                            {bill.showTerms !== false && (
+                              <div className="flex justify-end items-center text-sm">
+                                <span className="text-slate-500 font-medium">Terms :</span>
+                                <EditableText
+                                  editKey={`${editPrefix}_terms`}
+                                  value={bill.terms !== undefined ? bill.terms : 'Net 90'}
+                                  className="font-semibold w-[160px] text-slate-900 text-right"
+                                  onValueChange={(val) => handleUpdateBillField(billIndex, 'terms', val)}
+                                />
+                              </div>
+                            )}
+                            {bill.showDueDate !== false && (
+                              <div className="flex justify-end items-center text-sm">
+                                <span className="text-slate-500 font-medium">Due Date :</span>
+                                <EditableText
+                                  editKey={`${editPrefix}_dueDate`}
+                                  value={formatVerboseDateDisplay(bill.dueDate) || '08 Jan 2027'}
+                                  className="font-semibold w-[160px] text-slate-900 text-right"
+                                  onValueChange={(val) => handleUpdateBillField(billIndex, 'dueDate', val)}
+                                />
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1549,6 +1751,506 @@ export default function BillGenerator({
             })}
           </div>
         </div>
+
+        {/* Invoice Preview Settings Modal */}
+        {previewSettingsModal.isOpen && (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150 no-print">
+            <div className="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden text-slate-800">
+              {/* Modal Header */}
+              <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-blue-600/30 text-blue-400 border border-blue-500/30">
+                    <Settings size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white flex items-center gap-2">
+                      <span>Invoice Settings & Customization</span>
+                      {previewBills.length > 1 && (
+                        <span className="text-[11px] bg-blue-600/40 text-blue-200 px-2 py-0.5 rounded-full border border-blue-400/30 font-medium">
+                          {previewBills.length} Invoices Active
+                        </span>
+                      )}
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Configure Due Date, Payment Terms, and Bill To party details
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewSettingsModal(prev => ({ ...prev, isOpen: false }))}
+                  className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                  title="Close Settings"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {/* Modal Scrollable Body */}
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm">
+                {/* 1. DUE DATE SECTION */}
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4.5 space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700">
+                        <Calendar size={16} />
+                      </div>
+                      <div>
+                        <span className="font-bold text-slate-900 text-sm block">Due Date (آخری تاریخ)</span>
+                        <span className="text-xs text-slate-500">Invoice me Due Date shamil karni he ya nahi</span>
+                      </div>
+                    </div>
+                    {/* Toggle Switch */}
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={previewSettingsModal.showDueDate}
+                        onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, showDueDate: e.target.checked }))}
+                        className="sr-only peer"
+                      />
+                      <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                      <span className="ml-2.5 text-xs font-bold text-slate-700">
+                        {previewSettingsModal.showDueDate ? 'Show Due Date' : 'Hide Due Date'}
+                      </span>
+                    </label>
+                  </div>
+
+                  {previewSettingsModal.showDueDate ? (
+                    <div className="space-y-3.5 pt-1">
+                      {/* Option Tabs: Days vs Fixed */}
+                      <div className="flex items-center gap-2 bg-slate-200/80 p-1 rounded-lg">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewSettingsModal(prev => ({ ...prev, dueDateOption: 'days' }))}
+                          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                            previewSettingsModal.dueDateOption === 'days'
+                              ? 'bg-white text-slate-900 shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          🕒 Kitne Time Ke Baad (After X Days)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewSettingsModal(prev => ({ ...prev, dueDateOption: 'fixed' }))}
+                          className={`flex-1 py-1.5 px-3 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                            previewSettingsModal.dueDateOption === 'fixed'
+                              ? 'bg-white text-slate-900 shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          📅 Fixed Specific Date (مخصوص تاریخ)
+                        </button>
+                      </div>
+
+                      {/* Relative Days Mode */}
+                      {previewSettingsModal.dueDateOption === 'days' ? (
+                        <div className="space-y-3 bg-white p-3.5 rounded-lg border border-slate-200">
+                          <div>
+                            <span className="text-xs font-bold text-slate-700 block mb-1.5">
+                              Quick Presets (Jaldi Se Select Karein):
+                            </span>
+                            <div className="flex flex-wrap gap-2">
+                              {[15, 30, 45, 60, 90, 120].map(days => (
+                                <button
+                                  key={days}
+                                  type="button"
+                                  onClick={() => setPreviewSettingsModal(prev => ({ ...prev, dueDays: days }))}
+                                  className={`px-3 py-1 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
+                                    parseInt(previewSettingsModal.dueDays, 10) === days
+                                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+                                  }`}
+                                >
+                                  {days} Days {days === 90 ? '(MSP Standard)' : ''}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 pt-1">
+                            <div className="w-44">
+                              <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                                Custom Number of Days:
+                              </label>
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="number"
+                                  min="0"
+                                  max="365"
+                                  value={previewSettingsModal.dueDays}
+                                  onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, dueDays: e.target.value }))}
+                                  className="w-full text-xs font-bold border border-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                />
+                                <span className="text-xs font-semibold text-slate-500">Days</span>
+                              </div>
+                            </div>
+
+                            <div className="flex-1 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-950">
+                              <span className="font-semibold block text-[11px] text-emerald-800">
+                                Resulting Due Date Preview:
+                              </span>
+                              <span className="font-bold text-sm font-mono text-emerald-900">
+                                {(() => {
+                                  const base = previewBills[0]?.invoiceDate ? new Date(previewBills[0].invoiceDate) : new Date();
+                                  const d = new Date(base.getTime());
+                                  d.setDate(d.getDate() + (parseInt(previewSettingsModal.dueDays, 10) || 0));
+                                  return formatVerboseDateDisplay(d.toISOString().split('T')[0]);
+                                })()}
+                              </span>
+                              <span className="text-[10px] text-emerald-700 block mt-0.5">
+                                (Calculated automatically from each invoice's issue date)
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        /* Fixed Specific Date Mode */
+                        <div className="space-y-3 bg-white p-3.5 rounded-lg border border-slate-200">
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1.5">
+                              Pick Fixed Due Date (تمام بلز کے لیے ایک ہی تاریخ):
+                            </label>
+                            <input
+                              type="date"
+                              value={previewSettingsModal.fixedDueDate}
+                              onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, fixedDueDate: e.target.value }))}
+                              className="w-full sm:w-64 text-xs font-bold border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+                            />
+                          </div>
+
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {[15, 30, 60, 90].map(days => (
+                              <button
+                                key={days}
+                                type="button"
+                                onClick={() => {
+                                  const base = previewBills[0]?.invoiceDate ? new Date(previewBills[0].invoiceDate) : new Date();
+                                  const d = new Date(base.getTime());
+                                  d.setDate(d.getDate() + days);
+                                  setPreviewSettingsModal(prev => ({ ...prev, fixedDueDate: d.toISOString().split('T')[0] }));
+                                }}
+                                className="px-2.5 py-1 text-xs font-medium rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                              >
+                                +{days} Days from Invoice Date
+                              </button>
+                            ))}
+                          </div>
+
+                          <div className="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-700">
+                            <span className="text-[11px] font-semibold text-slate-500 block">Formatted Display on Invoice:</span>
+                            <span className="font-bold text-sm text-slate-900 font-mono">
+                              {formatVerboseDateDisplay(previewSettingsModal.fixedDueDate) || 'No date selected'}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 flex items-center gap-2">
+                      <AlertCircle size={15} className="text-amber-600 shrink-0" />
+                      <span>Due Date row will be completely hidden from all invoice previews, prints, and PDFs.</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* 2. PAYMENT TERMS SECTION */}
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4.5 space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700">
+                        <Clock size={16} />
+                      </div>
+                      <div>
+                        <span className="font-bold text-slate-900 text-sm block">Payment Terms (شرائط ادائیگی)</span>
+                        <span className="text-xs text-slate-500">Invoice me Terms shamil karni he ya hatani he</span>
+                      </div>
+                    </div>
+                    {/* Toggle Switch */}
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={previewSettingsModal.showTerms}
+                        onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, showTerms: e.target.checked }))}
+                        className="sr-only peer"
+                      />
+                      <div className="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                      <span className="ml-2.5 text-xs font-bold text-slate-700">
+                        {previewSettingsModal.showTerms ? 'Show Terms' : 'Hide Terms'}
+                      </span>
+                    </label>
+                  </div>
+
+                  {previewSettingsModal.showTerms ? (
+                    <div className="space-y-3 bg-white p-3.5 rounded-lg border border-slate-200">
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-xs font-bold text-slate-700">
+                            Terms Text (تحریر):
+                          </label>
+                          {previewSettingsModal.termsValue && (
+                            <button
+                              type="button"
+                              onClick={() => setPreviewSettingsModal(prev => ({ ...prev, termsValue: '' }))}
+                              className="text-xs font-bold text-red-600 hover:text-red-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                              title="Clear / Remove Terms text"
+                            >
+                              <Trash2 size={12} />
+                              <span>Clear / Remove (ختم کریں)</span>
+                            </button>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={previewSettingsModal.termsValue}
+                            onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, termsValue: e.target.value }))}
+                            placeholder="e.g. Net 90, Net 30, Due on Receipt, etc."
+                            className="flex-1 text-xs font-bold border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setPreviewSettingsModal(prev => ({ ...prev, termsValue: 'Net 90' }))}
+                            className="px-2.5 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded text-slate-700 cursor-pointer"
+                            title="Reset to default Net 90"
+                          >
+                            Reset Net 90
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <span className="text-[11px] font-bold text-slate-600 block mb-1.5">
+                          Quick Presets:
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {['Net 90', 'Net 60', 'Net 30', 'Due on Receipt', 'Immediate Payment', '50% Advance'].map(preset => (
+                            <button
+                              key={preset}
+                              type="button"
+                              onClick={() => setPreviewSettingsModal(prev => ({ ...prev, termsValue: preset }))}
+                              className={`px-2.5 py-1 text-xs font-semibold rounded border transition-colors cursor-pointer ${
+                                previewSettingsModal.termsValue === preset
+                                  ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
+                                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+                              }`}
+                            >
+                              {preset}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 flex items-center gap-2">
+                      <AlertCircle size={15} className="text-amber-600 shrink-0" />
+                      <span>Terms row will be completely hidden from all invoice previews, prints, and PDFs.</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. SUBJECT / DEPARTMENT SECTION */}
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4.5 space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-1.5 rounded-lg bg-purple-100 text-purple-700">
+                        <Layers size={16} />
+                      </div>
+                      <div>
+                        <span className="font-bold text-slate-900 text-sm block">Subject / Department (شعبہ)</span>
+                        <span className="text-xs text-slate-500">TR, TB ya apni marzi ka Custom Department likhein</span>
+                      </div>
+                    </div>
+                    {previewSettingsModal.departmentSubject && (
+                      <span className="text-xs font-mono font-bold text-purple-900 bg-purple-100 px-2 py-0.5 rounded border border-purple-200">
+                        {previewSettingsModal.departmentSubject}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="bg-white p-3.5 rounded-lg border border-slate-200 space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewSettingsModal(prev => ({ ...prev, departmentSubject: 'TR' }))}
+                        className={`flex-1 py-1.5 px-3 rounded text-xs font-bold border transition-colors cursor-pointer ${
+                          previewSettingsModal.departmentSubject === 'TR'
+                            ? 'bg-purple-600 text-white border-purple-600 shadow-2xs'
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+                        }`}
+                      >
+                        TR
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewSettingsModal(prev => ({ ...prev, departmentSubject: 'TB' }))}
+                        className={`flex-1 py-1.5 px-3 rounded text-xs font-bold border transition-colors cursor-pointer ${
+                          previewSettingsModal.departmentSubject === 'TB'
+                            ? 'bg-purple-600 text-white border-purple-600 shadow-2xs'
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+                        }`}
+                      >
+                        TB
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (previewSettingsModal.departmentSubject === 'TR' || previewSettingsModal.departmentSubject === 'TB') {
+                            setPreviewSettingsModal(prev => ({ ...prev, departmentSubject: '' }));
+                          }
+                        }}
+                        className={`flex-1 py-1.5 px-3 rounded text-xs font-bold border transition-colors cursor-pointer ${
+                          previewSettingsModal.departmentSubject !== 'TR' && previewSettingsModal.departmentSubject !== 'TB'
+                            ? 'bg-purple-600 text-white border-purple-600 shadow-2xs'
+                            : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+                        }`}
+                      >
+                        Custom
+                      </button>
+                    </div>
+
+                    <div className="pt-1">
+                      <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                        Subject / Department Text:
+                      </label>
+                      <input
+                        type="text"
+                        value={previewSettingsModal.departmentSubject}
+                        onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, departmentSubject: e.target.value }))}
+                        placeholder="e.g. TR, TB, Sampling, Screen Printing, Embroidery..."
+                        className="w-full text-xs font-bold border border-slate-300 rounded px-3 py-1.5 uppercase focus:outline-none focus:ring-1 focus:ring-purple-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. BILL TO (CUSTOMER DETAILS) BULK EDIT SECTION */}
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4.5 space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700">
+                        <Building2 size={16} />
+                      </div>
+                      <div>
+                        <span className="font-bold text-slate-900 text-sm block">Bill To (Party / Customer Details)</span>
+                        <span className="text-xs text-slate-500">
+                          Sabh Invoices me Party ka Name aur Address aik sath tabdeel karein
+                        </span>
+                      </div>
+                    </div>
+                    {previewBills.length > 1 && (
+                      <span className="text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded-full">
+                        Updates All {previewBills.length} Invoices
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-3.5 bg-white p-3.5 rounded-lg border border-slate-200">
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="text-xs font-bold text-slate-700">
+                          Customer / Party Name:
+                        </label>
+                        {customers && customers.length > 0 && (
+                          <span className="text-[10px] text-slate-500 font-medium">
+                            Or select from recorded list
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={previewSettingsModal.billToCustomer}
+                          onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, billToCustomer: e.target.value }))}
+                          placeholder="e.g. SEDIMPEX"
+                          className="flex-1 text-xs font-bold border border-slate-300 rounded px-3 py-1.5 uppercase focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        />
+                        {customers && customers.length > 0 && (
+                          <select
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (val) {
+                                const prof = customerProfiles[val] || {};
+                                setPreviewSettingsModal(prev => ({
+                                  ...prev,
+                                  billToCustomer: val,
+                                  billToAddress: prof.address || prev.billToAddress
+                                }));
+                              }
+                            }}
+                            className="text-xs font-semibold border border-slate-300 rounded px-2 py-1.5 bg-slate-50 text-slate-700 cursor-pointer max-w-[140px]"
+                            defaultValue=""
+                          >
+                            <option value="" disabled>Choose...</option>
+                            {customers.map(c => (
+                              <option key={c} value={c}>{c}</option>
+                            ))}
+                          </select>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-bold text-slate-700 block mb-1">
+                        Customer Address & Details (Multi-line):
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={previewSettingsModal.billToAddress}
+                        onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, billToAddress: e.target.value }))}
+                        placeholder={"Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan"}
+                        className="w-full text-xs font-normal text-slate-800 border border-slate-300 rounded p-2.5 leading-relaxed focus:outline-none focus:ring-1 focus:ring-indigo-500 font-sans"
+                      />
+                      <span className="text-[10px] text-slate-500 mt-0.5 block">
+                        Tip: Har line alag row me print hogi (e.g. Plot No, Area, City, Country).
+                      </span>
+                    </div>
+
+                    <div className="pt-1 border-t border-slate-100 flex items-center justify-between">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={previewSettingsModal.saveToCustomerProfile}
+                          onChange={(e) => setPreviewSettingsModal(prev => ({ ...prev, saveToCustomerProfile: e.target.checked }))}
+                          className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                        />
+                        <span>Save address to Customer Profile for future invoices too</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <div className="text-xs text-slate-600 font-medium">
+                  Applying will update <span className="font-bold text-slate-900">{previewBills.length}</span> invoice{previewBills.length > 1 ? 's' : ''} in this preview.
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPreviewSettingsModal(prev => ({ ...prev, isOpen: false }))}
+                    className="text-xs cursor-pointer"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="default"
+                    size="sm"
+                    onClick={handleApplyPreviewSettings}
+                    className="text-xs gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shadow-xs"
+                  >
+                    <Check size={14} />
+                    <span>Apply Settings (تبدیلیاں لاگو کریں)</span>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -1719,33 +2421,74 @@ export default function BillGenerator({
                 </div>
 
                 <div>
-                  <Label htmlFor="bill-subject">
-                    Subject / Dept
-                  </Label>
-                  <div className="mt-1 grid grid-cols-2 gap-1.5">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="bill-subject">
+                      Subject / Dept
+                    </Label>
+                    {(isCustomSubject || (departmentSubject !== 'TR' && departmentSubject !== 'TB')) && (
+                      <span className="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                        Custom
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 grid grid-cols-3 gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setDepartmentSubject('TR')}
-                      className={`h-9 px-2 text-xs font-bold rounded border transition-all cursor-pointer ${
-                        departmentSubject === 'TR'
+                      onClick={() => {
+                        setIsCustomSubject(false);
+                        setDepartmentSubject('TR');
+                      }}
+                      className={`h-9 px-1.5 text-xs font-bold rounded border transition-all cursor-pointer ${
+                        !isCustomSubject && departmentSubject === 'TR'
                           ? 'bg-primary text-primary-foreground border-primary shadow-xs'
-                          : 'bg-white text-muted-foreground border-input'
+                          : 'bg-white text-muted-foreground border-input hover:bg-slate-100'
                       }`}
                     >
                       TR
                     </button>
                     <button
                       type="button"
-                      onClick={() => setDepartmentSubject('TB')}
-                      className={`h-9 px-2 text-xs font-bold rounded border transition-all cursor-pointer ${
-                        departmentSubject === 'TB'
+                      onClick={() => {
+                        setIsCustomSubject(false);
+                        setDepartmentSubject('TB');
+                      }}
+                      className={`h-9 px-1.5 text-xs font-bold rounded border transition-all cursor-pointer ${
+                        !isCustomSubject && departmentSubject === 'TB'
                           ? 'bg-primary text-primary-foreground border-primary shadow-xs'
-                          : 'bg-white text-muted-foreground border-input'
+                          : 'bg-white text-muted-foreground border-input hover:bg-slate-100'
                       }`}
                     >
                       TB
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsCustomSubject(true);
+                        if (departmentSubject === 'TR' || departmentSubject === 'TB') {
+                          setDepartmentSubject('');
+                        }
+                      }}
+                      className={`h-9 px-1.5 text-xs font-bold rounded border transition-all cursor-pointer ${
+                        isCustomSubject || (departmentSubject !== 'TR' && departmentSubject !== 'TB')
+                          ? 'bg-primary text-primary-foreground border-primary shadow-xs'
+                          : 'bg-white text-muted-foreground border-input hover:bg-slate-100'
+                      }`}
+                    >
+                      Custom
+                    </button>
                   </div>
+                  {(isCustomSubject || (departmentSubject !== 'TR' && departmentSubject !== 'TB')) && (
+                    <div className="mt-1.5 animate-in fade-in duration-150">
+                      <Input
+                        type="text"
+                        value={departmentSubject}
+                        onChange={(e) => setDepartmentSubject(e.target.value)}
+                        placeholder="Enter custom department (e.g. Sampling, Embroidery)..."
+                        className="h-8 text-xs font-semibold uppercase"
+                        autoFocus
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -2265,9 +3008,14 @@ export default function BillGenerator({
                               variant="outline"
                               size="sm"
                               onClick={() => {
-                                setPreviewBills([bill]);
+                                const prepared = {
+                                  ...bill,
+                                  showDueDate: bill.showDueDate !== false,
+                                  showTerms: bill.showTerms !== false
+                                };
+                                setPreviewBills([prepared]);
                                 setPreviewIndex(0);
-                                setEditablePreviewData({ ...bill });
+                                setEditablePreviewData({ ...prepared });
                                 setReportEdits({});
                                 setIsEditMode(false);
                                 setPreviewSource('history');
