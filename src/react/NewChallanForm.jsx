@@ -111,6 +111,19 @@ export default function NewChallanForm({
     if (formError) setFormError('');
   };
 
+  // Collect unique "Others" department suggestions
+  const otherDeptSuggestions = useMemo(() => {
+    const set = new Set();
+    (challans || []).forEach(c => {
+      const d = (c.department || '').trim();
+      if (d && d !== 'TR' && d !== 'TB') set.add(d);
+    });
+    return Array.from(set).sort();
+  }, [challans]);
+
+  // Derived: show custom dept input when department is not TR or TB
+  const showOtherDeptInput = formData.department !== 'TR' && formData.department !== 'TB';
+
   // Collect unique previous item configurations, styles, and designs for this customer
   const { customerItemSuggestions, customerStyles, customerDesigns } = useMemo(() => {
     if (!challans || challans.length === 0) {
@@ -338,14 +351,14 @@ export default function NewChallanForm({
             </div>
           </div>
 
-          {/* Row 2: Department, Bill Type, Bill Number */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-3.5 bg-muted/30 border border-border rounded-lg">
+          {/* Row 2: Department, Bill Status, Cash Amount (if Cash), Bill Number */}
+          <div className={`grid grid-cols-1 ${formData.billType === 'Cash Payment' ? 'sm:grid-cols-4' : 'sm:grid-cols-3'} gap-4 p-3.5 bg-muted/30 border border-border rounded-lg transition-all`}>
             <div>
               <Label htmlFor="department" required className="flex items-center gap-1.5">
                 <Building2 size={13} className="text-primary" />
                 <span>Department *</span>
               </Label>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
+              <div className="mt-1.5 grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => setFormData(prev => ({ ...prev, department: 'TR' }))}
@@ -368,37 +381,102 @@ export default function NewChallanForm({
                 >
                   TB
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData(prev => ({ ...prev, department: '' }))}
+                  className={`h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${
+                    showOtherDeptInput
+                      ? 'bg-primary text-primary-foreground border-primary shadow-xs'
+                      : 'bg-background hover:bg-muted text-muted-foreground border-input'
+                  }`}
+                >
+                  Others
+                </button>
               </div>
+              {showOtherDeptInput && (
+                <div className="mt-2 animate-in fade-in">
+                  <input
+                    type="text"
+                    name="department"
+                    list="dept-other-datalist"
+                    value={formData.department}
+                    onChange={handleChange}
+                    placeholder="e.g. Finishing, Packing, Dispatch..."
+                    autoComplete="off"
+                    className="w-full h-8 text-xs font-semibold border border-input rounded-md px-2.5 bg-background text-foreground"
+                  />
+                  <datalist id="dept-other-datalist">
+                    {otherDeptSuggestions.map((d, i) => <option key={i} value={d} />)}
+                  </datalist>
+                </div>
+              )}
             </div>
 
             <div>
               <Label htmlFor="billType" required className="flex items-center gap-1.5">
                 <Receipt size={13} className="text-primary" />
-                <span>Bill Type *</span>
+                <span>Bill Status *</span>
               </Label>
               <select
                 id="billType"
                 name="billType"
                 value={formData.billType}
                 onChange={handleChange}
-                className="w-full mt-1.5 text-xs font-semibold border border-input rounded-md h-9 px-2.5 bg-background text-foreground"
+                className={`w-full mt-1.5 text-xs font-semibold border rounded-md h-9 px-2.5 transition-colors cursor-pointer ${
+                  formData.billType === 'Cash Payment'
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold'
+                    : formData.billType === 'Bill Done'
+                    ? 'border-blue-400 bg-blue-50/50 text-blue-900 font-bold'
+                    : 'border-input bg-background text-foreground'
+                }`}
               >
                 <option value="Bill Pending">Bill Pending</option>
                 <option value="Bill Done">Bill Done</option>
+                <option value="Cash Payment">Cash Payment (نقدی ادائیگی)</option>
               </select>
             </div>
+
+            {formData.billType === 'Cash Payment' && (
+              <div className="animate-in fade-in duration-150">
+                <Label htmlFor="cashAmount" className="flex items-center gap-1.5 text-emerald-700 font-bold">
+                  <Coins size={13} className="text-emerald-600" />
+                  <span>Cash Amount (Rs.)</span>
+                  <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
+                </Label>
+                <Input
+                  type="number"
+                  id="cashAmount"
+                  name="amount"
+                  value={formData.amount}
+                  onChange={handleChange}
+                  placeholder="e.g. 5000"
+                  min="0"
+                  step="any"
+                  className="mt-1.5 text-xs h-9 font-mono font-bold text-emerald-800 bg-emerald-50/70 border-emerald-300 focus:border-emerald-500"
+                />
+              </div>
+            )}
 
             <div>
               <Label htmlFor="billNo" className="flex items-center gap-1.5">
                 <FileText size={13} className="text-primary" />
-                <span>Bill Number</span>
+                <span>{formData.billType === 'Cash Payment' ? 'Receipt / Memo #' : 'Bill Number'}</span>
+                {formData.billType !== 'Bill Done' && (
+                  <span className="text-[10px] text-muted-foreground font-normal ml-0.5">(Optional)</span>
+                )}
               </Label>
               <Input
                 id="billNo"
                 name="billNo"
                 value={formData.billNo}
                 onChange={handleChange}
-                placeholder={formData.billType === 'Bill Done' ? 'e.g. INV-001081' : 'Optional (if billed)'}
+                placeholder={
+                  formData.billType === 'Cash Payment'
+                    ? 'Optional (e.g. REC-102)'
+                    : formData.billType === 'Bill Done'
+                    ? 'e.g. INV-001081'
+                    : 'Optional (if billed)'
+                }
                 className={`mt-1.5 text-xs h-9 font-mono font-medium ${
                   formData.billType === 'Bill Done' && !formData.billNo ? 'border-amber-400 bg-amber-50/30' : ''
                 }`}
@@ -452,7 +530,7 @@ export default function NewChallanForm({
             </div>
 
             <div className="md:col-span-4">
-              <Label htmlFor="processTypes" required>
+              <Label htmlFor="processTypes">
                 Printing Type
               </Label>
               <Select
@@ -473,7 +551,7 @@ export default function NewChallanForm({
 
           {formData.processTypes?.includes('Other / Sticker / Return') && (
             <div className="p-3.5 bg-muted/40 border border-border rounded-lg animate-in fade-in">
-              <Label htmlFor="otherProcess" required>
+              <Label htmlFor="otherProcess">
                 Specify Other Process / Sticker Work
               </Label>
               <Input
@@ -482,7 +560,6 @@ export default function NewChallanForm({
                 value={formData.otherProcess}
                 onChange={handleChange}
                 placeholder="e.g. Stickers, H.D Transfer, Paper Return"
-                required
               />
             </div>
           )}
@@ -561,9 +638,10 @@ export default function NewChallanForm({
           {/* Row 5: Total Quantity, Unit, Amount */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary/5 border border-primary/20 rounded-lg">
             <div>
-              <Label htmlFor="totalQuantity" required className="flex items-center gap-1.5 font-bold text-primary">
+              <Label htmlFor="totalQuantity" className="flex items-center gap-1.5 font-bold text-primary">
                 <Hash size={13} />
-                <span>Total Quantity *</span>
+                <span>Total Quantity</span>
+                <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
               </Label>
               <Input
                 type="number"
@@ -574,7 +652,6 @@ export default function NewChallanForm({
                 placeholder="e.g. 1540, 2120, 27268"
                 min="0"
                 step="any"
-                required
                 className="mt-1 font-mono font-bold text-base text-primary bg-background border-primary/30"
               />
               <p className="mt-1 text-[11px] text-muted-foreground">
@@ -608,7 +685,9 @@ export default function NewChallanForm({
             <div>
               <Label htmlFor="amount" className="flex items-center gap-1.5">
                 <Coins size={13} className="text-emerald-600" />
-                <span>Amount (Rs.) - Optional</span>
+                <span>
+                  {formData.billType === 'Cash Payment' ? 'Cash Amount (Rs.) - Optional' : 'Amount (Rs.) - Optional'}
+                </span>
               </Label>
               <Input
                 type="number"
@@ -616,13 +695,19 @@ export default function NewChallanForm({
                 name="amount"
                 value={formData.amount}
                 onChange={handleChange}
-                placeholder="e.g. 25000"
+                placeholder={formData.billType === 'Cash Payment' ? 'e.g. 5000' : 'e.g. 25000'}
                 min="0"
                 step="any"
-                className="mt-1 font-mono font-bold text-emerald-700 bg-emerald-50/50 border-emerald-200"
+                className={`mt-1 font-mono font-bold ${
+                  formData.billType === 'Cash Payment'
+                    ? 'text-emerald-800 bg-emerald-50/70 border-emerald-300'
+                    : 'text-emerald-700 bg-emerald-50/50 border-emerald-200'
+                }`}
               />
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Challan value if billed directly
+                {formData.billType === 'Cash Payment'
+                  ? 'Cash payment received for this challan'
+                  : 'Challan value if billed directly'}
               </p>
             </div>
           </div>

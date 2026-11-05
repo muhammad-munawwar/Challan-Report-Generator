@@ -120,7 +120,13 @@ export default function SlipModal({ challan, settings, onClose, onPrint }) {
               <div className="slip-field">
                 <span className="slip-field-label">Bill Status:</span>
                 <span className="slip-field-value">
-                  <b>{challan.billType || 'Bill Pending'}</b>
+                  {challan.billType === 'Cash Payment' ? (
+                    <b style={{ color: '#065f46' }}>
+                      Cash Payment{challan.amount ? ` (Rs. ${challan.amount})` : ''}
+                    </b>
+                  ) : (
+                    <b>{challan.billType || 'Bill Pending'}</b>
+                  )}
                   {challan.billNo ? ` (Inv: ${challan.billNo})` : ''}
                 </span>
               </div>

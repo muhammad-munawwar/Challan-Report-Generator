@@ -11,6 +11,9 @@ import {
   SlidersHorizontal,
   X,
   Check,
+  ArrowUpDown,
+  Calendar,
+  Banknote,
 } from "lucide-react";
 import { Button } from "./ui/Button";
 import { formatCustomerWithUnit } from "./lib/utils";
@@ -18,6 +21,7 @@ import { formatCustomerWithUnit } from "./lib/utils";
 export default function ReportPrintPreview({
   filteredChallans = [],
   selectedCustomer,
+  selectedCustomers = [],
   departmentFilter = "all",
   billTypeFilter = "all",
   datePreset,
@@ -27,19 +31,62 @@ export default function ReportPrintPreview({
   selectedMonth,
   processFilter,
   settings,
+  defaultSortBy = "date-asc",
   onBack,
 }) {
   const [orientation, setOrientation] = useState("landscape"); // 'landscape' or 'portrait'
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [sortBy, setSortBy] = useState(defaultSortBy); // 'date-asc' | 'date-desc' | 'serial-asc' | 'serial-desc'
 
   // Layout & Grouping preferences
   const [groupBy, setGroupBy] = useState("none"); // 'none' (consolidated) | 'customer' (by company)
   const [customerPageBreak, setCustomerPageBreak] = useState("continuous"); // 'continuous' | 'newPage'
   const [deptOrdering, setDeptOrdering] = useState("all"); // 'all' (chronological) | 'separate' (TR first, then TB)
   const [showSubtotals, setShowSubtotals] = useState(true);
+  const [showAmountCol, setShowAmountCol] = useState(true);
 
   const isPortrait = orientation === "portrait";
+
+  const parseDateToTimestamp = (dateStr) => {
+    if (!dateStr) return 0;
+    const trimmed = String(dateStr).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      return new Date(trimmed + "T00:00:00").getTime();
+    }
+    const parts = trimmed.split(/[-/]/);
+    if (parts.length === 3) {
+      if (parts[0].length === 4) {
+        return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getTime();
+      } else {
+        return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10)).getTime();
+      }
+    }
+    const parsed = Date.parse(trimmed);
+    return isNaN(parsed) ? 0 : parsed;
+  };
+
+  const compareChallans = (a, b, sortKey) => {
+    if (sortKey === "date-asc") {
+      const tA = parseDateToTimestamp(a.date);
+      const tB = parseDateToTimestamp(b.date);
+      if (tA !== tB) return tA - tB;
+      return (a.serialNo || "").localeCompare(b.serialNo || "", undefined, { numeric: true });
+    }
+    if (sortKey === "date-desc") {
+      const tA = parseDateToTimestamp(a.date);
+      const tB = parseDateToTimestamp(b.date);
+      if (tA !== tB) return tB - tA;
+      return (b.serialNo || "").localeCompare(a.serialNo || "", undefined, { numeric: true });
+    }
+    if (sortKey === "serial-asc") {
+      return (a.serialNo || "").localeCompare(b.serialNo || "", undefined, { numeric: true });
+    }
+    if (sortKey === "serial-desc") {
+      return (b.serialNo || "").localeCompare(a.serialNo || "", undefined, { numeric: true });
+    }
+    return 0;
+  };
 
   const formatDateDisplay = (dateStr) => {
     if (!dateStr) return "";
@@ -129,11 +176,14 @@ export default function ReportPrintPreview({
     const COMPANY_BANNER_HEIGHT = 34;
     const COMPANY_BANNER_GAP = 10;
 
+    // 0. Pre-sort challans according to selected sort order
+    const sortedChallans = [...filteredChallans].sort((a, b) => compareChallans(a, b, sortBy));
+
     // 1. Group records
     let rawGroups = [];
     if (groupBy === "customer") {
       const map = {};
-      filteredChallans.forEach((c) => {
+      sortedChallans.forEach((c) => {
         const name = (c.customer || "Unspecified Customer").trim();
         if (!map[name]) map[name] = [];
         map[name].push(c);
@@ -148,7 +198,7 @@ export default function ReportPrintPreview({
       rawGroups = [
         {
           companyName: selectedCustomer || "ALL CUSTOMERS (CONSOLIDATED)",
-          challans: [...filteredChallans],
+          challans: sortedChallans,
         },
       ];
     }
@@ -381,6 +431,7 @@ export default function ReportPrintPreview({
     customerPageBreak,
     deptOrdering,
     showSubtotals,
+    sortBy,
   ]);
 
   const todayStr = useMemo(() => {
@@ -465,8 +516,8 @@ export default function ReportPrintPreview({
       return;
     }
 
-    // Sort matching current layout choices
-    let exportList = [...filteredChallans];
+    // Sort matching current layout choices and selected sort order
+    let exportList = [...filteredChallans].sort((a, b) => compareChallans(a, b, sortBy));
     if (groupBy === "customer") {
       exportList.sort((a, b) => {
         const cA = (a.customer || "").localeCompare(b.customer || "");
@@ -476,14 +527,14 @@ export default function ReportPrintPreview({
           const deptB = b.department || "TR";
           if (deptA !== deptB) return deptA.localeCompare(deptB);
         }
-        return (a.serialNo || "").localeCompare(b.serialNo || "");
+        return compareChallans(a, b, sortBy);
       });
     } else if (deptOrdering === "separate") {
       exportList.sort((a, b) => {
         const deptA = a.department || "TR";
         const deptB = b.department || "TR";
         if (deptA !== deptB) return deptA.localeCompare(deptB);
-        return (a.serialNo || "").localeCompare(b.serialNo || "");
+        return compareChallans(a, b, sortBy);
       });
     }
 
@@ -701,6 +752,25 @@ export default function ReportPrintPreview({
 
             <div className="h-5 w-px bg-slate-300 mx-1" />
 
+            {/* Date & Record Sorting Selector */}
+            <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-md px-2 h-8 shadow-xs">
+              <Calendar size={13} className="text-indigo-600 shrink-0" />
+              <span className="text-[11px] font-bold text-slate-600 hidden md:inline">Sort:</span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="text-xs bg-transparent font-semibold text-slate-800 border-none outline-none cursor-pointer pr-1"
+                title="Sort report records by date or serial number"
+              >
+                <option value="date-asc">Date: Oldest First (Ascending 01 → 31)</option>
+                <option value="date-desc">Date: Newest First (Descending 31 → 01)</option>
+                <option value="serial-asc">Serial #: Low to High (001 → 999)</option>
+                <option value="serial-desc">Serial #: High to Low (999 → 001)</option>
+              </select>
+            </div>
+
+            <div className="h-5 w-px bg-slate-300 mx-1" />
+
             {/* Print & Layout Options Popover Button */}
             <div className="relative">
               <Button
@@ -714,6 +784,7 @@ export default function ReportPrintPreview({
                 <span>Print Options</span>
                 {(groupBy !== "none" ||
                   deptOrdering !== "all" ||
+                  sortBy !== "date-asc" ||
                   customerPageBreak !== "continuous") && (
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 )}
@@ -753,137 +824,137 @@ export default function ReportPrintPreview({
                     </button>
                   </div>
 
-                  <div className="py-3 space-y-3.5 text-xs">
-                    {/* 1. Grouping Mode */}
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
-                        1. Table Organization
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setGroupBy("none")}
-                          className={`p-2.5 rounded-lg border text-left transition-all ${
-                            groupBy === "none"
-                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
-                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold">Consolidated Table</div>
-                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
-                            Single unified table with Customer / Party column
+                  <div className="py-2 space-y-0 text-xs">
+                  
+                    {/* Setting Row: Table Organization */}
+                    <div className="px-1 py-2.5 border-b border-slate-100">
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Layout</div>
+                      
+                      {/* Table Organization */}
+                      <div className="flex items-center justify-between py-1.5">
+                        <div>
+                          <div className="text-[11.5px] font-semibold text-slate-800">Table Organization</div>
+                          <div className="text-[9.5px] text-slate-400 mt-0.5">
+                            {groupBy === 'none' ? 'Single consolidated table' : 'Grouped by customer/company'}
                           </div>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setGroupBy("customer")}
-                          className={`p-2.5 rounded-lg border text-left transition-all ${
-                            groupBy === "customer"
-                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
-                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold">By Customer / Company</div>
-                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
-                            Company banner header + dedicated Unit column
-                          </div>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* 2. Page Break Flow (Active when By Customer) */}
-                    {groupBy === "customer" && (
-                      <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1.5">
-                        <label className="block text-[10.5px] font-bold text-slate-700 uppercase tracking-wider">
-                          2. Company Page Flow
-                        </label>
-                        <div className="grid grid-cols-2 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setCustomerPageBreak("continuous")}
-                            className={`p-2 rounded-md border text-left text-[11px] transition-all ${
-                              customerPageBreak === "continuous"
-                                ? "border-indigo-600 bg-white font-bold text-indigo-950 shadow-sm"
-                                : "border-slate-200 text-slate-600 hover:bg-white"
-                            }`}
-                          >
-                            <div className="font-bold">Continuous Flow</div>
-                            <div className="text-[8.5px] text-slate-500 font-normal">
-                              Fit on same page if space remains
-                            </div>
+                        </div>
+                        <div className="flex items-center bg-slate-100 rounded-md p-0.5 gap-0.5">
+                          <button type="button" onClick={() => setGroupBy('none')}
+                            className={`px-2.5 py-1 text-[10.5px] font-semibold rounded transition-all ${groupBy === 'none' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+                            Consolidated
                           </button>
-
-                          <button
-                            type="button"
-                            onClick={() => setCustomerPageBreak("newPage")}
-                            className={`p-2 rounded-md border text-left text-[11px] transition-all ${
-                              customerPageBreak === "newPage"
-                                ? "border-indigo-600 bg-white font-bold text-indigo-950 shadow-sm"
-                                : "border-slate-200 text-slate-600 hover:bg-white"
-                            }`}
-                          >
-                            <div className="font-bold">New Page per Company</div>
-                            <div className="text-[8.5px] text-slate-500 font-normal">
-                              Each company on fresh A4 page
-                            </div>
+                          <button type="button" onClick={() => setGroupBy('customer')}
+                            className={`px-2.5 py-1 text-[10.5px] font-semibold rounded transition-all ${groupBy === 'customer' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+                            By Customer
                           </button>
                         </div>
                       </div>
-                    )}
 
-                    {/* 3. Department Separation */}
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
-                        {groupBy === "customer" ? "3." : "2."} Department Ordering (TR & TB)
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setDeptOrdering("all")}
-                          className={`p-2.5 rounded-lg border text-left transition-all ${
-                            deptOrdering === "all"
-                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
-                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold">Chronological / All</div>
-                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
-                            All departments in recorded order
+                      {/* Company Page Flow — only if By Customer */}
+                      {groupBy === 'customer' && (
+                        <div className="flex items-center justify-between py-1.5 pl-3 border-l-2 border-indigo-200 ml-1 mt-1">
+                          <div>
+                            <div className="text-[11px] font-semibold text-slate-700">Company Page Flow</div>
+                            <div className="text-[9px] text-slate-400 mt-0.5">
+                              {customerPageBreak === 'continuous' ? 'Fit on same page' : 'Each company on new page'}
+                            </div>
                           </div>
-                        </button>
+                          <div className="flex items-center bg-slate-100 rounded-md p-0.5 gap-0.5">
+                            <button type="button" onClick={() => setCustomerPageBreak('continuous')}
+                              className={`px-2 py-1 text-[10px] font-semibold rounded transition-all ${customerPageBreak === 'continuous' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>
+                              Continuous
+                            </button>
+                            <button type="button" onClick={() => setCustomerPageBreak('newPage')}
+                              className={`px-2 py-1 text-[10px] font-semibold rounded transition-all ${customerPageBreak === 'newPage' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>
+                              New Page
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setDeptOrdering("separate")}
-                          className={`p-2.5 rounded-lg border text-left transition-all ${
-                            deptOrdering === "separate"
-                              ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-bold shadow-sm ring-1 ring-indigo-500"
-                              : "border-slate-200 hover:border-slate-300 text-slate-700 bg-slate-50/50"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold">Group by Dept (TR & TB)</div>
-                          <div className="text-[9px] text-slate-500 font-normal mt-0.5 leading-snug">
-                            TR slips first, TB slips second with divider row
+                    {/* Setting Section: Data */}
+                    <div className="px-1 py-2.5 border-b border-slate-100">
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Data</div>
+
+                      {/* Department Ordering */}
+                      <div className="flex items-center justify-between py-1.5">
+                        <div>
+                          <div className="text-[11.5px] font-semibold text-slate-800">Department Order</div>
+                          <div className="text-[9.5px] text-slate-400 mt-0.5">
+                            {deptOrdering === 'all' ? 'Chronological (mixed TR & TB)' : 'TR first, then TB'}
                           </div>
-                        </button>
+                        </div>
+                        <div className="flex items-center bg-slate-100 rounded-md p-0.5 gap-0.5">
+                          <button type="button" onClick={() => setDeptOrdering('all')}
+                            className={`px-2.5 py-1 text-[10.5px] font-semibold rounded transition-all ${deptOrdering === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+                            Chronological
+                          </button>
+                          <button type="button" onClick={() => setDeptOrdering('separate')}
+                            className={`px-2.5 py-1 text-[10.5px] font-semibold rounded transition-all ${deptOrdering === 'separate' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+                            TR → TB
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Sort Order */}
+                      <div className="flex items-center justify-between py-1.5">
+                        <div>
+                          <div className="text-[11.5px] font-semibold text-slate-800">Sort Order</div>
+                          <div className="text-[9.5px] text-slate-400 mt-0.5">
+                            {sortBy === 'date-asc' ? 'Date: Oldest first' : sortBy === 'date-desc' ? 'Date: Newest first' : sortBy === 'serial-asc' ? 'Serial: Low → High' : 'Serial: High → Low'}
+                          </div>
+                        </div>
+                        <select
+                          value={sortBy}
+                          onChange={(e) => setSortBy(e.target.value)}
+                          className="text-[10.5px] font-semibold border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-800 cursor-pointer outline-none"
+                        >
+                          <option value="date-asc">Date: Oldest First</option>
+                          <option value="date-desc">Date: Newest First</option>
+                          <option value="serial-asc">Serial: Low → High</option>
+                          <option value="serial-desc">Serial: High → Low</option>
+                        </select>
                       </div>
                     </div>
 
-                    {/* 4. Subtotals toggle */}
-                    {groupBy === "customer" && (
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="text-[11px] font-semibold text-slate-700">
-                          Show Customer Subtotal Rows
-                        </span>
-                        <input
-                          type="checkbox"
-                          checked={showSubtotals}
-                          onChange={(e) => setShowSubtotals(e.target.checked)}
-                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
-                        />
+                    {/* Setting Section: Display */}
+                    <div className="px-1 py-2.5">
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Display</div>
+
+                      {/* Show Amount Column */}
+                      <div className="flex items-center justify-between py-1.5">
+                        <div>
+                          <div className="text-[11.5px] font-semibold text-slate-800">Amount Column</div>
+                          <div className="text-[9.5px] text-slate-400 mt-0.5">Show Rs. values in print table</div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowAmountCol(v => !v)}
+                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showAmountCol ? 'bg-indigo-600' : 'bg-slate-300'}`}
+                        >
+                          <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${showAmountCol ? 'translate-x-4' : 'translate-x-1'}`} />
+                        </button>
                       </div>
-                    )}
+
+                      {/* Show Customer Subtotals — only if By Customer */}
+                      {groupBy === 'customer' && (
+                        <div className="flex items-center justify-between py-1.5">
+                          <div>
+                            <div className="text-[11.5px] font-semibold text-slate-800">Customer Subtotals</div>
+                            <div className="text-[9.5px] text-slate-400 mt-0.5">Subtotal row per company</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShowSubtotals(v => !v)}
+                            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showSubtotals ? 'bg-indigo-600' : 'bg-slate-300'}`}
+                          >
+                            <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${showSubtotals ? 'translate-x-4' : 'translate-x-1'}`} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
                   </div>
 
                   {/* Popover Footer */}
@@ -895,6 +966,8 @@ export default function ReportPrintPreview({
                         setCustomerPageBreak("continuous");
                         setDeptOrdering("all");
                         setShowSubtotals(true);
+                        setShowAmountCol(true);
+                        setSortBy("date-asc");
                       }}
                       className="text-[11px] text-slate-500 hover:text-slate-800 flex items-center gap-1 font-semibold"
                     >
@@ -1224,16 +1297,18 @@ export default function ReportPrintPreview({
                                 >
                                   Bill Status
                                 </th>
+                                {showAmountCol && (
                                 <th style={{ width: "76px", textAlign: "right" }}>
                                   Amount
                                 </th>
+                                )}
                               </tr>
                             </thead>
                             <tbody>
                               {section.tableRows.length === 0 ? (
                                 <tr>
                                   <td
-                                    colSpan={11}
+                                    colSpan={showAmountCol ? 11 : 10}
                                     style={{
                                       textAlign: "center",
                                       padding: "30px",
@@ -1252,7 +1327,7 @@ export default function ReportPrintPreview({
                                         key={`dept-${rowItem.dept}-${rIdx}`}
                                         className="dept-divider-row"
                                       >
-                                        <td colSpan={11}>
+                                        <td colSpan={showAmountCol ? 11 : 10}>
                                           <div className="flex items-center justify-between px-2">
                                             <span className="font-extrabold uppercase tracking-wider text-[9px] text-slate-900 flex items-center gap-1.5">
                                               <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 inline-block" />
@@ -1282,24 +1357,28 @@ export default function ReportPrintPreview({
                                         className="customer-subtotal-row"
                                       >
                                         <td
-                                          colSpan={5}
+                                          colSpan={showAmountCol ? 5 : 6}
                                           className="text-right font-extrabold uppercase tracking-tight text-slate-800 pr-2"
                                         >
                                           TOTAL FOR {rowItem.companyName}:
                                         </td>
                                         <td
-                                          colSpan={4}
+                                          colSpan={showAmountCol ? 4 : 5}
                                           className="font-bold text-slate-700"
                                         >
                                           {rowItem.count} Slips | Total Qty:{" "}
                                           {formatNumber(rowItem.qty)}
                                         </td>
+                                        {showAmountCol && (
+                                        <>
                                         <td className="text-right font-bold text-slate-700">
                                           Subtotal:
                                         </td>
                                         <td className="text-right font-bold font-mono text-emerald-900">
                                           Rs. {formatNumber(rowItem.amount)}
                                         </td>
+                                        </>
+                                        )}
                                       </tr>
                                     );
                                   }
@@ -1307,8 +1386,9 @@ export default function ReportPrintPreview({
                                   // Standard Data Row
                                   const c = rowItem.challan;
                                   const dept = c.department || "TR";
-                                  const isDone =
-                                    (c.billType || "Bill Pending") === "Bill Done";
+                                  const billTypeVal = c.billType || "Bill Pending";
+                                  const isDone = billTypeVal === "Bill Done";
+                                  const isCash = billTypeVal === "Cash Payment";
                                   const rowNumber =
                                     groupBy === "customer"
                                       ? rowItem.rowIdx + 1
@@ -1405,7 +1485,11 @@ export default function ReportPrintPreview({
                                         </div>
                                       </td>
                                       <td className="text-center whitespace-nowrap text-[8.5px] font-medium text-slate-900">
-                                        {isDone ? (
+                                        {isCash ? (
+                                          <span style={{ color: '#065f46', fontWeight: 'bold' }}>
+                                            Cash Pay{c.amount ? ` Rs.${c.amount}` : ''}
+                                          </span>
+                                        ) : isDone ? (
                                           <span>
                                             Bill Done
                                             {c.billNo ? ` (#${c.billNo})` : ""}
@@ -1414,11 +1498,13 @@ export default function ReportPrintPreview({
                                           <span>Bill Pending</span>
                                         )}
                                       </td>
+                                      {showAmountCol && (
                                       <td className="text-right font-mono font-bold whitespace-nowrap text-slate-900">
                                         {c.amount
                                           ? `Rs. ${formatNumber(c.amount)}`
                                           : "-"}
                                       </td>
+                                      )}
                                     </tr>
                                   );
                                 })
@@ -1430,7 +1516,7 @@ export default function ReportPrintPreview({
                               <tfoot>
                                 <tr className="tfoot-totals">
                                   <td
-                                    colSpan={6}
+                                    colSpan={showAmountCol ? 6 : 10}
                                     style={{
                                       textAlign: "right",
                                       fontWeight: "bold",
@@ -1441,6 +1527,8 @@ export default function ReportPrintPreview({
                                     | Billed: {totals.billedCount} | Pending:{" "}
                                     {totals.pendingCount})
                                   </td>
+                                  {showAmountCol && (
+                                  <>
                                   <td
                                     colSpan={4}
                                     style={{
@@ -1456,6 +1544,8 @@ export default function ReportPrintPreview({
                                   >
                                     Rs. {formatNumber(totals.totalAmount)}
                                   </td>
+                                  </>
+                                  )}
                                 </tr>
                               </tfoot>
                             )}

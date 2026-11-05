@@ -12,7 +12,8 @@ import {
   Layers,
   CheckCircle2,
   Clock,
-  Coins
+  Coins,
+  Banknote
 } from 'lucide-react';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
@@ -359,6 +360,7 @@ export default function ChallanList({
                 { value: 'all', label: 'All Bill Statuses' },
                 { value: 'Bill Done', label: 'Bill Done' },
                 { value: 'Bill Pending', label: 'Bill Pending' },
+                { value: 'Cash Payment', label: 'Cash Payment (نقدی)' },
               ]}
               searchable={false}
               className="text-xs"
@@ -523,7 +525,9 @@ export default function ChallanList({
               ) : (
                 filteredChallans.map((c, idx) => {
                   const dept = c.department || 'TR';
-                  const isBilled = (c.billType || 'Bill Pending') === 'Bill Done';
+                  const billType = c.billType || 'Bill Pending';
+                  const isBilled = billType === 'Bill Done';
+                  const isCash = billType === 'Cash Payment';
 
                   return (
                     <tr key={c.id || idx} className="hover:bg-muted/30 transition-colors">
@@ -594,7 +598,12 @@ export default function ChallanList({
                       </td>
 
                       <td className="py-2.5 px-3 text-center">
-                        {isBilled ? (
+                        {isCash ? (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-400 px-2 py-0.5 rounded">
+                            <Banknote size={11} />
+                            <span>Cash{c.amount ? ` Rs.${c.amount}` : ''}{c.billNo ? ` (${c.billNo})` : ''}</span>
+                          </span>
+                        ) : isBilled ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                             <CheckCircle2 size={11} />
                             <span>Done {c.billNo ? `(#${c.billNo})` : ''}</span>
