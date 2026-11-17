@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   FileText,
   Plus,
@@ -168,6 +168,12 @@ export default function BillGenerator({
 
   // Batch Multi-Bill Selection & 3-Mode Print States
   const [selectedBillIds, setSelectedBillIds] = useState([]);
+  const [lastSelectedId, setLastSelectedId] = useState(null);
+  const [isDraggingSelect, setIsDraggingSelect] = useState(false);
+  const dragSelectModeRef = useRef(true); // true = selecting, false = deselecting
+  const dragVisitedIdsRef = useRef(new Set());
+  const historyTableScrollRef = useRef(null);
+  const autoScrollIntervalRef = useRef(null);
   const [printMode, setPrintMode] = useState('both'); // 'both' (Real + Duplicate), 'original' (Real only), 'duplicate' (Duplicate only)
   const [previewSource, setPreviewSource] = useState('create'); // 'create' or 'history'
 
@@ -581,12 +587,148 @@ export default function BillGenerator({
     return pages;
   }, [previewBills, printMode, editablePreviewData]);
 
-  // Batch Selection Handlers
-  const handleToggleSelectBill = (id) => {
+  // Batch Selection Handlers with Explorer-like Shift / Ctrl / Click & Drag support
+  const handleSelectBillWithModifiers = (id, e) => {
+    const isShift = e.shiftKey;
+    const isCtrl = e.ctrlKey || e.metaKey;
+
+    if (isShift && lastSelectedId) {
+      const idxA = filteredSavedBills.findIndex(b => b.id === lastSelectedId);
+      const idxB = filteredSavedBills.findIndex(b => b.id === id);
+      if (idxA !== -1 && idxB !== -1) {
+        const start = Math.min(idxA, idxB);
+        const end = Math.max(idxA, idxB);
+        const rangeIds = filteredSavedBills.slice(start, end + 1).map(b => b.id);
+        setSelectedBillIds(prev => Array.from(new Set([...prev, ...rangeIds])));
+        return;
+      }
+    }
+
+    if (isCtrl) {
+      setSelectedBillIds(prev =>
+        prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+      );
+      setLastSelectedId(id);
+      return;
+    }
+
+    // Normal Click on checkbox or row
     setSelectedBillIds(prev =>
       prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
     );
+    setLastSelectedId(id);
   };
+
+  const handleToggleSelectBill = (id, e) => {
+    if (e) {
+      handleSelectBillWithModifiers(id, e);
+    } else {
+      setSelectedBillIds(prev =>
+        prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+      );
+      setLastSelectedId(id);
+    }
+  };
+
+  // Mouse Drag Selection Handlers
+  const handleRowMouseDown = (id, e) => {
+    // Ignore clicks on buttons/inputs/links
+    if (e.target.closest('button') || e.target.closest('a')) return;
+    // Right click ignore
+    if (e.button !== 0) return;
+
+    if (e.shiftKey || e.ctrlKey || e.metaKey) {
+      handleSelectBillWithModifiers(id, e);
+      return;
+    }
+
+    setIsDraggingSelect(true);
+    const willSelect = !selectedBillIds.includes(id);
+    dragSelectModeRef.current = willSelect;
+    dragVisitedIdsRef.current = new Set([id]);
+
+    setSelectedBillIds(prev => {
+      if (willSelect) {
+        return prev.includes(id) ? prev : [...prev, id];
+      } else {
+        return prev.filter(x => x !== id);
+      }
+    });
+    setLastSelectedId(id);
+  };
+
+  const handleRowMouseEnter = (id) => {
+    if (!isDraggingSelect) return;
+    if (dragVisitedIdsRef.current.has(id)) return;
+    dragVisitedIdsRef.current.add(id);
+
+    const willSelect = dragSelectModeRef.current;
+    setSelectedBillIds(prev => {
+      if (willSelect) {
+        return prev.includes(id) ? prev : [...prev, id];
+      } else {
+        return prev.filter(x => x !== id);
+      }
+    });
+    setLastSelectedId(id);
+  };
+
+  // Global mouse up & auto-scroll while dragging
+  useEffect(() => {
+    const handleGlobalMouseUp = () => {
+      if (isDraggingSelect) {
+        setIsDraggingSelect(false);
+        dragVisitedIdsRef.current = new Set();
+        if (autoScrollIntervalRef.current) {
+          clearInterval(autoScrollIntervalRef.current);
+          autoScrollIntervalRef.current = null;
+        }
+      }
+    };
+
+    const handleGlobalMouseMove = (e) => {
+      if (!isDraggingSelect) return;
+      const container = historyTableScrollRef.current;
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const edgeThreshold = 50;
+      let scrollSpeed = 0;
+
+      if (e.clientY < rect.top + edgeThreshold && e.clientY >= rect.top - 100) {
+        scrollSpeed = -15;
+      } else if (e.clientY > rect.bottom - edgeThreshold && e.clientY <= rect.bottom + 100) {
+        scrollSpeed = 15;
+      }
+
+      if (scrollSpeed !== 0) {
+        if (!autoScrollIntervalRef.current) {
+          autoScrollIntervalRef.current = setInterval(() => {
+            if (historyTableScrollRef.current) {
+              historyTableScrollRef.current.scrollTop += scrollSpeed;
+            }
+          }, 20);
+        }
+      } else {
+        if (autoScrollIntervalRef.current) {
+          clearInterval(autoScrollIntervalRef.current);
+          autoScrollIntervalRef.current = null;
+        }
+      }
+    };
+
+    window.addEventListener('mouseup', handleGlobalMouseUp);
+    window.addEventListener('mousemove', handleGlobalMouseMove);
+
+    return () => {
+      window.removeEventListener('mouseup', handleGlobalMouseUp);
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
+      if (autoScrollIntervalRef.current) {
+        clearInterval(autoScrollIntervalRef.current);
+        autoScrollIntervalRef.current = null;
+      }
+    };
+  }, [isDraggingSelect]);
 
   const handleToggleSelectAll = () => {
     if (filteredSavedBills.length === 0) return;
@@ -615,6 +757,12 @@ export default function BillGenerator({
     setIsEditMode(false);
     setPreviewSource('history');
     setActiveTab('preview');
+    if (onPreviewToggle) onPreviewToggle(true);
+  };
+
+  const handleGenerateSummaryReport = () => {
+    if (selectedBillIds.length === 0) return;
+    setActiveTab('summary');
     if (onPreviewToggle) onPreviewToggle(true);
   };
 
@@ -1155,6 +1303,324 @@ export default function BillGenerator({
     return dateStr;
   };
 
+  // Summary Report Generation for Selected Invoices (Direct Compact Table View & Printing)
+  const summarySelectedBills = useMemo(() => {
+    if (selectedBillIds.length === 0) return [];
+    return savedBills.filter(b => selectedBillIds.includes(b.id));
+  }, [selectedBillIds, savedBills]);
+
+  const summaryTotalAmount = useMemo(() => {
+    return summarySelectedBills.reduce((acc, b) => acc + (parseFloat(b.amount) || 0), 0);
+  }, [summarySelectedBills]);
+
+  // Dynamic pagination calculation for Summary Report
+  // Standard A4 Portrait with fixed row heights (30px/row)
+  // Page 1 has header (approx 200px) + table header (32px) + footer on last page
+  // Fits ~24 rows on Page 1, ~28 rows on subsequent pages.
+  const summaryPages = useMemo(() => {
+    if (summarySelectedBills.length === 0) return [];
+    const ROWS_P1 = 23;
+    const ROWS_SUBSEQUENT = 27;
+
+    const pages = [];
+    let currentIdx = 0;
+    let pageNum = 1;
+
+    while (currentIdx < summarySelectedBills.length) {
+      const limit = pageNum === 1 ? ROWS_P1 : ROWS_SUBSEQUENT;
+      const slice = summarySelectedBills.slice(currentIdx, currentIdx + limit);
+      const isLastPage = currentIdx + limit >= summarySelectedBills.length;
+      pages.push({
+        pageNumber: pageNum,
+        rows: slice,
+        startIndex: currentIdx,
+        isLastPage
+      });
+      currentIdx += limit;
+      pageNum++;
+    }
+
+    return pages;
+  }, [summarySelectedBills]);
+
+  const handlePrintSummary = () => {
+    document.body.classList.add('exporting-pdf');
+    document.body.classList.add('print-portrait');
+    if (window.api && window.api.printPage) {
+      window.api.printPage({ landscape: false, pageSize: 'A4' });
+    } else {
+      window.print();
+    }
+    setTimeout(() => {
+      document.body.classList.remove('exporting-pdf');
+      document.body.classList.remove('print-portrait');
+    }, 1500);
+  };
+
+  const handleExportSummaryPDF = async () => {
+    if (window.api && window.api.exportPDF) {
+      const dateStr = new Date().toISOString().split('T')[0];
+      const fileName = `Invoice_Summary_Report_${summarySelectedBills.length}_Bills_${dateStr}.pdf`;
+      await window.api.exportPDF({
+        landscape: false,
+        pageSize: 'A4',
+        fileName
+      });
+    } else {
+      handlePrintSummary();
+    }
+  };
+
+  if (activeTab === 'summary' && summarySelectedBills.length > 0) {
+    return (
+      <div className="report-preview-wrapper h-full flex flex-col">
+        <style>{`
+          @page {
+            size: A4 portrait !important;
+            margin: 0 !important;
+          }
+          @media print {
+            body {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            .no-print {
+              display: none !important;
+            }
+            .report-preview-wrapper {
+              background: transparent !important;
+              padding: 0 !important;
+              margin: 0 !important;
+              height: auto !important;
+              width: 210mm !important;
+            }
+            .zoom-viewport {
+              padding: 0 !important;
+              margin: 0 !important;
+              background: transparent !important;
+              overflow: visible !important;
+              height: auto !important;
+              width: 210mm !important;
+            }
+            .pages-canvas {
+              transform: none !important;
+              width: 210mm !important;
+              margin: 0 auto !important;
+              padding: 0 !important;
+              display: block !important;
+            }
+            .summary-a4-page {
+              box-shadow: none !important;
+              border: none !important;
+              margin: 0 auto !important;
+              break-inside: avoid !important;
+              page-break-inside: avoid !important;
+              width: 210mm !important;
+              height: 297mm !important;
+              min-height: 297mm !important;
+              max-height: 297mm !important;
+              background: #ffffff !important;
+              page-break-after: always !important;
+              break-after: page !important;
+            }
+            .summary-a4-page:last-child {
+              page-break-after: auto !important;
+              break-after: auto !important;
+            }
+          }
+
+          .summary-a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            height: 297mm;
+            box-sizing: border-box;
+            background: #ffffff;
+            padding: 12mm 14mm 12mm 14mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+          }
+
+          .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+          }
+
+          .summary-table th {
+            background-color: #f1f5f9;
+            border-top: 1.5px solid #0f172a;
+            border-bottom: 1.5px solid #0f172a;
+            padding: 7px 8px;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 10px;
+          }
+
+          .summary-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            vertical-align: middle;
+            height: 30px;
+            box-sizing: border-box;
+          }
+
+          .summary-table tr.total-row td {
+            background-color: #f8fafc;
+            border-top: 2px solid #0f172a;
+            border-bottom: 2.5px solid #0f172a;
+            font-weight: 800;
+            padding: 8px 8px;
+          }
+        `}</style>
+
+        {/* Toolbar (Hidden in Print) */}
+        <div className="preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2.5 shrink-0">
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setActiveTab('history');
+                if (onPreviewToggle) onPreviewToggle(false);
+              }}
+              className="text-xs gap-1.5 cursor-pointer font-bold"
+            >
+              <ArrowLeft size={14} />
+              <span>Back to Invoices</span>
+            </Button>
+            <div className="h-5 w-px bg-border mx-1" />
+            <Badge variant="secondary" className="font-mono text-xs px-2.5 py-0.5">
+              {summarySelectedBills.length} Invoices ({summaryPages.length} {summaryPages.length === 1 ? 'Page' : 'Pages'})
+            </Badge>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handlePrintSummary}
+              className="text-xs gap-1.5 bg-primary hover:bg-primary/90 text-white font-bold cursor-pointer shadow-xs"
+            >
+              <Printer size={14} />
+              <span>Print Summary Report</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExportSummaryPDF}
+              className="text-xs gap-1.5 cursor-pointer text-slate-700 hover:text-slate-900 border-slate-300"
+            >
+              <FileDown size={14} />
+              <span>Export PDF</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Viewport for Pages */}
+        <div className="zoom-viewport flex-1 py-6 overflow-y-auto bg-slate-100/70">
+          <div className="pages-canvas flex flex-col items-center gap-8">
+            {summaryPages.map((page) => (
+              <div key={page.pageNumber} className="summary-a4-page shadow-2xl">
+                <div>
+                  {/* Header only on page 1 */}
+                  {page.pageNumber === 1 ? (
+                    <div className="border-b-2 border-slate-900 pb-3 mb-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h1 className="text-xl font-black text-slate-900 tracking-tight">
+                            CUSTOMER INVOICES SUMMARY REPORT
+                          </h1>
+                          <p className="text-xs text-slate-500 font-medium mt-0.5">
+                            Summary Statement of Selected Invoices
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-xs font-mono font-bold text-slate-700">
+                            Date: {formatVerboseDateDisplay(new Date().toISOString().split('T')[0])}
+                          </div>
+                          <div className="text-[11px] text-slate-500 font-medium">
+                            Total Records: {summarySelectedBills.length}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between border-b border-slate-300 pb-2 mb-3 text-xs text-slate-500 font-medium">
+                      <span>CUSTOMER INVOICES SUMMARY REPORT (CONTINUED)</span>
+                      <span>Page {page.pageNumber} of {summaryPages.length}</span>
+                    </div>
+                  )}
+
+                  {/* Pure Direct Data Table */}
+                  <table className="summary-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: '45px', textAlign: 'center' }}>#</th>
+                        <th style={{ width: '100px', textAlign: 'center' }}>Date</th>
+                        <th style={{ width: '120px', textAlign: 'center' }}>Invoice #</th>
+                        <th style={{ textAlign: 'left' }}>Customer / Party Name</th>
+                        <th style={{ width: '130px', textAlign: 'right' }}>Amount (Rs.)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {page.rows.map((bill, rIdx) => {
+                        const globalIdx = page.startIndex + rIdx + 1;
+                        return (
+                          <tr key={bill.id || rIdx}>
+                            <td style={{ textAlign: 'center', fontFamily: 'monospace', color: '#64748b' }}>
+                              {globalIdx}
+                            </td>
+                            <td style={{ textAlign: 'center', whiteSpace: 'nowrap' }}>
+                              {formatVerboseDateDisplay(bill.invoiceDate)}
+                            </td>
+                            <td style={{ textAlign: 'center', fontFamily: 'monospace', fontWeight: 'bold', color: '#0f172a' }}>
+                              {bill.invoiceNo || '-'}
+                            </td>
+                            <td style={{ fontWeight: '600', color: '#0f172a' }}>
+                              {bill.customer || '-'}
+                            </td>
+                            <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 'bold', color: '#065f46', whiteSpace: 'nowrap' }}>
+                              Rs. {formatNumber(bill.amount)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+
+                      {/* Total row rendered strictly at the end of the last page */}
+                      {page.isLastPage && (
+                        <tr className="total-row">
+                          <td colSpan={4} style={{ textAlign: 'right', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                            GRAND TOTAL AMOUNT ({summarySelectedBills.length} INVOICES):
+                          </td>
+                          <td style={{ textAlign: 'right', fontFamily: 'monospace', fontSize: '13px', color: '#047857', whiteSpace: 'nowrap' }}>
+                            Rs. {formatNumber(summaryTotalAmount)}
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Footer Page Number */}
+                <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                  <span>Challan Report Generator - Invoice Register</span>
+                  <span>Page {page.pageNumber} of {summaryPages.length}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (activeTab === 'preview' && (previewPages.length > 0 || editablePreviewData)) {
     return (
       <div className="report-preview-wrapper h-full flex flex-col">
@@ -1514,7 +1980,13 @@ export default function BillGenerator({
                               />
                             </div>
                           ) : (
-                            <div className="h-[20px] invisible" />
+                            <div className="border border-slate-300 rounded px-2.5 py-0.5 inline-block">
+                              <EditableText
+                                editKey={`${editPrefix}_originalBadge`}
+                                value="ORIGINAL"
+                                className="text-[9px] font-bold text-slate-500 uppercase tracking-widest"
+                              />
+                            </div>
                           )}
                           <EditableText
                             editKey="invoiceTitle"
@@ -2832,7 +3304,7 @@ export default function BillGenerator({
 
       {/* TAB 3: SAVED INVOICES REGISTER */}
       {activeTab === 'history' && (
-        <Card className="flex-1 overflow-hidden border border-border shadow-xs">
+        <Card className="border border-border shadow-xs overflow-hidden">
           <CardHeader className="pb-3 border-b border-border bg-muted/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -2878,8 +3350,11 @@ export default function BillGenerator({
                 </Badge>
                 <span className="font-medium text-foreground">
                   {selectedBillIds.length === 1
-                    ? '1 invoice selected for batch printing'
-                    : `${selectedBillIds.length} invoices selected for batch printing`}
+                    ? '1 invoice selected'
+                    : `${selectedBillIds.length} invoices selected`}
+                </span>
+                <span className="text-muted-foreground text-[11px] hidden md:inline">
+                  (Tip: Click, Ctrl+Click, Shift+Click or Click & Drag to select)
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -2895,7 +3370,20 @@ export default function BillGenerator({
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setSelectedBillIds([])}
+                  onClick={handleGenerateSummaryReport}
+                  className="text-xs gap-1.5 font-bold shadow-xs cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 hover:border-emerald-700"
+                  title="Generate compact summary report of selected invoices"
+                >
+                  <FileText size={13} />
+                  <span>Summary Report ({selectedBillIds.length})</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSelectedBillIds([]);
+                    setLastSelectedId(null);
+                  }}
                   className="text-xs cursor-pointer text-muted-foreground hover:text-foreground"
                 >
                   Clear Selection
@@ -2904,11 +3392,14 @@ export default function BillGenerator({
             </div>
           )}
 
-          <div className="overflow-x-auto">
+          <div
+            ref={historyTableScrollRef}
+            className="overflow-x-auto max-h-[calc(100vh-250px)] overflow-y-auto select-none"
+          >
             <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="border-b border-border bg-muted/50 text-muted-foreground font-semibold">
-                  <th className="py-2.5 px-3 w-10 text-center">
+              <thead className="sticky top-0 z-10">
+                <tr className="border-b border-border bg-muted text-muted-foreground font-semibold">
+                  <th className="py-2.5 px-3 w-10 text-center bg-muted">
                     <input
                       type="checkbox"
                       checked={
@@ -2920,15 +3411,15 @@ export default function BillGenerator({
                       title="Select or deselect all invoices"
                     />
                   </th>
-                  <th className="py-2.5 px-4 w-12 text-center">#</th>
-                  <th className="py-2.5 px-4">Invoice #</th>
-                  <th className="py-2.5 px-4">Date</th>
-                  <th className="py-2.5 px-4">Customer</th>
-                  <th className="py-2.5 px-4">Item & Description</th>
-                  <th className="py-2.5 px-4 text-right">Quantity</th>
-                  <th className="py-2.5 px-4 text-right">Rate</th>
-                  <th className="py-2.5 px-4 text-right">Amount (PKR)</th>
-                  <th className="py-2.5 px-4 text-right">Actions</th>
+                  <th className="py-2.5 px-4 w-12 text-center bg-muted">#</th>
+                  <th className="py-2.5 px-4 bg-muted">Invoice #</th>
+                  <th className="py-2.5 px-4 bg-muted">Date</th>
+                  <th className="py-2.5 px-4 bg-muted">Customer</th>
+                  <th className="py-2.5 px-4 bg-muted">Item & Description</th>
+                  <th className="py-2.5 px-4 text-right bg-muted">Quantity</th>
+                  <th className="py-2.5 px-4 text-right bg-muted">Rate</th>
+                  <th className="py-2.5 px-4 text-right bg-muted">Amount (PKR)</th>
+                  <th className="py-2.5 px-4 text-right bg-muted">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -2953,13 +3444,15 @@ export default function BillGenerator({
                     return (
                       <tr
                         key={bill.id || idx}
-                        className={`transition-colors ${isSelected ? 'bg-primary/5 hover:bg-primary/10' : 'hover:bg-muted/30'}`}
+                        onMouseDown={(e) => handleRowMouseDown(bill.id, e)}
+                        onMouseEnter={() => handleRowMouseEnter(bill.id)}
+                        className={`transition-colors cursor-pointer ${isSelected ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/40'}`}
                       >
-                        <td className="py-2.5 px-3 text-center">
+                        <td className="py-2.5 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                           <input
                             type="checkbox"
                             checked={isSelected}
-                            onChange={() => handleToggleSelectBill(bill.id)}
+                            onChange={(e) => handleToggleSelectBill(bill.id, e)}
                             className="w-4 h-4 rounded cursor-pointer accent-primary"
                             title={`Select invoice ${bill.invoiceNo}`}
                           />
@@ -3002,7 +3495,7 @@ export default function BillGenerator({
                         <td className="py-2.5 px-4 text-right font-mono font-extrabold text-emerald-600 whitespace-nowrap">
                           Rs. {formatNumber(bill.amount)}
                         </td>
-                        <td className="py-2.5 px-4 text-right whitespace-nowrap">
+                        <td className="py-2.5 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                           <div className="inline-flex items-center gap-1.5">
                             <Button
                               variant="outline"

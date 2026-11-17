@@ -26,6 +26,7 @@ import { Badge } from './ui/Badge';
 import { Label } from './ui/Label';
 import { Input } from './ui/Input';
 import ReportPrintPreview from './ReportPrintPreview';
+import { DataTable } from './ui/DataTable';
 import { formatCustomerWithUnit } from './lib/utils';
 
 export default function Reports({
@@ -950,159 +951,222 @@ export default function Reports({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-border bg-muted/40 text-muted-foreground font-semibold text-[11px]">
-                <th className="py-2.5 px-3 w-10 text-center">#</th>
-                <th
-                  className="py-2.5 px-3 w-24 cursor-pointer select-none hover:text-foreground hover:bg-muted/60 transition-colors"
-                  onClick={() => setSortBy(sortBy === 'date-asc' ? 'date-desc' : 'date-asc')}
-                  title="Click to toggle Date sort order"
-                >
-                  <div className="flex items-center gap-1">
-                    <span>Date</span>
-                    <span className="text-[10px] text-primary font-bold">
-                      {sortBy === 'date-asc' ? '▲' : sortBy === 'date-desc' ? '▼' : '⇅'}
-                    </span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-3 w-16">Serial #</th>
-                <th className="py-2.5 px-2.5 w-14 text-center">Dept</th>
-                <th className="py-2.5 px-3 w-20">Challan #</th>
-                <th className="py-2.5 px-3 min-w-[130px]">Customer / Party</th>
-                <th className="py-2.5 px-3 min-w-[120px]">Design & Style</th>
-                <th className="py-2.5 px-3 min-w-[100px]">Item</th>
-                <th className="py-2.5 px-3 min-w-[100px] text-center">Bill Status</th>
-                <th className="py-2.5 px-3 min-w-[200px]">Breakdown / Details</th>
-                <th className="py-2.5 px-3 w-24 text-right">Amount (Rs.)</th>
-                <th className="py-2.5 px-3 w-16 text-center">Slip</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filteredChallans.length === 0 ? (
-                <tr>
-                  <td colSpan={12} className="py-12 text-center text-muted-foreground">
-                    <FileText className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
-                    <p className="text-sm font-medium text-foreground">
-                      {isNoneSelected
-                        ? 'No Parties Selected'
-                        : 'No matching delivery challans found'}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {isNoneSelected
-                        ? 'All parties are currently deselected. Select one or more parties from the dropdown above to view records.'
-                        : 'No delivery challans match the active filter criteria.'}
-                    </p>
-                    {isNoneSelected && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="mt-3 text-xs"
-                        onClick={handleSelectAllParties}
-                      >
-                        <CheckSquare size={13} />
-                        <span>Select All Parties</span>
-                      </Button>
-                    )}
-                  </td>
-                </tr>
-              ) : (
-                filteredChallans.map((c, idx) => {
-                  const dept = c.department || 'TR';
-                  const billType = c.billType || 'Bill Pending';
-                  const isDone = billType === 'Bill Done';
-                  const isCash = billType === 'Cash Payment';
+        <DataTable
+          columns={[
+            {
+              key: 'serial',
+              header: 'Serial #',
+              minWidth: '85px',
+              width: '85px',
+              sticky: 'left',
+              stickyOffset: '0px',
+              align: 'center',
+              render: (c) => (
+                <span className="font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground">
+                  {c.serialNo || '-'}
+                </span>
+              )
+            },
+            {
+              key: 'date',
+              header: (
+                <div className="flex items-center gap-1 cursor-pointer select-none">
+                  <span>Date</span>
+                  <span className="text-[10px] text-primary font-bold">
+                    {sortBy === 'date-asc' ? '▲' : sortBy === 'date-desc' ? '▼' : '⇅'}
+                  </span>
+                </div>
+              ),
+              minWidth: '95px',
+              width: '95px',
+              sortable: true,
+              onClickHeader: () => setSortBy(sortBy === 'date-asc' ? 'date-desc' : 'date-asc'),
+              render: (c) => (
+                <div className="whitespace-nowrap text-muted-foreground">
+                  <div>{formatDateDisplay(c.date)}</div>
+                  {c.time && (
+                    <div className="text-[10px] text-muted-foreground/75 font-mono">
+                      {c.time}
+                    </div>
+                  )}
+                </div>
+              )
+            },
+            {
+              key: 'department',
+              header: 'Dept',
+              minWidth: '60px',
+              width: '60px',
+              align: 'center',
+              render: (c) => {
+                const dept = c.department || 'TR';
+                return (
+                  <Badge
+                    variant={dept === 'TR' ? 'default' : 'secondary'}
+                    className={`text-[9px] font-bold px-1.5 py-0.5 ${
+                      dept === 'TR'
+                        ? 'bg-blue-100 text-blue-800 border-blue-200'
+                        : 'bg-purple-100 text-purple-800 border-purple-200'
+                    }`}
+                  >
+                    {dept}
+                  </Badge>
+                );
+              }
+            },
+            {
+              key: 'challanNo',
+              header: 'Challan #',
+              minWidth: '85px',
+              width: '85px',
+              render: (c) => (
+                <span className="font-mono text-muted-foreground">
+                  {c.challanNo || '-'}
+                </span>
+              )
+            },
+            {
+              key: 'customer',
+              header: 'Customer / Party',
+              minWidth: '150px',
+              render: (c) => (
+                <span className="font-semibold text-foreground">
+                  {formatCustomerWithUnit(c.customer, c.unit) || '-'}
+                </span>
+              )
+            },
+            {
+              key: 'design',
+              header: 'Design & Style',
+              minWidth: '140px',
+              render: (c) => (
+                <div>
+                  <div className="font-semibold text-foreground">{c.design || '-'}</div>
+                  {c.styleNo && (
+                    <div className="text-[10px] font-mono text-muted-foreground">
+                      Style: {c.styleNo}
+                    </div>
+                  )}
+                </div>
+              )
+            },
+            {
+              key: 'item',
+              header: 'Item',
+              minWidth: '110px',
+              render: (c) => (
+                <span className="text-muted-foreground">{c.item || '-'}</span>
+              )
+            },
+            {
+              key: 'billStatus',
+              header: 'Bill Status',
+              minWidth: '120px',
+              align: 'center',
+              render: (c) => {
+                const billType = c.billType || 'Bill Pending';
+                const isDone = billType === 'Bill Done';
+                const isCash = billType === 'Cash Payment';
 
+                if (isCash) {
                   return (
-                    <tr key={c.id || idx} className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2 px-3 text-center text-muted-foreground font-mono text-[11px]">
-                        {idx + 1}
-                      </td>
-                      <td className="py-2 px-3 whitespace-nowrap text-muted-foreground">
-                        <div>{formatDateDisplay(c.date)}</div>
-                        {c.time && (
-                          <div className="text-[10px] text-muted-foreground/75 font-mono">
-                            {c.time}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2 px-3 whitespace-nowrap font-mono font-bold">
-                        {c.serialNo || '-'}
-                      </td>
-                      <td className="py-2 px-2.5 text-center">
-                        <Badge
-                          variant={dept === 'TR' ? 'default' : 'secondary'}
-                          className={`text-[9px] font-bold px-1.5 py-0.5 ${
-                            dept === 'TR'
-                              ? 'bg-blue-100 text-blue-800 border-blue-200'
-                              : 'bg-purple-100 text-purple-800 border-purple-200'
-                          }`}
-                        >
-                          {dept}
-                        </Badge>
-                      </td>
-                      <td className="py-2 px-3 font-mono text-muted-foreground">
-                        {c.challanNo || '-'}
-                      </td>
-                      <td className="py-2 px-3 font-semibold text-foreground">
-                        {formatCustomerWithUnit(c.customer, c.unit) || '-'}
-                      </td>
-                      <td className="py-2 px-3">
-                        <div className="font-semibold text-foreground">{c.design || '-'}</div>
-                        {c.styleNo && (
-                          <div className="text-[10px] font-mono text-muted-foreground">
-                            Style: {c.styleNo}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2 px-3 text-muted-foreground">
-                        {c.item || '-'}
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        {isCash ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-green-800 bg-green-100 border border-green-400 px-1.5 py-0.5 rounded">
-                            <Banknote size={10} />
-                            <span>Cash{c.amount ? ` Rs.${c.amount}` : ''}</span>
-                          </span>
-                        ) : isDone ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
-                            <CheckCircle2 size={10} />
-                            <span>Done {c.billNo ? `#${c.billNo}` : ''}</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
-                            <Clock size={10} />
-                            <span>Pending</span>
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2 px-3">
-                        <div className="text-foreground line-clamp-2" title={c.quantityDetails}>
-                          {c.quantityDetails || '-'}
-                        </div>
-                      </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
-                        {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
-                      </td>
-                      <td className="py-2 px-3 text-center">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7 text-muted-foreground hover:text-foreground"
-                          onClick={() => onViewSlip(c)}
-                          title="View Slip"
-                        >
-                          <Printer size={13} />
-                        </Button>
-                      </td>
-                    </tr>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-green-800 bg-green-100 border border-green-400 px-1.5 py-0.5 rounded">
+                      <Banknote size={10} />
+                      <span>Cash{c.amount ? ` Rs.${c.amount}` : ''}</span>
+                    </span>
                   );
-                })
+                }
+                if (isDone) {
+                  return (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                      <CheckCircle2 size={10} />
+                      <span>Done {c.billNo ? `#${c.billNo}` : ''}</span>
+                    </span>
+                  );
+                }
+                return (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                    <Clock size={10} />
+                    <span>Pending</span>
+                  </span>
+                );
+              }
+            },
+            {
+              key: 'details',
+              header: 'Breakdown / Details',
+              minWidth: '220px',
+              render: (c) => (
+                <div className="text-foreground line-clamp-2" title={c.quantityDetails}>
+                  {c.quantityDetails || '-'}
+                </div>
+              )
+            },
+            {
+              key: 'amount',
+              header: 'Amount (Rs.)',
+              minWidth: '105px',
+              width: '105px',
+              align: 'right',
+              render: (c) => (
+                <span className="font-mono font-bold text-emerald-700 whitespace-nowrap">
+                  {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
+                </span>
+              )
+            },
+            {
+              key: 'slip',
+              header: 'Slip',
+              minWidth: '70px',
+              width: '70px',
+              sticky: 'right',
+              stickyOffset: '0px',
+              align: 'center',
+              render: (c) => (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                  onClick={() => onViewSlip(c)}
+                  title="View Slip"
+                >
+                  <Printer size={13} />
+                </Button>
+              )
+            }
+          ]}
+          data={filteredChallans}
+          rowKey={(c) => c.id || c.serialNo}
+          pagination={true}
+          defaultPageSize={25}
+          pageSizeOptions={[10, 25, 50, 100, 'all']}
+          emptyState={
+            <div className="py-8 flex flex-col items-center">
+              <FileText className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
+              <p className="text-sm font-medium text-foreground">
+                {isNoneSelected
+                  ? 'No Parties Selected'
+                  : 'No matching delivery challans found'}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                {isNoneSelected
+                  ? 'All parties are currently deselected. Select one or more parties from the dropdown above to view records.'
+                  : 'No delivery challans match the active filter criteria.'}
+              </p>
+              {isNoneSelected && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="mt-3 text-xs"
+                  onClick={handleSelectAllParties}
+                >
+                  <CheckSquare size={13} />
+                  <span>Select All Parties</span>
+                </Button>
               )}
-            </tbody>
-          </table>
-        </div>
+            </div>
+          }
+        />
       </Card>
     </div>
   );

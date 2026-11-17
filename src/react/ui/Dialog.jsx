@@ -9,6 +9,7 @@ export function Dialog({
   description,
   children,
   className,
+  contentClassName = 'p-6',
   maxWidth = 'max-w-2xl'
 }) {
   useEffect(() => {
@@ -65,7 +66,7 @@ export function Dialog({
             </button>
           </div>
         )}
-        <div className="flex-1 overflow-y-auto p-6">{children}</div>
+        <div className={cn('flex-1 overflow-y-auto', contentClassName)}>{children}</div>
       </div>
     </div>
   );

@@ -413,21 +413,29 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
   }
   const idx = db.bills.findIndex(b => b.id === bill.id);
   if (idx >= 0) {
+    // Existing bill — just update fields, do NOT touch nextInvoiceNo
     db.bills[idx] = { ...db.bills[idx], ...bill, updatedAt: new Date().toISOString() };
   } else {
+    // New bill — add to list and conditionally advance nextInvoiceNo
     bill.createdAt = bill.createdAt || new Date().toISOString();
     db.bills.unshift(bill);
-  }
 
-  // Auto-increment nextInvoiceNo if applicable
-  if (bill.invoiceNo) {
-    const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
-    if (match) {
-      const prefix = match[1];
-      const num = parseInt(match[2], 10);
-      if (!isNaN(num)) {
-        const nextNum = (num + 1).toString().padStart(match[2].length, '0');
-        db.settings.nextInvoiceNo = `${prefix}${nextNum}`;
+    // Only auto-increment if the new invoice number is ahead of current nextInvoiceNo
+    if (bill.invoiceNo) {
+      const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+      if (match) {
+        const prefix = match[1];
+        const num = parseInt(match[2], 10);
+        if (!isNaN(num)) {
+          const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+          const candidateNext = `${prefix}${nextNum}`;
+          const currentNext = db.settings.nextInvoiceNo || '';
+          const curMatch = String(currentNext).match(/(INV-?)(\d+)/i);
+          const curNum = curMatch ? parseInt(curMatch[2], 10) : 0;
+          if (num + 1 > curNum) {
+            db.settings.nextInvoiceNo = candidateNext;
+          }
+        }
       }
     }
   }
@@ -445,20 +453,28 @@ ipcMain.handle('db:save-bills', async (event, billsArray) => {
     }
     const idx = db.bills.findIndex(b => b.id === bill.id);
     if (idx >= 0) {
+      // Existing bill — update only, do NOT touch nextInvoiceNo
       db.bills[idx] = { ...db.bills[idx], ...bill, updatedAt: new Date().toISOString() };
     } else {
+      // New bill — add and conditionally advance nextInvoiceNo
       bill.createdAt = bill.createdAt || new Date().toISOString();
       db.bills.unshift(bill);
-    }
 
-    if (bill.invoiceNo) {
-      const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
-      if (match) {
-        const prefix = match[1];
-        const num = parseInt(match[2], 10);
-        if (!isNaN(num)) {
-          const nextNum = (num + 1).toString().padStart(match[2].length, '0');
-          db.settings.nextInvoiceNo = `${prefix}${nextNum}`;
+      if (bill.invoiceNo) {
+        const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+        if (match) {
+          const prefix = match[1];
+          const num = parseInt(match[2], 10);
+          if (!isNaN(num)) {
+            const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+            const candidateNext = `${prefix}${nextNum}`;
+            const currentNext = db.settings.nextInvoiceNo || '';
+            const curMatch = String(currentNext).match(/(INV-?)(\d+)/i);
+            const curNum = curMatch ? parseInt(curMatch[2], 10) : 0;
+            if (num + 1 > curNum) {
+              db.settings.nextInvoiceNo = candidateNext;
+            }
+          }
         }
       }
     }

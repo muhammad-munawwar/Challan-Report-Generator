@@ -23,7 +23,8 @@ export default function NewChallanForm({
   challans = [],
   settings,
   onSave,
-  onCancelEdit
+  onCancelEdit,
+  isModal = false
 }) {
   const getTodayDate = () => new Date().toISOString().split('T')[0];
   const getCurrentTime = () => {
@@ -261,32 +262,16 @@ export default function NewChallanForm({
     }
   };
 
-  return (
-    <Card className="max-w-4xl mx-auto shadow-sm border border-border">
-      <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-4">
-        <div>
-          <CardTitle className="text-base font-bold text-foreground">
-            {initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : 'New Delivery Challan / Gate Pass'}
-          </CardTitle>
-          <CardDescription>
-            {initialChallan ? 'Update challan information and save' : 'Fill details below to generate delivery challan slip'}
-          </CardDescription>
+  const formBody = (
+    <>
+      {formError && (
+        <div className="mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in">
+          <AlertCircle size={15} />
+          <span>{formError}</span>
         </div>
-        <Button variant="outline" size="sm" onClick={handleReset}>
-          <RotateCcw size={13} />
-          <span>{initialChallan ? 'Cancel Edit' : 'Clear Form'}</span>
-        </Button>
-      </CardHeader>
+      )}
 
-      <CardContent className="pt-6">
-        {formError && (
-          <div className="mb-5 flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs font-semibold text-destructive animate-in fade-in">
-            <AlertCircle size={15} />
-            <span>{formError}</span>
-          </div>
-        )}
-
-        <form onSubmit={(e) => handleSubmit(e, false)} className="space-y-5">
+      <form onSubmit={(e) => handleSubmit(e, false)} className="space-y-5">
           {/* Row 1: Serial No, Date, Time, Challan No */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
@@ -758,6 +743,35 @@ export default function NewChallanForm({
             </Button>
           </div>
         </form>
+    </>
+  );
+
+  if (isModal) {
+    return (
+      <div className="p-6">
+        {formBody}
+      </div>
+    );
+  }
+
+  return (
+    <Card className="max-w-4xl mx-auto shadow-sm border border-border">
+      <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-4">
+        <div>
+          <CardTitle className="text-base font-bold text-foreground">
+            {initialChallan ? `Edit Challan Serial #${initialChallan.serialNo}` : 'New Delivery Challan / Gate Pass'}
+          </CardTitle>
+          <CardDescription>
+            {initialChallan ? 'Update challan information and save' : 'Fill details below to generate delivery challan slip'}
+          </CardDescription>
+        </div>
+        <Button variant="outline" size="sm" onClick={handleReset}>
+          <RotateCcw size={13} />
+          <span>{initialChallan ? 'Cancel Edit' : 'Clear Form'}</span>
+        </Button>
+      </CardHeader>
+      <CardContent className="pt-6">
+        {formBody}
       </CardContent>
     </Card>
   );

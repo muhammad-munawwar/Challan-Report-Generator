@@ -6,6 +6,7 @@ import { Input } from './ui/Input';
 import { Textarea } from './ui/Textarea';
 import { Label } from './ui/Label';
 import { Badge } from './ui/Badge';
+import { DataTable } from './ui/DataTable';
 
 export default function Customers({
   customers = [],
@@ -107,105 +108,137 @@ export default function Customers({
             </div>
           </div>
         </CardHeader>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-border bg-muted/50 text-muted-foreground font-semibold">
-                <th className="py-2.5 px-4 w-12 text-center">#</th>
-                <th className="py-2.5 px-4">Customer Name & Billing Info</th>
-                <th className="py-2.5 px-4">Total Slips</th>
-                <th className="py-2.5 px-4">Total Quantity Taken</th>
-                <th className="py-2.5 px-4">Total Value</th>
-                <th className="py-2.5 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filteredCustomers.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-muted-foreground">
-                    <Users className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
-                    {search ? `No customer parties match "${search}".` : 'No customer accounts registered yet.'}
-                  </td>
-                </tr>
-              ) : (
-                filteredCustomers.map((cust, idx) => {
-                  const custChallans = challans.filter(c => c.customer === cust);
-                  const totalQty = custChallans.reduce((acc, c) => acc + (parseFloat(c.totalQuantity) || 0), 0);
-                  const totalAmount = custChallans.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
-                  const profile = customerProfiles[cust];
-
-                  return (
-                    <tr key={idx} className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 px-4 text-center font-mono text-muted-foreground">{idx + 1}</td>
-                      <td className="py-2.5 px-4">
-                        <div className="flex flex-col gap-0.5">
-                          <span className="font-bold text-foreground text-sm">{cust}</span>
-                          {profile?.address ? (
-                            <span className="text-[11px] text-muted-foreground flex items-center gap-1 line-clamp-1">
-                              <MapPin size={11} className="text-primary shrink-0" />
-                              <span className="truncate">{profile.address.replace(/\n/g, ', ')}</span>
-                            </span>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEditProfile(cust)}
-                              className="text-[10px] text-primary hover:underline text-left font-medium cursor-pointer"
-                            >
-                              + Add Billing Address for Invoice
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-4">
-                        <Badge variant="secondary" className="font-semibold text-[11px]">
-                          {custChallans.length} Slips
-                        </Badge>
-                      </td>
-                      <td className="py-2.5 px-4 font-semibold text-foreground">
-                        {formatNumber(totalQty)} Units
-                      </td>
-                      <td className="py-2.5 px-4 font-mono font-bold text-emerald-600">
-                        {totalAmount ? `Rs. ${formatNumber(totalAmount)}` : '-'}
-                      </td>
-                      <td className="py-2.5 px-4 text-right">
-                        <div className="inline-flex items-center gap-1.5">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleOpenEditProfile(cust)}
-                            className="h-8 text-xs gap-1"
-                            title="Edit Address & Billing Info"
-                          >
-                            <Building2 size={13} />
-                            <span>Address</span>
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => onViewStatement(cust)}
-                            className="h-8 text-xs gap-1"
-                          >
-                            <FileText size={13} />
-                            <span>Statement</span>
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-muted-foreground hover:text-destructive cursor-pointer"
-                            onClick={() => onDeleteCustomer(cust)}
-                            title="Delete Customer"
-                          >
-                            <Trash2 size={14} />
-                          </Button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={[
+            {
+              key: 'index',
+              header: '#',
+              minWidth: '50px',
+              width: '50px',
+              sticky: 'left',
+              stickyOffset: '0px',
+              align: 'center',
+              render: (_, __, globalIdx) => (
+                <span className="font-mono text-muted-foreground">{globalIdx + 1}</span>
+              )
+            },
+            {
+              key: 'customer',
+              header: 'Customer Name & Billing Info',
+              minWidth: '220px',
+              render: (cust) => {
+                const profile = customerProfiles[cust];
+                return (
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-bold text-foreground text-sm">{cust}</span>
+                    {profile?.address ? (
+                      <span className="text-[11px] text-muted-foreground flex items-center gap-1 line-clamp-1">
+                        <MapPin size={11} className="text-primary shrink-0" />
+                        <span className="truncate">{profile.address.replace(/\n/g, ', ')}</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenEditProfile(cust)}
+                        className="text-[10px] text-primary hover:underline text-left font-medium cursor-pointer"
+                      >
+                        + Add Billing Address for Invoice
+                      </button>
+                    )}
+                  </div>
+                );
+              }
+            },
+            {
+              key: 'slips',
+              header: 'Total Slips',
+              minWidth: '110px',
+              render: (cust) => {
+                const custChallans = challans.filter(c => c.customer === cust);
+                return (
+                  <Badge variant="secondary" className="font-semibold text-[11px]">
+                    {custChallans.length} Slips
+                  </Badge>
+                );
+              }
+            },
+            {
+              key: 'quantity',
+              header: 'Total Quantity Taken',
+              minWidth: '150px',
+              render: (cust) => {
+                const custChallans = challans.filter(c => c.customer === cust);
+                const totalQty = custChallans.reduce((acc, c) => acc + (parseFloat(c.totalQuantity) || 0), 0);
+                return (
+                  <span className="font-semibold text-foreground">
+                    {formatNumber(totalQty)} Units
+                  </span>
+                );
+              }
+            },
+            {
+              key: 'totalValue',
+              header: 'Total Value',
+              minWidth: '140px',
+              render: (cust) => {
+                const custChallans = challans.filter(c => c.customer === cust);
+                const totalAmount = custChallans.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
+                return (
+                  <span className="font-mono font-bold text-emerald-600">
+                    {totalAmount ? `Rs. ${formatNumber(totalAmount)}` : '-'}
+                  </span>
+                );
+              }
+            },
+            {
+              key: 'actions',
+              header: 'Actions',
+              minWidth: '220px',
+              width: '220px',
+              sticky: 'right',
+              stickyOffset: '0px',
+              align: 'right',
+              render: (cust) => (
+                <div className="inline-flex items-center gap-1.5">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleOpenEditProfile(cust)}
+                    className="h-8 text-xs gap-1"
+                    title="Edit Address & Billing Info"
+                  >
+                    <Building2 size={13} />
+                    <span>Address</span>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onViewStatement(cust)}
+                    className="h-8 text-xs gap-1"
+                  >
+                    <FileText size={13} />
+                    <span>Statement</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive cursor-pointer"
+                    onClick={() => onDeleteCustomer(cust)}
+                    title="Delete Customer"
+                  >
+                    <Trash2 size={14} />
+                  </Button>
+                </div>
+              )
+            }
+          ]}
+          data={filteredCustomers}
+          rowKey={(cust) => cust}
+          pagination={true}
+          defaultPageSize={25}
+          pageSizeOptions={[10, 25, 50, 100, 'all']}
+          emptyMessage={search ? `No customer parties match "${search}".` : 'No customer accounts registered yet.'}
+        />
       </Card>
 
       {/* Customer Profile Modal */}

@@ -13,7 +13,8 @@ import {
   CheckCircle2,
   Clock,
   Coins,
-  Banknote
+  Banknote,
+  Plus
 } from 'lucide-react';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
@@ -21,6 +22,9 @@ import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Label } from './ui/Label';
 import { Badge } from './ui/Badge';
+import { Dialog } from './ui/Dialog';
+import { DataTable } from './ui/DataTable';
+import NewChallanForm from './NewChallanForm';
 import { formatCustomerWithUnit } from './lib/utils';
 
 const MONTH_OPTIONS = [
@@ -47,8 +51,10 @@ const YEAR_OPTIONS = [
 ];
 
 export default function ChallanList({
-  challans,
-  customers,
+  challans = [],
+  customers = [],
+  settings = {},
+  onSaveChallan,
   onEdit,
   onDelete,
   onViewSlip
@@ -56,15 +62,19 @@ export default function ChallanList({
   const [search, setSearch] = useState('');
   const [filterCustomer, setFilterCustomer] = useState('');
   const [filterDepartment, setFilterDepartment] = useState('all'); // 'all', 'TR', 'TB'
-  const [filterBillType, setFilterBillType] = useState('all'); // 'all', 'Bill Done', 'Bill Pending'
+  const [filterBillType, setFilterBillType] = useState('all'); // 'all', 'Bill Done', 'Bill Pending', 'Cash Payment'
   const [filterProcess, setFilterProcess] = useState('');
 
-  // Date Range Filters (Exact identical state to SupplierModule)
-  const [datePreset, setDatePreset] = useState('all'); // 'all', 'this-month', 'month', 'today', 'yesterday', 'this-week', 'custom'
+  // Date Range Filters
+  const [datePreset, setDatePreset] = useState('all');
   const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
   const [selectedMonth, setSelectedMonth] = useState(String(new Date().getMonth() + 1));
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
+
+  // In-page Modal State for Add / Edit Challan
+  const [formModalOpen, setFormModalOpen] = useState(false);
+  const [editingChallanItem, setEditingChallanItem] = useState(null);
 
   const formatDateDisplay = (dateStr) => {
     if (!dateStr) return '';
@@ -98,14 +108,16 @@ export default function ChallanList({
       return targetDate.getTime() === today.getTime();
     }
     if (datePreset === 'yesterday') {
-      const yest = new Date(today);
-      yest.setDate(yest.getDate() - 1);
-      return targetDate.getTime() === yest.getTime();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      return targetDate.getTime() === yesterday.getTime();
     }
     if (datePreset === 'this-week') {
-      const sevenDaysAgo = new Date(today);
-      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-      return targetDate >= sevenDaysAgo && targetDate <= today;
+      const day = today.getDay();
+      const diffToMonday = (day === 0 ? -6 : 1) - day;
+      const monday = new Date(today);
+      monday.setDate(today.getDate() + diffToMonday);
+      return targetDate >= monday && targetDate <= today;
     }
     if (datePreset === 'this-month') {
       return (
@@ -114,54 +126,60 @@ export default function ChallanList({
       );
     }
     if (datePreset === 'month') {
-      const selY = parseInt(selectedYear, 10);
-      const selM = parseInt(selectedMonth, 10) - 1;
-      return targetDate.getFullYear() === selY && targetDate.getMonth() === selM;
+      return (
+        targetDate.getMonth() + 1 === parseInt(selectedMonth, 10) &&
+        targetDate.getFullYear() === parseInt(selectedYear, 10)
+      );
     }
     if (datePreset === 'custom') {
-      if (fromDate) {
-        const [fy, fm, fd] = fromDate.split('-').map(Number);
-        const fDate = new Date(fy, fm - 1, fd);
-        if (targetDate < fDate) return false;
+      if (fromDate && toDate) {
+        return dateStr >= fromDate && dateStr <= toDate;
       }
-      if (toDate) {
-        const [ty, tm, td] = toDate.split('-').map(Number);
-        const tDate = new Date(ty, tm - 1, td, 23, 59, 59);
-        if (targetDate > tDate) return false;
-      }
-      return true;
+      if (fromDate) return dateStr >= fromDate;
+      if (toDate) return dateStr <= toDate;
     }
+
     return true;
   };
 
   const filteredChallans = useMemo(() => {
     return challans.filter(c => {
+      // 1. Search Query
       if (search.trim()) {
         const q = search.toLowerCase();
-        const match =
-          (c.serialNo || '').toLowerCase().includes(q) ||
-          (c.challanNo || '').toLowerCase().includes(q) ||
-          (c.customer || '').toLowerCase().includes(q) ||
-          (c.unit || '').toLowerCase().includes(q) ||
-          formatCustomerWithUnit(c.customer, c.unit).toLowerCase().includes(q) ||
-          (c.department || '').toLowerCase().includes(q) ||
-          (c.billType || '').toLowerCase().includes(q) ||
-          (c.billNo || '').toLowerCase().includes(q) ||
-          (c.item || '').toLowerCase().includes(q) ||
-          (c.styleNo || '').toLowerCase().includes(q) ||
-          (c.design || '').toLowerCase().includes(q) ||
-          (c.yourChallanNo || '').toLowerCase().includes(q) ||
-          (c.quantityDetails || '').toLowerCase().includes(q);
-        if (!match) return false;
+        const matchesSearch =
+          (c.serialNo && c.serialNo.toLowerCase().includes(q)) ||
+          (c.challanNo && c.challanNo.toLowerCase().includes(q)) ||
+          (c.customer && c.customer.toLowerCase().includes(q)) ||
+          (c.item && c.item.toLowerCase().includes(q)) ||
+          (c.design && c.design.toLowerCase().includes(q)) ||
+          (c.styleNo && c.styleNo.toLowerCase().includes(q)) ||
+          (c.billNo && c.billNo.toLowerCase().includes(q)) ||
+          (c.quantityDetails && c.quantityDetails.toLowerCase().includes(q));
+        if (!matchesSearch) return false;
       }
 
+      // 2. Customer
       if (filterCustomer && c.customer !== filterCustomer) return false;
-      if (filterDepartment !== 'all' && (c.department || 'TR') !== filterDepartment) return false;
+
+      // 3. Department
+      if (filterDepartment !== 'all' && c.department !== filterDepartment) return false;
+
+      // 4. Bill Status
       if (filterBillType !== 'all') {
         const bType = c.billType || 'Bill Pending';
         if (bType !== filterBillType) return false;
       }
-      if (filterProcess && c.processType !== filterProcess) return false;
+
+      // 5. Printing Type
+      if (filterProcess) {
+        const pTypes = Array.isArray(c.processTypes)
+          ? c.processTypes
+          : (c.processType ? c.processType.split(', ') : []);
+        if (!pTypes.some(t => t.includes(filterProcess))) return false;
+      }
+
+      // 6. Date Range
       if (!isDateInRange(c.date)) return false;
 
       return true;
@@ -180,7 +198,6 @@ export default function ChallanList({
     toDate
   ]);
 
-  // Summary Metrics
   const metrics = useMemo(() => {
     let totalAmount = 0;
     let trCount = 0;
@@ -219,6 +236,251 @@ export default function ChallanList({
     setFromDate('');
     setToDate('');
   };
+
+  // Open modal for new challan
+  const handleOpenNewModal = () => {
+    setEditingChallanItem(null);
+    setFormModalOpen(true);
+  };
+
+  // Open modal for editing existing challan
+  const handleOpenEditModal = (challan) => {
+    setEditingChallanItem(challan);
+    setFormModalOpen(true);
+  };
+
+  // Save handler from inside modal
+  const handleModalSave = async (payload, shouldPrint = false) => {
+    if (onSaveChallan) {
+      await onSaveChallan(payload, shouldPrint);
+    }
+    setFormModalOpen(false);
+    setEditingChallanItem(null);
+  };
+
+  // Table Columns Definition with Sticky Serial # and Sticky Actions
+  const tableColumns = useMemo(() => [
+    {
+      key: 'serial',
+      header: 'Serial #',
+      minWidth: '85px',
+      width: '85px',
+      sticky: 'left',
+      stickyOffset: '0px',
+      align: 'center',
+      render: (c) => (
+        <span className="font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground shadow-2xs">
+          {c.serialNo || '---'}
+        </span>
+      )
+    },
+    {
+      key: 'date',
+      header: 'Date',
+      minWidth: '95px',
+      width: '95px',
+      render: (c) => (
+        <div className="whitespace-nowrap text-muted-foreground font-medium">
+          <div>{formatDateDisplay(c.date)}</div>
+          {c.time && (
+            <div className="text-[10px] text-muted-foreground/75 font-mono">
+              {c.time}
+            </div>
+          )}
+        </div>
+      )
+    },
+    {
+      key: 'department',
+      header: 'Dept',
+      minWidth: '60px',
+      width: '60px',
+      align: 'center',
+      render: (c) => {
+        const dept = c.department || 'TR';
+        return (
+          <Badge
+            variant={dept === 'TR' ? 'default' : 'secondary'}
+            className={`text-[10px] font-bold px-1.5 py-0.5 ${
+              dept === 'TR'
+                ? 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-100'
+                : 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-100'
+            }`}
+          >
+            {dept}
+          </Badge>
+        );
+      }
+    },
+    {
+      key: 'challanNo',
+      header: 'Challan #',
+      minWidth: '85px',
+      width: '85px',
+      render: (c) => (
+        <span className="whitespace-nowrap text-foreground font-medium font-mono">
+          {c.challanNo || '-'}
+        </span>
+      )
+    },
+    {
+      key: 'customer',
+      header: 'Customer / Party',
+      minWidth: '150px',
+      render: (c) => (
+        <span className="font-semibold text-foreground">
+          {formatCustomerWithUnit(c.customer, c.unit) || '-'}
+        </span>
+      )
+    },
+    {
+      key: 'design',
+      header: 'Style & Design',
+      minWidth: '140px',
+      render: (c) => (
+        <div>
+          <div className="font-semibold text-foreground">{c.design || '-'}</div>
+          {c.styleNo && (
+            <div className="text-[10px] font-mono text-muted-foreground">
+              Style: {c.styleNo}
+            </div>
+          )}
+        </div>
+      )
+    },
+    {
+      key: 'item',
+      header: 'Item',
+      minWidth: '120px',
+      render: (c) => (
+        <div className="text-muted-foreground">
+          <div>{c.item || '-'}</div>
+          {c.bodyColour && (
+            <div className="text-[10px] text-muted-foreground">
+              Color: {c.bodyColour}
+            </div>
+          )}
+        </div>
+      )
+    },
+    {
+      key: 'printingType',
+      header: 'Printing Type',
+      minWidth: '130px',
+      render: (c) => (
+        <Badge variant="secondary" className="font-normal text-[10px]">
+          {c.processType === 'Other / Sticker / Return' && c.otherProcess
+            ? `Other (${c.otherProcess})`
+            : (c.processType || '-')}
+        </Badge>
+      )
+    },
+    {
+      key: 'billStatus',
+      header: 'Bill Status',
+      minWidth: '125px',
+      align: 'center',
+      render: (c) => {
+        const billType = c.billType || 'Bill Pending';
+        const isBilled = billType === 'Bill Done';
+        const isCash = billType === 'Cash Payment';
+
+        if (isCash) {
+          return (
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-400 px-2 py-0.5 rounded">
+              <Banknote size={11} />
+              <span>Cash{c.amount ? ` Rs.${c.amount}` : ''}{c.billNo ? ` (${c.billNo})` : ''}</span>
+            </span>
+          );
+        }
+        if (isBilled) {
+          return (
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+              <CheckCircle2 size={11} />
+              <span>Done {c.billNo ? `(#${c.billNo})` : ''}</span>
+            </span>
+          );
+        }
+        return (
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+            <Clock size={11} />
+            <span>Pending</span>
+          </span>
+        );
+      }
+    },
+    {
+      key: 'details',
+      header: 'Breakdown / Details',
+      minWidth: '220px',
+      render: (c) => (
+        <div className="text-foreground leading-snug line-clamp-2" title={c.quantityDetails}>
+          {c.quantityDetails || '-'}
+        </div>
+      )
+    },
+    {
+      key: 'amount',
+      header: 'Amount (Rs.)',
+      minWidth: '105px',
+      width: '105px',
+      align: 'right',
+      render: (c) => (
+        <span className="font-mono font-bold whitespace-nowrap text-emerald-700">
+          {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
+        </span>
+      )
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      minWidth: '105px',
+      width: '105px',
+      sticky: 'right',
+      stickyOffset: '0px',
+      align: 'center',
+      render: (c) => (
+        <div className="inline-flex items-center justify-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-foreground"
+            onClick={(e) => {
+              e.stopPropagation();
+              onViewSlip?.(c);
+            }}
+            title="Print / View Slip"
+          >
+            <Printer size={13} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-foreground"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpenEditModal(c);
+            }}
+            title="Edit Challan (Modal)"
+          >
+            <Pencil size={13} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete?.(c);
+            }}
+            title="Delete Challan"
+          >
+            <Trash2 size={13} />
+          </Button>
+        </div>
+      )
+    }
+  ], [onDelete, onViewSlip]);
 
   return (
     <div className="space-y-4">
@@ -288,7 +550,7 @@ export default function ChallanList({
       </div>
 
       {/* ========================================================= */}
-      {/* FILTERS BAR (Using UI components from SupplierModule)      */}
+      {/* FILTERS & ACTION BAR                                      */}
       {/* ========================================================= */}
       <Card className="p-4 bg-card shadow-xs border-border">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
@@ -298,10 +560,10 @@ export default function ChallanList({
               Search Entries
             </Label>
             <div className="relative">
-              <Search size={14} className="absolute left-2.5 top-2.5 text-muted-foreground pointer-events-none" />
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 id="search-challans"
-                placeholder="Search serial, party, style, bill #..."
+                placeholder="Search serial, party, style, item..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-8 text-xs h-9 bg-background"
@@ -310,152 +572,140 @@ export default function ChallanList({
           </div>
 
           {/* Customer / Party */}
-          <div className="md:col-span-3">
-            <Label htmlFor="filter-customer" className="text-xs font-semibold mb-1 block">
+          <div className="md:col-span-2">
+            <Label htmlFor="filter-cust" className="text-xs font-semibold mb-1 block">
               Customer / Party
             </Label>
             <Select
-              id="filter-customer"
+              id="filter-cust"
               value={filterCustomer}
               onChange={(val) => setFilterCustomer(val)}
-              options={[
-                { value: '', label: 'All Customers / Parties' },
-                ...customers.map((c) => ({ value: c, label: c })),
-              ]}
-              placeholder="All Customers / Parties"
-              searchable={true}
-              className="text-xs"
+              options={[{ value: '', label: 'All Customers' }, ...customers]}
+              placeholder="All Customers"
+              className="text-xs h-9"
             />
           </div>
 
-          {/* Department (TR / TB) */}
-          <div className="md:col-span-2">
-            <Label htmlFor="filter-department" className="text-xs font-semibold mb-1 block">
-              Department
+          {/* Department */}
+          <div className="md:col-span-1">
+            <Label htmlFor="filter-dept" className="text-xs font-semibold mb-1 block">
+              Dept
             </Label>
             <Select
-              id="filter-department"
+              id="filter-dept"
               value={filterDepartment}
               onChange={(val) => setFilterDepartment(val)}
               options={[
-                { value: 'all', label: 'All Departments' },
-                { value: 'TR', label: 'TR Department' },
-                { value: 'TB', label: 'TB Department' },
+                { value: 'all', label: 'All Dept' },
+                { value: 'TR', label: 'TR' },
+                { value: 'TB', label: 'TB' }
               ]}
-              searchable={false}
-              className="text-xs"
+              className="text-xs h-9"
             />
           </div>
 
           {/* Bill Status */}
           <div className="md:col-span-2">
-            <Label htmlFor="filter-bill-type" className="text-xs font-semibold mb-1 block">
+            <Label htmlFor="filter-bill" className="text-xs font-semibold mb-1 block">
               Bill Status
             </Label>
             <Select
-              id="filter-bill-type"
+              id="filter-bill"
               value={filterBillType}
               onChange={(val) => setFilterBillType(val)}
               options={[
-                { value: 'all', label: 'All Bill Statuses' },
+                { value: 'all', label: 'All Status' },
                 { value: 'Bill Done', label: 'Bill Done' },
                 { value: 'Bill Pending', label: 'Bill Pending' },
-                { value: 'Cash Payment', label: 'Cash Payment (نقدی)' },
+                { value: 'Cash Payment', label: 'Cash Payment (نقدی)' }
               ]}
-              searchable={false}
-              className="text-xs"
+              className="text-xs h-9"
             />
           </div>
 
-          {/* Date Range Preset */}
+          {/* Date Presets */}
           <div className="md:col-span-2">
-            <div className="flex items-center justify-between mb-1">
-              <Label htmlFor="filter-date-preset" className="text-xs font-semibold block">
-                Date Range
-              </Label>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
-                title="Reset Filters"
-              >
-                <RotateCcw size={10} />
-                <span>Reset</span>
-              </button>
-            </div>
+            <Label htmlFor="filter-date-preset" className="text-xs font-semibold mb-1 block">
+              Date Filter
+            </Label>
             <Select
               id="filter-date-preset"
               value={datePreset}
               onChange={(val) => setDatePreset(val)}
               options={[
-                { value: 'all', label: 'All Recorded Dates' },
-                { value: 'month', label: '📅 Specific Month (Year & Month)' },
-                { value: 'this-month', label: 'This Month' },
-                { value: 'this-week', label: 'This Week / Past 7 Days' },
+                { value: 'all', label: 'All Time' },
                 { value: 'today', label: 'Today' },
                 { value: 'yesterday', label: 'Yesterday' },
-                { value: 'custom', label: 'Custom Date Range' },
+                { value: 'this-week', label: 'This Week' },
+                { value: 'this-month', label: 'This Month' },
+                { value: 'month', label: 'By Specific Month' },
+                { value: 'custom', label: 'Custom Date Range' }
               ]}
-              searchable={false}
-              className="text-xs"
+              className="text-xs h-9"
             />
+          </div>
+
+          {/* Buttons: New Challan Modal + Reset */}
+          <div className="md:col-span-2 flex items-center justify-end gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleOpenNewModal}
+              className="h-9 text-xs font-bold gap-1.5 shadow-sm bg-primary hover:bg-primary/90 text-primary-foreground"
+            >
+              <Plus size={14} />
+              <span>New Challan</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleResetFilters}
+              className="h-9 text-xs gap-1.5"
+              title="Reset all filters"
+            >
+              <RotateCcw size={13} />
+              <span>Reset</span>
+            </Button>
           </div>
         </div>
 
-        {/* Sub-Filter: Specific Month Selection (Identical to SupplierModule) */}
+        {/* Sub-Filter: By Specific Month */}
         {datePreset === 'month' && (
-          <div className="mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-4 bg-primary/5 p-3 rounded-lg border border-primary/20 animate-in fade-in">
-            <div className="flex items-center gap-2">
-              <Label htmlFor="filter-year" className="text-xs font-bold text-slate-800">
-                Year:
-              </Label>
-              <div className="w-32">
-                <Select
-                  id="filter-year"
-                  value={String(selectedYear)}
-                  onChange={(val) => setSelectedYear(val)}
-                  options={YEAR_OPTIONS}
-                  searchable={false}
-                  className="text-xs"
-                />
-              </div>
+          <div className="mt-3.5 pt-3 border-t border-border flex flex-wrap items-center gap-3 bg-muted/40 p-3 rounded-lg animate-in fade-in">
+            <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
+              <Calendar size={13} className="text-primary" /> Select Period:
+            </span>
+            <div className="w-36">
+              <Select
+                id="filter-month"
+                value={selectedMonth}
+                onChange={(val) => setSelectedMonth(val)}
+                options={MONTH_OPTIONS}
+                className="text-xs h-9"
+              />
             </div>
-
-            <div className="flex items-center gap-2">
-              <Label htmlFor="filter-month" className="text-xs font-bold text-slate-800">
-                Month:
-              </Label>
-              <div className="w-48">
-                <Select
-                  id="filter-month"
-                  value={String(selectedMonth)}
-                  onChange={(val) => setSelectedMonth(val)}
-                  options={MONTH_OPTIONS}
-                  searchable={true}
-                  className="text-xs"
-                />
-              </div>
+            <div className="w-28">
+              <Select
+                id="filter-year"
+                value={selectedYear}
+                onChange={(val) => setSelectedYear(val)}
+                options={YEAR_OPTIONS}
+                className="text-xs h-9"
+              />
             </div>
-
-            <div className="text-xs text-slate-700 font-semibold flex items-center gap-1.5 ml-auto bg-white px-3 py-1.5 rounded-md border border-slate-200 shadow-2xs">
-              <Calendar size={14} className="text-primary" />
-              <span>
-                Period Range:{' '}
-                <strong>
-                  01/{String(selectedMonth).padStart(2, '0')}/{selectedYear}
-                </strong>{' '}
-                to{' '}
-                <strong>
-                  {String(
-                    new Date(
-                      Number(selectedYear),
-                      Number(selectedMonth),
-                      0
-                    ).getDate()
-                  ).padStart(2, '0')}
-                  /{String(selectedMonth).padStart(2, '0')}/{selectedYear}
-                </strong>
-              </span>
+            <div className="text-xs text-muted-foreground ml-auto">
+              Selected range:{' '}
+              <strong className="text-foreground font-mono">
+                01/{String(selectedMonth).padStart(2, '0')}/{selectedYear} to{' '}
+                {String(
+                  new Date(
+                    Number(selectedYear),
+                    Number(selectedMonth),
+                    0
+                  ).getDate()
+                ).padStart(2, '0')}
+                /{String(selectedMonth).padStart(2, '0')}/{selectedYear}
+              </strong>
             </div>
           </div>
         )}
@@ -492,179 +742,51 @@ export default function ChallanList({
       </Card>
 
       {/* ========================================================= */}
-      {/* MAIN DATA TABLE                                           */}
+      {/* MAIN DATA TABLE WITH PAGINATION & STICKY COLUMNS          */}
       {/* ========================================================= */}
       <Card className="shadow-xs border border-border overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-border bg-muted/50 text-muted-foreground font-semibold text-[11px]">
-                <th className="py-2.5 px-3 w-10 text-center">#</th>
-                <th className="py-2.5 px-3 w-20">Date</th>
-                <th className="py-2.5 px-3 w-16">Serial #</th>
-                <th className="py-2.5 px-2.5 w-14 text-center">Dept</th>
-                <th className="py-2.5 px-3 w-20">Challan #</th>
-                <th className="py-2.5 px-3 min-w-[130px]">Customer / Party</th>
-                <th className="py-2.5 px-3 min-w-[120px]">Style & Design</th>
-                <th className="py-2.5 px-3 min-w-[100px]">Item</th>
-                <th className="py-2.5 px-3 min-w-[110px]">Printing Type</th>
-                <th className="py-2.5 px-3 min-w-[110px] text-center">Bill Status</th>
-                <th className="py-2.5 px-3 min-w-[200px]">Breakdown / Details</th>
-                <th className="py-2.5 px-3 w-24 text-right">Amount (Rs.)</th>
-                <th className="py-2.5 px-3 w-24 text-center">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filteredChallans.length === 0 ? (
-                <tr>
-                  <td colSpan={13} className="py-12 text-center text-muted-foreground">
-                    <FileText className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
-                    No delivery challans match your criteria.
-                  </td>
-                </tr>
-              ) : (
-                filteredChallans.map((c, idx) => {
-                  const dept = c.department || 'TR';
-                  const billType = c.billType || 'Bill Pending';
-                  const isBilled = billType === 'Bill Done';
-                  const isCash = billType === 'Cash Payment';
-
-                  return (
-                    <tr key={c.id || idx} className="hover:bg-muted/30 transition-colors">
-                      <td className="py-2.5 px-3 text-center text-muted-foreground font-mono text-[11px]">
-                        {idx + 1}
-                      </td>
-
-                      <td className="py-2.5 px-3 whitespace-nowrap text-muted-foreground font-medium">
-                        <div>{formatDateDisplay(c.date)}</div>
-                        {c.time && (
-                          <div className="text-[10px] text-muted-foreground/75 font-mono">
-                            {c.time}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-2.5 px-3 whitespace-nowrap">
-                        <span className="font-mono font-bold text-xs bg-muted px-2 py-0.5 rounded border border-border text-foreground">
-                          {c.serialNo || '---'}
-                        </span>
-                      </td>
-
-                      <td className="py-2.5 px-2.5 text-center">
-                        <Badge
-                          variant={dept === 'TR' ? 'default' : 'secondary'}
-                          className={`text-[10px] font-bold px-1.5 py-0.5 ${
-                            dept === 'TR'
-                              ? 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-100'
-                              : 'bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-100'
-                          }`}
-                        >
-                          {dept}
-                        </Badge>
-                      </td>
-
-                      <td className="py-2.5 px-3 whitespace-nowrap text-foreground font-medium font-mono">
-                        {c.challanNo || '-'}
-                      </td>
-
-                      <td className="py-2.5 px-3 font-semibold text-foreground">
-                        {formatCustomerWithUnit(c.customer, c.unit) || '-'}
-                      </td>
-
-                      <td className="py-2.5 px-3">
-                        <div className="font-semibold text-foreground">{c.design || '-'}</div>
-                        {c.styleNo && (
-                          <div className="text-[10px] font-mono text-muted-foreground">
-                            Style: {c.styleNo}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-2.5 px-3 text-muted-foreground">
-                        <div>{c.item || '-'}</div>
-                        {c.bodyColour && (
-                          <div className="text-[10px] text-muted-foreground">
-                            Color: {c.bodyColour}
-                          </div>
-                        )}
-                      </td>
-
-                      <td className="py-2.5 px-3">
-                        <Badge variant="secondary" className="font-normal text-[10px]">
-                          {c.processType === 'Other / Sticker / Return' && c.otherProcess
-                            ? `Other (${c.otherProcess})`
-                            : (c.processType || '-')}
-                        </Badge>
-                      </td>
-
-                      <td className="py-2.5 px-3 text-center">
-                        {isCash ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-400 px-2 py-0.5 rounded">
-                            <Banknote size={11} />
-                            <span>Cash{c.amount ? ` Rs.${c.amount}` : ''}{c.billNo ? ` (${c.billNo})` : ''}</span>
-                          </span>
-                        ) : isBilled ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                            <CheckCircle2 size={11} />
-                            <span>Done {c.billNo ? `(#${c.billNo})` : ''}</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
-                            <Clock size={11} />
-                            <span>Pending</span>
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-2.5 px-3">
-                        <div className="text-foreground leading-snug line-clamp-2" title={c.quantityDetails}>
-                          {c.quantityDetails || '-'}
-                        </div>
-                      </td>
-
-                      <td className="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap text-emerald-700">
-                        {c.amount ? `Rs. ${formatNumber(c.amount)}` : '-'}
-                      </td>
-
-                      <td className="py-2.5 px-3 text-center">
-                        <div className="inline-flex items-center justify-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 text-muted-foreground hover:text-foreground"
-                            onClick={() => onViewSlip(c)}
-                            title="Print / View Slip"
-                          >
-                            <Printer size={13} />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 text-muted-foreground hover:text-foreground"
-                            onClick={() => onEdit(c)}
-                            title="Edit Challan"
-                          >
-                            <Pencil size={13} />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                            onClick={() => onDelete(c)}
-                            title="Delete Challan"
-                          >
-                            <Trash2 size={13} />
-                          </Button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={tableColumns}
+          data={filteredChallans}
+          rowKey={(c) => c.id || c.serialNo}
+          pagination={true}
+          defaultPageSize={25}
+          pageSizeOptions={[10, 25, 50, 100, 'all']}
+          emptyMessage="No delivery challans match your criteria."
+        />
       </Card>
+
+      {/* ========================================================= */}
+      {/* IN-PAGE DIALOG MODAL FOR NEW / EDIT CHALLAN               */}
+      {/* ========================================================= */}
+      <Dialog
+        isOpen={formModalOpen}
+        onClose={() => {
+          setFormModalOpen(false);
+          setEditingChallanItem(null);
+        }}
+        title={editingChallanItem ? `Edit Challan #${editingChallanItem.serialNo}` : 'New Delivery Challan / Gate Pass'}
+        description={
+          editingChallanItem
+            ? 'Update challan information. Table will refresh automatically upon save.'
+            : 'Fill details below to generate delivery challan slip. Updates in real-time.'
+        }
+        maxWidth="max-w-4xl"
+        contentClassName="p-0 overflow-y-auto"
+      >
+        <NewChallanForm
+          initialChallan={editingChallanItem}
+          customers={customers}
+          challans={challans}
+          settings={settings}
+          onSave={handleModalSave}
+          onCancelEdit={() => {
+            setFormModalOpen(false);
+            setEditingChallanItem(null);
+          }}
+          isModal={true}
+        />
+      </Dialog>
     </div>
   );
 }

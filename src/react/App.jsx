@@ -532,6 +532,8 @@ function App() {
             <ChallanList
               challans={db.challans || []}
               customers={db.customers || []}
+              settings={db.settings || {}}
+              onSaveChallan={handleSaveChallan}
               onEdit={(challan) => {
                 setEditingChallan(challan);
                 setActiveTab('new');
