@@ -24,7 +24,11 @@ import {
   ZoomOut,
   Settings,
   X,
-  Clock
+  Clock,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  Filter
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from './ui/Card';
 import { Button } from './ui/Button';
@@ -176,6 +180,16 @@ export default function BillGenerator({
   const autoScrollIntervalRef = useRef(null);
   const [printMode, setPrintMode] = useState('both'); // 'both' (Real + Duplicate), 'original' (Real only), 'duplicate' (Duplicate only)
   const [previewSource, setPreviewSource] = useState('create'); // 'create' or 'history'
+
+  // Sorting States for History List & Summary Report
+  const [historySortBy, setHistorySortBy] = useState('date_desc'); // 'date_desc', 'date_asc', 'created_desc', 'created_asc', 'invoice_asc', 'invoice_desc', 'amount_desc', 'amount_asc', 'customer_asc', 'customer_desc'
+  const [summarySortBy, setSummarySortBy] = useState('invoice_asc'); // Default Invoice Number wise as requested
+
+  // Date Range & Date Type Filtering States (Invoice Date vs Created Date)
+  const [dateFilterType, setDateFilterType] = useState('invoiceDate'); // 'invoiceDate' | 'createdAt'
+  const [datePreset, setDatePreset] = useState('all'); // 'all', 'today', 'this_month', 'last_month', 'custom'
+  const [filterFromDate, setFilterFromDate] = useState('');
+  const [filterToDate, setFilterToDate] = useState('');
 
   // Modal for Invoice Preview Settings (Due Date, Terms, Bulk Party Bill To)
   const [previewSettingsModal, setPreviewSettingsModal] = useState({
@@ -510,18 +524,171 @@ export default function BillGenerator({
     return challans.filter(c => (c.customer || '').trim().toLowerCase() === custLower);
   }, [selectedCustomer, challans]);
 
-  // Filtered saved bills for history search
-  const filteredSavedBills = useMemo(() => {
-    if (!historySearch.trim()) return savedBills;
-    const q = historySearch.trim().toLowerCase();
-    return savedBills.filter(b => {
-      const inv = String(b.invoiceNo || '').toLowerCase();
-      const cust = String(b.customer || '').toLowerCase();
-      const desc = String(b.itemDescription || '').toLowerCase();
-      const itemsText = (b.items || []).map(it => it.itemDescription || '').join(' ').toLowerCase();
-      return inv.includes(q) || cust.includes(q) || desc.includes(q) || itemsText.includes(q);
+  // Date Extraction Helpers for Invoices & System Creation Timestamps
+  const getBillCreatedDate = (bill) => {
+    if (!bill) return '';
+    if (bill.createdAt) {
+      try {
+        const d = new Date(bill.createdAt);
+        if (!isNaN(d.getTime())) return d.toISOString().split('T')[0];
+      } catch (e) {}
+    }
+    if (bill.id && typeof bill.id === 'string' && bill.id.startsWith('inv_')) {
+      const parts = bill.id.split('_');
+      const ts = parseInt(parts[1], 10);
+      if (!isNaN(ts) && ts > 1000000000000) {
+        try {
+          return new Date(ts).toISOString().split('T')[0];
+        } catch (e) {}
+      }
+    }
+    return bill.invoiceDate || '';
+  };
+
+  const getBillInvoiceDate = (bill) => {
+    if (!bill || !bill.invoiceDate) return '';
+    const match = String(bill.invoiceDate).match(/^\d{4}-\d{2}-\d{2}/);
+    if (match) return match[0];
+    try {
+      const d = new Date(bill.invoiceDate);
+      if (!isNaN(d.getTime())) return d.toISOString().split('T')[0];
+    } catch (e) {}
+    return String(bill.invoiceDate);
+  };
+
+  // Robust multi-criteria sorter for bills (Invoice #, Dates, Amount, Customer)
+  const sortBills = (billsList, sortBy) => {
+    if (!Array.isArray(billsList)) return [];
+    const list = [...billsList];
+    return list.sort((a, b) => {
+      switch (sortBy) {
+        case 'invoice_asc':
+          return String(a.invoiceNo || '').localeCompare(String(b.invoiceNo || ''), undefined, { numeric: true, sensitivity: 'base' });
+        case 'invoice_desc':
+          return String(b.invoiceNo || '').localeCompare(String(a.invoiceNo || ''), undefined, { numeric: true, sensitivity: 'base' });
+        case 'date_desc': {
+          const da = new Date(a.invoiceDate || 0).getTime() || 0;
+          const db = new Date(b.invoiceDate || 0).getTime() || 0;
+          if (db !== da) return db - da;
+          return String(b.invoiceNo || '').localeCompare(String(a.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'date_asc': {
+          const da = new Date(a.invoiceDate || 0).getTime() || 0;
+          const db = new Date(b.invoiceDate || 0).getTime() || 0;
+          if (da !== db) return da - db;
+          return String(a.invoiceNo || '').localeCompare(String(b.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'created_desc': {
+          const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
+          const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
+          if (db !== da) return db - da;
+          return String(b.invoiceNo || '').localeCompare(String(a.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'created_asc': {
+          const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
+          const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
+          if (da !== db) return da - db;
+          return String(a.invoiceNo || '').localeCompare(String(b.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'amount_desc': {
+          const diff = (parseFloat(b.amount) || 0) - (parseFloat(a.amount) || 0);
+          if (diff !== 0) return diff;
+          return String(b.invoiceNo || '').localeCompare(String(a.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'amount_asc': {
+          const diff = (parseFloat(a.amount) || 0) - (parseFloat(b.amount) || 0);
+          if (diff !== 0) return diff;
+          return String(a.invoiceNo || '').localeCompare(String(b.invoiceNo || ''), undefined, { numeric: true });
+        }
+        case 'customer_asc':
+          return String(a.customer || '').localeCompare(String(b.customer || ''));
+        case 'customer_desc':
+          return String(b.customer || '').localeCompare(String(a.customer || ''));
+        default:
+          return 0;
+      }
     });
-  }, [savedBills, historySearch]);
+  };
+
+  // Quick Preset Date Ranges Handlers
+  const handleDatePresetChange = (preset) => {
+    setDatePreset(preset);
+    const now = new Date();
+    if (preset === 'all') {
+      setFilterFromDate('');
+      setFilterToDate('');
+    } else if (preset === 'today') {
+      const todayStr = now.toISOString().split('T')[0];
+      setFilterFromDate(todayStr);
+      setFilterToDate(todayStr);
+    } else if (preset === 'this_month') {
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      setFilterFromDate(firstDay.toISOString().split('T')[0]);
+      setFilterToDate(lastDay.toISOString().split('T')[0]);
+    } else if (preset === 'last_month') {
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const firstDay = new Date(year, month - 1, 1);
+      const lastDay = new Date(year, month, 0);
+      setFilterFromDate(firstDay.toISOString().split('T')[0]);
+      setFilterToDate(lastDay.toISOString().split('T')[0]);
+    }
+  };
+
+  const handleClearDateFilter = () => {
+    setDatePreset('all');
+    setFilterFromDate('');
+    setFilterToDate('');
+  };
+
+  // Filtered & sorted saved bills for history search & date range
+  const filteredSavedBills = useMemo(() => {
+    let result = savedBills;
+
+    // 1. Text Search Filter (Invoice #, Customer, Description, Items)
+    if (historySearch.trim()) {
+      const q = historySearch.trim().toLowerCase();
+      result = result.filter(b => {
+        const inv = String(b.invoiceNo || '').toLowerCase();
+        const cust = String(b.customer || '').toLowerCase();
+        const desc = String(b.itemDescription || '').toLowerCase();
+        const itemsText = (b.items || []).map(it => it.itemDescription || '').join(' ').toLowerCase();
+        return inv.includes(q) || cust.includes(q) || desc.includes(q) || itemsText.includes(q);
+      });
+    }
+
+    // 2. Date Filter (Invoice Date or Created Date)
+    if (filterFromDate || filterToDate) {
+      result = result.filter(b => {
+        const dStr = dateFilterType === 'createdAt' ? getBillCreatedDate(b) : getBillInvoiceDate(b);
+        if (!dStr) return false;
+        if (filterFromDate && dStr < filterFromDate) return false;
+        if (filterToDate && dStr > filterToDate) return false;
+        return true;
+      });
+    }
+
+    return sortBills(result, historySortBy);
+  }, [savedBills, historySearch, dateFilterType, filterFromDate, filterToDate, historySortBy]);
+
+  const handleHistoryHeaderSort = (field) => {
+    if (field === 'invoice') {
+      setHistorySortBy(prev => prev === 'invoice_asc' ? 'invoice_desc' : 'invoice_asc');
+    } else if (field === 'date') {
+      if (dateFilterType === 'createdAt') {
+        setHistorySortBy(prev => prev === 'created_desc' ? 'created_asc' : 'created_desc');
+      } else {
+        setHistorySortBy(prev => prev === 'date_desc' ? 'date_asc' : 'date_desc');
+      }
+    } else if (field === 'customer') {
+      setHistorySortBy(prev => prev === 'customer_asc' ? 'customer_desc' : 'customer_asc');
+    } else if (field === 'amount') {
+      setHistorySortBy(prev => prev === 'amount_desc' ? 'amount_asc' : 'amount_desc');
+    }
+  };
 
   // Batch Multi-Bill Print Pages Calculation (supports Real + Duplicate, Real Only, Duplicate Only)
   const previewPages = useMemo(() => {
@@ -745,7 +912,8 @@ export default function BillGenerator({
     if (selectedBillIds.length === 0) return;
     const selected = savedBills.filter(b => selectedBillIds.includes(b.id));
     if (selected.length === 0) return;
-    const preparedSelected = selected.map(b => ({
+    const sortedSelected = sortBills(selected, historySortBy);
+    const preparedSelected = sortedSelected.map(b => ({
       ...b,
       showDueDate: b.showDueDate !== false,
       showTerms: b.showTerms !== false
@@ -762,6 +930,7 @@ export default function BillGenerator({
 
   const handleGenerateSummaryReport = () => {
     if (selectedBillIds.length === 0) return;
+    setSummarySortBy('invoice_asc'); // Default strictly to Invoice Number wise as requested
     setActiveTab('summary');
     if (onPreviewToggle) onPreviewToggle(true);
   };
@@ -1306,8 +1475,9 @@ export default function BillGenerator({
   // Summary Report Generation for Selected Invoices (Direct Compact Table View & Printing)
   const summarySelectedBills = useMemo(() => {
     if (selectedBillIds.length === 0) return [];
-    return savedBills.filter(b => selectedBillIds.includes(b.id));
-  }, [selectedBillIds, savedBills]);
+    const selected = savedBills.filter(b => selectedBillIds.includes(b.id));
+    return sortBills(selected, summarySortBy);
+  }, [selectedBillIds, savedBills, summarySortBy]);
 
   const summaryTotalAmount = useMemo(() => {
     return summarySelectedBills.reduce((acc, b) => acc + (parseFloat(b.amount) || 0), 0);
@@ -1481,8 +1651,8 @@ export default function BillGenerator({
         `}</style>
 
         {/* Toolbar (Hidden in Print) */}
-        <div className="preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2.5 shrink-0">
-          <div className="flex items-center gap-2">
+        <div className="preview-toolbar no-print flex flex-wrap items-center justify-between border-b border-border bg-card px-4 py-2.5 shrink-0 gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -1499,6 +1669,27 @@ export default function BillGenerator({
             <Badge variant="secondary" className="font-mono text-xs px-2.5 py-0.5">
               {summarySelectedBills.length} Invoices ({summaryPages.length} {summaryPages.length === 1 ? 'Page' : 'Pages'})
             </Badge>
+
+            {/* Sort Selector in Summary Report */}
+            <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-300 rounded-md px-2.5 py-1 text-xs">
+              <ArrowUpDown size={13} className="text-slate-700 shrink-0" />
+              <span className="text-slate-600 font-bold text-[11px] whitespace-nowrap">Sort Report:</span>
+              <select
+                value={summarySortBy}
+                onChange={(e) => setSummarySortBy(e.target.value)}
+                className="bg-white font-bold text-slate-900 border border-slate-300 rounded px-2 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs"
+                title="Sort summary report items"
+              >
+                <option value="invoice_asc">Invoice # (001 → 999 Low to High)</option>
+                <option value="invoice_desc">Invoice # (999 → 001 High to Low)</option>
+                <option value="date_desc">Date (Newest First)</option>
+                <option value="date_asc">Date (Oldest First)</option>
+                <option value="amount_desc">Amount (High to Low)</option>
+                <option value="amount_asc">Amount (Low to High)</option>
+                <option value="customer_asc">Customer Name (A to Z)</option>
+                <option value="customer_desc">Customer Name (Z to A)</option>
+              </select>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -1563,10 +1754,58 @@ export default function BillGenerator({
                     <thead>
                       <tr>
                         <th style={{ width: '45px', textAlign: 'center' }}>#</th>
-                        <th style={{ width: '100px', textAlign: 'center' }}>Date</th>
-                        <th style={{ width: '120px', textAlign: 'center' }}>Invoice #</th>
-                        <th style={{ textAlign: 'left' }}>Customer / Party Name</th>
-                        <th style={{ width: '130px', textAlign: 'right' }}>Amount (Rs.)</th>
+                        <th
+                          onClick={() => setSummarySortBy(s => s === 'date_desc' ? 'date_asc' : 'date_desc')}
+                          className="cursor-pointer select-none hover:bg-slate-200"
+                          style={{ width: '100px', textAlign: 'center' }}
+                          title="Click to sort by Date"
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
+                            <span>Date</span>
+                            <span className="no-print" style={{ fontSize: '9px', color: '#2563eb' }}>
+                              {summarySortBy === 'date_desc' ? '▼' : summarySortBy === 'date_asc' ? '▲' : ''}
+                            </span>
+                          </div>
+                        </th>
+                        <th
+                          onClick={() => setSummarySortBy(s => s === 'invoice_asc' ? 'invoice_desc' : 'invoice_asc')}
+                          className="cursor-pointer select-none hover:bg-slate-200"
+                          style={{ width: '120px', textAlign: 'center' }}
+                          title="Click to sort by Invoice #"
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
+                            <span>Invoice #</span>
+                            <span className="no-print" style={{ fontSize: '9px', color: '#2563eb' }}>
+                              {summarySortBy === 'invoice_asc' ? '▲' : summarySortBy === 'invoice_desc' ? '▼' : ''}
+                            </span>
+                          </div>
+                        </th>
+                        <th
+                          onClick={() => setSummarySortBy(s => s === 'customer_asc' ? 'customer_desc' : 'customer_asc')}
+                          className="cursor-pointer select-none hover:bg-slate-200"
+                          style={{ textAlign: 'left' }}
+                          title="Click to sort by Customer"
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                            <span>Customer / Party Name</span>
+                            <span className="no-print" style={{ fontSize: '9px', color: '#2563eb' }}>
+                              {summarySortBy === 'customer_asc' ? '▲' : summarySortBy === 'customer_desc' ? '▼' : ''}
+                            </span>
+                          </div>
+                        </th>
+                        <th
+                          onClick={() => setSummarySortBy(s => s === 'amount_desc' ? 'amount_asc' : 'amount_desc')}
+                          className="cursor-pointer select-none hover:bg-slate-200"
+                          style={{ width: '130px', textAlign: 'right' }}
+                          title="Click to sort by Amount"
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '3px' }}>
+                            <span>Amount (Rs.)</span>
+                            <span className="no-print" style={{ fontSize: '9px', color: '#2563eb' }}>
+                              {summarySortBy === 'amount_desc' ? '▼' : summarySortBy === 'amount_asc' ? '▲' : ''}
+                            </span>
+                          </div>
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -3315,8 +3554,8 @@ export default function BillGenerator({
                   View, edit, reprint, or manage all generated customer bills
                 </CardDescription>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="relative w-64">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative w-56 sm:w-64">
                   <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                   <Input
                     placeholder="Search invoice #, customer, item..."
@@ -3325,6 +3564,30 @@ export default function BillGenerator({
                     className="h-8 pl-8 text-xs bg-card"
                   />
                 </div>
+
+                {/* Sort Selector Dropdown */}
+                <div className="flex items-center gap-1.5 bg-card border border-border rounded-md px-2.5 h-8 text-xs shadow-2xs">
+                  <ArrowUpDown size={13} className="text-primary shrink-0" />
+                  <span className="text-muted-foreground font-semibold text-[11px] whitespace-nowrap">Sort:</span>
+                  <select
+                    value={historySortBy}
+                    onChange={(e) => setHistorySortBy(e.target.value)}
+                    className="bg-transparent font-bold text-foreground text-xs focus:outline-none cursor-pointer pr-1"
+                    title="Change invoice list sorting"
+                  >
+                    <option value="date_desc">Invoice Date: Latest First</option>
+                    <option value="date_asc">Invoice Date: Oldest First</option>
+                    <option value="created_desc">Created Date: Latest First (تازہ اینٹری)</option>
+                    <option value="created_asc">Created Date: Oldest First (پرانی اینٹری)</option>
+                    <option value="invoice_asc">Invoice # (001 → 999)</option>
+                    <option value="invoice_desc">Invoice # (999 → 001)</option>
+                    <option value="amount_desc">Amount (High to Low)</option>
+                    <option value="amount_asc">Amount (Low to High)</option>
+                    <option value="customer_asc">Customer (A → Z)</option>
+                    <option value="customer_desc">Customer (Z → A)</option>
+                  </select>
+                </div>
+
                 <Button
                   variant="default"
                   size="sm"
@@ -3332,7 +3595,7 @@ export default function BillGenerator({
                     handleCancelEdit();
                     setActiveTab('create');
                   }}
-                  className="text-xs gap-1 cursor-pointer font-bold shrink-0"
+                  className="h-8 text-xs gap-1 cursor-pointer font-bold shrink-0"
                 >
                   <Plus size={14} />
                   <span>New Invoice</span>
@@ -3340,6 +3603,114 @@ export default function BillGenerator({
               </div>
             </div>
           </CardHeader>
+
+          {/* Date Filter Bar (Filter by Invoice Date vs Created Date) */}
+          <div className="bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-1.5 text-foreground font-bold">
+                <Calendar size={14} className="text-primary shrink-0" />
+                <span>Filter By:</span>
+              </div>
+
+              {/* Date Type Selector (Invoice Date vs Created Date) */}
+              <div className="flex items-center bg-card border border-border rounded-md p-0.5 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setDateFilterType('invoiceDate')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded cursor-pointer transition-all ${
+                    dateFilterType === 'invoiceDate'
+                      ? 'bg-primary text-primary-foreground shadow-xs font-bold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                  title="Filter by printed Invoice Date (بل کی تاریخ)"
+                >
+                  Invoice Date (بل کی تاریخ)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDateFilterType('createdAt')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded cursor-pointer transition-all ${
+                    dateFilterType === 'createdAt'
+                      ? 'bg-primary text-primary-foreground shadow-xs font-bold'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                  title="Filter by system entry / creation date (سسٹم اینٹری تاریخ)"
+                >
+                  Created Date (اینٹری تاریخ)
+                </button>
+              </div>
+
+              {/* Quick Presets */}
+              <div className="flex items-center gap-1">
+                {[
+                  { id: 'all', label: 'All' },
+                  { id: 'today', label: 'Today' },
+                  { id: 'this_month', label: 'This Month' },
+                  { id: 'last_month', label: 'Last Month' },
+                  { id: 'custom', label: 'Custom' }
+                ].map(preset => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => handleDatePresetChange(preset.id)}
+                    className={`px-2.5 py-1 text-xs rounded-md border cursor-pointer font-medium transition-all ${
+                      datePreset === preset.id
+                        ? 'bg-foreground text-background border-foreground font-bold'
+                        : 'bg-card text-muted-foreground border-border hover:bg-muted/50 hover:text-foreground'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Custom Date Pickers */}
+              {(datePreset === 'custom' || datePreset !== 'all') && (
+                <div className="flex items-center gap-1.5 bg-card border border-border rounded-md px-2 py-1 shadow-2xs">
+                  <span className="text-[11px] text-muted-foreground font-semibold">From:</span>
+                  <input
+                    type="date"
+                    value={filterFromDate}
+                    onChange={(e) => {
+                      setFilterFromDate(e.target.value);
+                      setDatePreset('custom');
+                    }}
+                    className="text-xs font-bold bg-transparent border-0 focus:outline-none cursor-pointer"
+                  />
+                  <span className="text-[11px] text-muted-foreground font-semibold ml-1">To:</span>
+                  <input
+                    type="date"
+                    value={filterToDate}
+                    onChange={(e) => {
+                      setFilterToDate(e.target.value);
+                      setDatePreset('custom');
+                    }}
+                    className="text-xs font-bold bg-transparent border-0 focus:outline-none cursor-pointer"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Status & Reset Button */}
+            {(datePreset !== 'all' || filterFromDate || filterToDate) && (
+              <div className="flex items-center gap-2">
+                <Badge variant="outline" className="bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 border-amber-300 font-bold text-[11px] px-2 py-0.5">
+                  Showing {filteredSavedBills.length} of {savedBills.length} Invoices
+                </Badge>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleClearDateFilter}
+                  className="h-7 px-2 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer font-bold gap-1"
+                  title="Reset date filter"
+                >
+                  <RotateCcw size={12} />
+                  <span>Reset Filter</span>
+                </Button>
+              </div>
+            )}
+          </div>
 
           {/* Batch Selection Action Bar */}
           {selectedBillIds.length > 0 && (
@@ -3412,13 +3783,53 @@ export default function BillGenerator({
                     />
                   </th>
                   <th className="py-2.5 px-4 w-12 text-center bg-muted">#</th>
-                  <th className="py-2.5 px-4 bg-muted">Invoice #</th>
-                  <th className="py-2.5 px-4 bg-muted">Date</th>
-                  <th className="py-2.5 px-4 bg-muted">Customer</th>
+                  <th
+                    onClick={() => handleHistoryHeaderSort('invoice')}
+                    className="py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none"
+                    title="Click to sort by Invoice #"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Invoice #</span>
+                      {historySortBy === 'invoice_asc' && <ArrowUp size={12} className="text-primary shrink-0" />}
+                      {historySortBy === 'invoice_desc' && <ArrowDown size={12} className="text-primary shrink-0" />}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleHistoryHeaderSort('date')}
+                    className="py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none"
+                    title={`Click to sort by ${dateFilterType === 'createdAt' ? 'Created Date' : 'Invoice Date'}`}
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Date {dateFilterType === 'createdAt' ? '(Created)' : '(Invoice)'}</span>
+                      {(historySortBy === 'date_desc' || historySortBy === 'created_desc') && <ArrowDown size={12} className="text-primary shrink-0" />}
+                      {(historySortBy === 'date_asc' || historySortBy === 'created_asc') && <ArrowUp size={12} className="text-primary shrink-0" />}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleHistoryHeaderSort('customer')}
+                    className="py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none"
+                    title="Click to sort by Customer"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Customer</span>
+                      {historySortBy === 'customer_asc' && <ArrowUp size={12} className="text-primary shrink-0" />}
+                      {historySortBy === 'customer_desc' && <ArrowDown size={12} className="text-primary shrink-0" />}
+                    </div>
+                  </th>
                   <th className="py-2.5 px-4 bg-muted">Item & Description</th>
                   <th className="py-2.5 px-4 text-right bg-muted">Quantity</th>
                   <th className="py-2.5 px-4 text-right bg-muted">Rate</th>
-                  <th className="py-2.5 px-4 text-right bg-muted">Amount (PKR)</th>
+                  <th
+                    onClick={() => handleHistoryHeaderSort('amount')}
+                    className="py-2.5 px-4 text-right bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none"
+                    title="Click to sort by Amount"
+                  >
+                    <div className="flex items-center justify-end gap-1.5">
+                      <span>Amount (PKR)</span>
+                      {historySortBy === 'amount_desc' && <ArrowDown size={12} className="text-primary shrink-0" />}
+                      {historySortBy === 'amount_asc' && <ArrowUp size={12} className="text-primary shrink-0" />}
+                    </div>
+                  </th>
                   <th className="py-2.5 px-4 text-right bg-muted">Actions</th>
                 </tr>
               </thead>
@@ -3429,7 +3840,21 @@ export default function BillGenerator({
                       <Receipt className="mx-auto h-8 w-8 text-muted-foreground/40 mb-2" />
                       {savedBills.length === 0
                         ? 'No customer invoices generated yet. Click "Create Bill(s)" above to generate one!'
-                        : 'No invoices found matching your search.'}
+                        : 'No invoices found matching your filter / date criteria.'}
+                      {(datePreset !== 'all' || filterFromDate || filterToDate || historySearch) && (
+                        <div className="mt-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleClearDateFilter();
+                              setHistorySearch('');
+                            }}
+                            className="text-xs text-primary font-bold hover:underline cursor-pointer"
+                          >
+                            Reset All Filters & Show All {savedBills.length} Invoices
+                          </button>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 ) : (
@@ -3461,7 +3886,16 @@ export default function BillGenerator({
                         <td className="py-2.5 px-4 font-mono font-bold text-primary">
                           {bill.invoiceNo || 'INV-001081'}
                         </td>
-                        <td className="py-2.5 px-4 whitespace-nowrap">{formatVerboseDateDisplay(bill.invoiceDate)}</td>
+                        <td className="py-2.5 px-4 whitespace-nowrap">
+                          <div className="font-semibold text-foreground">
+                            {formatVerboseDateDisplay(bill.invoiceDate) || '-'}
+                          </div>
+                          {bill.createdAt && (
+                            <div className="text-[10.5px] text-muted-foreground font-mono" title={`Recorded in database: ${new Date(bill.createdAt).toLocaleString()}`}>
+                              Created: {formatVerboseDateDisplay(getBillCreatedDate(bill))}
+                            </div>
+                          )}
+                        </td>
                         <td className="py-2.5 px-4 font-bold text-foreground">{bill.customer}</td>
                         <td className="py-2.5 px-4 font-mono text-[11px] max-w-xs">
                           {isMultiItem ? (

@@ -887,6 +887,10 @@ body{
   margin-top: auto;
 }
 
+.mt-2\.5{
+  margin-top: 0.625rem;
+}
+
 .line-clamp-1{
   overflow: hidden;
   display: -webkit-box;
@@ -1199,6 +1203,10 @@ body{
 
 .w-screen{
   width: 100vw;
+}
+
+.w-56{
+  width: 14rem;
 }
 
 .min-w-0{
@@ -1669,6 +1677,10 @@ body{
   border-width: 2px;
 }
 
+.border-0{
+  border-width: 0px;
+}
+
 .border-x{
   border-left-width: 1px;
   border-right-width: 1px;
@@ -1900,6 +1912,10 @@ body{
 
 .border-transparent{
   border-color: transparent;
+}
+
+.border-foreground{
+  border-color: hsl(var(--foreground));
 }
 
 .bg-accent\/80{
@@ -2175,6 +2191,14 @@ body{
 .bg-white{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-foreground{
+  background-color: hsl(var(--foreground));
+}
+
+.bg-muted\/15{
+  background-color: hsl(var(--muted) / 0.15);
 }
 
 .bg-gradient-to-br{
@@ -2951,6 +2975,10 @@ body{
 .text-white{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.text-background{
+  color: hsl(var(--background));
 }
 
 .underline{
@@ -4949,6 +4977,10 @@ body.print-portrait .invoice-a4-page {
   background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
 }
 
+.hover\:bg-muted\/50:hover{
+  background-color: hsl(var(--muted) / 0.5);
+}
+
 .hover\:text-accent-foreground:hover{
   color: hsl(var(--accent-foreground));
 }
@@ -5172,6 +5204,10 @@ body.print-portrait .invoice-a4-page {
   background-color: rgb(15 23 42 / 0.4);
 }
 
+.dark\:bg-amber-950\/30:is(.dark *){
+  background-color: rgb(69 26 3 / 0.3);
+}
+
 .dark\:text-amber-300:is(.dark *){
   --tw-text-opacity: 1;
   color: rgb(252 211 77 / var(--tw-text-opacity, 1));
@@ -5180,6 +5216,15 @@ body.print-portrait .invoice-a4-page {
 .dark\:text-emerald-300:is(.dark *){
   --tw-text-opacity: 1;
   color: rgb(110 231 183 / var(--tw-text-opacity, 1));
+}
+
+.dark\:text-amber-200:is(.dark *){
+  --tw-text-opacity: 1;
+  color: rgb(253 230 138 / var(--tw-text-opacity, 1));
+}
+
+.dark\:hover\:bg-red-950\/30:hover:is(.dark *){
+  background-color: rgb(69 10 10 / 0.3);
 }
 
 @media (min-width: 640px){

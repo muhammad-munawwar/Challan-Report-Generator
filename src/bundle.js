@@ -23774,8 +23774,20 @@
     return Component;
   }
 
-  // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+  // node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
   var __iconData = {
+    name: "arrow-down",
+    size: 24,
+    node: [
+      ["path", { d: "M12 5v14", key: "s699le" }],
+      ["path", { d: "m19 12-7 7-7-7", key: "1idqje" }]
+    ]
+  };
+  __iconData.node;
+  var ArrowDown = createLucideIcon(__iconData);
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+  var __iconData2 = {
     name: "arrow-left",
     size: 24,
     node: [
@@ -23783,11 +23795,11 @@
       ["path", { d: "M19 12H5", key: "x3x0zl" }]
     ]
   };
-  __iconData.node;
-  var ArrowLeft = createLucideIcon(__iconData);
+  __iconData2.node;
+  var ArrowLeft = createLucideIcon(__iconData2);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
-  var __iconData2 = {
+  var __iconData3 = {
     name: "arrow-up-down",
     size: 24,
     node: [
@@ -23797,11 +23809,23 @@
       ["path", { d: "M7 4v16", key: "1glfcx" }]
     ]
   };
-  __iconData2.node;
-  var ArrowUpDown = createLucideIcon(__iconData2);
+  __iconData3.node;
+  var ArrowUpDown = createLucideIcon(__iconData3);
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
+  var __iconData4 = {
+    name: "arrow-up",
+    size: 24,
+    node: [
+      ["path", { d: "m5 12 7-7 7 7", key: "hav0vg" }],
+      ["path", { d: "M12 19V5", key: "x0mq9r" }]
+    ]
+  };
+  __iconData4.node;
+  var ArrowUp = createLucideIcon(__iconData4);
 
   // node_modules/lucide-react/dist/esm/icons/banknote.mjs
-  var __iconData3 = {
+  var __iconData5 = {
     name: "banknote",
     size: 24,
     node: [
@@ -23810,11 +23834,11 @@
       ["path", { d: "M6 12h.01M18 12h.01", key: "113zkx" }]
     ]
   };
-  __iconData3.node;
-  var Banknote = createLucideIcon(__iconData3);
+  __iconData5.node;
+  var Banknote = createLucideIcon(__iconData5);
 
   // node_modules/lucide-react/dist/esm/icons/building-complex.mjs
-  var __iconData4 = {
+  var __iconData6 = {
     name: "building-complex",
     size: 24,
     node: [
@@ -23832,11 +23856,11 @@
     ],
     aliases: ["building-2"]
   };
-  __iconData4.node;
-  var BuildingComplex = createLucideIcon(__iconData4);
+  __iconData6.node;
+  var BuildingComplex = createLucideIcon(__iconData6);
 
   // node_modules/lucide-react/dist/esm/icons/calendar.mjs
-  var __iconData5 = {
+  var __iconData7 = {
     name: "calendar",
     size: 24,
     node: [
@@ -23846,11 +23870,11 @@
       ["path", { d: "M3 9h18", key: "1pudct" }]
     ]
   };
-  __iconData5.node;
-  var Calendar = createLucideIcon(__iconData5);
+  __iconData7.node;
+  var Calendar = createLucideIcon(__iconData7);
 
   // node_modules/lucide-react/dist/esm/icons/chart-column.mjs
-  var __iconData6 = {
+  var __iconData8 = {
     name: "chart-column",
     size: 24,
     node: [
@@ -23861,47 +23885,47 @@
     ],
     aliases: ["bar-chart-3"]
   };
-  __iconData6.node;
-  var ChartColumn = createLucideIcon(__iconData6);
+  __iconData8.node;
+  var ChartColumn = createLucideIcon(__iconData8);
 
   // node_modules/lucide-react/dist/esm/icons/check.mjs
-  var __iconData7 = {
+  var __iconData9 = {
     name: "check",
     size: 24,
     node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
   };
-  __iconData7.node;
-  var Check = createLucideIcon(__iconData7);
+  __iconData9.node;
+  var Check = createLucideIcon(__iconData9);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconData8 = {
+  var __iconData10 = {
     name: "chevron-down",
     size: 24,
     node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
   };
-  __iconData8.node;
-  var ChevronDown = createLucideIcon(__iconData8);
+  __iconData10.node;
+  var ChevronDown = createLucideIcon(__iconData10);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-  var __iconData9 = {
+  var __iconData11 = {
     name: "chevron-left",
     size: 24,
     node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
   };
-  __iconData9.node;
-  var ChevronLeft = createLucideIcon(__iconData9);
+  __iconData11.node;
+  var ChevronLeft = createLucideIcon(__iconData11);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-  var __iconData10 = {
+  var __iconData12 = {
     name: "chevron-right",
     size: 24,
     node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
   };
-  __iconData10.node;
-  var ChevronRight = createLucideIcon(__iconData10);
+  __iconData12.node;
+  var ChevronRight = createLucideIcon(__iconData12);
 
   // node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
-  var __iconData11 = {
+  var __iconData13 = {
     name: "chevrons-left",
     size: 24,
     node: [
@@ -23909,11 +23933,11 @@
       ["path", { d: "m18 17-5-5 5-5", key: "h8a8et" }]
     ]
   };
-  __iconData11.node;
-  var ChevronsLeft = createLucideIcon(__iconData11);
+  __iconData13.node;
+  var ChevronsLeft = createLucideIcon(__iconData13);
 
   // node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
-  var __iconData12 = {
+  var __iconData14 = {
     name: "chevrons-right",
     size: 24,
     node: [
@@ -23921,11 +23945,11 @@
       ["path", { d: "m13 17 5-5-5-5", key: "17xmmf" }]
     ]
   };
-  __iconData12.node;
-  var ChevronsRight = createLucideIcon(__iconData12);
+  __iconData14.node;
+  var ChevronsRight = createLucideIcon(__iconData14);
 
   // node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
-  var __iconData13 = {
+  var __iconData15 = {
     name: "circle-alert",
     size: 24,
     node: [
@@ -23935,11 +23959,11 @@
     ],
     aliases: ["alert-circle"]
   };
-  __iconData13.node;
-  var CircleAlert = createLucideIcon(__iconData13);
+  __iconData15.node;
+  var CircleAlert = createLucideIcon(__iconData15);
 
   // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
-  var __iconData14 = {
+  var __iconData16 = {
     name: "circle-check",
     size: 24,
     node: [
@@ -23948,11 +23972,11 @@
     ],
     aliases: ["check-circle-2"]
   };
-  __iconData14.node;
-  var CircleCheck = createLucideIcon(__iconData14);
+  __iconData16.node;
+  var CircleCheck = createLucideIcon(__iconData16);
 
   // node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
-  var __iconData15 = {
+  var __iconData17 = {
     name: "circle-plus",
     size: 24,
     node: [
@@ -23962,11 +23986,11 @@
     ],
     aliases: ["plus-circle"]
   };
-  __iconData15.node;
-  var CirclePlus = createLucideIcon(__iconData15);
+  __iconData17.node;
+  var CirclePlus = createLucideIcon(__iconData17);
 
   // node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
-  var __iconData16 = {
+  var __iconData18 = {
     name: "circle-question-mark",
     size: 24,
     node: [
@@ -23976,11 +24000,11 @@
     ],
     aliases: ["help-circle", "circle-help"]
   };
-  __iconData16.node;
-  var CircleQuestionMark = createLucideIcon(__iconData16);
+  __iconData18.node;
+  var CircleQuestionMark = createLucideIcon(__iconData18);
 
   // node_modules/lucide-react/dist/esm/icons/clock.mjs
-  var __iconData17 = {
+  var __iconData19 = {
     name: "clock",
     size: 24,
     node: [
@@ -23988,11 +24012,11 @@
       ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
     ]
   };
-  __iconData17.node;
-  var Clock = createLucideIcon(__iconData17);
+  __iconData19.node;
+  var Clock = createLucideIcon(__iconData19);
 
   // node_modules/lucide-react/dist/esm/icons/coins.mjs
-  var __iconData18 = {
+  var __iconData20 = {
     name: "coins",
     size: 24,
     node: [
@@ -24002,11 +24026,11 @@
       ["circle", { cx: "16", cy: "8", r: "6", key: "14bfc9" }]
     ]
   };
-  __iconData18.node;
-  var Coins = createLucideIcon(__iconData18);
+  __iconData20.node;
+  var Coins = createLucideIcon(__iconData20);
 
   // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
-  var __iconData19 = {
+  var __iconData21 = {
     name: "dollar-sign",
     size: 24,
     node: [
@@ -24014,11 +24038,11 @@
       ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
     ]
   };
-  __iconData19.node;
-  var DollarSign = createLucideIcon(__iconData19);
+  __iconData21.node;
+  var DollarSign = createLucideIcon(__iconData21);
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData20 = {
+  var __iconData22 = {
     name: "download",
     size: 24,
     node: [
@@ -24027,11 +24051,11 @@
       ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
     ]
   };
-  __iconData20.node;
-  var Download = createLucideIcon(__iconData20);
+  __iconData22.node;
+  var Download = createLucideIcon(__iconData22);
 
   // node_modules/lucide-react/dist/esm/icons/external-link.mjs
-  var __iconData21 = {
+  var __iconData23 = {
     name: "external-link",
     size: 24,
     node: [
@@ -24040,11 +24064,11 @@
       ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
     ]
   };
-  __iconData21.node;
-  var ExternalLink = createLucideIcon(__iconData21);
+  __iconData23.node;
+  var ExternalLink = createLucideIcon(__iconData23);
 
   // node_modules/lucide-react/dist/esm/icons/eye.mjs
-  var __iconData22 = {
+  var __iconData24 = {
     name: "eye",
     size: 24,
     node: [
@@ -24058,11 +24082,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData22.node;
-  var Eye = createLucideIcon(__iconData22);
+  __iconData24.node;
+  var Eye = createLucideIcon(__iconData24);
 
   // node_modules/lucide-react/dist/esm/icons/file-check.mjs
-  var __iconData23 = {
+  var __iconData25 = {
     name: "file-check",
     size: 24,
     node: [
@@ -24077,11 +24101,11 @@
       ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
     ]
   };
-  __iconData23.node;
-  var FileCheck = createLucideIcon(__iconData23);
+  __iconData25.node;
+  var FileCheck = createLucideIcon(__iconData25);
 
   // node_modules/lucide-react/dist/esm/icons/file-down.mjs
-  var __iconData24 = {
+  var __iconData26 = {
     name: "file-down",
     size: 24,
     node: [
@@ -24097,11 +24121,11 @@
       ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
     ]
   };
-  __iconData24.node;
-  var FileDown = createLucideIcon(__iconData24);
+  __iconData26.node;
+  var FileDown = createLucideIcon(__iconData26);
 
   // node_modules/lucide-react/dist/esm/icons/file-spreadsheet.mjs
-  var __iconData25 = {
+  var __iconData27 = {
     name: "file-spreadsheet",
     size: 24,
     node: [
@@ -24119,11 +24143,11 @@
       ["path", { d: "M14 17h2", key: "10kma7" }]
     ]
   };
-  __iconData25.node;
-  var FileSpreadsheet = createLucideIcon(__iconData25);
+  __iconData27.node;
+  var FileSpreadsheet = createLucideIcon(__iconData27);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData26 = {
+  var __iconData28 = {
     name: "file-text",
     size: 24,
     node: [
@@ -24140,11 +24164,11 @@
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]
   };
-  __iconData26.node;
-  var FileText = createLucideIcon(__iconData26);
+  __iconData28.node;
+  var FileText = createLucideIcon(__iconData28);
 
   // node_modules/lucide-react/dist/esm/icons/hash.mjs
-  var __iconData27 = {
+  var __iconData29 = {
     name: "hash",
     size: 24,
     node: [
@@ -24154,11 +24178,11 @@
       ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
     ]
   };
-  __iconData27.node;
-  var Hash = createLucideIcon(__iconData27);
+  __iconData29.node;
+  var Hash = createLucideIcon(__iconData29);
 
   // node_modules/lucide-react/dist/esm/icons/inbox.mjs
-  var __iconData28 = {
+  var __iconData30 = {
     name: "inbox",
     size: 24,
     node: [
@@ -24172,11 +24196,11 @@
       ]
     ]
   };
-  __iconData28.node;
-  var Inbox = createLucideIcon(__iconData28);
+  __iconData30.node;
+  var Inbox = createLucideIcon(__iconData30);
 
   // node_modules/lucide-react/dist/esm/icons/landmark.mjs
-  var __iconData29 = {
+  var __iconData31 = {
     name: "landmark",
     size: 24,
     node: [
@@ -24194,11 +24218,11 @@
       ["path", { d: "M6 18v-7", key: "1ivflk" }]
     ]
   };
-  __iconData29.node;
-  var Landmark = createLucideIcon(__iconData29);
+  __iconData31.node;
+  var Landmark = createLucideIcon(__iconData31);
 
   // node_modules/lucide-react/dist/esm/icons/layers.mjs
-  var __iconData30 = {
+  var __iconData32 = {
     name: "layers",
     size: 24,
     node: [
@@ -24226,11 +24250,11 @@
     ],
     aliases: ["layers-3"]
   };
-  __iconData30.node;
-  var Layers = createLucideIcon(__iconData30);
+  __iconData32.node;
+  var Layers = createLucideIcon(__iconData32);
 
   // node_modules/lucide-react/dist/esm/icons/layout-template.mjs
-  var __iconData31 = {
+  var __iconData33 = {
     name: "layout-template",
     size: 24,
     node: [
@@ -24239,11 +24263,11 @@
       ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
     ]
   };
-  __iconData31.node;
-  var LayoutTemplate = createLucideIcon(__iconData31);
+  __iconData33.node;
+  var LayoutTemplate = createLucideIcon(__iconData33);
 
   // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
-  var __iconData32 = {
+  var __iconData34 = {
     name: "map-pin",
     size: 24,
     node: [
@@ -24257,11 +24281,11 @@
       ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
     ]
   };
-  __iconData32.node;
-  var MapPin = createLucideIcon(__iconData32);
+  __iconData34.node;
+  var MapPin = createLucideIcon(__iconData34);
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData33 = {
+  var __iconData35 = {
     name: "pen-line",
     size: 24,
     node: [
@@ -24276,11 +24300,11 @@
     ],
     aliases: ["edit-3"]
   };
-  __iconData33.node;
-  var PenLine = createLucideIcon(__iconData33);
+  __iconData35.node;
+  var PenLine = createLucideIcon(__iconData35);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.mjs
-  var __iconData34 = {
+  var __iconData36 = {
     name: "pencil",
     size: 24,
     node: [
@@ -24294,11 +24318,11 @@
       ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
     ]
   };
-  __iconData34.node;
-  var Pencil = createLucideIcon(__iconData34);
+  __iconData36.node;
+  var Pencil = createLucideIcon(__iconData36);
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData35 = {
+  var __iconData37 = {
     name: "plus",
     size: 24,
     node: [
@@ -24306,11 +24330,11 @@
       ["path", { d: "M12 5v14", key: "s699le" }]
     ]
   };
-  __iconData35.node;
-  var Plus = createLucideIcon(__iconData35);
+  __iconData37.node;
+  var Plus = createLucideIcon(__iconData37);
 
   // node_modules/lucide-react/dist/esm/icons/printer.mjs
-  var __iconData36 = {
+  var __iconData38 = {
     name: "printer",
     size: 24,
     node: [
@@ -24325,11 +24349,11 @@
       ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
     ]
   };
-  __iconData36.node;
-  var Printer = createLucideIcon(__iconData36);
+  __iconData38.node;
+  var Printer = createLucideIcon(__iconData38);
 
   // node_modules/lucide-react/dist/esm/icons/receipt.mjs
-  var __iconData37 = {
+  var __iconData39 = {
     name: "receipt",
     size: 24,
     node: [
@@ -24344,11 +24368,11 @@
       ]
     ]
   };
-  __iconData37.node;
-  var Receipt = createLucideIcon(__iconData37);
+  __iconData39.node;
+  var Receipt = createLucideIcon(__iconData39);
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData38 = {
+  var __iconData40 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24356,11 +24380,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData38.node;
-  var RotateCcw = createLucideIcon(__iconData38);
+  __iconData40.node;
+  var RotateCcw = createLucideIcon(__iconData40);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData39 = {
+  var __iconData41 = {
     name: "save",
     size: 24,
     node: [
@@ -24375,11 +24399,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData39.node;
-  var Save = createLucideIcon(__iconData39);
+  __iconData41.node;
+  var Save = createLucideIcon(__iconData41);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData40 = {
+  var __iconData42 = {
     name: "search",
     size: 24,
     node: [
@@ -24387,11 +24411,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData40.node;
-  var Search = createLucideIcon(__iconData40);
+  __iconData42.node;
+  var Search = createLucideIcon(__iconData42);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData41 = {
+  var __iconData43 = {
     name: "settings",
     size: 24,
     node: [
@@ -24405,11 +24429,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData41.node;
-  var Settings = createLucideIcon(__iconData41);
+  __iconData43.node;
+  var Settings = createLucideIcon(__iconData43);
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData42 = {
+  var __iconData44 = {
     name: "shield-check",
     size: 24,
     node: [
@@ -24423,11 +24447,11 @@
       ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
     ]
   };
-  __iconData42.node;
-  var ShieldCheck = createLucideIcon(__iconData42);
+  __iconData44.node;
+  var ShieldCheck = createLucideIcon(__iconData44);
 
   // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-  var __iconData43 = {
+  var __iconData45 = {
     name: "sliders-horizontal",
     size: 24,
     node: [
@@ -24442,11 +24466,11 @@
       ["path", { d: "M8 12H3", key: "a7s4jb" }]
     ]
   };
-  __iconData43.node;
-  var SlidersHorizontal = createLucideIcon(__iconData43);
+  __iconData45.node;
+  var SlidersHorizontal = createLucideIcon(__iconData45);
 
   // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData44 = {
+  var __iconData46 = {
     name: "sparkles",
     size: 24,
     node: [
@@ -24463,11 +24487,11 @@
     ],
     aliases: ["stars"]
   };
-  __iconData44.node;
-  var Sparkles = createLucideIcon(__iconData44);
+  __iconData46.node;
+  var Sparkles = createLucideIcon(__iconData46);
 
   // node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
-  var __iconData45 = {
+  var __iconData47 = {
     name: "square-check-big",
     size: 24,
     node: [
@@ -24479,20 +24503,20 @@
     ],
     aliases: ["check-square"]
   };
-  __iconData45.node;
-  var SquareCheckBig = createLucideIcon(__iconData45);
+  __iconData47.node;
+  var SquareCheckBig = createLucideIcon(__iconData47);
 
   // node_modules/lucide-react/dist/esm/icons/square.mjs
-  var __iconData46 = {
+  var __iconData48 = {
     name: "square",
     size: 24,
     node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
   };
-  __iconData46.node;
-  var Square = createLucideIcon(__iconData46);
+  __iconData48.node;
+  var Square = createLucideIcon(__iconData48);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData47 = {
+  var __iconData49 = {
     name: "trash",
     size: 24,
     node: [
@@ -24504,11 +24528,11 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData47.node;
-  var Trash = createLucideIcon(__iconData47);
+  __iconData49.node;
+  var Trash = createLucideIcon(__iconData49);
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData48 = {
+  var __iconData50 = {
     name: "triangle-alert",
     size: 24,
     node: [
@@ -24524,11 +24548,11 @@
     ],
     aliases: ["alert-triangle"]
   };
-  __iconData48.node;
-  var TriangleAlert = createLucideIcon(__iconData48);
+  __iconData50.node;
+  var TriangleAlert = createLucideIcon(__iconData50);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData49 = {
+  var __iconData51 = {
     name: "truck",
     size: 24,
     node: [
@@ -24545,11 +24569,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData49.node;
-  var Truck = createLucideIcon(__iconData49);
+  __iconData51.node;
+  var Truck = createLucideIcon(__iconData51);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData50 = {
+  var __iconData52 = {
     name: "upload",
     size: 24,
     node: [
@@ -24558,11 +24582,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData50.node;
-  var Upload = createLucideIcon(__iconData50);
+  __iconData52.node;
+  var Upload = createLucideIcon(__iconData52);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData51 = {
+  var __iconData53 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24572,11 +24596,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData51.node;
-  var UserPlus = createLucideIcon(__iconData51);
+  __iconData53.node;
+  var UserPlus = createLucideIcon(__iconData53);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData52 = {
+  var __iconData54 = {
     name: "users",
     size: 24,
     node: [
@@ -24586,11 +24610,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData52.node;
-  var Users = createLucideIcon(__iconData52);
+  __iconData54.node;
+  var Users = createLucideIcon(__iconData54);
 
   // node_modules/lucide-react/dist/esm/icons/wallet.mjs
-  var __iconData53 = {
+  var __iconData55 = {
     name: "wallet",
     size: 24,
     node: [
@@ -24604,11 +24628,11 @@
       ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
     ]
   };
-  __iconData53.node;
-  var Wallet = createLucideIcon(__iconData53);
+  __iconData55.node;
+  var Wallet = createLucideIcon(__iconData55);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData54 = {
+  var __iconData56 = {
     name: "x",
     size: 24,
     node: [
@@ -24616,11 +24640,11 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData54.node;
-  var X = createLucideIcon(__iconData54);
+  __iconData56.node;
+  var X = createLucideIcon(__iconData56);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-  var __iconData55 = {
+  var __iconData57 = {
     name: "zoom-in",
     size: 24,
     node: [
@@ -24630,11 +24654,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData55.node;
-  var ZoomIn = createLucideIcon(__iconData55);
+  __iconData57.node;
+  var ZoomIn = createLucideIcon(__iconData57);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-  var __iconData56 = {
+  var __iconData58 = {
     name: "zoom-out",
     size: 24,
     node: [
@@ -24643,8 +24667,8 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData56.node;
-  var ZoomOut = createLucideIcon(__iconData56);
+  __iconData58.node;
+  var ZoomOut = createLucideIcon(__iconData58);
 
   // src/react/NewChallanForm.jsx
   var import_react10 = __toESM(require_react());
@@ -31688,6 +31712,12 @@
     const autoScrollIntervalRef = (0, import_react18.useRef)(null);
     const [printMode, setPrintMode] = (0, import_react18.useState)("both");
     const [previewSource, setPreviewSource] = (0, import_react18.useState)("create");
+    const [historySortBy, setHistorySortBy] = (0, import_react18.useState)("date_desc");
+    const [summarySortBy, setSummarySortBy] = (0, import_react18.useState)("invoice_asc");
+    const [dateFilterType, setDateFilterType] = (0, import_react18.useState)("invoiceDate");
+    const [datePreset, setDatePreset] = (0, import_react18.useState)("all");
+    const [filterFromDate, setFilterFromDate] = (0, import_react18.useState)("");
+    const [filterToDate, setFilterToDate] = (0, import_react18.useState)("");
     const [previewSettingsModal, setPreviewSettingsModal] = (0, import_react18.useState)({
       isOpen: false,
       showDueDate: true,
@@ -31966,17 +31996,159 @@
       const custLower = selectedCustomer.trim().toLowerCase();
       return challans.filter((c) => (c.customer || "").trim().toLowerCase() === custLower);
     }, [selectedCustomer, challans]);
-    const filteredSavedBills = (0, import_react18.useMemo)(() => {
-      if (!historySearch.trim()) return savedBills;
-      const q = historySearch.trim().toLowerCase();
-      return savedBills.filter((b) => {
-        const inv = String(b.invoiceNo || "").toLowerCase();
-        const cust = String(b.customer || "").toLowerCase();
-        const desc = String(b.itemDescription || "").toLowerCase();
-        const itemsText = (b.items || []).map((it) => it.itemDescription || "").join(" ").toLowerCase();
-        return inv.includes(q) || cust.includes(q) || desc.includes(q) || itemsText.includes(q);
+    const getBillCreatedDate = (bill) => {
+      if (!bill) return "";
+      if (bill.createdAt) {
+        try {
+          const d = new Date(bill.createdAt);
+          if (!isNaN(d.getTime())) return d.toISOString().split("T")[0];
+        } catch (e) {
+        }
+      }
+      if (bill.id && typeof bill.id === "string" && bill.id.startsWith("inv_")) {
+        const parts = bill.id.split("_");
+        const ts = parseInt(parts[1], 10);
+        if (!isNaN(ts) && ts > 1e12) {
+          try {
+            return new Date(ts).toISOString().split("T")[0];
+          } catch (e) {
+          }
+        }
+      }
+      return bill.invoiceDate || "";
+    };
+    const getBillInvoiceDate = (bill) => {
+      if (!bill || !bill.invoiceDate) return "";
+      const match = String(bill.invoiceDate).match(/^\d{4}-\d{2}-\d{2}/);
+      if (match) return match[0];
+      try {
+        const d = new Date(bill.invoiceDate);
+        if (!isNaN(d.getTime())) return d.toISOString().split("T")[0];
+      } catch (e) {
+      }
+      return String(bill.invoiceDate);
+    };
+    const sortBills = (billsList, sortBy) => {
+      if (!Array.isArray(billsList)) return [];
+      const list = [...billsList];
+      return list.sort((a, b) => {
+        switch (sortBy) {
+          case "invoice_asc":
+            return String(a.invoiceNo || "").localeCompare(String(b.invoiceNo || ""), void 0, { numeric: true, sensitivity: "base" });
+          case "invoice_desc":
+            return String(b.invoiceNo || "").localeCompare(String(a.invoiceNo || ""), void 0, { numeric: true, sensitivity: "base" });
+          case "date_desc": {
+            const da = new Date(a.invoiceDate || 0).getTime() || 0;
+            const db = new Date(b.invoiceDate || 0).getTime() || 0;
+            if (db !== da) return db - da;
+            return String(b.invoiceNo || "").localeCompare(String(a.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "date_asc": {
+            const da = new Date(a.invoiceDate || 0).getTime() || 0;
+            const db = new Date(b.invoiceDate || 0).getTime() || 0;
+            if (da !== db) return da - db;
+            return String(a.invoiceNo || "").localeCompare(String(b.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "created_desc": {
+            const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
+            const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
+            if (db !== da) return db - da;
+            return String(b.invoiceNo || "").localeCompare(String(a.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "created_asc": {
+            const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
+            const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
+            if (da !== db) return da - db;
+            return String(a.invoiceNo || "").localeCompare(String(b.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "amount_desc": {
+            const diff = (parseFloat(b.amount) || 0) - (parseFloat(a.amount) || 0);
+            if (diff !== 0) return diff;
+            return String(b.invoiceNo || "").localeCompare(String(a.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "amount_asc": {
+            const diff = (parseFloat(a.amount) || 0) - (parseFloat(b.amount) || 0);
+            if (diff !== 0) return diff;
+            return String(a.invoiceNo || "").localeCompare(String(b.invoiceNo || ""), void 0, { numeric: true });
+          }
+          case "customer_asc":
+            return String(a.customer || "").localeCompare(String(b.customer || ""));
+          case "customer_desc":
+            return String(b.customer || "").localeCompare(String(a.customer || ""));
+          default:
+            return 0;
+        }
       });
-    }, [savedBills, historySearch]);
+    };
+    const handleDatePresetChange = (preset) => {
+      setDatePreset(preset);
+      const now = /* @__PURE__ */ new Date();
+      if (preset === "all") {
+        setFilterFromDate("");
+        setFilterToDate("");
+      } else if (preset === "today") {
+        const todayStr = now.toISOString().split("T")[0];
+        setFilterFromDate(todayStr);
+        setFilterToDate(todayStr);
+      } else if (preset === "this_month") {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        setFilterFromDate(firstDay.toISOString().split("T")[0]);
+        setFilterToDate(lastDay.toISOString().split("T")[0]);
+      } else if (preset === "last_month") {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const firstDay = new Date(year, month - 1, 1);
+        const lastDay = new Date(year, month, 0);
+        setFilterFromDate(firstDay.toISOString().split("T")[0]);
+        setFilterToDate(lastDay.toISOString().split("T")[0]);
+      }
+    };
+    const handleClearDateFilter = () => {
+      setDatePreset("all");
+      setFilterFromDate("");
+      setFilterToDate("");
+    };
+    const filteredSavedBills = (0, import_react18.useMemo)(() => {
+      let result = savedBills;
+      if (historySearch.trim()) {
+        const q = historySearch.trim().toLowerCase();
+        result = result.filter((b) => {
+          const inv = String(b.invoiceNo || "").toLowerCase();
+          const cust = String(b.customer || "").toLowerCase();
+          const desc = String(b.itemDescription || "").toLowerCase();
+          const itemsText = (b.items || []).map((it) => it.itemDescription || "").join(" ").toLowerCase();
+          return inv.includes(q) || cust.includes(q) || desc.includes(q) || itemsText.includes(q);
+        });
+      }
+      if (filterFromDate || filterToDate) {
+        result = result.filter((b) => {
+          const dStr = dateFilterType === "createdAt" ? getBillCreatedDate(b) : getBillInvoiceDate(b);
+          if (!dStr) return false;
+          if (filterFromDate && dStr < filterFromDate) return false;
+          if (filterToDate && dStr > filterToDate) return false;
+          return true;
+        });
+      }
+      return sortBills(result, historySortBy);
+    }, [savedBills, historySearch, dateFilterType, filterFromDate, filterToDate, historySortBy]);
+    const handleHistoryHeaderSort = (field) => {
+      if (field === "invoice") {
+        setHistorySortBy((prev) => prev === "invoice_asc" ? "invoice_desc" : "invoice_asc");
+      } else if (field === "date") {
+        if (dateFilterType === "createdAt") {
+          setHistorySortBy((prev) => prev === "created_desc" ? "created_asc" : "created_desc");
+        } else {
+          setHistorySortBy((prev) => prev === "date_desc" ? "date_asc" : "date_desc");
+        }
+      } else if (field === "customer") {
+        setHistorySortBy((prev) => prev === "customer_asc" ? "customer_desc" : "customer_asc");
+      } else if (field === "amount") {
+        setHistorySortBy((prev) => prev === "amount_desc" ? "amount_asc" : "amount_desc");
+      }
+    };
     const previewPages = (0, import_react18.useMemo)(() => {
       if (!previewBills || previewBills.length === 0) {
         if (editablePreviewData && Object.keys(editablePreviewData).length > 0) {
@@ -32164,7 +32336,8 @@
       if (selectedBillIds.length === 0) return;
       const selected = savedBills.filter((b) => selectedBillIds.includes(b.id));
       if (selected.length === 0) return;
-      const preparedSelected = selected.map((b) => ({
+      const sortedSelected = sortBills(selected, historySortBy);
+      const preparedSelected = sortedSelected.map((b) => ({
         ...b,
         showDueDate: b.showDueDate !== false,
         showTerms: b.showTerms !== false
@@ -32180,6 +32353,7 @@
     };
     const handleGenerateSummaryReport = () => {
       if (selectedBillIds.length === 0) return;
+      setSummarySortBy("invoice_asc");
       setActiveTab("summary");
       if (onPreviewToggle) onPreviewToggle(true);
     };
@@ -32655,8 +32829,9 @@ Challan Number: ${challanNumbers}`.trim();
     };
     const summarySelectedBills = (0, import_react18.useMemo)(() => {
       if (selectedBillIds.length === 0) return [];
-      return savedBills.filter((b) => selectedBillIds.includes(b.id));
-    }, [selectedBillIds, savedBills]);
+      const selected = savedBills.filter((b) => selectedBillIds.includes(b.id));
+      return sortBills(selected, summarySortBy);
+    }, [selectedBillIds, savedBills, summarySortBy]);
     const summaryTotalAmount = (0, import_react18.useMemo)(() => {
       return summarySelectedBills.reduce((acc, b) => acc + (parseFloat(b.amount) || 0), 0);
     }, [summarySelectedBills]);
@@ -32813,7 +32988,7 @@ Challan Number: ${challanNumbers}`.trim();
             font-weight: 800;
             padding: 8px 8px;
           }
-        `), /* @__PURE__ */ import_react18.default.createElement("div", { className: "preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2.5 shrink-0" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
+        `), /* @__PURE__ */ import_react18.default.createElement("div", { className: "preview-toolbar no-print flex flex-wrap items-center justify-between border-b border-border bg-card px-4 py-2.5 shrink-0 gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
           variant: "outline",
@@ -32826,7 +33001,23 @@ Challan Number: ${challanNumbers}`.trim();
         },
         /* @__PURE__ */ import_react18.default.createElement(ArrowLeft, { size: 14 }),
         /* @__PURE__ */ import_react18.default.createElement("span", null, "Back to Invoices")
-      ), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-5 w-px bg-border mx-1" }), /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "secondary", className: "font-mono text-xs px-2.5 py-0.5" }, summarySelectedBills.length, " Invoices (", summaryPages.length, " ", summaryPages.length === 1 ? "Page" : "Pages", ")")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
+      ), /* @__PURE__ */ import_react18.default.createElement("div", { className: "h-5 w-px bg-border mx-1" }), /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "secondary", className: "font-mono text-xs px-2.5 py-0.5" }, summarySelectedBills.length, " Invoices (", summaryPages.length, " ", summaryPages.length === 1 ? "Page" : "Pages", ")"), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 bg-slate-100 border border-slate-300 rounded-md px-2.5 py-1 text-xs" }, /* @__PURE__ */ import_react18.default.createElement(ArrowUpDown, { size: 13, className: "text-slate-700 shrink-0" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-slate-600 font-bold text-[11px] whitespace-nowrap" }, "Sort Report:"), /* @__PURE__ */ import_react18.default.createElement(
+        "select",
+        {
+          value: summarySortBy,
+          onChange: (e) => setSummarySortBy(e.target.value),
+          className: "bg-white font-bold text-slate-900 border border-slate-300 rounded px-2 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs",
+          title: "Sort summary report items"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_asc" }, "Invoice # (001 \u2192 999 Low to High)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_desc" }, "Invoice # (999 \u2192 001 High to Low)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_desc" }, "Date (Newest First)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_asc" }, "Date (Oldest First)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "amount_desc" }, "Amount (High to Low)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "amount_asc" }, "Amount (Low to High)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "customer_asc" }, "Customer Name (A to Z)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "customer_desc" }, "Customer Name (Z to A)")
+      ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
           variant: "default",
@@ -32846,7 +33037,43 @@ Challan Number: ${challanNumbers}`.trim();
         },
         /* @__PURE__ */ import_react18.default.createElement(FileDown, { size: 14 }),
         /* @__PURE__ */ import_react18.default.createElement("span", null, "Export PDF")
-      ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "zoom-viewport flex-1 py-6 overflow-y-auto bg-slate-100/70" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "pages-canvas flex flex-col items-center gap-8" }, summaryPages.map((page) => /* @__PURE__ */ import_react18.default.createElement("div", { key: page.pageNumber, className: "summary-a4-page shadow-2xl" }, /* @__PURE__ */ import_react18.default.createElement("div", null, page.pageNumber === 1 ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "border-b-2 border-slate-900 pb-3 mb-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("h1", { className: "text-xl font-black text-slate-900 tracking-tight" }, "CUSTOMER INVOICES SUMMARY REPORT"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-xs text-slate-500 font-medium mt-0.5" }, "Summary Statement of Selected Invoices")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs font-mono font-bold text-slate-700" }, "Date: ", formatVerboseDateDisplay((/* @__PURE__ */ new Date()).toISOString().split("T")[0])), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-[11px] text-slate-500 font-medium" }, "Total Records: ", summarySelectedBills.length)))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between border-b border-slate-300 pb-2 mb-3 text-xs text-slate-500 font-medium" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "CUSTOMER INVOICES SUMMARY REPORT (CONTINUED)"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Page ", page.pageNumber, " of ", summaryPages.length)), /* @__PURE__ */ import_react18.default.createElement("table", { className: "summary-table" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "45px", textAlign: "center" } }, "#"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "100px", textAlign: "center" } }, "Date"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "120px", textAlign: "center" } }, "Invoice #"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { textAlign: "left" } }, "Customer / Party Name"), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "130px", textAlign: "right" } }, "Amount (Rs.)"))), /* @__PURE__ */ import_react18.default.createElement("tbody", null, page.rows.map((bill, rIdx) => {
+      ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "zoom-viewport flex-1 py-6 overflow-y-auto bg-slate-100/70" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "pages-canvas flex flex-col items-center gap-8" }, summaryPages.map((page) => /* @__PURE__ */ import_react18.default.createElement("div", { key: page.pageNumber, className: "summary-a4-page shadow-2xl" }, /* @__PURE__ */ import_react18.default.createElement("div", null, page.pageNumber === 1 ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "border-b-2 border-slate-900 pb-3 mb-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("h1", { className: "text-xl font-black text-slate-900 tracking-tight" }, "CUSTOMER INVOICES SUMMARY REPORT"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-xs text-slate-500 font-medium mt-0.5" }, "Summary Statement of Selected Invoices")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-xs font-mono font-bold text-slate-700" }, "Date: ", formatVerboseDateDisplay((/* @__PURE__ */ new Date()).toISOString().split("T")[0])), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-[11px] text-slate-500 font-medium" }, "Total Records: ", summarySelectedBills.length)))) : /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between border-b border-slate-300 pb-2 mb-3 text-xs text-slate-500 font-medium" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "CUSTOMER INVOICES SUMMARY REPORT (CONTINUED)"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Page ", page.pageNumber, " of ", summaryPages.length)), /* @__PURE__ */ import_react18.default.createElement("table", { className: "summary-table" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "45px", textAlign: "center" } }, "#"), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => setSummarySortBy((s) => s === "date_desc" ? "date_asc" : "date_desc"),
+          className: "cursor-pointer select-none hover:bg-slate-200",
+          style: { width: "100px", textAlign: "center" },
+          title: "Click to sort by Date"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: "3px" } }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Date"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "no-print", style: { fontSize: "9px", color: "#2563eb" } }, summarySortBy === "date_desc" ? "\u25BC" : summarySortBy === "date_asc" ? "\u25B2" : ""))
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => setSummarySortBy((s) => s === "invoice_asc" ? "invoice_desc" : "invoice_asc"),
+          className: "cursor-pointer select-none hover:bg-slate-200",
+          style: { width: "120px", textAlign: "center" },
+          title: "Click to sort by Invoice #"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: "3px" } }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Invoice #"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "no-print", style: { fontSize: "9px", color: "#2563eb" } }, summarySortBy === "invoice_asc" ? "\u25B2" : summarySortBy === "invoice_desc" ? "\u25BC" : ""))
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => setSummarySortBy((s) => s === "customer_asc" ? "customer_desc" : "customer_asc"),
+          className: "cursor-pointer select-none hover:bg-slate-200",
+          style: { textAlign: "left" },
+          title: "Click to sort by Customer"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: "3px" } }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Customer / Party Name"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "no-print", style: { fontSize: "9px", color: "#2563eb" } }, summarySortBy === "customer_asc" ? "\u25B2" : summarySortBy === "customer_desc" ? "\u25BC" : ""))
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => setSummarySortBy((s) => s === "amount_desc" ? "amount_asc" : "amount_desc"),
+          className: "cursor-pointer select-none hover:bg-slate-200",
+          style: { width: "130px", textAlign: "right" },
+          title: "Click to sort by Amount"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "3px" } }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Amount (Rs.)"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "no-print", style: { fontSize: "9px", color: "#2563eb" } }, summarySortBy === "amount_desc" ? "\u25BC" : summarySortBy === "amount_asc" ? "\u25B2" : ""))
+      ))), /* @__PURE__ */ import_react18.default.createElement("tbody", null, page.rows.map((bill, rIdx) => {
         const globalIdx = page.startIndex + rIdx + 1;
         return /* @__PURE__ */ import_react18.default.createElement("tr", { key: bill.id || rIdx }, /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "center", fontFamily: "monospace", color: "#64748b" } }, globalIdx), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "center", whiteSpace: "nowrap" } }, formatVerboseDateDisplay(bill.invoiceDate)), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "center", fontFamily: "monospace", fontWeight: "bold", color: "#0f172a" } }, bill.invoiceNo || "-"), /* @__PURE__ */ import_react18.default.createElement("td", { style: { fontWeight: "600", color: "#0f172a" } }, bill.customer || "-"), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "right", fontFamily: "monospace", fontWeight: "bold", color: "#065f46", whiteSpace: "nowrap" } }, "Rs. ", formatNumber(bill.amount)));
       }), page.isLastPage && /* @__PURE__ */ import_react18.default.createElement("tr", { className: "total-row" }, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 4, style: { textAlign: "right", textTransform: "uppercase", letterSpacing: "0.5px" } }, "GRAND TOTAL AMOUNT (", summarySelectedBills.length, " INVOICES):"), /* @__PURE__ */ import_react18.default.createElement("td", { style: { textAlign: "right", fontFamily: "monospace", fontSize: "13px", color: "#047857", whiteSpace: "nowrap" } }, "Rs. ", formatNumber(summaryTotalAmount)))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Challan Report Generator - Invoice Register"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Page ", page.pageNumber, " of ", summaryPages.length)))))));
@@ -33828,7 +34055,7 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react18.default.createElement(CircleCheck, { size: 15 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, editingBillId ? "Update Saved Invoice" : `Save Bill to History (${billsQueue.length})`)
-    )))))), activeTab === "history" && /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border shadow-xs overflow-hidden" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Saved Customer Invoices (", savedBills.length, ")"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "View, edit, reprint, or manage all generated customer bills")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative w-64" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" }), /* @__PURE__ */ import_react18.default.createElement(
+    )))))), activeTab === "history" && /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border shadow-xs overflow-hidden" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Saved Customer Invoices (", savedBills.length, ")"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "View, edit, reprint, or manage all generated customer bills")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative w-56 sm:w-64" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" }), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         placeholder: "Search invoice #, customer, item...",
@@ -33836,6 +34063,24 @@ Challan Number: ${challanNumbers}`.trim();
         onChange: (e) => setHistorySearch(e.target.value),
         className: "h-8 pl-8 text-xs bg-card"
       }
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 bg-card border border-border rounded-md px-2.5 h-8 text-xs shadow-2xs" }, /* @__PURE__ */ import_react18.default.createElement(ArrowUpDown, { size: 13, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground font-semibold text-[11px] whitespace-nowrap" }, "Sort:"), /* @__PURE__ */ import_react18.default.createElement(
+      "select",
+      {
+        value: historySortBy,
+        onChange: (e) => setHistorySortBy(e.target.value),
+        className: "bg-transparent font-bold text-foreground text-xs focus:outline-none cursor-pointer pr-1",
+        title: "Change invoice list sorting"
+      },
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_desc" }, "Invoice Date: Latest First"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_asc" }, "Invoice Date: Oldest First"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "created_desc" }, "Created Date: Latest First (\u062A\u0627\u0632\u06C1 \u0627\u06CC\u0646\u0679\u0631\u06CC)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "created_asc" }, "Created Date: Oldest First (\u067E\u0631\u0627\u0646\u06CC \u0627\u06CC\u0646\u0679\u0631\u06CC)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_asc" }, "Invoice # (001 \u2192 999)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_desc" }, "Invoice # (999 \u2192 001)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "amount_desc" }, "Amount (High to Low)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "amount_asc" }, "Amount (Low to High)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "customer_asc" }, "Customer (A \u2192 Z)"),
+      /* @__PURE__ */ import_react18.default.createElement("option", { value: "customer_desc" }, "Customer (Z \u2192 A)")
     )), /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
@@ -33845,11 +34090,78 @@ Challan Number: ${challanNumbers}`.trim();
           handleCancelEdit();
           setActiveTab("create");
         },
-        className: "text-xs gap-1 cursor-pointer font-bold shrink-0"
+        className: "h-8 text-xs gap-1 cursor-pointer font-bold shrink-0"
       },
       /* @__PURE__ */ import_react18.default.createElement(Plus, { size: 14 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, "New Invoice")
-    )))), selectedBillIds.length > 0 && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "default", className: "font-mono text-xs px-2 py-0.5" }, selectedBillIds.length, " Selected"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-foreground" }, selectedBillIds.length === 1 ? "1 invoice selected" : `${selectedBillIds.length} invoices selected`), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground text-[11px] hidden md:inline" }, "(Tip: Click, Ctrl+Click, Shift+Click or Click & Drag to select)")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
+    )))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2.5" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 text-foreground font-bold" }, /* @__PURE__ */ import_react18.default.createElement(Calendar, { size: 14, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Filter By:")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center bg-card border border-border rounded-md p-0.5 shadow-2xs" }, /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setDateFilterType("invoiceDate"),
+        className: `px-2.5 py-1 text-xs font-semibold rounded cursor-pointer transition-all ${dateFilterType === "invoiceDate" ? "bg-primary text-primary-foreground shadow-xs font-bold" : "text-muted-foreground hover:text-foreground"}`,
+        title: "Filter by printed Invoice Date (\u0628\u0644 \u06A9\u06CC \u062A\u0627\u0631\u06CC\u062E)"
+      },
+      "Invoice Date (\u0628\u0644 \u06A9\u06CC \u062A\u0627\u0631\u06CC\u062E)"
+    ), /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setDateFilterType("createdAt"),
+        className: `px-2.5 py-1 text-xs font-semibold rounded cursor-pointer transition-all ${dateFilterType === "createdAt" ? "bg-primary text-primary-foreground shadow-xs font-bold" : "text-muted-foreground hover:text-foreground"}`,
+        title: "Filter by system entry / creation date (\u0633\u0633\u0679\u0645 \u0627\u06CC\u0646\u0679\u0631\u06CC \u062A\u0627\u0631\u06CC\u062E)"
+      },
+      "Created Date (\u0627\u06CC\u0646\u0679\u0631\u06CC \u062A\u0627\u0631\u06CC\u062E)"
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1" }, [
+      { id: "all", label: "All" },
+      { id: "today", label: "Today" },
+      { id: "this_month", label: "This Month" },
+      { id: "last_month", label: "Last Month" },
+      { id: "custom", label: "Custom" }
+    ].map((preset) => /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        key: preset.id,
+        type: "button",
+        onClick: () => handleDatePresetChange(preset.id),
+        className: `px-2.5 py-1 text-xs rounded-md border cursor-pointer font-medium transition-all ${datePreset === preset.id ? "bg-foreground text-background border-foreground font-bold" : "bg-card text-muted-foreground border-border hover:bg-muted/50 hover:text-foreground"}`
+      },
+      preset.label
+    ))), (datePreset === "custom" || datePreset !== "all") && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 bg-card border border-border rounded-md px-2 py-1 shadow-2xs" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[11px] text-muted-foreground font-semibold" }, "From:"), /* @__PURE__ */ import_react18.default.createElement(
+      "input",
+      {
+        type: "date",
+        value: filterFromDate,
+        onChange: (e) => {
+          setFilterFromDate(e.target.value);
+          setDatePreset("custom");
+        },
+        className: "text-xs font-bold bg-transparent border-0 focus:outline-none cursor-pointer"
+      }
+    ), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[11px] text-muted-foreground font-semibold ml-1" }, "To:"), /* @__PURE__ */ import_react18.default.createElement(
+      "input",
+      {
+        type: "date",
+        value: filterToDate,
+        onChange: (e) => {
+          setFilterToDate(e.target.value);
+          setDatePreset("custom");
+        },
+        className: "text-xs font-bold bg-transparent border-0 focus:outline-none cursor-pointer"
+      }
+    ))), (datePreset !== "all" || filterFromDate || filterToDate) && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "outline", className: "bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 border-amber-300 font-bold text-[11px] px-2 py-0.5" }, "Showing ", filteredSavedBills.length, " of ", savedBills.length, " Invoices"), /* @__PURE__ */ import_react18.default.createElement(
+      Button,
+      {
+        type: "button",
+        variant: "ghost",
+        size: "sm",
+        onClick: handleClearDateFilter,
+        className: "h-7 px-2 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer font-bold gap-1",
+        title: "Reset date filter"
+      },
+      /* @__PURE__ */ import_react18.default.createElement(RotateCcw, { size: 12 }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Reset Filter")
+    ))), selectedBillIds.length > 0 && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "default", className: "font-mono text-xs px-2 py-0.5" }, selectedBillIds.length, " Selected"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-foreground" }, selectedBillIds.length === 1 ? "1 invoice selected" : `${selectedBillIds.length} invoices selected`), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground text-[11px] hidden md:inline" }, "(Tip: Click, Ctrl+Click, Shift+Click or Click & Drag to select)")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
         variant: "default",
@@ -33897,7 +34209,52 @@ Challan Number: ${challanNumbers}`.trim();
           className: "w-4 h-4 rounded cursor-pointer accent-primary",
           title: "Select or deselect all invoices"
         }
-      )), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center bg-muted" }, "#"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 bg-muted" }, "Invoice #"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 bg-muted" }, "Date"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 bg-muted" }, "Customer"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 bg-muted" }, "Item & Description"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Quantity"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Rate"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Amount (PKR)"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Actions"))), /* @__PURE__ */ import_react18.default.createElement("tbody", { className: "divide-y divide-border" }, filteredSavedBills.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 10, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react18.default.createElement(Receipt, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), savedBills.length === 0 ? 'No customer invoices generated yet. Click "Create Bill(s)" above to generate one!' : "No invoices found matching your search.")) : filteredSavedBills.map((bill, idx) => {
+      )), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 w-12 text-center bg-muted" }, "#"), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => handleHistoryHeaderSort("invoice"),
+          className: "py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none",
+          title: "Click to sort by Invoice #"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Invoice #"), historySortBy === "invoice_asc" && /* @__PURE__ */ import_react18.default.createElement(ArrowUp, { size: 12, className: "text-primary shrink-0" }), historySortBy === "invoice_desc" && /* @__PURE__ */ import_react18.default.createElement(ArrowDown, { size: 12, className: "text-primary shrink-0" }))
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => handleHistoryHeaderSort("date"),
+          className: "py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none",
+          title: `Click to sort by ${dateFilterType === "createdAt" ? "Created Date" : "Invoice Date"}`
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Date ", dateFilterType === "createdAt" ? "(Created)" : "(Invoice)"), (historySortBy === "date_desc" || historySortBy === "created_desc") && /* @__PURE__ */ import_react18.default.createElement(ArrowDown, { size: 12, className: "text-primary shrink-0" }), (historySortBy === "date_asc" || historySortBy === "created_asc") && /* @__PURE__ */ import_react18.default.createElement(ArrowUp, { size: 12, className: "text-primary shrink-0" }))
+      ), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => handleHistoryHeaderSort("customer"),
+          className: "py-2.5 px-4 bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none",
+          title: "Click to sort by Customer"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Customer"), historySortBy === "customer_asc" && /* @__PURE__ */ import_react18.default.createElement(ArrowUp, { size: 12, className: "text-primary shrink-0" }), historySortBy === "customer_desc" && /* @__PURE__ */ import_react18.default.createElement(ArrowDown, { size: 12, className: "text-primary shrink-0" }))
+      ), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 bg-muted" }, "Item & Description"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Quantity"), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Rate"), /* @__PURE__ */ import_react18.default.createElement(
+        "th",
+        {
+          onClick: () => handleHistoryHeaderSort("amount"),
+          className: "py-2.5 px-4 text-right bg-muted cursor-pointer hover:bg-muted/80 transition-colors select-none",
+          title: "Click to sort by Amount"
+        },
+        /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-end gap-1.5" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Amount (PKR)"), historySortBy === "amount_desc" && /* @__PURE__ */ import_react18.default.createElement(ArrowDown, { size: 12, className: "text-primary shrink-0" }), historySortBy === "amount_asc" && /* @__PURE__ */ import_react18.default.createElement(ArrowUp, { size: 12, className: "text-primary shrink-0" }))
+      ), /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-4 text-right bg-muted" }, "Actions"))), /* @__PURE__ */ import_react18.default.createElement("tbody", { className: "divide-y divide-border" }, filteredSavedBills.length === 0 ? /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement("td", { colSpan: 10, className: "py-12 text-center text-muted-foreground" }, /* @__PURE__ */ import_react18.default.createElement(Receipt, { className: "mx-auto h-8 w-8 text-muted-foreground/40 mb-2" }), savedBills.length === 0 ? 'No customer invoices generated yet. Click "Create Bill(s)" above to generate one!' : "No invoices found matching your filter / date criteria.", (datePreset !== "all" || filterFromDate || filterToDate || historySearch) && /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-2.5" }, /* @__PURE__ */ import_react18.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => {
+            handleClearDateFilter();
+            setHistorySearch("");
+          },
+          className: "text-xs text-primary font-bold hover:underline cursor-pointer"
+        },
+        "Reset All Filters & Show All ",
+        savedBills.length,
+        " Invoices"
+      )))) : filteredSavedBills.map((bill, idx) => {
         const billItems = getBillItems(bill);
         const isMultiItem = billItems.length > 1;
         const allSameRate = isMultiItem ? billItems.every((it) => parseFloat(it.rate) === parseFloat(billItems[0].rate)) : true;
@@ -33922,7 +34279,7 @@ Challan Number: ${challanNumbers}`.trim();
           )),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-primary" }, bill.invoiceNo || "INV-001081"),
-          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 whitespace-nowrap" }, formatVerboseDateDisplay(bill.invoiceDate)),
+          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 whitespace-nowrap" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "font-semibold text-foreground" }, formatVerboseDateDisplay(bill.invoiceDate) || "-"), bill.createdAt && /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-[10.5px] text-muted-foreground font-mono", title: `Recorded in database: ${new Date(bill.createdAt).toLocaleString()}` }, "Created: ", formatVerboseDateDisplay(getBillCreatedDate(bill)))),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-bold text-foreground" }, bill.customer),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono text-[11px] max-w-xs" }, isMultiItem ? /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-0.5" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "inline-block px-1.5 py-0.5 rounded text-[10px] font-sans font-bold bg-blue-100 text-blue-800 border border-blue-200" }, billItems.length, " Items"), /* @__PURE__ */ import_react18.default.createElement(
             "div",
@@ -37671,8 +38028,10 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/arrow-down.mjs:
 lucide-react/dist/esm/icons/arrow-left.mjs:
 lucide-react/dist/esm/icons/arrow-up-down.mjs:
+lucide-react/dist/esm/icons/arrow-up.mjs:
 lucide-react/dist/esm/icons/banknote.mjs:
 lucide-react/dist/esm/icons/building-complex.mjs:
 lucide-react/dist/esm/icons/calendar.mjs:
