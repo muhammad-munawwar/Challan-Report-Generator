@@ -31710,6 +31710,7 @@
     const dragVisitedIdsRef = (0, import_react18.useRef)(/* @__PURE__ */ new Set());
     const historyTableScrollRef = (0, import_react18.useRef)(null);
     const autoScrollIntervalRef = (0, import_react18.useRef)(null);
+    const lastMousePosRef = (0, import_react18.useRef)({ x: 0, y: 0 });
     const [printMode, setPrintMode] = (0, import_react18.useState)("both");
     const [previewSource, setPreviewSource] = (0, import_react18.useState)("create");
     const [historySortBy, setHistorySortBy] = (0, import_react18.useState)("date_desc");
@@ -32286,21 +32287,38 @@
       };
       const handleGlobalMouseMove = (e) => {
         if (!isDraggingSelect) return;
+        lastMousePosRef.current = { x: e.clientX, y: e.clientY };
         const container = historyTableScrollRef.current;
         if (!container) return;
         const rect = container.getBoundingClientRect();
-        const edgeThreshold = 50;
+        const edgeThreshold = 45;
         let scrollSpeed = 0;
-        if (e.clientY < rect.top + edgeThreshold && e.clientY >= rect.top - 100) {
-          scrollSpeed = -15;
-        } else if (e.clientY > rect.bottom - edgeThreshold && e.clientY <= rect.bottom + 100) {
-          scrollSpeed = 15;
+        if (e.clientY < rect.top + edgeThreshold) {
+          const dist = rect.top + edgeThreshold - e.clientY;
+          scrollSpeed = -Math.min(30, Math.max(8, Math.floor(dist / 3)));
+        } else if (e.clientY > rect.bottom - edgeThreshold) {
+          const dist = e.clientY - (rect.bottom - edgeThreshold);
+          scrollSpeed = Math.min(30, Math.max(8, Math.floor(dist / 3)));
         }
         if (scrollSpeed !== 0) {
           if (!autoScrollIntervalRef.current) {
             autoScrollIntervalRef.current = setInterval(() => {
               if (historyTableScrollRef.current) {
                 historyTableScrollRef.current.scrollTop += scrollSpeed;
+                try {
+                  const el = document.elementFromPoint(lastMousePosRef.current.x, lastMousePosRef.current.y);
+                  const row = el?.closest("tr[data-bill-id]");
+                  if (row) {
+                    const rId = row.getAttribute("data-bill-id");
+                    if (rId && !dragVisitedIdsRef.current.has(rId)) {
+                      dragVisitedIdsRef.current.add(rId);
+                      const willSelect = dragSelectModeRef.current;
+                      setSelectedBillIds((prev) => willSelect ? prev.includes(rId) ? prev : [...prev, rId] : prev.filter((x) => x !== rId));
+                      setLastSelectedId(rId);
+                    }
+                  }
+                } catch (err) {
+                }
               }
             }, 20);
           }
@@ -34055,7 +34073,7 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react18.default.createElement(CircleCheck, { size: 15 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, editingBillId ? "Update Saved Invoice" : `Save Bill to History (${billsQueue.length})`)
-    )))))), activeTab === "history" && /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border shadow-xs overflow-hidden" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Saved Customer Invoices (", savedBills.length, ")"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "View, edit, reprint, or manage all generated customer bills")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative w-56 sm:w-64" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" }), /* @__PURE__ */ import_react18.default.createElement(
+    )))))), activeTab === "history" && /* @__PURE__ */ import_react18.default.createElement(Card, { className: "border border-border shadow-xs overflow-hidden flex-1 min-h-0 flex flex-col" }, /* @__PURE__ */ import_react18.default.createElement(CardHeader, { className: "pb-3 border-b border-border bg-muted/20 shrink-0" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Saved Customer Invoices (", savedBills.length, ")"), /* @__PURE__ */ import_react18.default.createElement(CardDescription, null, "View, edit, reprint, or manage all generated customer bills")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "relative w-56 sm:w-64" }, /* @__PURE__ */ import_react18.default.createElement(Search, { className: "absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" }), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         placeholder: "Search invoice #, customer, item...",
@@ -34094,7 +34112,7 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react18.default.createElement(Plus, { size: 14 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, "New Invoice")
-    )))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2.5" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 text-foreground font-bold" }, /* @__PURE__ */ import_react18.default.createElement(Calendar, { size: 14, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Filter By:")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center bg-card border border-border rounded-md p-0.5 shadow-2xs" }, /* @__PURE__ */ import_react18.default.createElement(
+    )))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-wrap items-center gap-2.5" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 text-foreground font-bold" }, /* @__PURE__ */ import_react18.default.createElement(Calendar, { size: 14, className: "text-primary shrink-0" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Filter By:")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center bg-card border border-border rounded-md p-0.5 shadow-2xs" }, /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         type: "button",
@@ -34161,7 +34179,7 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react18.default.createElement(RotateCcw, { size: 12 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, "Reset Filter")
-    ))), selectedBillIds.length > 0 && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "default", className: "font-mono text-xs px-2 py-0.5" }, selectedBillIds.length, " Selected"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-foreground" }, selectedBillIds.length === 1 ? "1 invoice selected" : `${selectedBillIds.length} invoices selected`), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground text-[11px] hidden md:inline" }, "(Tip: Click, Ctrl+Click, Shift+Click or Click & Drag to select)")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
+    ))), selectedBillIds.length > 0 && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(Badge, { variant: "default", className: "font-mono text-xs px-2 py-0.5" }, selectedBillIds.length, " Selected"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-foreground" }, selectedBillIds.length === 1 ? "1 invoice selected" : `${selectedBillIds.length} invoices selected`), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground text-[11px] hidden md:inline" }, "(Tip: Click, Ctrl+Click, Shift+Click or Click & Drag to select)")), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
         variant: "default",
@@ -34198,7 +34216,8 @@ Challan Number: ${challanNumbers}`.trim();
       "div",
       {
         ref: historyTableScrollRef,
-        className: "overflow-x-auto max-h-[calc(100vh-250px)] overflow-y-auto select-none"
+        className: "overflow-x-auto flex-1 min-h-[200px] overflow-y-auto select-none",
+        style: { maxHeight: selectedBillIds.length > 0 ? "calc(100vh - 415px)" : "calc(100vh - 360px)" }
       },
       /* @__PURE__ */ import_react18.default.createElement("table", { className: "w-full text-left border-collapse text-xs" }, /* @__PURE__ */ import_react18.default.createElement("thead", { className: "sticky top-0 z-10" }, /* @__PURE__ */ import_react18.default.createElement("tr", { className: "border-b border-border bg-muted text-muted-foreground font-semibold" }, /* @__PURE__ */ import_react18.default.createElement("th", { className: "py-2.5 px-3 w-10 text-center bg-muted" }, /* @__PURE__ */ import_react18.default.createElement(
         "input",
@@ -34263,6 +34282,7 @@ Challan Number: ${challanNumbers}`.trim();
           "tr",
           {
             key: bill.id || idx,
+            "data-bill-id": bill.id,
             onMouseDown: (e) => handleRowMouseDown(bill.id, e),
             onMouseEnter: () => handleRowMouseEnter(bill.id),
             className: `transition-colors cursor-pointer ${isSelected ? "bg-primary/10 hover:bg-primary/15" : "hover:bg-muted/40"}`

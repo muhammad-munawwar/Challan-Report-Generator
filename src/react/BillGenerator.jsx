@@ -178,6 +178,7 @@ export default function BillGenerator({
   const dragVisitedIdsRef = useRef(new Set());
   const historyTableScrollRef = useRef(null);
   const autoScrollIntervalRef = useRef(null);
+  const lastMousePosRef = useRef({ x: 0, y: 0 });
   const [printMode, setPrintMode] = useState('both'); // 'both' (Real + Duplicate), 'original' (Real only), 'duplicate' (Duplicate only)
   const [previewSource, setPreviewSource] = useState('create'); // 'create' or 'history'
 
@@ -855,17 +856,20 @@ export default function BillGenerator({
 
     const handleGlobalMouseMove = (e) => {
       if (!isDraggingSelect) return;
+      lastMousePosRef.current = { x: e.clientX, y: e.clientY };
       const container = historyTableScrollRef.current;
       if (!container) return;
 
       const rect = container.getBoundingClientRect();
-      const edgeThreshold = 50;
+      const edgeThreshold = 45;
       let scrollSpeed = 0;
 
-      if (e.clientY < rect.top + edgeThreshold && e.clientY >= rect.top - 100) {
-        scrollSpeed = -15;
-      } else if (e.clientY > rect.bottom - edgeThreshold && e.clientY <= rect.bottom + 100) {
-        scrollSpeed = 15;
+      if (e.clientY < rect.top + edgeThreshold) {
+        const dist = (rect.top + edgeThreshold) - e.clientY;
+        scrollSpeed = -Math.min(30, Math.max(8, Math.floor(dist / 3)));
+      } else if (e.clientY > rect.bottom - edgeThreshold) {
+        const dist = e.clientY - (rect.bottom - edgeThreshold);
+        scrollSpeed = Math.min(30, Math.max(8, Math.floor(dist / 3)));
       }
 
       if (scrollSpeed !== 0) {
@@ -873,6 +877,21 @@ export default function BillGenerator({
           autoScrollIntervalRef.current = setInterval(() => {
             if (historyTableScrollRef.current) {
               historyTableScrollRef.current.scrollTop += scrollSpeed;
+
+              // Dynamically select rows as they scroll past under the cursor
+              try {
+                const el = document.elementFromPoint(lastMousePosRef.current.x, lastMousePosRef.current.y);
+                const row = el?.closest('tr[data-bill-id]');
+                if (row) {
+                  const rId = row.getAttribute('data-bill-id');
+                  if (rId && !dragVisitedIdsRef.current.has(rId)) {
+                    dragVisitedIdsRef.current.add(rId);
+                    const willSelect = dragSelectModeRef.current;
+                    setSelectedBillIds(prev => willSelect ? (prev.includes(rId) ? prev : [...prev, rId]) : prev.filter(x => x !== rId));
+                    setLastSelectedId(rId);
+                  }
+                }
+              } catch (err) {}
             }
           }, 20);
         }
@@ -3543,8 +3562,8 @@ export default function BillGenerator({
 
       {/* TAB 3: SAVED INVOICES REGISTER */}
       {activeTab === 'history' && (
-        <Card className="border border-border shadow-xs overflow-hidden">
-          <CardHeader className="pb-3 border-b border-border bg-muted/20">
+        <Card className="border border-border shadow-xs overflow-hidden flex-1 min-h-0 flex flex-col">
+          <CardHeader className="pb-3 border-b border-border bg-muted/20 shrink-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <CardTitle className="text-base font-bold text-foreground">
@@ -3605,7 +3624,7 @@ export default function BillGenerator({
           </CardHeader>
 
           {/* Date Filter Bar (Filter by Invoice Date vs Created Date) */}
-          <div className="bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="bg-muted/15 border-b border-border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="flex items-center gap-1.5 text-foreground font-bold">
                 <Calendar size={14} className="text-primary shrink-0" />
@@ -3714,7 +3733,7 @@ export default function BillGenerator({
 
           {/* Batch Selection Action Bar */}
           {selectedBillIds.length > 0 && (
-            <div className="bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-primary/10 border-b border-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
               <div className="flex items-center gap-2">
                 <Badge variant="default" className="font-mono text-xs px-2 py-0.5">
                   {selectedBillIds.length} Selected
@@ -3765,7 +3784,8 @@ export default function BillGenerator({
 
           <div
             ref={historyTableScrollRef}
-            className="overflow-x-auto max-h-[calc(100vh-250px)] overflow-y-auto select-none"
+            className="overflow-x-auto flex-1 min-h-[200px] overflow-y-auto select-none"
+            style={{ maxHeight: selectedBillIds.length > 0 ? 'calc(100vh - 415px)' : 'calc(100vh - 360px)' }}
           >
             <table className="w-full text-left border-collapse text-xs">
               <thead className="sticky top-0 z-10">
@@ -3869,6 +3889,7 @@ export default function BillGenerator({
                     return (
                       <tr
                         key={bill.id || idx}
+                        data-bill-id={bill.id}
                         onMouseDown={(e) => handleRowMouseDown(bill.id, e)}
                         onMouseEnter={() => handleRowMouseEnter(bill.id)}
                         className={`transition-colors cursor-pointer ${isSelected ? 'bg-primary/10 hover:bg-primary/15' : 'hover:bg-muted/40'}`}
