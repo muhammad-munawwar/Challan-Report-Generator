@@ -33027,8 +33027,8 @@ Challan Number: ${challanNumbers}`.trim();
           className: "bg-white font-bold text-slate-900 border border-slate-300 rounded px-2 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs",
           title: "Sort summary report items"
         },
-        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_asc" }, "Invoice # (001 \u2192 999 Low to High)"),
-        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_desc" }, "Invoice # (999 \u2192 001 High to Low)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_desc" }, "Invoice # (001 \u2192 999 Low to High)"),
+        /* @__PURE__ */ import_react18.default.createElement("option", { value: "invoice_asc" }, "Invoice # (999 \u2192 001 High to Low)"),
         /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_desc" }, "Date (Newest First)"),
         /* @__PURE__ */ import_react18.default.createElement("option", { value: "date_asc" }, "Date (Oldest First)"),
         /* @__PURE__ */ import_react18.default.createElement("option", { value: "amount_desc" }, "Amount (High to Low)"),

@@ -1699,8 +1699,8 @@ export default function BillGenerator({
                 className="bg-white font-bold text-slate-900 border border-slate-300 rounded px-2 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs"
                 title="Sort summary report items"
               >
-                <option value="invoice_asc">Invoice # (001 → 999 Low to High)</option>
-                <option value="invoice_desc">Invoice # (999 → 001 High to Low)</option>
+                <option value="invoice_desc">Invoice # (001 → 999 Low to High)</option>
+                <option value="invoice_asc">Invoice # (999 → 001 High to Low)</option>
                 <option value="date_desc">Date (Newest First)</option>
                 <option value="date_asc">Date (Oldest First)</option>
                 <option value="amount_desc">Amount (High to Low)</option>
