@@ -6,7 +6,7 @@
     "address": "Industrial Area, Karachi, Pakistan",
     "phone": "021-36993159 / 36991224",
     "defaultPreparedBy": "Muhammad Munawwar",
-    "nextSerial": "0968",
+    "nextSerial": "0938",
     "nextInvoiceNo": "INV-001107",
     "companyBilling": {
       "name": "Modern Screen Printing",
@@ -59,6 +59,69 @@
     "Shaqib Bhai"
   ],
   "challans": [
+    {
+      "id": "ch_1795581251035",
+      "serialNo": "0968",
+      "date": "2026-11-24",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Sedimpex C/O Creative",
+      "unit": "02",
+      "challanNo": "7863",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "127532",
+      "design": "(AM)",
+      "bodyColour": "Lime Mav",
+      "yourChallanNo": "",
+      "totalQuantity": 1948,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Back = 1948 PCs | 68 Bundle | Total 03 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-25T04:34:11.035Z"
+    },
+    {
+      "id": "ch_1795581052248",
+      "serialNo": "0937",
+      "date": "2026-11-24",
+      "time": "03:15 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "SS",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 67",
+      "design": "LOS ANGELES",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 800,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 800 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-25T04:30:52.248Z",
+      "updatedAt": "2026-11-25T04:34:31.973Z"
+    },
     {
       "id": "ch_1795495849632",
       "serialNo": "0967",
@@ -4815,16 +4878,17 @@
       "design": "Good People",
       "bodyColour": "H.D White",
       "yourChallanNo": "",
-      "totalQuantity": 1,
+      "totalQuantity": 800,
       "quantityUnit": "Pcs",
-      "quantityDetails": "H.D 800 R.S",
-      "amount": 800,
+      "quantityDetails": "H.D 800 Pcs",
+      "amount": 0,
       "preparedBy": "Muhammad Munawwar",
       "vehicleNo": "",
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-21T04:33:29.108Z"
+      "createdAt": "2026-10-21T04:33:29.108Z",
+      "updatedAt": "2026-11-24T06:53:53.543Z"
     },
     {
       "id": "ch_1792556720098",
@@ -6216,12 +6280,12 @@
       "preparedBy": "Muhammad Munawwar",
       "vehicleNo": "",
       "receivedBy": "",
-      "totalQuantity": 0,
-      "quantityUnit": "",
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-09T04:27:32.046Z",
-      "updatedAt": "2026-10-09T05:39:27.063Z",
+      "updatedAt": "2026-11-24T06:56:42.010Z",
       "unit": ""
     },
     {
@@ -6332,11 +6396,11 @@
       "yourChallanNo": "",
       "quantityDetails": "Combo H: 1 - Navy = 300 Set, 2 - White = 1400 Set (G.Total = 1700 Set)",
       "amount": 0,
-      "totalQuantity": 0,
-      "quantityUnit": "",
+      "totalQuantity": 1700,
+      "quantityUnit": "Set",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T07:15:50.904Z",
+      "updatedAt": "2026-11-24T06:55:19.703Z",
       "unit": ""
     },
     {
@@ -6361,11 +6425,11 @@
       "yourChallanNo": "",
       "quantityDetails": "White = 500 Set (H.T.L Machine Returnable)",
       "amount": 0,
-      "totalQuantity": 0,
-      "quantityUnit": "",
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T07:16:00.421Z",
+      "updatedAt": "2026-11-24T06:56:21.993Z",
       "unit": ""
     },
     {
@@ -6734,11 +6798,11 @@
       "yourChallanNo": "",
       "quantityDetails": "ONLY TRANSFER - Garar Bori & White Bori (Total = 1320 Pcs)",
       "amount": 0,
-      "totalQuantity": 0,
-      "quantityUnit": "",
+      "totalQuantity": 1320,
+      "quantityUnit": "Pcs",
       "remarks": "",
       "createdAt": "2026-10-07T06:30:44.116Z",
-      "updatedAt": "2026-10-07T06:54:15.700Z",
+      "updatedAt": "2026-11-24T06:54:48.869Z",
       "unit": ""
     },
     {
@@ -15525,10 +15589,13 @@
   ],
   "customerProfiles": {
     "Selimpex  International": {
-      "name": "SELIMPEX",
+      "name": "Selimpex  International",
       "address": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSindh\nPakistan",
       "phone": "021-36993159",
-      "contactPerson": "Tariq Bhai"
+      "contactPerson": "Tariq Bhai",
+      "unit": "SI",
+      "invoiceUnit": "SI",
+      "updatedAt": "2026-11-24T05:23:25.154Z"
     },
     "Sedimpex International": {
       "name": "SELIMPEX",

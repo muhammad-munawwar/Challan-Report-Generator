@@ -23774,8 +23774,21 @@
     return Component;
   }
 
-  // node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
+  // node_modules/lucide-react/dist/esm/icons/archive.mjs
   var __iconData = {
+    name: "archive",
+    size: 24,
+    node: [
+      ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
+      ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
+      ["path", { d: "M10 12h4", key: "a56b0p" }]
+    ]
+  };
+  __iconData.node;
+  var Archive = createLucideIcon(__iconData);
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
+  var __iconData2 = {
     name: "arrow-down",
     size: 24,
     node: [
@@ -23783,11 +23796,11 @@
       ["path", { d: "m19 12-7 7-7-7", key: "1idqje" }]
     ]
   };
-  __iconData.node;
-  var ArrowDown = createLucideIcon(__iconData);
+  __iconData2.node;
+  var ArrowDown = createLucideIcon(__iconData2);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
-  var __iconData2 = {
+  var __iconData3 = {
     name: "arrow-left",
     size: 24,
     node: [
@@ -23795,11 +23808,11 @@
       ["path", { d: "M19 12H5", key: "x3x0zl" }]
     ]
   };
-  __iconData2.node;
-  var ArrowLeft = createLucideIcon(__iconData2);
+  __iconData3.node;
+  var ArrowLeft = createLucideIcon(__iconData3);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
-  var __iconData3 = {
+  var __iconData4 = {
     name: "arrow-up-down",
     size: 24,
     node: [
@@ -23809,11 +23822,11 @@
       ["path", { d: "M7 4v16", key: "1glfcx" }]
     ]
   };
-  __iconData3.node;
-  var ArrowUpDown = createLucideIcon(__iconData3);
+  __iconData4.node;
+  var ArrowUpDown = createLucideIcon(__iconData4);
 
   // node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
-  var __iconData4 = {
+  var __iconData5 = {
     name: "arrow-up",
     size: 24,
     node: [
@@ -23821,11 +23834,11 @@
       ["path", { d: "M12 19V5", key: "x0mq9r" }]
     ]
   };
-  __iconData4.node;
-  var ArrowUp = createLucideIcon(__iconData4);
+  __iconData5.node;
+  var ArrowUp = createLucideIcon(__iconData5);
 
   // node_modules/lucide-react/dist/esm/icons/banknote.mjs
-  var __iconData5 = {
+  var __iconData6 = {
     name: "banknote",
     size: 24,
     node: [
@@ -23834,11 +23847,11 @@
       ["path", { d: "M6 12h.01M18 12h.01", key: "113zkx" }]
     ]
   };
-  __iconData5.node;
-  var Banknote = createLucideIcon(__iconData5);
+  __iconData6.node;
+  var Banknote = createLucideIcon(__iconData6);
 
   // node_modules/lucide-react/dist/esm/icons/building-complex.mjs
-  var __iconData6 = {
+  var __iconData7 = {
     name: "building-complex",
     size: 24,
     node: [
@@ -23856,11 +23869,11 @@
     ],
     aliases: ["building-2"]
   };
-  __iconData6.node;
-  var BuildingComplex = createLucideIcon(__iconData6);
+  __iconData7.node;
+  var BuildingComplex = createLucideIcon(__iconData7);
 
   // node_modules/lucide-react/dist/esm/icons/calendar.mjs
-  var __iconData7 = {
+  var __iconData8 = {
     name: "calendar",
     size: 24,
     node: [
@@ -23870,11 +23883,11 @@
       ["path", { d: "M3 9h18", key: "1pudct" }]
     ]
   };
-  __iconData7.node;
-  var Calendar = createLucideIcon(__iconData7);
+  __iconData8.node;
+  var Calendar = createLucideIcon(__iconData8);
 
   // node_modules/lucide-react/dist/esm/icons/chart-column.mjs
-  var __iconData8 = {
+  var __iconData9 = {
     name: "chart-column",
     size: 24,
     node: [
@@ -23885,47 +23898,47 @@
     ],
     aliases: ["bar-chart-3"]
   };
-  __iconData8.node;
-  var ChartColumn = createLucideIcon(__iconData8);
+  __iconData9.node;
+  var ChartColumn = createLucideIcon(__iconData9);
 
   // node_modules/lucide-react/dist/esm/icons/check.mjs
-  var __iconData9 = {
+  var __iconData10 = {
     name: "check",
     size: 24,
     node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
   };
-  __iconData9.node;
-  var Check = createLucideIcon(__iconData9);
+  __iconData10.node;
+  var Check = createLucideIcon(__iconData10);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
-  var __iconData10 = {
+  var __iconData11 = {
     name: "chevron-down",
     size: 24,
     node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
   };
-  __iconData10.node;
-  var ChevronDown = createLucideIcon(__iconData10);
+  __iconData11.node;
+  var ChevronDown = createLucideIcon(__iconData11);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-  var __iconData11 = {
+  var __iconData12 = {
     name: "chevron-left",
     size: 24,
     node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
   };
-  __iconData11.node;
-  var ChevronLeft = createLucideIcon(__iconData11);
+  __iconData12.node;
+  var ChevronLeft = createLucideIcon(__iconData12);
 
   // node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
-  var __iconData12 = {
+  var __iconData13 = {
     name: "chevron-right",
     size: 24,
     node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
   };
-  __iconData12.node;
-  var ChevronRight = createLucideIcon(__iconData12);
+  __iconData13.node;
+  var ChevronRight = createLucideIcon(__iconData13);
 
   // node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
-  var __iconData13 = {
+  var __iconData14 = {
     name: "chevrons-left",
     size: 24,
     node: [
@@ -23933,11 +23946,11 @@
       ["path", { d: "m18 17-5-5 5-5", key: "h8a8et" }]
     ]
   };
-  __iconData13.node;
-  var ChevronsLeft = createLucideIcon(__iconData13);
+  __iconData14.node;
+  var ChevronsLeft = createLucideIcon(__iconData14);
 
   // node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
-  var __iconData14 = {
+  var __iconData15 = {
     name: "chevrons-right",
     size: 24,
     node: [
@@ -23945,11 +23958,11 @@
       ["path", { d: "m13 17 5-5-5-5", key: "17xmmf" }]
     ]
   };
-  __iconData14.node;
-  var ChevronsRight = createLucideIcon(__iconData14);
+  __iconData15.node;
+  var ChevronsRight = createLucideIcon(__iconData15);
 
   // node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
-  var __iconData15 = {
+  var __iconData16 = {
     name: "circle-alert",
     size: 24,
     node: [
@@ -23959,11 +23972,11 @@
     ],
     aliases: ["alert-circle"]
   };
-  __iconData15.node;
-  var CircleAlert = createLucideIcon(__iconData15);
+  __iconData16.node;
+  var CircleAlert = createLucideIcon(__iconData16);
 
   // node_modules/lucide-react/dist/esm/icons/circle-check.mjs
-  var __iconData16 = {
+  var __iconData17 = {
     name: "circle-check",
     size: 24,
     node: [
@@ -23972,11 +23985,11 @@
     ],
     aliases: ["check-circle-2"]
   };
-  __iconData16.node;
-  var CircleCheck = createLucideIcon(__iconData16);
+  __iconData17.node;
+  var CircleCheck = createLucideIcon(__iconData17);
 
   // node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
-  var __iconData17 = {
+  var __iconData18 = {
     name: "circle-plus",
     size: 24,
     node: [
@@ -23986,11 +23999,11 @@
     ],
     aliases: ["plus-circle"]
   };
-  __iconData17.node;
-  var CirclePlus = createLucideIcon(__iconData17);
+  __iconData18.node;
+  var CirclePlus = createLucideIcon(__iconData18);
 
   // node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
-  var __iconData18 = {
+  var __iconData19 = {
     name: "circle-question-mark",
     size: 24,
     node: [
@@ -24000,11 +24013,11 @@
     ],
     aliases: ["help-circle", "circle-help"]
   };
-  __iconData18.node;
-  var CircleQuestionMark = createLucideIcon(__iconData18);
+  __iconData19.node;
+  var CircleQuestionMark = createLucideIcon(__iconData19);
 
   // node_modules/lucide-react/dist/esm/icons/clock.mjs
-  var __iconData19 = {
+  var __iconData20 = {
     name: "clock",
     size: 24,
     node: [
@@ -24012,11 +24025,11 @@
       ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
     ]
   };
-  __iconData19.node;
-  var Clock = createLucideIcon(__iconData19);
+  __iconData20.node;
+  var Clock = createLucideIcon(__iconData20);
 
   // node_modules/lucide-react/dist/esm/icons/coins.mjs
-  var __iconData20 = {
+  var __iconData21 = {
     name: "coins",
     size: 24,
     node: [
@@ -24026,11 +24039,24 @@
       ["circle", { cx: "16", cy: "8", r: "6", key: "14bfc9" }]
     ]
   };
-  __iconData20.node;
-  var Coins = createLucideIcon(__iconData20);
+  __iconData21.node;
+  var Coins = createLucideIcon(__iconData21);
+
+  // node_modules/lucide-react/dist/esm/icons/columns-2.mjs
+  var __iconData22 = {
+    name: "columns-2",
+    size: 24,
+    node: [
+      ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+      ["path", { d: "M12 3v18", key: "108xh3" }]
+    ],
+    aliases: ["columns"]
+  };
+  __iconData22.node;
+  var Columns2 = createLucideIcon(__iconData22);
 
   // node_modules/lucide-react/dist/esm/icons/dollar-sign.mjs
-  var __iconData21 = {
+  var __iconData23 = {
     name: "dollar-sign",
     size: 24,
     node: [
@@ -24038,11 +24064,11 @@
       ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
     ]
   };
-  __iconData21.node;
-  var DollarSign = createLucideIcon(__iconData21);
+  __iconData23.node;
+  var DollarSign = createLucideIcon(__iconData23);
 
   // node_modules/lucide-react/dist/esm/icons/download.mjs
-  var __iconData22 = {
+  var __iconData24 = {
     name: "download",
     size: 24,
     node: [
@@ -24051,11 +24077,11 @@
       ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
     ]
   };
-  __iconData22.node;
-  var Download = createLucideIcon(__iconData22);
+  __iconData24.node;
+  var Download = createLucideIcon(__iconData24);
 
   // node_modules/lucide-react/dist/esm/icons/external-link.mjs
-  var __iconData23 = {
+  var __iconData25 = {
     name: "external-link",
     size: 24,
     node: [
@@ -24064,11 +24090,11 @@
       ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
     ]
   };
-  __iconData23.node;
-  var ExternalLink = createLucideIcon(__iconData23);
+  __iconData25.node;
+  var ExternalLink = createLucideIcon(__iconData25);
 
   // node_modules/lucide-react/dist/esm/icons/eye.mjs
-  var __iconData24 = {
+  var __iconData26 = {
     name: "eye",
     size: 24,
     node: [
@@ -24082,11 +24108,33 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData24.node;
-  var Eye = createLucideIcon(__iconData24);
+  __iconData26.node;
+  var Eye = createLucideIcon(__iconData26);
+
+  // node_modules/lucide-react/dist/esm/icons/file-archive.mjs
+  var __iconData27 = {
+    name: "file-archive",
+    size: 24,
+    node: [
+      [
+        "path",
+        {
+          d: "M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5",
+          key: "4pqfef"
+        }
+      ],
+      ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
+      ["path", { d: "M8 12v-1", key: "1ej8lb" }],
+      ["path", { d: "M8 18v-2", key: "qcmpov" }],
+      ["path", { d: "M8 7V6", key: "1nbb54" }],
+      ["circle", { cx: "8", cy: "20", r: "2", key: "ckkr5m" }]
+    ]
+  };
+  __iconData27.node;
+  var FileArchive = createLucideIcon(__iconData27);
 
   // node_modules/lucide-react/dist/esm/icons/file-check.mjs
-  var __iconData25 = {
+  var __iconData28 = {
     name: "file-check",
     size: 24,
     node: [
@@ -24101,11 +24149,11 @@
       ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
     ]
   };
-  __iconData25.node;
-  var FileCheck = createLucideIcon(__iconData25);
+  __iconData28.node;
+  var FileCheck = createLucideIcon(__iconData28);
 
   // node_modules/lucide-react/dist/esm/icons/file-down.mjs
-  var __iconData26 = {
+  var __iconData29 = {
     name: "file-down",
     size: 24,
     node: [
@@ -24121,11 +24169,11 @@
       ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
     ]
   };
-  __iconData26.node;
-  var FileDown = createLucideIcon(__iconData26);
+  __iconData29.node;
+  var FileDown = createLucideIcon(__iconData29);
 
   // node_modules/lucide-react/dist/esm/icons/file-spreadsheet.mjs
-  var __iconData27 = {
+  var __iconData30 = {
     name: "file-spreadsheet",
     size: 24,
     node: [
@@ -24143,11 +24191,11 @@
       ["path", { d: "M14 17h2", key: "10kma7" }]
     ]
   };
-  __iconData27.node;
-  var FileSpreadsheet = createLucideIcon(__iconData27);
+  __iconData30.node;
+  var FileSpreadsheet = createLucideIcon(__iconData30);
 
   // node_modules/lucide-react/dist/esm/icons/file-text.mjs
-  var __iconData28 = {
+  var __iconData31 = {
     name: "file-text",
     size: 24,
     node: [
@@ -24164,11 +24212,11 @@
       ["path", { d: "M16 17H8", key: "z1uh3a" }]
     ]
   };
-  __iconData28.node;
-  var FileText = createLucideIcon(__iconData28);
+  __iconData31.node;
+  var FileText = createLucideIcon(__iconData31);
 
   // node_modules/lucide-react/dist/esm/icons/hash.mjs
-  var __iconData29 = {
+  var __iconData32 = {
     name: "hash",
     size: 24,
     node: [
@@ -24178,11 +24226,11 @@
       ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
     ]
   };
-  __iconData29.node;
-  var Hash = createLucideIcon(__iconData29);
+  __iconData32.node;
+  var Hash = createLucideIcon(__iconData32);
 
   // node_modules/lucide-react/dist/esm/icons/inbox.mjs
-  var __iconData30 = {
+  var __iconData33 = {
     name: "inbox",
     size: 24,
     node: [
@@ -24196,11 +24244,11 @@
       ]
     ]
   };
-  __iconData30.node;
-  var Inbox = createLucideIcon(__iconData30);
+  __iconData33.node;
+  var Inbox = createLucideIcon(__iconData33);
 
   // node_modules/lucide-react/dist/esm/icons/landmark.mjs
-  var __iconData31 = {
+  var __iconData34 = {
     name: "landmark",
     size: 24,
     node: [
@@ -24218,11 +24266,11 @@
       ["path", { d: "M6 18v-7", key: "1ivflk" }]
     ]
   };
-  __iconData31.node;
-  var Landmark = createLucideIcon(__iconData31);
+  __iconData34.node;
+  var Landmark = createLucideIcon(__iconData34);
 
   // node_modules/lucide-react/dist/esm/icons/layers.mjs
-  var __iconData32 = {
+  var __iconData35 = {
     name: "layers",
     size: 24,
     node: [
@@ -24250,11 +24298,11 @@
     ],
     aliases: ["layers-3"]
   };
-  __iconData32.node;
-  var Layers = createLucideIcon(__iconData32);
+  __iconData35.node;
+  var Layers = createLucideIcon(__iconData35);
 
   // node_modules/lucide-react/dist/esm/icons/layout-template.mjs
-  var __iconData33 = {
+  var __iconData36 = {
     name: "layout-template",
     size: 24,
     node: [
@@ -24263,11 +24311,21 @@
       ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
     ]
   };
-  __iconData33.node;
-  var LayoutTemplate = createLucideIcon(__iconData33);
+  __iconData36.node;
+  var LayoutTemplate = createLucideIcon(__iconData36);
+
+  // node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
+  var __iconData37 = {
+    name: "loader-circle",
+    size: 24,
+    node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
+    aliases: ["loader-2"]
+  };
+  __iconData37.node;
+  var LoaderCircle = createLucideIcon(__iconData37);
 
   // node_modules/lucide-react/dist/esm/icons/map-pin.mjs
-  var __iconData34 = {
+  var __iconData38 = {
     name: "map-pin",
     size: 24,
     node: [
@@ -24281,11 +24339,11 @@
       ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
     ]
   };
-  __iconData34.node;
-  var MapPin = createLucideIcon(__iconData34);
+  __iconData38.node;
+  var MapPin = createLucideIcon(__iconData38);
 
   // node_modules/lucide-react/dist/esm/icons/pen-line.mjs
-  var __iconData35 = {
+  var __iconData39 = {
     name: "pen-line",
     size: 24,
     node: [
@@ -24300,11 +24358,11 @@
     ],
     aliases: ["edit-3"]
   };
-  __iconData35.node;
-  var PenLine = createLucideIcon(__iconData35);
+  __iconData39.node;
+  var PenLine = createLucideIcon(__iconData39);
 
   // node_modules/lucide-react/dist/esm/icons/pencil.mjs
-  var __iconData36 = {
+  var __iconData40 = {
     name: "pencil",
     size: 24,
     node: [
@@ -24318,11 +24376,11 @@
       ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
     ]
   };
-  __iconData36.node;
-  var Pencil = createLucideIcon(__iconData36);
+  __iconData40.node;
+  var Pencil = createLucideIcon(__iconData40);
 
   // node_modules/lucide-react/dist/esm/icons/plus.mjs
-  var __iconData37 = {
+  var __iconData41 = {
     name: "plus",
     size: 24,
     node: [
@@ -24330,11 +24388,11 @@
       ["path", { d: "M12 5v14", key: "s699le" }]
     ]
   };
-  __iconData37.node;
-  var Plus = createLucideIcon(__iconData37);
+  __iconData41.node;
+  var Plus = createLucideIcon(__iconData41);
 
   // node_modules/lucide-react/dist/esm/icons/printer.mjs
-  var __iconData38 = {
+  var __iconData42 = {
     name: "printer",
     size: 24,
     node: [
@@ -24349,11 +24407,11 @@
       ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1", key: "1ue0tg" }]
     ]
   };
-  __iconData38.node;
-  var Printer = createLucideIcon(__iconData38);
+  __iconData42.node;
+  var Printer = createLucideIcon(__iconData42);
 
   // node_modules/lucide-react/dist/esm/icons/receipt.mjs
-  var __iconData39 = {
+  var __iconData43 = {
     name: "receipt",
     size: 24,
     node: [
@@ -24368,11 +24426,11 @@
       ]
     ]
   };
-  __iconData39.node;
-  var Receipt = createLucideIcon(__iconData39);
+  __iconData43.node;
+  var Receipt = createLucideIcon(__iconData43);
 
   // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
-  var __iconData40 = {
+  var __iconData44 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24380,11 +24438,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData40.node;
-  var RotateCcw = createLucideIcon(__iconData40);
+  __iconData44.node;
+  var RotateCcw = createLucideIcon(__iconData44);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData41 = {
+  var __iconData45 = {
     name: "save",
     size: 24,
     node: [
@@ -24399,11 +24457,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData41.node;
-  var Save = createLucideIcon(__iconData41);
+  __iconData45.node;
+  var Save = createLucideIcon(__iconData45);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData42 = {
+  var __iconData46 = {
     name: "search",
     size: 24,
     node: [
@@ -24411,11 +24469,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData42.node;
-  var Search = createLucideIcon(__iconData42);
+  __iconData46.node;
+  var Search = createLucideIcon(__iconData46);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData43 = {
+  var __iconData47 = {
     name: "settings",
     size: 24,
     node: [
@@ -24429,11 +24487,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData43.node;
-  var Settings = createLucideIcon(__iconData43);
+  __iconData47.node;
+  var Settings = createLucideIcon(__iconData47);
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData44 = {
+  var __iconData48 = {
     name: "shield-check",
     size: 24,
     node: [
@@ -24447,11 +24505,11 @@
       ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
     ]
   };
-  __iconData44.node;
-  var ShieldCheck = createLucideIcon(__iconData44);
+  __iconData48.node;
+  var ShieldCheck = createLucideIcon(__iconData48);
 
   // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-  var __iconData45 = {
+  var __iconData49 = {
     name: "sliders-horizontal",
     size: 24,
     node: [
@@ -24466,11 +24524,11 @@
       ["path", { d: "M8 12H3", key: "a7s4jb" }]
     ]
   };
-  __iconData45.node;
-  var SlidersHorizontal = createLucideIcon(__iconData45);
+  __iconData49.node;
+  var SlidersHorizontal = createLucideIcon(__iconData49);
 
   // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData46 = {
+  var __iconData50 = {
     name: "sparkles",
     size: 24,
     node: [
@@ -24487,11 +24545,11 @@
     ],
     aliases: ["stars"]
   };
-  __iconData46.node;
-  var Sparkles = createLucideIcon(__iconData46);
+  __iconData50.node;
+  var Sparkles = createLucideIcon(__iconData50);
 
   // node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
-  var __iconData47 = {
+  var __iconData51 = {
     name: "square-check-big",
     size: 24,
     node: [
@@ -24503,20 +24561,20 @@
     ],
     aliases: ["check-square"]
   };
-  __iconData47.node;
-  var SquareCheckBig = createLucideIcon(__iconData47);
+  __iconData51.node;
+  var SquareCheckBig = createLucideIcon(__iconData51);
 
   // node_modules/lucide-react/dist/esm/icons/square.mjs
-  var __iconData48 = {
+  var __iconData52 = {
     name: "square",
     size: 24,
     node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
   };
-  __iconData48.node;
-  var Square = createLucideIcon(__iconData48);
+  __iconData52.node;
+  var Square = createLucideIcon(__iconData52);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData49 = {
+  var __iconData53 = {
     name: "trash",
     size: 24,
     node: [
@@ -24528,11 +24586,11 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData49.node;
-  var Trash = createLucideIcon(__iconData49);
+  __iconData53.node;
+  var Trash = createLucideIcon(__iconData53);
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData50 = {
+  var __iconData54 = {
     name: "triangle-alert",
     size: 24,
     node: [
@@ -24548,11 +24606,11 @@
     ],
     aliases: ["alert-triangle"]
   };
-  __iconData50.node;
-  var TriangleAlert = createLucideIcon(__iconData50);
+  __iconData54.node;
+  var TriangleAlert = createLucideIcon(__iconData54);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData51 = {
+  var __iconData55 = {
     name: "truck",
     size: 24,
     node: [
@@ -24569,11 +24627,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData51.node;
-  var Truck = createLucideIcon(__iconData51);
+  __iconData55.node;
+  var Truck = createLucideIcon(__iconData55);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData52 = {
+  var __iconData56 = {
     name: "upload",
     size: 24,
     node: [
@@ -24582,11 +24640,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData52.node;
-  var Upload = createLucideIcon(__iconData52);
+  __iconData56.node;
+  var Upload = createLucideIcon(__iconData56);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData53 = {
+  var __iconData57 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24596,11 +24654,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData53.node;
-  var UserPlus = createLucideIcon(__iconData53);
+  __iconData57.node;
+  var UserPlus = createLucideIcon(__iconData57);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData54 = {
+  var __iconData58 = {
     name: "users",
     size: 24,
     node: [
@@ -24610,11 +24668,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData54.node;
-  var Users = createLucideIcon(__iconData54);
+  __iconData58.node;
+  var Users = createLucideIcon(__iconData58);
 
   // node_modules/lucide-react/dist/esm/icons/wallet.mjs
-  var __iconData55 = {
+  var __iconData59 = {
     name: "wallet",
     size: 24,
     node: [
@@ -24628,11 +24686,11 @@
       ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
     ]
   };
-  __iconData55.node;
-  var Wallet = createLucideIcon(__iconData55);
+  __iconData59.node;
+  var Wallet = createLucideIcon(__iconData59);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData56 = {
+  var __iconData60 = {
     name: "x",
     size: 24,
     node: [
@@ -24640,11 +24698,11 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData56.node;
-  var X = createLucideIcon(__iconData56);
+  __iconData60.node;
+  var X = createLucideIcon(__iconData60);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-  var __iconData57 = {
+  var __iconData61 = {
     name: "zoom-in",
     size: 24,
     node: [
@@ -24654,11 +24712,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData57.node;
-  var ZoomIn = createLucideIcon(__iconData57);
+  __iconData61.node;
+  var ZoomIn = createLucideIcon(__iconData61);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-  var __iconData58 = {
+  var __iconData62 = {
     name: "zoom-out",
     size: 24,
     node: [
@@ -24667,8 +24725,8 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData58.node;
-  var ZoomOut = createLucideIcon(__iconData58);
+  __iconData62.node;
+  var ZoomOut = createLucideIcon(__iconData62);
 
   // src/react/NewChallanForm.jsx
   var import_react10 = __toESM(require_react());
@@ -27964,6 +28022,75 @@
     const unitLabel = /^unit\b/i.test(trimmedUnit) ? trimmedUnit : `Unit ${trimmedUnit}`;
     return `${trimmedCust} (${unitLabel})`;
   }
+  function findUnitOwner(unitToCheck, currentCustomer, customerProfiles = {}) {
+    if (!unitToCheck || !String(unitToCheck).trim()) return null;
+    const clean = String(unitToCheck).trim().toUpperCase();
+    const currentClean = String(currentCustomer || "").trim().toLowerCase();
+    for (const [custName, prof] of Object.entries(customerProfiles || {})) {
+      if (custName.trim().toLowerCase() !== currentClean) {
+        const existing = String(prof?.unit || prof?.invoiceUnit || "").trim().toUpperCase();
+        if (existing && existing === clean) {
+          return custName;
+        }
+      }
+    }
+    return null;
+  }
+  function suggestUnitFromCustomerName(name) {
+    if (!name || !String(name).trim()) return "";
+    const clean = String(name).trim().replace(/[^a-zA-Z0-9\s]/g, " ");
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length >= 2) {
+      return (words[0][0] + words[1][0]).toUpperCase();
+    } else if (words.length === 1) {
+      return words[0].substring(0, 2).toUpperCase();
+    }
+    return "";
+  }
+  function getNextInvoiceNoForCustomer(customerName, customerProfiles = {}, savedBills = []) {
+    const START_NUM = 1151;
+    if (!customerName || !String(customerName).trim()) {
+      return `INV-${START_NUM}`;
+    }
+    const trimmedCust = String(customerName).trim();
+    const prof = customerProfiles[trimmedCust] || {};
+    const unit = String(prof.unit || prof.invoiceUnit || "").trim().toUpperCase();
+    const prefix = unit ? `INV-${unit}-` : "INV-";
+    let maxNum = 0;
+    (savedBills || []).forEach((b) => {
+      const inv = String(b.invoiceNo || "").trim();
+      if (unit) {
+        const regex = new RegExp(`^INV-${unit}-(\\d+)`, "i");
+        const match = inv.match(regex);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!isNaN(num) && num > maxNum) {
+            maxNum = num;
+          }
+        }
+      } else {
+        if (b.customer && b.customer.trim().toLowerCase() === trimmedCust.toLowerCase()) {
+          const match = inv.match(/(\d+)$/);
+          if (match) {
+            const num = parseInt(match[1], 10);
+            if (!isNaN(num) && num > maxNum) {
+              maxNum = num;
+            }
+          }
+        }
+      }
+    });
+    const nextNum = maxNum >= START_NUM ? maxNum + 1 : START_NUM;
+    return `${prefix}${nextNum}`;
+  }
+  function checkDuplicateInvoiceNo(invoiceNo, billId, savedBills = []) {
+    if (!invoiceNo || !String(invoiceNo).trim()) return null;
+    const clean = String(invoiceNo).trim().toUpperCase();
+    return (savedBills || []).find((b) => {
+      if (billId && b.id === billId) return false;
+      return String(b.invoiceNo || "").trim().toUpperCase() === clean;
+    }) || null;
+  }
 
   // src/react/ui/Card.jsx
   function Card({ className, ...props }) {
@@ -29599,12 +29726,85 @@
     const [orientation, setOrientation] = (0, import_react15.useState)("landscape");
     const [zoomLevel, setZoomLevel] = (0, import_react15.useState)(1);
     const [isSettingsOpen, setIsSettingsOpen] = (0, import_react15.useState)(false);
+    const [isColumnsOpen, setIsColumnsOpen] = (0, import_react15.useState)(false);
     const [sortBy, setSortBy] = (0, import_react15.useState)(defaultSortBy);
     const [groupBy, setGroupBy] = (0, import_react15.useState)("none");
     const [customerPageBreak, setCustomerPageBreak] = (0, import_react15.useState)("continuous");
     const [deptOrdering, setDeptOrdering] = (0, import_react15.useState)("all");
     const [showSubtotals, setShowSubtotals] = (0, import_react15.useState)(true);
-    const [showAmountCol, setShowAmountCol] = (0, import_react15.useState)(true);
+    const [visibleColumns, setVisibleColumns] = (0, import_react15.useState)({
+      index: true,
+      // '#'
+      date: true,
+      // 'Date'
+      serialNo: true,
+      // 'Serial #'
+      department: true,
+      // 'Dept'
+      challanNo: true,
+      // 'Challan #'
+      customerOrUnit: true,
+      // 'Customer / Party' or 'Unit'
+      styleDesign: true,
+      // 'Style & Design'
+      item: true,
+      // 'Item'
+      breakdown: true,
+      // 'Quantity & Breakdown'
+      billStatus: true,
+      // 'Bill Status'
+      totalQuantity: true,
+      // 'T.Quantity'
+      amount: false
+      // 'Amount (Rs.)'
+    });
+    const COLUMN_DEFINITIONS = [
+      { key: "index", label: "Serial Index (#)" },
+      { key: "date", label: "Date & Time" },
+      { key: "serialNo", label: "Serial #" },
+      { key: "department", label: "Department (TR / TB)" },
+      { key: "challanNo", label: "Challan # / M.S" },
+      {
+        key: "customerOrUnit",
+        label: groupBy === "customer" ? "Company Unit" : "Customer / Party"
+      },
+      { key: "styleDesign", label: "Style # & Design" },
+      { key: "item", label: "Item Description" },
+      { key: "breakdown", label: "Quantity Breakdown" },
+      { key: "billStatus", label: "Bill Status" },
+      { key: "totalQuantity", label: "Total Quantity" },
+      { key: "amount", label: "Amount (Rs.)" }
+    ];
+    const toggleColumn = (key) => {
+      setVisibleColumns((prev) => {
+        const next = { ...prev, [key]: !prev[key] };
+        const anyVisible = Object.values(next).some(Boolean);
+        return anyVisible ? next : prev;
+      });
+    };
+    const totalVisibleCols = (0, import_react15.useMemo)(() => {
+      return Object.values(visibleColumns).filter(Boolean).length;
+    }, [visibleColumns]);
+    const getColSpanBefore = (targetColKey) => {
+      const order = [
+        "index",
+        "date",
+        "serialNo",
+        "department",
+        "challanNo",
+        "customerOrUnit",
+        "styleDesign",
+        "item",
+        "breakdown",
+        "billStatus"
+      ];
+      let span = 0;
+      for (const key of order) {
+        if (key === targetColKey) break;
+        if (visibleColumns[key]) span++;
+      }
+      return Math.max(span, 1);
+    };
     const isPortrait = orientation === "portrait";
     const parseDateToTimestamp = (dateStr) => {
       if (!dateStr) return 0;
@@ -29615,9 +29815,17 @@
       const parts = trimmed.split(/[-/]/);
       if (parts.length === 3) {
         if (parts[0].length === 4) {
-          return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getTime();
+          return new Date(
+            parseInt(parts[0], 10),
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[2], 10)
+          ).getTime();
         } else {
-          return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10)).getTime();
+          return new Date(
+            parseInt(parts[2], 10),
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[0], 10)
+          ).getTime();
         }
       }
       const parsed = Date.parse(trimmed);
@@ -29628,19 +29836,27 @@
         const tA = parseDateToTimestamp(a.date);
         const tB = parseDateToTimestamp(b.date);
         if (tA !== tB) return tA - tB;
-        return (a.serialNo || "").localeCompare(b.serialNo || "", void 0, { numeric: true });
+        return (a.serialNo || "").localeCompare(b.serialNo || "", void 0, {
+          numeric: true
+        });
       }
       if (sortKey === "date-desc") {
         const tA = parseDateToTimestamp(a.date);
         const tB = parseDateToTimestamp(b.date);
         if (tA !== tB) return tB - tA;
-        return (b.serialNo || "").localeCompare(a.serialNo || "", void 0, { numeric: true });
+        return (b.serialNo || "").localeCompare(a.serialNo || "", void 0, {
+          numeric: true
+        });
       }
       if (sortKey === "serial-asc") {
-        return (a.serialNo || "").localeCompare(b.serialNo || "", void 0, { numeric: true });
+        return (a.serialNo || "").localeCompare(b.serialNo || "", void 0, {
+          numeric: true
+        });
       }
       if (sortKey === "serial-desc") {
-        return (b.serialNo || "").localeCompare(a.serialNo || "", void 0, { numeric: true });
+        return (b.serialNo || "").localeCompare(a.serialNo || "", void 0, {
+          numeric: true
+        });
       }
       return 0;
     };
@@ -29717,7 +29933,9 @@
       const SUBTOTAL_HEIGHT = 24;
       const COMPANY_BANNER_HEIGHT = 34;
       const COMPANY_BANNER_GAP = 10;
-      const sortedChallans = [...filteredChallans].sort((a, b) => compareChallans(a, b, sortBy));
+      const sortedChallans = [...filteredChallans].sort(
+        (a, b) => compareChallans(a, b, sortBy)
+      );
       let rawGroups = [];
       if (groupBy === "customer") {
         const map = {};
@@ -29759,8 +29977,12 @@
         };
         const items = [];
         if (deptOrdering === "separate") {
-          const trList = group.challans.filter((c) => (c.department || "TR") === "TR");
-          const tbList = group.challans.filter((c) => (c.department || "TR") === "TB");
+          const trList = group.challans.filter(
+            (c) => (c.department || "TR") === "TR"
+          );
+          const tbList = group.challans.filter(
+            (c) => (c.department || "TR") === "TB"
+          );
           const otherList = group.challans.filter(
             (c) => (c.department || "TR") !== "TR" && (c.department || "TR") !== "TB"
           );
@@ -30001,7 +30223,9 @@
         alert("No records available to export.");
         return;
       }
-      let exportList = [...filteredChallans].sort((a, b) => compareChallans(a, b, sortBy));
+      let exportList = [...filteredChallans].sort(
+        (a, b) => compareChallans(a, b, sortBy)
+      );
       if (groupBy === "customer") {
         exportList.sort((a, b) => {
           const cA = (a.customer || "").localeCompare(b.customer || "");
@@ -30021,35 +30245,189 @@
           return compareChallans(a, b, sortBy);
         });
       }
-      const rows = exportList.map((c, idx) => ({
-        "#": idx + 1,
-        Date: c.date || "",
-        Time: c.time || "",
-        "Serial No": c.serialNo || "",
-        Department: c.department || "TR",
-        "Challan No": c.challanNo || "",
-        "Customer / Party": formatCustomerWithUnit(c.customer, c.unit),
-        Unit: c.unit ? c.unit.toLowerCase().startsWith("unit") ? c.unit : `Unit ${c.unit}` : "",
-        "Style #": c.styleNo || "",
-        Design: c.design || "",
-        Item: c.item || "",
-        "Printing Type": c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "",
-        "Breakdown / Details": c.quantityDetails || "",
-        "Bill Status": c.billType || "Bill Pending",
-        "Bill Number": c.billNo || "",
-        "Amount (Rs.)": c.amount || 0,
-        "Vehicle No": c.vehicleNo || "",
-        "Prepared By": c.preparedBy || ""
-      }));
+      const rows = exportList.map((c, idx) => {
+        const row = {};
+        if (visibleColumns.index) row["#"] = idx + 1;
+        if (visibleColumns.date) {
+          row["Date"] = c.date || "";
+          row["Time"] = c.time || "";
+        }
+        if (visibleColumns.serialNo) {
+          row["Serial No"] = c.serialNo !== void 0 && c.serialNo !== "" && !isNaN(c.serialNo) ? Number(c.serialNo) : c.serialNo || "";
+        }
+        if (visibleColumns.department) row["Department"] = c.department || "TR";
+        if (visibleColumns.challanNo) row["Challan No"] = c.challanNo || "";
+        if (visibleColumns.customerOrUnit) {
+          row["Customer / Party"] = formatCustomerWithUnit(c.customer, c.unit);
+          row["Unit"] = c.unit ? c.unit.toLowerCase().startsWith("unit") ? c.unit : `Unit ${c.unit}` : "";
+        }
+        if (visibleColumns.styleDesign) {
+          row["Style #"] = c.styleNo || "";
+          row["Design"] = c.design || "";
+        }
+        if (visibleColumns.item) row["Item"] = c.item || "";
+        row["Printing Type"] = c.processType === "Other / Sticker / Return" && c.otherProcess ? `Other (${c.otherProcess})` : c.processType || "";
+        if (visibleColumns.totalQuantity) {
+          row["Total Quantity"] = c?.totalQuantity !== void 0 && c?.totalQuantity !== "" && !isNaN(c.totalQuantity) ? Number(c.totalQuantity) : c?.totalQuantity || "";
+        }
+        if (visibleColumns.breakdown)
+          row["Breakdown / Details"] = c.quantityDetails || "";
+        if (visibleColumns.billStatus) {
+          row["Bill Status"] = c.billType || "Bill Pending";
+          row["Bill Number"] = c.billNo || "";
+        }
+        if (visibleColumns.amount) row["Amount (Rs.)"] = c.amount || 0;
+        return row;
+      });
+      const allConfigs = [
+        {
+          key: "#",
+          header: "#",
+          width: 6,
+          align: "center",
+          type: "number",
+          numFmt: "0",
+          show: visibleColumns.index
+        },
+        {
+          key: "Date",
+          header: "Date",
+          width: 16,
+          align: "center",
+          type: "date",
+          numFmt: "DD-MMM-YYYY",
+          show: visibleColumns.date
+        },
+        {
+          key: "Time",
+          header: "Time",
+          width: 13,
+          align: "center",
+          show: visibleColumns.date
+        },
+        {
+          key: "Serial No",
+          header: "Serial No",
+          width: 13,
+          align: "center",
+          type: "number",
+          numFmt: "0",
+          show: visibleColumns.serialNo
+        },
+        {
+          key: "Department",
+          header: "Department",
+          width: 14,
+          align: "center",
+          show: visibleColumns.department
+        },
+        {
+          key: "Challan No",
+          header: "Challan No",
+          width: 15,
+          align: "center",
+          show: visibleColumns.challanNo
+        },
+        {
+          key: "Customer / Party",
+          header: "Customer / Party",
+          width: 30,
+          align: "left",
+          wrapText: true,
+          show: visibleColumns.customerOrUnit
+        },
+        {
+          key: "Unit",
+          header: "Unit",
+          width: 12,
+          align: "center",
+          show: visibleColumns.customerOrUnit
+        },
+        {
+          key: "Style #",
+          header: "Style #",
+          width: 25,
+          align: "center",
+          show: visibleColumns.styleDesign
+        },
+        {
+          key: "Design",
+          header: "Design",
+          width: 22,
+          align: "left",
+          show: visibleColumns.styleDesign
+        },
+        {
+          key: "Item",
+          header: "Item",
+          width: 22,
+          align: "left",
+          show: visibleColumns.item
+        },
+        {
+          key: "Printing Type",
+          header: "Printing Type",
+          width: 26,
+          align: "left",
+          show: true
+        },
+        {
+          key: "Total Quantity",
+          header: "Total Quantity",
+          width: 20,
+          align: "right",
+          type: "number",
+          numFmt: "#,##0",
+          show: visibleColumns.totalQuantity
+        },
+        {
+          key: "Breakdown / Details",
+          header: "Breakdown / Details",
+          width: 60,
+          align: "left",
+          wrapText: true,
+          show: visibleColumns.breakdown
+        },
+        {
+          key: "Bill Status",
+          header: "Bill Status",
+          width: 16,
+          align: "center",
+          show: visibleColumns.billStatus
+        },
+        {
+          key: "Bill Number",
+          header: "Bill Number",
+          width: 14,
+          align: "center",
+          show: visibleColumns.billStatus
+        },
+        {
+          key: "Amount (Rs.)",
+          header: "Amount (Rs.)",
+          width: 16,
+          align: "right",
+          numFmt: "#,##0.00",
+          show: visibleColumns.amount
+        }
+      ];
+      const columnConfigs = allConfigs.filter((c) => c.show !== false);
+      const columnWidths = columnConfigs.reduce((acc, c) => {
+        acc[c.header || c.key] = c.width;
+        return acc;
+      }, {});
       if (window.api && window.api.exportExcel) {
         const title = selectedCustomer ? `${selectedCustomer}_Challan_Report` : groupBy === "customer" ? "Customer_Wise_Challan_Report" : "Challan_Register_Report";
         const res = await window.api.exportExcel({
           title,
-          rows
+          sheetName: "Challan Report",
+          rows,
+          columnConfigs,
+          columnWidths
         });
-        if (res.success) {
+        if (res && res.success) {
           alert("Excel file saved: " + res.filePath);
-        } else if (res.error) {
+        } else if (res && res.error) {
           alert("Excel export error: " + res.error);
         }
       }
@@ -30180,29 +30558,162 @@
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
         }
-      `), /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "preview-toolbar no-print" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react15.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack }, /* @__PURE__ */ import_react15.default.createElement(ArrowLeft, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Back")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react15.default.createElement(
-      Button,
+
+        /* Sticky Preview Toolbar */
+        .preview-toolbar {
+          position: sticky !important;
+          top: 0 !important;
+          z-index: 50 !important;
+          background: #ffffff !important;
+          border-bottom: 1px solid #cbd5e1 !important;
+          padding: 6px 14px !important;
+          display: flex !important;
+          flex-wrap: wrap !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          gap: 8px !important;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+        }
+      `), /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-preview-wrapper" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "preview-toolbar no-print flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-white border-b border-slate-200" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex flex-wrap items-center gap-1.5 min-w-0" }, /* @__PURE__ */ import_react15.default.createElement(Button, { variant: "secondary", size: "sm", onClick: onBack, className: "h-8 px-2.5 text-xs" }, /* @__PURE__ */ import_react15.default.createElement(ArrowLeft, { size: 13 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Back")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center bg-slate-100 border border-slate-300 rounded-md p-0.5 gap-0.5 shadow-2xs" }, /* @__PURE__ */ import_react15.default.createElement(
+      "button",
       {
-        variant: isPortrait ? "default" : "outline",
-        size: "sm",
+        type: "button",
         onClick: () => setOrientation("portrait"),
-        className: "text-xs h-8",
+        className: `px-2 py-1 text-xs font-semibold rounded flex items-center gap-1 cursor-pointer transition-all ${isPortrait ? "bg-white text-indigo-700 shadow-xs border border-slate-200 font-bold" : "text-slate-600 hover:text-slate-900"}`,
         title: "Switch to Portrait"
       },
-      /* @__PURE__ */ import_react15.default.createElement(LayoutTemplate, { size: 13, className: "rotate-90" }),
+      /* @__PURE__ */ import_react15.default.createElement(LayoutTemplate, { size: 12, className: "rotate-90" }),
       /* @__PURE__ */ import_react15.default.createElement("span", null, "Portrait")
     ), /* @__PURE__ */ import_react15.default.createElement(
-      Button,
+      "button",
       {
-        variant: !isPortrait ? "default" : "outline",
-        size: "sm",
+        type: "button",
         onClick: () => setOrientation("landscape"),
-        className: "text-xs h-8",
+        className: `px-2 py-1 text-xs font-semibold rounded flex items-center gap-1 cursor-pointer transition-all ${!isPortrait ? "bg-white text-indigo-700 shadow-xs border border-slate-200 font-bold" : "text-slate-600 hover:text-slate-900"}`,
         title: "Switch to Landscape"
       },
-      /* @__PURE__ */ import_react15.default.createElement(LayoutTemplate, { size: 13 }),
+      /* @__PURE__ */ import_react15.default.createElement(LayoutTemplate, { size: 12 }),
       /* @__PURE__ */ import_react15.default.createElement("span", null, "Landscape")
-    ), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-1.5 bg-white border border-slate-300 rounded-md px-2 h-8 shadow-xs" }, /* @__PURE__ */ import_react15.default.createElement(Calendar, { size: 13, className: "text-indigo-600 shrink-0" }), /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[11px] font-bold text-slate-600 hidden md:inline" }, "Sort:"), /* @__PURE__ */ import_react15.default.createElement(
+    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center bg-slate-100 border border-slate-300 rounded-md p-0.5 gap-0.5 shadow-2xs" }, /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setGroupBy("none"),
+        className: `px-2 py-1 text-xs font-semibold rounded transition-all cursor-pointer flex items-center gap-1 ${groupBy === "none" ? "bg-white text-indigo-700 shadow-xs border border-slate-200 font-bold" : "text-slate-600 hover:text-slate-900"}`,
+        title: "General sequential list of all delivery challans"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(FileText, { size: 12 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "General")
+    ), /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setGroupBy("customer");
+          setShowSubtotals(true);
+        },
+        className: `px-2 py-1 text-xs font-semibold rounded transition-all cursor-pointer flex items-center gap-1 ${groupBy === "customer" ? "bg-indigo-600 text-white shadow-xs font-bold" : "text-slate-600 hover:text-slate-900"}`,
+        title: "Company-wise grouped report with company banners and Total Quantity subtotals"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(BuildingComplex, { size: 12 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Company-Wise")
+    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        variant: isColumnsOpen ? "default" : "secondary",
+        size: "sm",
+        onClick: () => {
+          setIsColumnsOpen(!isColumnsOpen);
+          if (isSettingsOpen) setIsSettingsOpen(false);
+        },
+        className: "text-xs h-8 px-2 flex items-center gap-1 font-semibold",
+        title: "Select columns to show or print"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Columns2, { size: 12 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Cols (", totalVisibleCols, "/", COLUMN_DEFINITIONS.length, ")")
+    ), isColumnsOpen && /* @__PURE__ */ import_react15.default.createElement(
+      "div",
+      {
+        className: "fixed inset-0 z-40 bg-black/10 backdrop-blur-[0.5px]",
+        onClick: () => setIsColumnsOpen(false)
+      }
+    ), isColumnsOpen && /* @__PURE__ */ import_react15.default.createElement("div", { className: "absolute left-0 mt-2 w-72 bg-white rounded-xl shadow-2xl border border-slate-300 p-3 z-50 text-slate-800 animate-in fade-in zoom-in-95 duration-150" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between pb-2 border-b border-slate-200" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("h4", { className: "text-xs font-bold text-slate-900" }, "Columns to Print"), /* @__PURE__ */ import_react15.default.createElement("p", { className: "text-[10px] text-slate-500" }, "Select which columns appear in print")), /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setIsColumnsOpen(false),
+        className: "p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(X, { size: 14 })
+    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "py-2 max-h-72 overflow-y-auto space-y-1 text-xs" }, COLUMN_DEFINITIONS.map((col) => {
+      const isChecked = Boolean(visibleColumns[col.key]);
+      return /* @__PURE__ */ import_react15.default.createElement(
+        "label",
+        {
+          key: col.key,
+          className: `flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${isChecked ? "bg-indigo-50/70 hover:bg-indigo-50" : "hover:bg-slate-50 opacity-70"}`
+        },
+        /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react15.default.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: isChecked,
+            onChange: () => toggleColumn(col.key),
+            className: "rounded text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5 cursor-pointer"
+          }
+        ), /* @__PURE__ */ import_react15.default.createElement(
+          "span",
+          {
+            className: `text-[11.5px] ${isChecked ? "font-bold text-indigo-950" : "text-slate-600"}`
+          },
+          col.label
+        )),
+        /* @__PURE__ */ import_react15.default.createElement(
+          "span",
+          {
+            className: `text-[9.5px] font-mono px-1.5 py-0.2 rounded ${isChecked ? "bg-indigo-100 text-indigo-700 font-bold" : "text-slate-400"}`
+          },
+          isChecked ? "Visible" : "Hidden"
+        )
+      );
+    })), /* @__PURE__ */ import_react15.default.createElement("div", { className: "pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]" }, /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          const allTrue = {};
+          COLUMN_DEFINITIONS.forEach((c) => {
+            allTrue[c.key] = true;
+          });
+          setVisibleColumns(allTrue);
+        },
+        className: "text-indigo-600 hover:underline font-bold cursor-pointer"
+      },
+      "Select All"
+    ), /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setVisibleColumns({
+            index: true,
+            date: true,
+            serialNo: true,
+            department: true,
+            challanNo: true,
+            customerOrUnit: true,
+            styleDesign: true,
+            item: true,
+            breakdown: true,
+            billStatus: true,
+            totalQuantity: true,
+            amount: false
+          });
+        },
+        className: "text-slate-500 hover:underline cursor-pointer"
+      },
+      "Reset Default"
+    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-1 bg-white border border-slate-300 rounded-md px-1.5 h-8 shadow-xs" }, /* @__PURE__ */ import_react15.default.createElement(Calendar, { size: 12, className: "text-indigo-600 shrink-0" }), /* @__PURE__ */ import_react15.default.createElement(
       "select",
       {
         value: sortBy,
@@ -30210,22 +30721,22 @@
         className: "text-xs bg-transparent font-semibold text-slate-800 border-none outline-none cursor-pointer pr-1",
         title: "Sort report records by date or serial number"
       },
-      /* @__PURE__ */ import_react15.default.createElement("option", { value: "date-asc" }, "Date: Oldest First (Ascending 01 \u2192 31)"),
-      /* @__PURE__ */ import_react15.default.createElement("option", { value: "date-desc" }, "Date: Newest First (Descending 31 \u2192 01)"),
-      /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-asc" }, "Serial #: Low to High (001 \u2192 999)"),
-      /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-desc" }, "Serial #: High to Low (999 \u2192 001)")
-    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react15.default.createElement(
+      /* @__PURE__ */ import_react15.default.createElement("option", { value: "date-asc" }, "Date: Oldest (01 \u2192 31)"),
+      /* @__PURE__ */ import_react15.default.createElement("option", { value: "date-desc" }, "Date: Newest (31 \u2192 01)"),
+      /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-asc" }, "Serial: Low \u2192 High"),
+      /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-desc" }, "Serial: High \u2192 Low")
+    )), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react15.default.createElement(
       Button,
       {
         variant: isSettingsOpen ? "default" : "secondary",
         size: "sm",
         onClick: () => setIsSettingsOpen(!isSettingsOpen),
-        className: "text-xs h-8 flex items-center gap-1.5 font-semibold",
+        className: "text-xs h-8 px-2 flex items-center gap-1 font-semibold",
         title: "Configure Grouping, Unit Display, Department Ordering & Pagination"
       },
-      /* @__PURE__ */ import_react15.default.createElement(SlidersHorizontal, { size: 13 }),
-      /* @__PURE__ */ import_react15.default.createElement("span", null, "Print Options"),
-      (groupBy !== "none" || deptOrdering !== "all" || sortBy !== "date-asc" || customerPageBreak !== "continuous") && /* @__PURE__ */ import_react15.default.createElement("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" })
+      /* @__PURE__ */ import_react15.default.createElement(SlidersHorizontal, { size: 12 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Options"),
+      (groupBy !== "none" || deptOrdering !== "all" || sortBy !== "date-asc" || customerPageBreak !== "continuous") && /* @__PURE__ */ import_react15.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" })
     ), isSettingsOpen && /* @__PURE__ */ import_react15.default.createElement(
       "div",
       {
@@ -30299,22 +30810,30 @@
       /* @__PURE__ */ import_react15.default.createElement("option", { value: "date-desc" }, "Date: Newest First"),
       /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-asc" }, "Serial: Low \u2192 High"),
       /* @__PURE__ */ import_react15.default.createElement("option", { value: "serial-desc" }, "Serial: High \u2192 Low")
-    ))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "px-1 py-2.5" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2" }, "Display"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between py-1.5" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[11.5px] font-semibold text-slate-800" }, "Amount Column"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[9.5px] text-slate-400 mt-0.5" }, "Show Rs. values in print table")), /* @__PURE__ */ import_react15.default.createElement(
+    ))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "px-1 py-2.5" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2" }, "Display & Columns"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between py-1.5" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[11.5px] font-semibold text-slate-800" }, "Columns to Print"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[9.5px] text-slate-400 mt-0.5" }, totalVisibleCols, " of ", COLUMN_DEFINITIONS.length, " ", "columns visible")), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
-        onClick: () => setShowAmountCol((v) => !v),
-        className: `relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showAmountCol ? "bg-indigo-600" : "bg-slate-300"}`
+        onClick: () => {
+          setIsSettingsOpen(false);
+          setIsColumnsOpen(true);
+        },
+        className: "text-[10.5px] font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded px-2.5 py-1 cursor-pointer transition-colors"
       },
-      /* @__PURE__ */ import_react15.default.createElement("span", { className: `inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${showAmountCol ? "translate-x-4" : "translate-x-1"}` })
-    )), groupBy === "customer" && /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between py-1.5" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[11.5px] font-semibold text-slate-800" }, "Customer Subtotals"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[9.5px] text-slate-400 mt-0.5" }, "Subtotal row per company")), /* @__PURE__ */ import_react15.default.createElement(
+      "Select Columns"
+    )), groupBy === "customer" && /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between py-1.5" }, /* @__PURE__ */ import_react15.default.createElement("div", null, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[11.5px] font-semibold text-slate-800" }, "Customer Subtotals"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[9.5px] text-slate-400 mt-0.5" }, "Print Total Quantity subtotal per company")), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setShowSubtotals((v) => !v),
         className: `relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showSubtotals ? "bg-indigo-600" : "bg-slate-300"}`
       },
-      /* @__PURE__ */ import_react15.default.createElement("span", { className: `inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${showSubtotals ? "translate-x-4" : "translate-x-1"}` })
+      /* @__PURE__ */ import_react15.default.createElement(
+        "span",
+        {
+          className: `inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${showSubtotals ? "translate-x-4" : "translate-x-1"}`
+        }
+      )
     )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "pt-3 border-t border-slate-200 flex items-center justify-between" }, /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
@@ -30324,10 +30843,23 @@
           setCustomerPageBreak("continuous");
           setDeptOrdering("all");
           setShowSubtotals(true);
-          setShowAmountCol(true);
+          setVisibleColumns({
+            index: true,
+            date: true,
+            serialNo: true,
+            department: true,
+            challanNo: true,
+            customerOrUnit: true,
+            styleDesign: true,
+            item: true,
+            breakdown: true,
+            billStatus: true,
+            totalQuantity: true,
+            amount: false
+          });
           setSortBy("date-asc");
         },
-        className: "text-[11px] text-slate-500 hover:text-slate-800 flex items-center gap-1 font-semibold"
+        className: "text-[11px] text-slate-500 hover:text-slate-800 flex items-center gap-1 font-semibold cursor-pointer"
       },
       /* @__PURE__ */ import_react15.default.createElement(RotateCcw, { size: 11 }),
       /* @__PURE__ */ import_react15.default.createElement("span", null, "Reset Defaults")
@@ -30336,37 +30868,70 @@
       {
         size: "sm",
         onClick: () => setIsSettingsOpen(false),
-        className: "text-xs h-7 px-3 bg-indigo-600 hover:bg-indigo-700 text-white"
+        className: "text-xs h-7 px-3 bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
       },
       /* @__PURE__ */ import_react15.default.createElement("span", null, "Apply & Close")
-    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-5 w-px bg-slate-300 mx-1" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center bg-slate-100 rounded-md border border-slate-300 p-0.5" }, /* @__PURE__ */ import_react15.default.createElement(
+    )))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "h-4 w-px bg-slate-300 mx-0.5 hidden sm:block" }), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center bg-slate-100 rounded-md border border-slate-300 p-0.5 h-8" }, /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setZoomLevel((z) => Math.max(0.6, z - 0.1)),
-        className: "p-1 hover:bg-slate-200 rounded text-slate-700",
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700 cursor-pointer",
         title: "Zoom Out"
       },
-      /* @__PURE__ */ import_react15.default.createElement(ZoomOut, { size: 13 })
-    ), /* @__PURE__ */ import_react15.default.createElement("span", { className: "px-2 text-[11px] font-mono font-bold text-slate-700" }, Math.round(zoomLevel * 100), "%"), /* @__PURE__ */ import_react15.default.createElement(
+      /* @__PURE__ */ import_react15.default.createElement(ZoomOut, { size: 12 })
+    ), /* @__PURE__ */ import_react15.default.createElement("span", { className: "px-1 text-[11px] font-mono font-bold text-slate-700" }, Math.round(zoomLevel * 100), "%"), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setZoomLevel((z) => Math.min(1.5, z + 0.1)),
-        className: "p-1 hover:bg-slate-200 rounded text-slate-700",
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700 cursor-pointer",
         title: "Zoom In"
       },
-      /* @__PURE__ */ import_react15.default.createElement(ZoomIn, { size: 13 })
+      /* @__PURE__ */ import_react15.default.createElement(ZoomIn, { size: 12 })
     ), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
         onClick: () => setZoomLevel(1),
-        className: "p-1 hover:bg-slate-200 rounded text-slate-700 border-l border-slate-300 ml-0.5",
+        className: "p-1 hover:bg-slate-200 rounded text-slate-700 border-l border-slate-300 ml-0.5 cursor-pointer",
         title: "Reset Zoom"
       },
-      /* @__PURE__ */ import_react15.default.createElement(RotateCcw, { size: 11 })
-    ))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react15.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleExportExcel }, /* @__PURE__ */ import_react15.default.createElement(FileSpreadsheet, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Export Excel")), /* @__PURE__ */ import_react15.default.createElement(Button, { variant: "secondary", size: "sm", onClick: handleSavePDF }, /* @__PURE__ */ import_react15.default.createElement(FileDown, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Save PDF")), /* @__PURE__ */ import_react15.default.createElement(Button, { variant: "default", size: "sm", onClick: handlePrint }, /* @__PURE__ */ import_react15.default.createElement(Printer, { size: 14 }), /* @__PURE__ */ import_react15.default.createElement("span", null, "Print (", isPortrait ? "Portrait" : "Landscape", ")")))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react15.default.createElement(
+      /* @__PURE__ */ import_react15.default.createElement(RotateCcw, { size: 10 })
+    ))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-1.5 shrink-0" }, /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        variant: "secondary",
+        size: "sm",
+        onClick: handleExportExcel,
+        className: "h-8 px-2.5 text-xs flex items-center gap-1.5",
+        title: "Export formatted Excel table"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(FileSpreadsheet, { size: 13, className: "text-emerald-600" }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Export Excel")
+    ), /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        variant: "secondary",
+        size: "sm",
+        onClick: handleSavePDF,
+        className: "h-8 px-2.5 text-xs flex items-center gap-1.5",
+        title: "Save report as PDF"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(FileDown, { size: 13, className: "text-rose-600" }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Save PDF")
+    ), /* @__PURE__ */ import_react15.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        onClick: handlePrint,
+        className: "h-8 px-3.5 text-xs font-bold flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs",
+        title: "Print statement"
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Printer, { size: 13 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, "Print")
+    ))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "zoom-viewport" }, /* @__PURE__ */ import_react15.default.createElement(
       "div",
       {
         className: "pages-canvas",
@@ -30379,7 +30944,7 @@
       pages.map((page, pageIdx) => {
         const isFirstPage = pageIdx === 0;
         const isLastPage = pageIdx === pages.length - 1;
-        return /* @__PURE__ */ import_react15.default.createElement("div", { key: pageIdx, className: pageContainerClass }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-top-section" }, isFirstPage ? /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-header" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "meta-top-left" }, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react15.default.createElement("span", { className: "meta-top-right" }, "Page No : Page 1 of ", pages.length), /* @__PURE__ */ import_react15.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945", " ", "\u2014 DELIVERY CHALLAN STATEMENT"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-account-bar" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Customer / Party:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-bold text-slate-900 tracking-tight" }, selectedCustomer ? selectedCustomer.toUpperCase() : groupBy === "customer" ? "GROUPED BY CUSTOMER / COMPANY" : "ALL CUSTOMERS (CONSOLIDATED)")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Department / Filter:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-bold text-slate-800" }, "Dept:", " ", departmentFilter === "all" ? deptOrdering === "separate" ? "All (TR & TB Separated)" : "All (TR & TB)" : departmentFilter, " ", "| Status:", " ", billTypeFilter === "all" ? "All" : billTypeFilter)), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Period Range:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Total Net Amount:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-bold font-mono text-emerald-800" }, "Rs. ", formatNumber(totals.totalAmount))))) : /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react15.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - DELIVERY CHALLAN REGISTER (CONTD.)"), /* @__PURE__ */ import_react15.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", pages.length)), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react15.default.createElement("span", null, "Customer:", " ", selectedCustomer ? selectedCustomer.toUpperCase() : groupBy === "customer" ? "BY CUSTOMER / COMPANY" : "ALL PARTIES", " ", "(Dept: ", departmentFilter.toUpperCase(), ")"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-mono text-emerald-800" }, "Grand Total: Rs. ", formatNumber(totals.totalAmount)))), page.sections.map((section, secIdx) => {
+        return /* @__PURE__ */ import_react15.default.createElement("div", { key: pageIdx, className: pageContainerClass }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-top-section" }, isFirstPage ? /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-header" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "meta-top-left" }, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react15.default.createElement("span", { className: "meta-top-right" }, "Page No : Page 1 of ", pages.length), /* @__PURE__ */ import_react15.default.createElement("h1", null, settings?.companyName || "M.P. TEXTILE INDUSTRY"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-subtitle" }, settings?.subtitle || "SERVING THE TEXTILE INDUSTRY SINCE 1945", " ", "\u2014 DELIVERY CHALLAN STATEMENT"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-account-bar" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-left" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Customer / Party:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-bold text-slate-900 tracking-tight" }, selectedCustomer ? selectedCustomer.toUpperCase() : groupBy === "customer" ? "GROUPED BY CUSTOMER / COMPANY" : "ALL CUSTOMERS (CONSOLIDATED)")), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-center" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Department / Filter:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-bold text-slate-800" }, "Dept:", " ", departmentFilter === "all" ? deptOrdering === "separate" ? "All (TR & TB Separated)" : "All (TR & TB)" : departmentFilter, " ", "| Status:", " ", billTypeFilter === "all" ? "All" : billTypeFilter)), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-right" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] uppercase font-bold text-slate-600" }, "Period Range:"), /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-xs font-semibold text-slate-800" }, periodLabel)))) : /* @__PURE__ */ import_react15.default.createElement("div", { className: "ledger-continuation-header" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex justify-between items-center text-[9px] font-semibold text-slate-700 pb-1 border-b border-slate-300" }, /* @__PURE__ */ import_react15.default.createElement("span", null, "Print Date & Time : ", todayStr), /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold uppercase tracking-wider text-slate-900" }, settings?.companyName || "M.P. TEXTILE INDUSTRY", " - DELIVERY CHALLAN REGISTER (CONTD.)"), /* @__PURE__ */ import_react15.default.createElement("span", null, "Page No : Page ", pageIdx + 1, " of ", pages.length)), /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex justify-between items-center py-1 px-1 bg-slate-50 border-b border-slate-400 text-[10px] font-bold text-slate-800" }, /* @__PURE__ */ import_react15.default.createElement("span", null, "Customer:", " ", selectedCustomer ? selectedCustomer.toUpperCase() : groupBy === "customer" ? "BY CUSTOMER / COMPANY" : "ALL PARTIES", " ", "(Dept: ", departmentFilter.toUpperCase(), ")"))), page.sections.map((section, secIdx) => {
           return /* @__PURE__ */ import_react15.default.createElement(
             "div",
             {
@@ -30394,9 +30959,47 @@
               {
                 className: `company-group-banner ${section.isContinuation ? "continuation" : ""}`
               },
-              /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between w-full" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-badge" }, section.isContinuation ? "CONT." : "M/S:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-name" }, section.companyName, section.isContinuation && " (CONTD.)"), !section.isContinuation && section.bannerStats?.units?.length > 0 && /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-units-tag" }, "Unit", section.bannerStats.units.length > 1 ? "s" : "", ": ", section.bannerStats.units.join(", "))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "company-stats" }, /* @__PURE__ */ import_react15.default.createElement("span", null, /* @__PURE__ */ import_react15.default.createElement("b", null, "Slips:"), " ", section.bannerStats.count), /* @__PURE__ */ import_react15.default.createElement("span", { className: "stats-sep" }, "|"), /* @__PURE__ */ import_react15.default.createElement("span", null, /* @__PURE__ */ import_react15.default.createElement("b", null, "Total Qty:"), " ", formatNumber(section.bannerStats.totalQty)), /* @__PURE__ */ import_react15.default.createElement("span", { className: "stats-sep" }, "|"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-mono text-emerald-900 font-bold" }, /* @__PURE__ */ import_react15.default.createElement("b", null, "Net:"), " Rs.", " ", formatNumber(section.bannerStats.totalAmount))))
+              /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between w-full" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-badge" }, section.isContinuation ? "CONT." : "M/S:"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-name" }, section.companyName, section.isContinuation && " (CONTD.)"), !section.isContinuation && section.bannerStats?.units?.length > 0 && /* @__PURE__ */ import_react15.default.createElement("span", { className: "company-units-tag" }, "Unit", section.bannerStats.units.length > 1 ? "s" : "", ": ", section.bannerStats.units.join(", "))), /* @__PURE__ */ import_react15.default.createElement("div", { className: "company-stats" }, /* @__PURE__ */ import_react15.default.createElement("span", null, /* @__PURE__ */ import_react15.default.createElement("b", null, "Slips:"), " ", section.bannerStats.count), /* @__PURE__ */ import_react15.default.createElement("span", { className: "stats-sep" }, "|"), /* @__PURE__ */ import_react15.default.createElement("span", null, /* @__PURE__ */ import_react15.default.createElement("b", null, "Total Qty:"), " ", formatNumber(section.bannerStats.totalQty)), /* @__PURE__ */ import_react15.default.createElement("span", { className: "stats-sep" }, "|"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-mono text-emerald-900 font-bold" }, /* @__PURE__ */ import_react15.default.createElement("b", null, "Net:"), " Rs.", " ", formatNumber(
+                section.bannerStats.totalAmount
+              ))))
             ),
-            /* @__PURE__ */ import_react15.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react15.default.createElement("thead", null, /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: "28px", textAlign: "center" } }, "#"), /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: "64px", textAlign: "center" } }, "Date"), /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: "48px", textAlign: "center" } }, "Serial #"), /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: "38px", textAlign: "center" } }, "Dept"), /* @__PURE__ */ import_react15.default.createElement(
+            /* @__PURE__ */ import_react15.default.createElement("table", { className: "report-table" }, /* @__PURE__ */ import_react15.default.createElement("thead", null, /* @__PURE__ */ import_react15.default.createElement("tr", null, visibleColumns.index && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "28px",
+                  textAlign: "center"
+                }
+              },
+              "#"
+            ), visibleColumns.date && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "64px",
+                  textAlign: "center"
+                }
+              },
+              "Date"
+            ), visibleColumns.serialNo && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "48px",
+                  textAlign: "center"
+                }
+              },
+              "Serial #"
+            ), visibleColumns.department && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "38px",
+                  textAlign: "center"
+                }
+              },
+              "Dept"
+            ), visibleColumns.challanNo && /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30405,7 +31008,7 @@
                 }
               },
               "Challan #"
-            ), groupBy === "customer" ? /* @__PURE__ */ import_react15.default.createElement(
+            ), visibleColumns.customerOrUnit && (groupBy === "customer" ? /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30414,7 +31017,15 @@
                 }
               },
               "Unit"
-            ) : /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: isPortrait ? "95px" : "110px" } }, "Customer / Party"), /* @__PURE__ */ import_react15.default.createElement(
+            ) : /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: isPortrait ? "95px" : "110px"
+                }
+              },
+              "Customer / Party"
+            )), visibleColumns.styleDesign && /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30422,7 +31033,7 @@
                 }
               },
               "Style & Design"
-            ), /* @__PURE__ */ import_react15.default.createElement(
+            ), visibleColumns.item && /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30430,7 +31041,7 @@
                 }
               },
               "Item"
-            ), /* @__PURE__ */ import_react15.default.createElement(
+            ), visibleColumns.breakdown && /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30438,7 +31049,7 @@
                 }
               },
               "Quantity & Breakdown"
-            ), /* @__PURE__ */ import_react15.default.createElement(
+            ), visibleColumns.billStatus && /* @__PURE__ */ import_react15.default.createElement(
               "th",
               {
                 style: {
@@ -30447,10 +31058,28 @@
                 }
               },
               "Bill Status"
-            ), showAmountCol && /* @__PURE__ */ import_react15.default.createElement("th", { style: { width: "76px", textAlign: "right" } }, "Amount"))), /* @__PURE__ */ import_react15.default.createElement("tbody", null, section.tableRows.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement(
+            ), visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "76px",
+                  textAlign: "right"
+                }
+              },
+              "T.Quantity"
+            ), visibleColumns.amount && /* @__PURE__ */ import_react15.default.createElement(
+              "th",
+              {
+                style: {
+                  width: "80px",
+                  textAlign: "right"
+                }
+              },
+              "Amount (Rs.)"
+            ))), /* @__PURE__ */ import_react15.default.createElement("tbody", null, section.tableRows.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("tr", null, /* @__PURE__ */ import_react15.default.createElement(
               "td",
               {
-                colSpan: showAmountCol ? 11 : 10,
+                colSpan: totalVisibleCols,
                 style: {
                   textAlign: "center",
                   padding: "30px",
@@ -30466,10 +31095,13 @@
                     key: `dept-${rowItem.dept}-${rIdx}`,
                     className: "dept-divider-row"
                   },
-                  /* @__PURE__ */ import_react15.default.createElement("td", { colSpan: showAmountCol ? 11 : 10 }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between px-2" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-extrabold uppercase tracking-wider text-[9px] text-slate-900 flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-indigo-600 inline-block" }), "DEPARTMENT:", " ", rowItem.dept === "TR" ? "TR (TOWEL / PRINTING)" : rowItem.dept === "TB" ? "TB (TOWEL BLEACHING)" : rowItem.dept), /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[8.5px] font-mono font-bold text-slate-700" }, "[", rowItem.count, " Slips | Qty:", " ", formatNumber(rowItem.qty), " | Rs.", " ", formatNumber(rowItem.amount), "]")))
+                  /* @__PURE__ */ import_react15.default.createElement("td", { colSpan: totalVisibleCols }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between px-2" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-extrabold uppercase tracking-wider text-[9px] text-slate-900 flex items-center gap-1.5" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-indigo-600 inline-block" }), "DEPARTMENT:", " ", rowItem.dept === "TR" ? "TR (TOWEL / PRINTING)" : rowItem.dept === "TB" ? "TB (TOWEL BLEACHING)" : rowItem.dept), /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[8.5px] font-mono font-bold text-slate-700" }, "[", rowItem.count, " Slips | Qty:", " ", formatNumber(rowItem.qty), visibleColumns.amount ? ` | Rs. ${formatNumber(rowItem.amount)}` : "", "]")))
                 );
               }
               if (rowItem.type === "subtotal") {
+                const colSpanBeforeQty = getColSpanBefore("totalQuantity");
+                const colSpanBeforeAmt = getColSpanBefore("amount");
+                const leadingSpan = visibleColumns.totalQuantity ? colSpanBeforeQty : visibleColumns.amount ? colSpanBeforeAmt : totalVisibleCols;
                 return /* @__PURE__ */ import_react15.default.createElement(
                   "tr",
                   {
@@ -30479,25 +31111,13 @@
                   /* @__PURE__ */ import_react15.default.createElement(
                     "td",
                     {
-                      colSpan: showAmountCol ? 5 : 6,
-                      className: "text-right font-extrabold uppercase tracking-tight text-slate-800 pr-2"
+                      colSpan: leadingSpan,
+                      className: "text-right font-extrabold uppercase tracking-tight text-slate-800 pr-3"
                     },
-                    "TOTAL FOR ",
-                    rowItem.companyName,
-                    ":"
+                    /* @__PURE__ */ import_react15.default.createElement("div", { className: "flex items-center justify-between w-full" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[11px] font-mono font-bold text-indigo-900 uppercase" }, "TOTAL FOR ", rowItem.companyName), /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[9px] text-slate-700 font-semibold" }, "Total Slips:", " ", /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-mono font-bold text-slate-900" }, rowItem.count), !visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement("span", { className: "ml-2 font-mono font-extrabold text-indigo-950" }, "| Total Qty:", " ", formatNumber(rowItem.qty))))
                   ),
-                  /* @__PURE__ */ import_react15.default.createElement(
-                    "td",
-                    {
-                      colSpan: showAmountCol ? 4 : 5,
-                      className: "font-bold text-slate-700"
-                    },
-                    rowItem.count,
-                    " Slips | Total Qty:",
-                    " ",
-                    formatNumber(rowItem.qty)
-                  ),
-                  showAmountCol && /* @__PURE__ */ import_react15.default.createElement(import_react15.default.Fragment, null, /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-bold text-slate-700" }, "Subtotal:"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-bold font-mono text-emerald-900" }, "Rs. ", formatNumber(rowItem.amount)))
+                  visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-extrabold text-[9.5px] text-indigo-950 px-2 whitespace-nowrap bg-indigo-100/90 border-l border-indigo-300" }, formatNumber(rowItem.qty)),
+                  visibleColumns.amount && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-bold text-[9px] text-emerald-950 px-2 whitespace-nowrap bg-emerald-50" }, "Rs. ", formatNumber(rowItem.amount))
                 );
               }
               const c = rowItem.challan;
@@ -30506,7 +31126,7 @@
               const isDone = billTypeVal === "Bill Done";
               const isCash = billTypeVal === "Cash Payment";
               const rowNumber = groupBy === "customer" ? rowItem.rowIdx + 1 : rowItem.globalIdx !== void 0 ? rowItem.globalIdx + 1 : rIdx + 1;
-              return /* @__PURE__ */ import_react15.default.createElement("tr", { key: c.id || rIdx }, /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-500" }, rowNumber), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center whitespace-nowrap font-medium text-slate-800" }, /* @__PURE__ */ import_react15.default.createElement("div", null, formatDateDisplay(c.date)), c.time && /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[7.5px] font-mono text-slate-500 leading-tight mt-0.5" }, c.time)), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono font-bold whitespace-nowrap text-slate-900" }, c.serialNo || "-"), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-bold font-mono text-slate-900" }, dept), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-800" }, c.challanNo || "-"), groupBy === "customer" ? /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-800" }, c.unit ? /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-[8.5px] bg-slate-100 text-slate-800 px-1 py-0.5 rounded border border-slate-300" }, c.unit.toLowerCase().startsWith("unit") ? c.unit : `Unit ${c.unit}`) : /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-slate-400 font-medium" }, "-")) : /* @__PURE__ */ import_react15.default.createElement(
+              return /* @__PURE__ */ import_react15.default.createElement("tr", { key: c.id || rIdx }, visibleColumns.index && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-500" }, rowNumber), visibleColumns.date && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center whitespace-nowrap font-medium text-slate-800" }, /* @__PURE__ */ import_react15.default.createElement("div", null, formatDateDisplay(c.date)), c.time && /* @__PURE__ */ import_react15.default.createElement("div", { className: "text-[7.5px] font-mono text-slate-500 leading-tight mt-0.5" }, c.time)), visibleColumns.serialNo && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono font-bold whitespace-nowrap text-slate-900" }, c.serialNo || "-"), visibleColumns.department && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-bold font-mono text-slate-900" }, dept), visibleColumns.challanNo && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-800" }, c.challanNo || "-"), visibleColumns.customerOrUnit && (groupBy === "customer" ? /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center font-mono whitespace-nowrap text-slate-800" }, c.unit ? /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-[8.5px] bg-slate-100 text-slate-800 px-1 py-0.5 rounded border border-slate-300" }, c.unit.toLowerCase().startsWith("unit") ? c.unit : `Unit ${c.unit}`) : /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-slate-400 font-medium" }, "-")) : /* @__PURE__ */ import_react15.default.createElement(
                 "td",
                 {
                   title: formatCustomerWithUnit(
@@ -30521,28 +31141,39 @@
                   ),
                   50
                 ))
-              ), /* @__PURE__ */ import_react15.default.createElement(
+              )), visibleColumns.styleDesign && /* @__PURE__ */ import_react15.default.createElement(
                 "td",
                 {
                   title: `${c.design || ""} ${c.styleNo ? "(Style: " + c.styleNo + ")" : ""}`
                 },
-                /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-cell-2lines" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-slate-900" }, clampText(c.design, 50)), c.styleNo && /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[7.5px] font-mono text-slate-500 block" }, "Style: ", c.styleNo))
-              ), /* @__PURE__ */ import_react15.default.createElement("td", { title: c.item }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-cell-2lines text-slate-800" }, clampText(c.item, 40))), /* @__PURE__ */ import_react15.default.createElement(
+                /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-cell-2lines" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "font-bold text-black" }, clampText(c.design, 50)), c.styleNo && /* @__PURE__ */ import_react15.default.createElement("span", { className: "text-[8px] font-mono text-slate-900 block" }, "Style: ", c.styleNo))
+              ), visibleColumns.item && /* @__PURE__ */ import_react15.default.createElement("td", { title: c.item }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-cell-2lines text-black" }, clampText(c.item, 40))), visibleColumns.breakdown && /* @__PURE__ */ import_react15.default.createElement(
                 "td",
                 {
                   className: "col-breakdown font-medium text-slate-800",
                   title: c.quantityDetails
                 },
                 /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-cell-2lines" }, c.quantityDetails || "-")
-              ), /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center whitespace-nowrap text-[8.5px] font-medium text-slate-900" }, isCash ? /* @__PURE__ */ import_react15.default.createElement("span", { style: { color: "#065f46", fontWeight: "bold" } }, "Cash Pay", c.amount ? ` Rs.${c.amount}` : "") : isDone ? /* @__PURE__ */ import_react15.default.createElement("span", null, "Bill Done", c.billNo ? ` (#${c.billNo})` : "") : /* @__PURE__ */ import_react15.default.createElement("span", null, "Bill Pending")), showAmountCol && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap text-slate-900" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"));
+              ), visibleColumns.billStatus && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-center text-[8.5px] font-medium text-slate-900" }, isCash ? /* @__PURE__ */ import_react15.default.createElement(
+                "span",
+                {
+                  style: {
+                    color: "#065f46",
+                    fontWeight: "bold"
+                  }
+                },
+                "Cash Pay",
+                c.amount ? ` Rs.${c.amount}` : ""
+              ) : isDone ? /* @__PURE__ */ import_react15.default.createElement(import_react15.default.Fragment, null, /* @__PURE__ */ import_react15.default.createElement("span", null, "Bill Done"), /* @__PURE__ */ import_react15.default.createElement("span", { className: "block" }, c.billNo ? ` (#${c.billNo})` : "")) : /* @__PURE__ */ import_react15.default.createElement("span", null, "Bill Pending")), visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap text-slate-900" }, c?.totalQuantity !== void 0 && c?.totalQuantity !== "" && !isNaN(c.totalQuantity) ? `${formatNumber(c.totalQuantity)} ${c.quantityUnit || "Pcs"}` : "-"), visibleColumns.amount && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-bold whitespace-nowrap text-slate-900" }, c.amount ? `Rs. ${formatNumber(c.amount)}` : "-"));
             })), section.showGrandTotals && /* @__PURE__ */ import_react15.default.createElement("tfoot", null, /* @__PURE__ */ import_react15.default.createElement("tr", { className: "tfoot-totals" }, /* @__PURE__ */ import_react15.default.createElement(
               "td",
               {
-                colSpan: showAmountCol ? 6 : 10,
+                colSpan: visibleColumns.totalQuantity ? getColSpanBefore("totalQuantity") : visibleColumns.amount ? getColSpanBefore("amount") : totalVisibleCols,
                 style: {
                   textAlign: "right",
                   fontWeight: "bold"
-                }
+                },
+                className: "pr-3"
               },
               "GRAND TOTALS: (",
               totals.totalCount,
@@ -30556,41 +31187,31 @@
               " | Pending:",
               " ",
               totals.pendingCount,
-              ")"
-            ), showAmountCol && /* @__PURE__ */ import_react15.default.createElement(import_react15.default.Fragment, null, /* @__PURE__ */ import_react15.default.createElement(
-              "td",
-              {
-                colSpan: 4,
-                style: {
-                  textAlign: "right",
-                  fontWeight: "bold"
-                }
-              },
-              "TOTAL NET AMOUNT:"
-            ), /* @__PURE__ */ import_react15.default.createElement(
-              "td",
-              {
-                style: { textAlign: "right" },
-                className: "font-bold font-mono text-slate-900"
-              },
-              "Rs. ",
-              formatNumber(totals.totalAmount)
-            )))))
+              ")",
+              !visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement("span", { className: "ml-2 font-mono font-extrabold text-slate-950" }, "| Total Quantity:", " ", formatNumber(totals.totalQty))
+            ), visibleColumns.totalQuantity && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-extrabold text-[10px] text-slate-950 bg-slate-200/90 px-2 whitespace-nowrap" }, formatNumber(totals.totalQty)), visibleColumns.amount && /* @__PURE__ */ import_react15.default.createElement("td", { className: "text-right font-mono font-bold text-[9.5px] text-emerald-950 bg-emerald-100/80 px-2 whitespace-nowrap" }, "Rs. ", formatNumber(totals.totalAmount)))))
           );
-        })), /* @__PURE__ */ import_react15.default.createElement("div", { className: "report-bottom-section", style: { minHeight: "14px", paddingTop: "2px" } }, !isLastPage && /* @__PURE__ */ import_react15.default.createElement(
+        })), /* @__PURE__ */ import_react15.default.createElement(
           "div",
           {
-            className: "report-continuation-note",
-            style: {
-              margin: 0,
-              fontSize: "8px",
-              fontStyle: "italic",
-              textAlign: "right",
-              color: "#64748b"
-            }
+            className: "report-bottom-section",
+            style: { minHeight: "14px", paddingTop: "2px" }
           },
-          "* Continue..."
-        )));
+          !isLastPage && /* @__PURE__ */ import_react15.default.createElement(
+            "div",
+            {
+              className: "report-continuation-note",
+              style: {
+                margin: 0,
+                fontSize: "8px",
+                fontStyle: "italic",
+                textAlign: "right",
+                color: "#64748b"
+              }
+            },
+            "* Continue..."
+          )
+        ));
       })
     ))));
   }
@@ -31354,6 +31975,7 @@
     const [newCustomerName, setNewCustomerName] = (0, import_react17.useState)("");
     const [search, setSearch] = (0, import_react17.useState)("");
     const [editingProfile, setEditingProfile] = (0, import_react17.useState)(null);
+    const [profileError, setProfileError] = (0, import_react17.useState)("");
     const formatNumber = (num) => {
       if (num === null || num === void 0 || isNaN(num)) return "0";
       return Number(num).toLocaleString("en-US");
@@ -31370,24 +31992,41 @@
     });
     const handleOpenEditProfile = (cust) => {
       const existing = customerProfiles[cust] || {};
+      const existingUnit = (existing.unit || existing.invoiceUnit || "").trim().toUpperCase();
       setEditingProfile({
         customer: cust,
         name: existing.name || cust,
+        unit: existingUnit || suggestUnitFromCustomerName(cust),
         address: existing.address || "",
         phone: existing.phone || "",
         contactPerson: existing.contactPerson || ""
       });
+      setProfileError("");
     };
-    const handleSaveProfileSubmit = (e) => {
+    const handleSaveProfileSubmit = async (e) => {
       e.preventDefault();
       if (!editingProfile || !onSaveCustomerProfile) return;
-      onSaveCustomerProfile(editingProfile.customer, {
+      const cleanUnit = (editingProfile.unit || "").trim().toUpperCase();
+      if (cleanUnit) {
+        const conflictingOwner = findUnitOwner(cleanUnit, editingProfile.customer, customerProfiles);
+        if (conflictingOwner) {
+          setProfileError(`Unit code "${cleanUnit}" is already used by "${conflictingOwner}"! Each company must have a unique unit code.`);
+          return;
+        }
+      }
+      const res = await onSaveCustomerProfile(editingProfile.customer, {
         name: editingProfile.name || editingProfile.customer,
+        unit: cleanUnit,
         address: editingProfile.address || "",
         phone: editingProfile.phone || "",
         contactPerson: editingProfile.contactPerson || ""
       });
+      if (res && res.success === false) {
+        setProfileError(res.error || "Failed to save customer profile");
+        return;
+      }
       setEditingProfile(null);
+      setProfileError("");
     };
     return /* @__PURE__ */ import_react17.default.createElement("div", { className: "space-y-5" }, /* @__PURE__ */ import_react17.default.createElement(Card, { className: "shadow-xs border border-border" }, /* @__PURE__ */ import_react17.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react17.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Add New Customer / Party"), /* @__PURE__ */ import_react17.default.createElement(CardDescription, null, "Register a new client or contractor party in the system")), /* @__PURE__ */ import_react17.default.createElement(CardContent, { className: "pt-4" }, /* @__PURE__ */ import_react17.default.createElement("form", { onSubmit: handleAdd, className: "flex gap-2.5 max-w-md items-center" }, /* @__PURE__ */ import_react17.default.createElement(
       Input,
@@ -31436,6 +32075,28 @@
                 },
                 "+ Add Billing Address for Invoice"
               ));
+            }
+          },
+          {
+            key: "invoiceUnit",
+            header: "Invoice Unit Code",
+            minWidth: "130px",
+            render: (cust) => {
+              const profile = customerProfiles[cust];
+              const unit = (profile?.unit || profile?.invoiceUnit || "").trim().toUpperCase();
+              if (unit) {
+                return /* @__PURE__ */ import_react17.default.createElement(Badge, { variant: "outline", className: "font-mono font-bold text-xs bg-primary/10 text-primary border-primary/30 px-2 py-0.5" }, "INV-", unit, "-1151+");
+              }
+              return /* @__PURE__ */ import_react17.default.createElement(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => handleOpenEditProfile(cust),
+                  className: "text-[10.5px] text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded px-2 py-0.5 font-medium cursor-pointer",
+                  title: "Set unique invoice unit code for this company"
+                },
+                "+ Set Unit (e.g. SI)"
+              );
             }
           },
           {
@@ -31524,7 +32185,30 @@
         onClick: () => setEditingProfile(null)
       },
       "\u2715"
-    )), /* @__PURE__ */ import_react17.default.createElement("form", { onSubmit: handleSaveProfileSubmit, className: "space-y-3.5" }, /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "cust-bill-name", className: "text-xs" }, "Invoice Display Name (e.g. SELIMPEX)"), /* @__PURE__ */ import_react17.default.createElement(
+    )), /* @__PURE__ */ import_react17.default.createElement("form", { onSubmit: handleSaveProfileSubmit, className: "space-y-3.5" }, profileError && /* @__PURE__ */ import_react17.default.createElement("div", { className: "flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs font-bold text-destructive animate-in fade-in" }, /* @__PURE__ */ import_react17.default.createElement(CircleAlert, { size: 15, className: "shrink-0" }), /* @__PURE__ */ import_react17.default.createElement("span", null, profileError)), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement("div", { className: "flex items-center justify-between mb-1" }, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "cust-bill-unit", className: "text-xs font-bold text-foreground" }, "Invoice Unit / Prefix (e.g. SI, SS, NC) *"), /* @__PURE__ */ import_react17.default.createElement("span", { className: "text-[10.5px] font-mono text-muted-foreground" }, "Format: INV-", "{", "UNIT", "}", "-1151")), /* @__PURE__ */ import_react17.default.createElement(
+      Input,
+      {
+        id: "cust-bill-unit",
+        value: editingProfile.unit || "",
+        onChange: (e) => {
+          const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+          setEditingProfile((prev) => ({ ...prev, unit: clean }));
+          if (clean) {
+            const owner = findUnitOwner(clean, editingProfile.customer, customerProfiles);
+            if (owner) {
+              setProfileError(`Unit code "${clean}" already exists for "${owner}"! Duplicate unit not allowed.`);
+            } else {
+              setProfileError("");
+            }
+          } else {
+            setProfileError("");
+          }
+        },
+        placeholder: "e.g. SI (will generate INV-SI-1151)",
+        className: "mt-1 text-xs font-mono font-bold tracking-wider uppercase bg-primary/5 border-primary/20",
+        maxLength: 10
+      }
+    ), /* @__PURE__ */ import_react17.default.createElement("p", { className: "text-[10px] text-muted-foreground mt-1" }, "Har company ka Unit Code alag hona zaroori hai. Invoices 1151 se shuru hongi.")), /* @__PURE__ */ import_react17.default.createElement("div", null, /* @__PURE__ */ import_react17.default.createElement(Label, { htmlFor: "cust-bill-name", className: "text-xs" }, "Invoice Display Name (e.g. SELIMPEX)"), /* @__PURE__ */ import_react17.default.createElement(
       Input,
       {
         id: "cust-bill-name",
@@ -31694,7 +32378,16 @@
       customer: "",
       address: "",
       phone: "",
-      contactPerson: ""
+      contactPerson: "",
+      unit: "",
+      error: ""
+    });
+    const [duplicateModalInfo, setDuplicateModalInfo] = (0, import_react18.useState)({
+      isOpen: false,
+      invoiceNo: "",
+      existingCustomer: "",
+      existingDate: "",
+      message: ""
     });
     const [previewBills, setPreviewBills] = (0, import_react18.useState)([]);
     const [previewIndex, setPreviewIndex] = (0, import_react18.useState)(0);
@@ -31719,6 +32412,8 @@
     const [datePreset, setDatePreset] = (0, import_react18.useState)("all");
     const [filterFromDate, setFilterFromDate] = (0, import_react18.useState)("");
     const [filterToDate, setFilterToDate] = (0, import_react18.useState)("");
+    const [exportSeparateZip, setExportSeparateZip] = (0, import_react18.useState)(false);
+    const [isExportingZip, setIsExportingZip] = (0, import_react18.useState)(false);
     const [previewSettingsModal, setPreviewSettingsModal] = (0, import_react18.useState)({
       isOpen: false,
       showDueDate: true,
@@ -32377,13 +33072,21 @@
     };
     const handleAddMoreBill = () => {
       const lastBill = billsQueue[billsQueue.length - 1];
-      let nextInv = settings?.nextInvoiceNo || "INV-001083";
+      let nextInv = "";
       if (lastBill && lastBill.invoiceNo) {
-        const match = String(lastBill.invoiceNo).match(/(INV-?)(\d+)/i);
-        if (match) {
-          const nextNum = (parseInt(match[2], 10) + 1).toString().padStart(match[2].length, "0");
-          nextInv = `${match[1]}${nextNum}`;
+        const matchUnit = String(lastBill.invoiceNo).match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+        const matchSimple = String(lastBill.invoiceNo).match(/^(INV-?)(\d+)$/i);
+        if (matchUnit) {
+          const nextNum = parseInt(matchUnit[2], 10) + 1;
+          nextInv = `${matchUnit[1]}${nextNum}`;
+        } else if (matchSimple) {
+          const nextNum = (parseInt(matchSimple[2], 10) + 1).toString().padStart(matchSimple[2].length, "0");
+          nextInv = `${matchSimple[1]}${nextNum}`;
+        } else {
+          nextInv = `${lastBill.invoiceNo}-1`;
         }
+      } else {
+        nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
       }
       setBillsQueue((prev) => [...prev, createNewBill(nextInv)]);
     };
@@ -32509,26 +33212,92 @@ Challan Number: ${challanNumbers}`.trim();
       });
       setChallanPickerModal({ isOpen: false, billIndex: null, itemIndex: null, selectedIds: [] });
     };
+    const handleSelectCustomer = (newCustomer) => {
+      setSelectedCustomer(newCustomer);
+      if (formError) setFormError("");
+      if (!editingBillId && newCustomer && newCustomer.trim()) {
+        const nextInv = getNextInvoiceNoForCustomer(newCustomer, customerProfiles, savedBills);
+        setBillsQueue((prev) => {
+          if (!prev || prev.length === 0) return [createNewBill(nextInv)];
+          return prev.map((b, i) => {
+            if (i === 0) return { ...b, invoiceNo: nextInv };
+            const matchUnit = nextInv.match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+            const matchSimple = nextInv.match(/^(INV-)(\d+)$/i);
+            if (matchUnit) {
+              const nextNum = parseInt(matchUnit[2], 10) + i;
+              return { ...b, invoiceNo: `${matchUnit[1]}${nextNum}` };
+            } else if (matchSimple) {
+              const nextNum = (parseInt(matchSimple[2], 10) + i).toString().padStart(matchSimple[2].length, "0");
+              return { ...b, invoiceNo: `${matchSimple[1]}${nextNum}` };
+            }
+            return b;
+          });
+        });
+      }
+    };
     const handleOpenProfileEditor = () => {
       if (!selectedCustomer) return;
       const prof = customerProfiles[selectedCustomer] || {};
+      const currentUnit = (prof.unit || prof.invoiceUnit || "").trim().toUpperCase();
+      const suggested = currentUnit || suggestUnitFromCustomerName(selectedCustomer);
       setCustomerProfileModal({
         isOpen: true,
         customer: selectedCustomer,
         address: prof.address || "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
         phone: prof.phone || "",
-        contactPerson: prof.contactPerson || ""
+        contactPerson: prof.contactPerson || "",
+        unit: suggested,
+        error: ""
       });
     };
     const handleSaveProfile = async () => {
       if (!customerProfileModal.customer) return;
-      await onSaveCustomerProfile(customerProfileModal.customer, {
+      const cleanUnit = (customerProfileModal.unit || "").trim().toUpperCase();
+      if (cleanUnit) {
+        const conflictingOwner = findUnitOwner(cleanUnit, customerProfileModal.customer, customerProfiles);
+        if (conflictingOwner) {
+          setCustomerProfileModal((prev) => ({
+            ...prev,
+            error: `Unit Code "${cleanUnit}" is already assigned to "${conflictingOwner}". Each company must have a unique Unit code!`
+          }));
+          return;
+        }
+      }
+      const updatedProfile = {
         name: customerProfileModal.customer,
         address: customerProfileModal.address,
         phone: customerProfileModal.phone,
-        contactPerson: customerProfileModal.contactPerson
-      });
-      setCustomerProfileModal((prev) => ({ ...prev, isOpen: false }));
+        contactPerson: customerProfileModal.contactPerson,
+        unit: cleanUnit,
+        invoiceUnit: cleanUnit
+      };
+      const res = await onSaveCustomerProfile(customerProfileModal.customer, updatedProfile);
+      if (res && res.success === false) {
+        setCustomerProfileModal((prev) => ({
+          ...prev,
+          error: res.error || "Failed to save customer profile"
+        }));
+        return;
+      }
+      if (!editingBillId) {
+        const updatedProfiles = {
+          ...customerProfiles,
+          [customerProfileModal.customer]: updatedProfile
+        };
+        const nextInv = getNextInvoiceNoForCustomer(customerProfileModal.customer, updatedProfiles, savedBills);
+        setBillsQueue((prev) => prev.map((b, idx) => {
+          if (idx === 0) return { ...b, invoiceNo: nextInv };
+          const matchUnit = nextInv.match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+          const matchSimple = nextInv.match(/^(INV-)(\d+)$/i);
+          if (matchUnit) {
+            return { ...b, invoiceNo: `${matchUnit[1]}${parseInt(matchUnit[2], 10) + idx}` };
+          } else if (matchSimple) {
+            return { ...b, invoiceNo: `${matchSimple[1]}${(parseInt(matchSimple[2], 10) + idx).toString().padStart(matchSimple[2].length, "0")}` };
+          }
+          return b;
+        }));
+      }
+      setCustomerProfileModal((prev) => ({ ...prev, isOpen: false, error: "" }));
     };
     const handleEditSavedBill = (bill) => {
       if (!bill) return;
@@ -32561,7 +33330,8 @@ Challan Number: ${challanNumbers}`.trim();
       setEditingBillId(null);
       setDepartmentSubject("TR");
       setIsCustomSubject(false);
-      setBillsQueue([createNewBill(settings?.nextInvoiceNo || "INV-001083")]);
+      const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
+      setBillsQueue([createNewBill(nextInv)]);
       setFormError("");
     };
     const handleLaunchPreview = () => {
@@ -32693,19 +33463,64 @@ Challan Number: ${challanNumbers}`.trim();
           companyInfo
         };
       });
-      if (onSaveBills) {
-        await onSaveBills(preparedBills);
-      } else if (onSaveBill) {
-        for (const bill of preparedBills) {
-          await onSaveBill(bill);
+      for (let i = 0; i < preparedBills.length; i++) {
+        const b = preparedBills[i];
+        const invNo = String(b.invoiceNo || "").trim();
+        if (!invNo) {
+          setFormError(`Bill #${i + 1}: Invoice Number is required!`);
+          return;
+        }
+        const dupBatch = preparedBills.find((ob, oidx) => oidx !== i && String(ob.invoiceNo || "").trim().toUpperCase() === invNo.toUpperCase());
+        if (dupBatch) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: invNo,
+            existingCustomer: dupBatch.customer || "Current Batch",
+            existingDate: dupBatch.invoiceDate || "Today",
+            message: `Invoice number "${invNo}" is duplicated within the current batch!`
+          });
+          return;
+        }
+        const existing = checkDuplicateInvoiceNo(invNo, b.id, savedBills);
+        if (existing) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: invNo,
+            existingCustomer: existing.customer || "Unknown Customer",
+            existingDate: existing.invoiceDate || "",
+            message: `Invoice number "${invNo}" already exists in the database!`
+          });
+          return;
         }
       }
-      let lastInv = preparedBills[preparedBills.length - 1]?.invoiceNo || "INV-001082";
-      const match = String(lastInv).match(/(INV-?)(\d+)/i);
-      let nextInv = "INV-001083";
-      if (match) {
-        nextInv = `${match[1]}${(parseInt(match[2], 10) + 1).toString().padStart(match[2].length, "0")}`;
+      if (onSaveBills) {
+        const res = await onSaveBills(preparedBills);
+        if (res && res.success === false) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: preparedBills[0]?.invoiceNo || "",
+            existingCustomer: "",
+            existingDate: "",
+            message: res.error || "Failed to save bill. Duplicate invoice number detected!"
+          });
+          return;
+        }
+      } else if (onSaveBill) {
+        for (const bill of preparedBills) {
+          const res = await onSaveBill(bill);
+          if (res && res.success === false) {
+            setDuplicateModalInfo({
+              isOpen: true,
+              invoiceNo: bill.invoiceNo || "",
+              existingCustomer: "",
+              existingDate: "",
+              message: res.error || "Failed to save bill. Duplicate invoice number detected!"
+            });
+            return;
+          }
+        }
       }
+      const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, [...savedBills, ...preparedBills]);
       setEditingBillId(null);
       setBillsQueue([createNewBill(nextInv)]);
       setActiveTab("history");
@@ -32780,11 +33595,58 @@ Challan Number: ${challanNumbers}`.trim();
         ...b,
         id: !b.id || String(b.id).startsWith("temp_") ? editingBillId || `inv_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}` : b.id
       }));
+      for (let i = 0; i < toSave.length; i++) {
+        const b = toSave[i];
+        const invNo = String(b.invoiceNo || "").trim();
+        if (!invNo) continue;
+        const dupBatch = toSave.find((ob, oidx) => oidx !== i && String(ob.invoiceNo || "").trim().toUpperCase() === invNo.toUpperCase());
+        if (dupBatch) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: invNo,
+            existingCustomer: dupBatch.customer || "Current Batch",
+            existingDate: dupBatch.invoiceDate || "Today",
+            message: `Invoice number "${invNo}" is duplicated in this batch!`
+          });
+          return;
+        }
+        const existing = checkDuplicateInvoiceNo(invNo, b.id, savedBills);
+        if (existing) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: invNo,
+            existingCustomer: existing.customer || "Unknown Customer",
+            existingDate: existing.invoiceDate || "",
+            message: `Invoice number "${invNo}" already exists in the database!`
+          });
+          return;
+        }
+      }
       if (onSaveBills) {
-        await onSaveBills(toSave);
+        const res = await onSaveBills(toSave);
+        if (res && res.success === false) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: toSave[0]?.invoiceNo || "",
+            existingCustomer: "",
+            existingDate: "",
+            message: res.error || "Failed to save bill. Duplicate invoice number detected!"
+          });
+          return;
+        }
       } else if (onSaveBill) {
         for (const bill of toSave) {
-          await onSaveBill(bill);
+          const res = await onSaveBill(bill);
+          if (res && res.success === false) {
+            setDuplicateModalInfo({
+              isOpen: true,
+              invoiceNo: bill.invoiceNo || "",
+              existingCustomer: "",
+              existingDate: "",
+              message: res.error || "Failed to save bill. Duplicate invoice number detected!"
+            });
+            return;
+          }
         }
       }
       setEditingBillId(null);
@@ -32806,7 +33668,104 @@ Challan Number: ${challanNumbers}`.trim();
         document.body.classList.remove("print-portrait");
       }, 1500);
     };
+    const sanitizeForFile = (str) => {
+      if (!str) return "Unknown";
+      return String(str).trim().replace(/[\\/:*?"<>|#]/g, "_").replace(/\s+/g, "_");
+    };
+    const sanitizeForFolder = (str) => {
+      if (!str) return "Unknown";
+      return String(str).trim().replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ");
+    };
+    const formatBillCreatedDateTime = (bill) => {
+      let dateObj = null;
+      if (bill?.createdAt) {
+        const d = new Date(bill.createdAt);
+        if (!isNaN(d.getTime())) dateObj = d;
+      }
+      if (!dateObj && bill?.id && typeof bill.id === "string" && bill.id.startsWith("inv_")) {
+        const parts = bill.id.split("_");
+        const ts = parseInt(parts[1], 10);
+        if (!isNaN(ts) && ts > 0) {
+          const d = new Date(ts);
+          if (!isNaN(d.getTime())) dateObj = d;
+        }
+      }
+      if (!dateObj && bill?.invoiceDate) {
+        const d = new Date(bill.invoiceDate);
+        if (!isNaN(d.getTime())) dateObj = d;
+      }
+      if (!dateObj) {
+        dateObj = /* @__PURE__ */ new Date();
+      }
+      const day = String(dateObj.getDate()).padStart(2, "0");
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const month = months[dateObj.getMonth()] || "Jan";
+      const year = dateObj.getFullYear();
+      let hours = dateObj.getHours();
+      const minutes = String(dateObj.getMinutes()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const hourStr = String(hours).padStart(2, "0");
+      return `${day}-${month}-${year}_${hourStr}-${minutes}${ampm}`;
+    };
     const handleExportPDF = async () => {
+      if (exportSeparateZip) {
+        if (!window.api || !window.api.exportBillsZip) {
+          alert("ZIP Export is not available in this environment.");
+          return;
+        }
+        setIsExportingZip(true);
+        try {
+          const files = previewPages.map((pageInfo, idx) => {
+            const { bill, isDuplicate } = pageInfo;
+            const rawParty = bill.customer || editablePreviewData?.customer || "Party";
+            const cleanPartyFolder = sanitizeForFolder(rawParty);
+            const cleanPartyFile = sanitizeForFile(rawParty);
+            const rawInv = bill.invoiceNo || editablePreviewData?.invoiceNo || `INV-${idx + 1}`;
+            const cleanInvFolder = sanitizeForFolder(rawInv);
+            const cleanInvFile = sanitizeForFile(rawInv);
+            const dateTimeStr = formatBillCreatedDateTime(bill);
+            const copySuffix = isDuplicate ? "Duplicate" : "Original";
+            const fileName = `${cleanPartyFile}_${cleanInvFile}_${dateTimeStr}_${copySuffix}.pdf`;
+            return {
+              sheetIndex: idx,
+              customerFolder: cleanPartyFolder,
+              invoiceFolder: cleanInvFolder,
+              fileName
+            };
+          });
+          const count = previewBills.length || 1;
+          const totalSheets = previewPages.length;
+          const dateStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+          let defaultZipName = `Invoices_Export_${dateStr}.zip`;
+          if (previewBills.length === 1) {
+            const inv = sanitizeForFile(previewBills[0]?.invoiceNo || editablePreviewData?.invoiceNo || "Invoice");
+            const cust = sanitizeForFile(previewBills[0]?.customer || editablePreviewData?.customer || "Party");
+            defaultZipName = `${cust}_${inv}_Separate_PDFs.zip`;
+          } else {
+            defaultZipName = `Batch_Invoices_${count}_Bills_${totalSheets}_Sheets_${dateStr}.zip`;
+          }
+          const res = await window.api.exportBillsZip({
+            defaultZipName,
+            files
+          });
+          if (res && res.success) {
+            alert(`ZIP File Saved Successfully!
+
+Location: ${res.filePath}
+Total separate PDFs generated: ${res.count}`);
+          } else if (res && res.error) {
+            alert(`ZIP Export Error: ${res.error}`);
+          }
+        } catch (err) {
+          console.error("Error during ZIP export:", err);
+          alert(`Error during ZIP export: ${err.message}`);
+        } finally {
+          setIsExportingZip(false);
+        }
+        return;
+      }
       if (window.api && window.api.exportPDF) {
         let fileName = "Invoices.pdf";
         if (previewBills.length === 1) {
@@ -33153,8 +34112,23 @@ Challan Number: ${challanNumbers}`.trim();
               page-break-after: always !important;
               break-after: page !important;
             }
+
+            /* Single Sheet Isolation for ZIP Export */
+            body.exporting-single-sheet .invoice-sheet-container:not(.sheet-active-export) {
+              display: none !important;
+            }
+            body.exporting-single-sheet .sheet-active-export,
+            body.exporting-single-sheet .sheet-active-export .invoice-a4-page {
+              page-break-after: auto !important;
+              page-break-before: auto !important;
+              break-after: auto !important;
+              break-before: auto !important;
+            }
           }
-        `), /* @__PURE__ */ import_react18.default.createElement("div", { className: "preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2 shrink-0" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, /* @__PURE__ */ import_react18.default.createElement(
+          body.exporting-single-sheet .invoice-sheet-container:not(.sheet-active-export) {
+            display: none !important;
+          }
+        `), /* @__PURE__ */ import_react18.default.createElement("div", { className: "preview-toolbar no-print flex flex-wrap items-center justify-between border-b border-border bg-card px-4 py-2 shrink-0 gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
           variant: "outline",
@@ -33240,16 +34214,33 @@ Challan Number: ${challanNumbers}`.trim();
         },
         /* @__PURE__ */ import_react18.default.createElement(ZoomIn, { size: 13 })
       )), /* @__PURE__ */ import_react18.default.createElement(
+        "label",
+        {
+          className: `flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer transition-all shadow-2xs select-none ${exportSeparateZip ? "bg-indigo-50 border-indigo-300 text-indigo-900 font-bold" : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50 font-medium"}`,
+          title: "Har Invoice alag folder aur alag PDF me Customer-wise ZIP file me export karein"
+        },
+        /* @__PURE__ */ import_react18.default.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: exportSeparateZip,
+            onChange: (e) => setExportSeparateZip(e.target.checked),
+            className: "w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600"
+          }
+        ),
+        /* @__PURE__ */ import_react18.default.createElement(Archive, { size: 13, className: exportSeparateZip ? "text-indigo-600" : "text-slate-500" }),
+        /* @__PURE__ */ import_react18.default.createElement("span", null, "Separate PDFs (ZIP)")
+      ), /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
-          variant: "outline",
+          variant: exportSeparateZip ? "default" : "outline",
           size: "sm",
           onClick: handleExportPDF,
-          className: "text-xs gap-1 cursor-pointer",
-          title: "Export all sheets to PDF file"
+          disabled: isExportingZip,
+          className: `text-xs gap-1 cursor-pointer font-bold ${exportSeparateZip ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs" : ""}`,
+          title: exportSeparateZip ? "Export each invoice in its own folder and PDF inside a single ZIP file" : "Export all sheets to a single combined PDF file"
         },
-        /* @__PURE__ */ import_react18.default.createElement(FileDown, { size: 13 }),
-        /* @__PURE__ */ import_react18.default.createElement("span", null, "Save PDF")
+        isExportingZip ? /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, /* @__PURE__ */ import_react18.default.createElement(LoaderCircle, { size: 13, className: "animate-spin" }), /* @__PURE__ */ import_react18.default.createElement("span", null, "Exporting ZIP...")) : /* @__PURE__ */ import_react18.default.createElement(import_react18.default.Fragment, null, exportSeparateZip ? /* @__PURE__ */ import_react18.default.createElement(FileArchive, { size: 13 }) : /* @__PURE__ */ import_react18.default.createElement(FileDown, { size: 13 }), /* @__PURE__ */ import_react18.default.createElement("span", null, exportSeparateZip ? "Export ZIP" : "Save PDF"))
       ), /* @__PURE__ */ import_react18.default.createElement(
         Button,
         {
@@ -33271,7 +34262,7 @@ Challan Number: ${challanNumbers}`.trim();
         },
         /* @__PURE__ */ import_react18.default.createElement(CircleCheck, { size: 13 }),
         /* @__PURE__ */ import_react18.default.createElement("span", null, "Save to History")
-      ))), isEditMode && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between text-xs text-amber-900 font-medium shrink-0 no-print" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-extrabold bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide" }, "Edit Mode Active"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Click any text on the invoice (Company, Party, Dates, Rates, Quantities, Notes) to edit directly. Your edits apply to both original and duplicate copies.")), /* @__PURE__ */ import_react18.default.createElement(
+      ))), isExportingZip && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-indigo-50 border-b border-indigo-200 px-4 py-2 flex items-center justify-between text-xs text-indigo-900 font-medium shrink-0 no-print animate-pulse" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement(LoaderCircle, { size: 14, className: "animate-spin text-indigo-600" }), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold" }, "Exporting separate PDFs into customer & invoice folders (ZIP)... Please wait."))), isEditMode && /* @__PURE__ */ import_react18.default.createElement("div", { className: "bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between text-xs text-amber-900 font-medium shrink-0 no-print" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-extrabold bg-amber-600 text-white px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide" }, "Edit Mode Active"), /* @__PURE__ */ import_react18.default.createElement("span", null, "Click any text on the invoice (Company, Party, Dates, Rates, Quantities, Notes) to edit directly. Your edits apply to both original and duplicate copies.")), /* @__PURE__ */ import_react18.default.createElement(
         "button",
         {
           type: "button",
@@ -33791,24 +34782,29 @@ Challan Number: ${challanNumbers}`.trim();
         id: "bill-customer",
         list: "bill-customer-datalist",
         value: selectedCustomer,
-        onChange: (e) => {
-          setSelectedCustomer(e.target.value);
-          if (formError) setFormError("");
-        },
+        onChange: (e) => handleSelectCustomer(e.target.value),
         placeholder: "e.g. SELIMPEX, Sedimpex International, A.M. MER (PVT) LTD...",
         className: "mt-1 font-semibold",
         autoComplete: "off",
         required: true
       }
-    ), /* @__PURE__ */ import_react18.default.createElement("datalist", { id: "bill-customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react18.default.createElement("option", { key: i, value: c }))), selectedCustomer && /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-2 p-2 rounded bg-white border border-slate-200 text-[11px] text-slate-600 flex items-start justify-between" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold text-slate-900" }, "Bill To: "), /* @__PURE__ */ import_react18.default.createElement("span", null, currentCustomerProfile?.address ? currentCustomerProfile.address.replace(/\n/g, ", ") : "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan")), /* @__PURE__ */ import_react18.default.createElement(
+    ), /* @__PURE__ */ import_react18.default.createElement("datalist", { id: "bill-customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react18.default.createElement("option", { key: i, value: c }))), selectedCustomer && /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-2 p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-600 space-y-1.5 shadow-xs" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-1.5 flex-wrap" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold text-slate-900" }, "Company Unit:"), currentCustomerProfile?.unit || currentCustomerProfile?.invoiceUnit ? /* @__PURE__ */ import_react18.default.createElement("span", { className: "inline-flex items-center px-2 py-0.5 rounded font-mono font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-300" }, "Unit: ", (currentCustomerProfile.unit || currentCustomerProfile.invoiceUnit).toUpperCase(), " (Prefix: INV-", (currentCustomerProfile.unit || currentCustomerProfile.invoiceUnit).toUpperCase(), "-1151+)") : /* @__PURE__ */ import_react18.default.createElement(
       "button",
       {
         type: "button",
         onClick: handleOpenProfileEditor,
-        className: "text-primary hover:underline font-bold text-[10px] shrink-0 ml-2 cursor-pointer"
+        className: "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition-colors cursor-pointer"
       },
-      "Edit"
-    ))), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "bill-date", required: true }, "Invoice Date"), /* @__PURE__ */ import_react18.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "\u26A0\uFE0F No Unit Set (+ Set Unit e.g. ", suggestUnitFromCustomerName(selectedCustomer), ")")
+    )), /* @__PURE__ */ import_react18.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleOpenProfileEditor,
+        className: "text-primary hover:underline font-bold text-[11px] shrink-0 cursor-pointer ml-auto"
+      },
+      "Edit Profile"
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "text-[11px] text-slate-500 pt-1 border-t border-slate-100 truncate" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-bold text-slate-700" }, "Bill To: "), /* @__PURE__ */ import_react18.default.createElement("span", null, currentCustomerProfile?.address ? currentCustomerProfile.address.replace(/\n/g, ", ") : "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan")))), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "bill-date", required: true }, "Invoice Date"), /* @__PURE__ */ import_react18.default.createElement(
       Input,
       {
         type: "date",
@@ -34044,7 +35040,8 @@ Challan Number: ${challanNumbers}`.trim();
         variant: "outline",
         size: "default",
         onClick: () => {
-          setBillsQueue([createNewBill(settings?.nextInvoiceNo || "INV-001083")]);
+          const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
+          setBillsQueue([createNewBill(nextInv)]);
           setFormError("");
         },
         className: "cursor-pointer"
@@ -34189,6 +35186,20 @@ Challan Number: ${challanNumbers}`.trim();
       },
       /* @__PURE__ */ import_react18.default.createElement(Printer, { size: 13 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, "Preview & Print Selected (", selectedBillIds.length, ")")
+    ), /* @__PURE__ */ import_react18.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "sm",
+        onClick: () => {
+          setExportSeparateZip(true);
+          handleBatchPreviewSelected();
+        },
+        className: "text-xs gap-1.5 font-bold shadow-xs cursor-pointer bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200 hover:border-indigo-300",
+        title: "Selected invoices ko customer-wise folders aur ZIP me export karein"
+      },
+      /* @__PURE__ */ import_react18.default.createElement(Archive, { size: 13, className: "text-indigo-600" }),
+      /* @__PURE__ */ import_react18.default.createElement("span", null, "Export ZIP (", selectedBillIds.length, ")")
     ), /* @__PURE__ */ import_react18.default.createElement(
       Button,
       {
@@ -34426,7 +35437,25 @@ Challan Number: ${challanNumbers}`.trim();
         onClick: () => setCustomerProfileModal((prev) => ({ ...prev, isOpen: false }))
       },
       "\u2715"
-    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "prof-address", required: true, className: "text-xs" }, "Full Billing Address (Printed on Invoices)"), /* @__PURE__ */ import_react18.default.createElement(
+    )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "prof-unit", className: "text-xs font-bold flex items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("span", null, "Company Invoice Unit / Prefix *"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "Starts at 1151 (e.g. INV-SI-1151)")), /* @__PURE__ */ import_react18.default.createElement(
+      Input,
+      {
+        id: "prof-unit",
+        value: customerProfileModal.unit || "",
+        onChange: (e) => {
+          const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+          const owner = findUnitOwner(val, customerProfileModal.customer, customerProfiles);
+          setCustomerProfileModal((prev) => ({
+            ...prev,
+            unit: val,
+            error: owner ? `Unit "${val}" is already used by "${owner}"!` : ""
+          }));
+        },
+        placeholder: "e.g. SI",
+        className: "mt-1 text-xs font-bold uppercase tracking-wider font-mono",
+        maxLength: 8
+      }
+    ), customerProfileModal.error ? /* @__PURE__ */ import_react18.default.createElement("p", { className: "mt-1 text-[11px] font-semibold text-rose-600 flex items-center gap-1" }, /* @__PURE__ */ import_react18.default.createElement(CircleAlert, { size: 12 }), /* @__PURE__ */ import_react18.default.createElement("span", null, customerProfileModal.error)) : /* @__PURE__ */ import_react18.default.createElement("p", { className: "mt-1 text-[10px] text-muted-foreground" }, "Har company ka Unit unique hona lazmi he. Invoices INV-", customerProfileModal.unit || "UNIT", "-1151 se shuru hongi.")), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement(Label, { htmlFor: "prof-address", required: true, className: "text-xs" }, "Full Billing Address (Printed on Invoices)"), /* @__PURE__ */ import_react18.default.createElement(
       Textarea,
       {
         id: "prof-address",
@@ -34468,10 +35497,20 @@ Challan Number: ${challanNumbers}`.trim();
         variant: "default",
         size: "sm",
         onClick: handleSaveProfile,
+        disabled: Boolean(customerProfileModal.error),
         className: "gap-1 font-bold"
       },
       /* @__PURE__ */ import_react18.default.createElement(Check, { size: 14 }),
       /* @__PURE__ */ import_react18.default.createElement("span", null, "Save Profile")
+    )))), duplicateModalInfo.isOpen && /* @__PURE__ */ import_react18.default.createElement("div", { className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-2xs animate-in fade-in" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "w-full max-w-md bg-card border-2 border-rose-500/40 rounded-xl shadow-2xl p-5 space-y-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-3 text-rose-600" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0" }, /* @__PURE__ */ import_react18.default.createElement(CircleAlert, { size: 22, className: "text-rose-600" })), /* @__PURE__ */ import_react18.default.createElement("div", null, /* @__PURE__ */ import_react18.default.createElement("h3", { className: "font-bold text-base text-foreground" }, "Duplicate Invoice Number!"), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-xs text-muted-foreground" }, "Invoice Number already exists and cannot be saved."))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "p-3.5 bg-rose-50 border border-rose-200 rounded-lg text-xs space-y-1.5 text-rose-950" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-rose-700" }, "Invoice Number:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-mono font-bold text-sm bg-rose-200/70 px-2 py-0.5 rounded text-rose-950" }, duplicateModalInfo.invoiceNo)), duplicateModalInfo.existingCustomer && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between pt-1 border-t border-rose-200/60" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-rose-700" }, "Already assigned to:"), /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-semibold text-rose-950" }, duplicateModalInfo.existingCustomer)), duplicateModalInfo.existingDate && /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-rose-700" }, "Invoice Date:"), /* @__PURE__ */ import_react18.default.createElement("span", null, duplicateModalInfo.existingDate))), /* @__PURE__ */ import_react18.default.createElement("p", { className: "text-xs text-muted-foreground leading-relaxed" }, "Kissi bhi do bills ka Invoice Number same nahi ho sakta. Har company ka number uske apne Unit code ke mutabiq alag sequential chalega. Duplicate bill save hone se rok diya gaya he."), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-end pt-2" }, /* @__PURE__ */ import_react18.default.createElement(
+      Button,
+      {
+        variant: "destructive",
+        size: "sm",
+        onClick: () => setDuplicateModalInfo((prev) => ({ ...prev, isOpen: false })),
+        className: "font-bold px-4"
+      },
+      "Theek Hai / Understood"
     )))));
   }
 
@@ -37733,23 +38772,35 @@ Challan Number: ${challanNumbers}`.trim();
     const handleSaveBill = async (bill) => {
       try {
         if (window.api && window.api.saveBill) {
-          await window.api.saveBill(bill);
+          const res = await window.api.saveBill(bill);
+          if (res && res.success === false) {
+            showToast(res.error || "Failed to save invoice", "error");
+            return res;
+          }
           showToast(`Invoice #${bill.invoiceNo || ""} saved!`);
           await loadData();
+          return res || { success: true };
         }
       } catch (err) {
         showToast("Error saving invoice: " + err.message, "error");
+        return { success: false, error: err.message };
       }
     };
     const handleSaveBills = async (billsArray) => {
       try {
         if (window.api && window.api.saveBills) {
-          await window.api.saveBills(billsArray);
+          const res = await window.api.saveBills(billsArray);
+          if (res && res.success === false) {
+            showToast(res.error || "Failed to save invoices", "error");
+            return res;
+          }
           showToast(`${billsArray.length} Invoices saved to history!`);
           await loadData();
+          return res || { success: true };
         }
       } catch (err) {
         showToast("Error saving invoices: " + err.message, "error");
+        return { success: false, error: err.message };
       }
     };
     const handleDeleteBill = (id) => {
@@ -37774,12 +38825,18 @@ Challan Number: ${challanNumbers}`.trim();
     const handleSaveCustomerProfile = async (name, profile) => {
       try {
         if (window.api && window.api.saveCustomerProfile) {
-          await window.api.saveCustomerProfile(name, profile);
+          const res = await window.api.saveCustomerProfile(name, profile);
+          if (res && res.success === false) {
+            showToast(res.error || "Failed to save customer profile", "error");
+            return res;
+          }
           showToast(`Billing profile saved for "${name}"!`);
           await loadData();
+          return res || { success: true };
         }
       } catch (err) {
         showToast("Error saving customer profile: " + err.message, "error");
+        return { success: false, error: err.message };
       }
     };
     const titles = {
@@ -38048,6 +39105,7 @@ lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
 lucide-react/dist/esm/context.mjs:
 lucide-react/dist/esm/Icon.mjs:
 lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/archive.mjs:
 lucide-react/dist/esm/icons/arrow-down.mjs:
 lucide-react/dist/esm/icons/arrow-left.mjs:
 lucide-react/dist/esm/icons/arrow-up-down.mjs:
@@ -38068,10 +39126,12 @@ lucide-react/dist/esm/icons/circle-plus.mjs:
 lucide-react/dist/esm/icons/circle-question-mark.mjs:
 lucide-react/dist/esm/icons/clock.mjs:
 lucide-react/dist/esm/icons/coins.mjs:
+lucide-react/dist/esm/icons/columns-2.mjs:
 lucide-react/dist/esm/icons/dollar-sign.mjs:
 lucide-react/dist/esm/icons/download.mjs:
 lucide-react/dist/esm/icons/external-link.mjs:
 lucide-react/dist/esm/icons/eye.mjs:
+lucide-react/dist/esm/icons/file-archive.mjs:
 lucide-react/dist/esm/icons/file-check.mjs:
 lucide-react/dist/esm/icons/file-down.mjs:
 lucide-react/dist/esm/icons/file-spreadsheet.mjs:
@@ -38081,6 +39141,7 @@ lucide-react/dist/esm/icons/inbox.mjs:
 lucide-react/dist/esm/icons/landmark.mjs:
 lucide-react/dist/esm/icons/layers.mjs:
 lucide-react/dist/esm/icons/layout-template.mjs:
+lucide-react/dist/esm/icons/loader-circle.mjs:
 lucide-react/dist/esm/icons/map-pin.mjs:
 lucide-react/dist/esm/icons/pen-line.mjs:
 lucide-react/dist/esm/icons/pencil.mjs:

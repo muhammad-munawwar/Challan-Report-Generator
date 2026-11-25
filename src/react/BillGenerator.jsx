@@ -28,7 +28,10 @@ import {
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
-  Filter
+  Filter,
+  Archive,
+  FileArchive,
+  Loader2
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from './ui/Card';
 import { Button } from './ui/Button';
@@ -36,6 +39,12 @@ import { Input } from './ui/Input';
 import { Textarea } from './ui/Textarea';
 import { Label } from './ui/Label';
 import { Badge } from './ui/Badge';
+import {
+  findUnitOwner,
+  suggestUnitFromCustomerName,
+  getNextInvoiceNoForCustomer,
+  checkDuplicateInvoiceNo
+} from './lib/utils';
 
 export default function BillGenerator({
   customers = [],
@@ -152,13 +161,24 @@ export default function BillGenerator({
     selectedIds: []
   });
 
-  // Modal for editing customer address profile
+  // Modal for editing customer address profile and unique invoice unit
   const [customerProfileModal, setCustomerProfileModal] = useState({
     isOpen: false,
     customer: '',
     address: '',
     phone: '',
-    contactPerson: ''
+    contactPerson: '',
+    unit: '',
+    error: ''
+  });
+
+  // Modal for showing duplicate invoice number validation error
+  const [duplicateModalInfo, setDuplicateModalInfo] = useState({
+    isOpen: false,
+    invoiceNo: '',
+    existingCustomer: '',
+    existingDate: '',
+    message: ''
   });
 
   // Preview State & Interactive Calculations
@@ -191,6 +211,10 @@ export default function BillGenerator({
   const [datePreset, setDatePreset] = useState('all'); // 'all', 'today', 'this_month', 'last_month', 'custom'
   const [filterFromDate, setFilterFromDate] = useState('');
   const [filterToDate, setFilterToDate] = useState('');
+
+  // Separate PDFs ZIP Export states
+  const [exportSeparateZip, setExportSeparateZip] = useState(false);
+  const [isExportingZip, setIsExportingZip] = useState(false);
 
   // Modal for Invoice Preview Settings (Due Date, Terms, Bulk Party Bill To)
   const [previewSettingsModal, setPreviewSettingsModal] = useState({
@@ -957,13 +981,21 @@ export default function BillGenerator({
   // Add another bill to queue
   const handleAddMoreBill = () => {
     const lastBill = billsQueue[billsQueue.length - 1];
-    let nextInv = settings?.nextInvoiceNo || 'INV-001083';
+    let nextInv = '';
     if (lastBill && lastBill.invoiceNo) {
-      const match = String(lastBill.invoiceNo).match(/(INV-?)(\d+)/i);
-      if (match) {
-        const nextNum = (parseInt(match[2], 10) + 1).toString().padStart(match[2].length, '0');
-        nextInv = `${match[1]}${nextNum}`;
+      const matchUnit = String(lastBill.invoiceNo).match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+      const matchSimple = String(lastBill.invoiceNo).match(/^(INV-?)(\d+)$/i);
+      if (matchUnit) {
+        const nextNum = parseInt(matchUnit[2], 10) + 1;
+        nextInv = `${matchUnit[1]}${nextNum}`;
+      } else if (matchSimple) {
+        const nextNum = (parseInt(matchSimple[2], 10) + 1).toString().padStart(matchSimple[2].length, '0');
+        nextInv = `${matchSimple[1]}${nextNum}`;
+      } else {
+        nextInv = `${lastBill.invoiceNo}-1`;
       }
+    } else {
+      nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
     }
     setBillsQueue(prev => [...prev, createNewBill(nextInv)]);
   };
@@ -1116,29 +1148,103 @@ export default function BillGenerator({
     setChallanPickerModal({ isOpen: false, billIndex: null, itemIndex: null, selectedIds: [] });
   };
 
+  // Handle customer selection change
+  const handleSelectCustomer = (newCustomer) => {
+    setSelectedCustomer(newCustomer);
+    if (formError) setFormError('');
+    // If creating a new bill, automatically set sequential invoice number starting at 1151 for this company
+    if (!editingBillId && newCustomer && newCustomer.trim()) {
+      const nextInv = getNextInvoiceNoForCustomer(newCustomer, customerProfiles, savedBills);
+      setBillsQueue(prev => {
+        if (!prev || prev.length === 0) return [createNewBill(nextInv)];
+        return prev.map((b, i) => {
+          if (i === 0) return { ...b, invoiceNo: nextInv };
+          const matchUnit = nextInv.match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+          const matchSimple = nextInv.match(/^(INV-)(\d+)$/i);
+          if (matchUnit) {
+            const nextNum = parseInt(matchUnit[2], 10) + i;
+            return { ...b, invoiceNo: `${matchUnit[1]}${nextNum}` };
+          } else if (matchSimple) {
+            const nextNum = (parseInt(matchSimple[2], 10) + i).toString().padStart(matchSimple[2].length, '0');
+            return { ...b, invoiceNo: `${matchSimple[1]}${nextNum}` };
+          }
+          return b;
+        });
+      });
+    }
+  };
+
   // Open Customer Profile Editor
   const handleOpenProfileEditor = () => {
     if (!selectedCustomer) return;
     const prof = customerProfiles[selectedCustomer] || {};
+    const currentUnit = (prof.unit || prof.invoiceUnit || '').trim().toUpperCase();
+    const suggested = currentUnit || suggestUnitFromCustomerName(selectedCustomer);
     setCustomerProfileModal({
       isOpen: true,
       customer: selectedCustomer,
       address: prof.address || 'Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan',
       phone: prof.phone || '',
-      contactPerson: prof.contactPerson || ''
+      contactPerson: prof.contactPerson || '',
+      unit: suggested,
+      error: ''
     });
   };
 
   // Save Customer Profile
   const handleSaveProfile = async () => {
     if (!customerProfileModal.customer) return;
-    await onSaveCustomerProfile(customerProfileModal.customer, {
+    const cleanUnit = (customerProfileModal.unit || '').trim().toUpperCase();
+    if (cleanUnit) {
+      const conflictingOwner = findUnitOwner(cleanUnit, customerProfileModal.customer, customerProfiles);
+      if (conflictingOwner) {
+        setCustomerProfileModal(prev => ({
+          ...prev,
+          error: `Unit Code "${cleanUnit}" is already assigned to "${conflictingOwner}". Each company must have a unique Unit code!`
+        }));
+        return;
+      }
+    }
+
+    const updatedProfile = {
       name: customerProfileModal.customer,
       address: customerProfileModal.address,
       phone: customerProfileModal.phone,
-      contactPerson: customerProfileModal.contactPerson
-    });
-    setCustomerProfileModal(prev => ({ ...prev, isOpen: false }));
+      contactPerson: customerProfileModal.contactPerson,
+      unit: cleanUnit,
+      invoiceUnit: cleanUnit
+    };
+
+    const res = await onSaveCustomerProfile(customerProfileModal.customer, updatedProfile);
+    if (res && res.success === false) {
+      setCustomerProfileModal(prev => ({
+        ...prev,
+        error: res.error || 'Failed to save customer profile'
+      }));
+      return;
+    }
+
+    // If currently creating a new bill, refresh invoice numbers with this company's unit starting at 1151
+    if (!editingBillId) {
+      const updatedProfiles = {
+        ...customerProfiles,
+        [customerProfileModal.customer]: updatedProfile
+      };
+      const nextInv = getNextInvoiceNoForCustomer(customerProfileModal.customer, updatedProfiles, savedBills);
+      setBillsQueue(prev => prev.map((b, idx) => {
+        if (idx === 0) return { ...b, invoiceNo: nextInv };
+        const matchUnit = nextInv.match(/^(INV-[A-Z0-9]+-)(\d+)$/i);
+        const matchSimple = nextInv.match(/^(INV-)(\d+)$/i);
+        if (matchUnit) {
+          return { ...b, invoiceNo: `${matchUnit[1]}${parseInt(matchUnit[2], 10) + idx}` };
+        } else if (matchSimple) {
+          return { ...b, invoiceNo: `${matchSimple[1]}${(parseInt(matchSimple[2], 10) + idx).toString().padStart(matchSimple[2].length, '0')}` };
+        }
+        return b;
+      }));
+    }
+
+    setCustomerProfileModal(prev => ({ ...prev, isOpen: false, error: '' }));
   };
 
   // Edit an existing saved bill from history
@@ -1178,7 +1284,8 @@ export default function BillGenerator({
     setEditingBillId(null);
     setDepartmentSubject('TR');
     setIsCustomSubject(false);
-    setBillsQueue([createNewBill(settings?.nextInvoiceNo || 'INV-001083')]);
+    const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
+    setBillsQueue([createNewBill(nextInv)]);
     setFormError('');
   };
 
@@ -1326,21 +1433,70 @@ export default function BillGenerator({
       };
     });
 
-    if (onSaveBills) {
-      await onSaveBills(preparedBills);
-    } else if (onSaveBill) {
-      for (const bill of preparedBills) {
-        await onSaveBill(bill);
+    // Check for duplicate invoice numbers before saving
+    for (let i = 0; i < preparedBills.length; i++) {
+      const b = preparedBills[i];
+      const invNo = String(b.invoiceNo || '').trim();
+      if (!invNo) {
+        setFormError(`Bill #${i + 1}: Invoice Number is required!`);
+        return;
+      }
+      // Check duplicate within the batch
+      const dupBatch = preparedBills.find((ob, oidx) => oidx !== i && String(ob.invoiceNo || '').trim().toUpperCase() === invNo.toUpperCase());
+      if (dupBatch) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: invNo,
+          existingCustomer: dupBatch.customer || 'Current Batch',
+          existingDate: dupBatch.invoiceDate || 'Today',
+          message: `Invoice number "${invNo}" is duplicated within the current batch!`
+        });
+        return;
+      }
+      // Check against saved bills in database
+      const existing = checkDuplicateInvoiceNo(invNo, b.id, savedBills);
+      if (existing) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: invNo,
+          existingCustomer: existing.customer || 'Unknown Customer',
+          existingDate: existing.invoiceDate || '',
+          message: `Invoice number "${invNo}" already exists in the database!`
+        });
+        return;
       }
     }
 
-    // Auto update nextInvoiceNo in queue if creating new
-    let lastInv = preparedBills[preparedBills.length - 1]?.invoiceNo || 'INV-001082';
-    const match = String(lastInv).match(/(INV-?)(\d+)/i);
-    let nextInv = 'INV-001083';
-    if (match) {
-      nextInv = `${match[1]}${(parseInt(match[2], 10) + 1).toString().padStart(match[2].length, '0')}`;
+    if (onSaveBills) {
+      const res = await onSaveBills(preparedBills);
+      if (res && res.success === false) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: preparedBills[0]?.invoiceNo || '',
+          existingCustomer: '',
+          existingDate: '',
+          message: res.error || 'Failed to save bill. Duplicate invoice number detected!'
+        });
+        return;
+      }
+    } else if (onSaveBill) {
+      for (const bill of preparedBills) {
+        const res = await onSaveBill(bill);
+        if (res && res.success === false) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: bill.invoiceNo || '',
+            existingCustomer: '',
+            existingDate: '',
+            message: res.error || 'Failed to save bill. Duplicate invoice number detected!'
+          });
+          return;
+        }
+      }
     }
+
+    // Auto calculate next sequential invoice number for this customer starting at 1151
+    const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, [...savedBills, ...preparedBills]);
 
     setEditingBillId(null);
     setBillsQueue([createNewBill(nextInv)]);
@@ -1421,11 +1577,60 @@ export default function BillGenerator({
       id: (!b.id || String(b.id).startsWith('temp_')) ? (editingBillId || `inv_${Date.now()}_${idx}_${Math.random().toString(36).substring(2, 6)}`) : b.id
     }));
 
+    // Check duplicate invoice numbers before saving from preview
+    for (let i = 0; i < toSave.length; i++) {
+      const b = toSave[i];
+      const invNo = String(b.invoiceNo || '').trim();
+      if (!invNo) continue;
+      const dupBatch = toSave.find((ob, oidx) => oidx !== i && String(ob.invoiceNo || '').trim().toUpperCase() === invNo.toUpperCase());
+      if (dupBatch) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: invNo,
+          existingCustomer: dupBatch.customer || 'Current Batch',
+          existingDate: dupBatch.invoiceDate || 'Today',
+          message: `Invoice number "${invNo}" is duplicated in this batch!`
+        });
+        return;
+      }
+      const existing = checkDuplicateInvoiceNo(invNo, b.id, savedBills);
+      if (existing) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: invNo,
+          existingCustomer: existing.customer || 'Unknown Customer',
+          existingDate: existing.invoiceDate || '',
+          message: `Invoice number "${invNo}" already exists in the database!`
+        });
+        return;
+      }
+    }
+
     if (onSaveBills) {
-      await onSaveBills(toSave);
+      const res = await onSaveBills(toSave);
+      if (res && res.success === false) {
+        setDuplicateModalInfo({
+          isOpen: true,
+          invoiceNo: toSave[0]?.invoiceNo || '',
+          existingCustomer: '',
+          existingDate: '',
+          message: res.error || 'Failed to save bill. Duplicate invoice number detected!'
+        });
+        return;
+      }
     } else if (onSaveBill) {
       for (const bill of toSave) {
-        await onSaveBill(bill);
+        const res = await onSaveBill(bill);
+        if (res && res.success === false) {
+          setDuplicateModalInfo({
+            isOpen: true,
+            invoiceNo: bill.invoiceNo || '',
+            existingCustomer: '',
+            existingDate: '',
+            message: res.error || 'Failed to save bill. Duplicate invoice number detected!'
+          });
+          return;
+        }
       }
     }
 
@@ -1450,7 +1655,117 @@ export default function BillGenerator({
     }, 1500);
   };
 
+  const sanitizeForFile = (str) => {
+    if (!str) return 'Unknown';
+    return String(str)
+      .trim()
+      .replace(/[\\/:*?"<>|#]/g, '_')
+      .replace(/\s+/g, '_');
+  };
+
+  const sanitizeForFolder = (str) => {
+    if (!str) return 'Unknown';
+    return String(str)
+      .trim()
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .replace(/\s+/g, ' ');
+  };
+
+  const formatBillCreatedDateTime = (bill) => {
+    let dateObj = null;
+    if (bill?.createdAt) {
+      const d = new Date(bill.createdAt);
+      if (!isNaN(d.getTime())) dateObj = d;
+    }
+    if (!dateObj && bill?.id && typeof bill.id === 'string' && bill.id.startsWith('inv_')) {
+      const parts = bill.id.split('_');
+      const ts = parseInt(parts[1], 10);
+      if (!isNaN(ts) && ts > 0) {
+        const d = new Date(ts);
+        if (!isNaN(d.getTime())) dateObj = d;
+      }
+    }
+    if (!dateObj && bill?.invoiceDate) {
+      const d = new Date(bill.invoiceDate);
+      if (!isNaN(d.getTime())) dateObj = d;
+    }
+    if (!dateObj) {
+      dateObj = new Date();
+    }
+
+    const day = String(dateObj.getDate()).padStart(2, '0');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const month = months[dateObj.getMonth()] || 'Jan';
+    const year = dateObj.getFullYear();
+    let hours = dateObj.getHours();
+    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const hourStr = String(hours).padStart(2, '0');
+
+    return `${day}-${month}-${year}_${hourStr}-${minutes}${ampm}`;
+  };
+
   const handleExportPDF = async () => {
+    if (exportSeparateZip) {
+      if (!window.api || !window.api.exportBillsZip) {
+        alert('ZIP Export is not available in this environment.');
+        return;
+      }
+      setIsExportingZip(true);
+      try {
+        const files = previewPages.map((pageInfo, idx) => {
+          const { bill, isDuplicate } = pageInfo;
+          const rawParty = bill.customer || editablePreviewData?.customer || 'Party';
+          const cleanPartyFolder = sanitizeForFolder(rawParty);
+          const cleanPartyFile = sanitizeForFile(rawParty);
+          const rawInv = bill.invoiceNo || editablePreviewData?.invoiceNo || `INV-${idx + 1}`;
+          const cleanInvFolder = sanitizeForFolder(rawInv);
+          const cleanInvFile = sanitizeForFile(rawInv);
+          const dateTimeStr = formatBillCreatedDateTime(bill);
+          const copySuffix = isDuplicate ? 'Duplicate' : 'Original';
+          const fileName = `${cleanPartyFile}_${cleanInvFile}_${dateTimeStr}_${copySuffix}.pdf`;
+
+          return {
+            sheetIndex: idx,
+            customerFolder: cleanPartyFolder,
+            invoiceFolder: cleanInvFolder,
+            fileName
+          };
+        });
+
+        const count = previewBills.length || 1;
+        const totalSheets = previewPages.length;
+        const dateStr = new Date().toISOString().split('T')[0];
+        let defaultZipName = `Invoices_Export_${dateStr}.zip`;
+        if (previewBills.length === 1) {
+          const inv = sanitizeForFile(previewBills[0]?.invoiceNo || editablePreviewData?.invoiceNo || 'Invoice');
+          const cust = sanitizeForFile(previewBills[0]?.customer || editablePreviewData?.customer || 'Party');
+          defaultZipName = `${cust}_${inv}_Separate_PDFs.zip`;
+        } else {
+          defaultZipName = `Batch_Invoices_${count}_Bills_${totalSheets}_Sheets_${dateStr}.zip`;
+        }
+
+        const res = await window.api.exportBillsZip({
+          defaultZipName,
+          files
+        });
+
+        if (res && res.success) {
+          alert(`ZIP File Saved Successfully!\n\nLocation: ${res.filePath}\nTotal separate PDFs generated: ${res.count}`);
+        } else if (res && res.error) {
+          alert(`ZIP Export Error: ${res.error}`);
+        }
+      } catch (err) {
+        console.error('Error during ZIP export:', err);
+        alert(`Error during ZIP export: ${err.message}`);
+      } finally {
+        setIsExportingZip(false);
+      }
+      return;
+    }
+
     if (window.api && window.api.exportPDF) {
       let fileName = 'Invoices.pdf';
       if (previewBills.length === 1) {
@@ -1939,11 +2254,26 @@ export default function BillGenerator({
               page-break-after: always !important;
               break-after: page !important;
             }
+
+            /* Single Sheet Isolation for ZIP Export */
+            body.exporting-single-sheet .invoice-sheet-container:not(.sheet-active-export) {
+              display: none !important;
+            }
+            body.exporting-single-sheet .sheet-active-export,
+            body.exporting-single-sheet .sheet-active-export .invoice-a4-page {
+              page-break-after: auto !important;
+              page-break-before: auto !important;
+              break-after: auto !important;
+              break-before: auto !important;
+            }
+          }
+          body.exporting-single-sheet .invoice-sheet-container:not(.sheet-active-export) {
+            display: none !important;
           }
         `}</style>
 
         {/* Action Toolbar on Screen (Hidden during print) */}
-        <div className="preview-toolbar no-print flex items-center justify-between border-b border-border bg-card px-4 py-2 shrink-0">
+        <div className="preview-toolbar no-print flex flex-wrap items-center justify-between border-b border-border bg-card px-4 py-2 shrink-0 gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <Button
               variant="outline"
@@ -2054,15 +2384,52 @@ export default function BillGenerator({
               </button>
             </div>
 
+            {/* Separate PDFs (ZIP) Option Toggle */}
+            <label
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer transition-all shadow-2xs select-none ${
+                exportSeparateZip
+                  ? 'bg-indigo-50 border-indigo-300 text-indigo-900 font-bold'
+                  : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 font-medium'
+              }`}
+              title="Har Invoice alag folder aur alag PDF me Customer-wise ZIP file me export karein"
+            >
+              <input
+                type="checkbox"
+                checked={exportSeparateZip}
+                onChange={(e) => setExportSeparateZip(e.target.checked)}
+                className="w-3.5 h-3.5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer accent-indigo-600"
+              />
+              <Archive size={13} className={exportSeparateZip ? 'text-indigo-600' : 'text-slate-500'} />
+              <span>Separate PDFs (ZIP)</span>
+            </label>
+
             <Button
-              variant="outline"
+              variant={exportSeparateZip ? 'default' : 'outline'}
               size="sm"
               onClick={handleExportPDF}
-              className="text-xs gap-1 cursor-pointer"
-              title="Export all sheets to PDF file"
+              disabled={isExportingZip}
+              className={`text-xs gap-1 cursor-pointer font-bold ${
+                exportSeparateZip
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
+                  : ''
+              }`}
+              title={
+                exportSeparateZip
+                  ? 'Export each invoice in its own folder and PDF inside a single ZIP file'
+                  : 'Export all sheets to a single combined PDF file'
+              }
             >
-              <FileDown size={13} />
-              <span>Save PDF</span>
+              {isExportingZip ? (
+                <>
+                  <Loader2 size={13} className="animate-spin" />
+                  <span>Exporting ZIP...</span>
+                </>
+              ) : (
+                <>
+                  {exportSeparateZip ? <FileArchive size={13} /> : <FileDown size={13} />}
+                  <span>{exportSeparateZip ? 'Export ZIP' : 'Save PDF'}</span>
+                </>
+              )}
             </Button>
             <Button
               variant="default"
@@ -2085,6 +2452,18 @@ export default function BillGenerator({
             </Button>
           </div>
         </div>
+
+        {/* ZIP Export Progress Banner */}
+        {isExportingZip && (
+          <div className="bg-indigo-50 border-b border-indigo-200 px-4 py-2 flex items-center justify-between text-xs text-indigo-900 font-medium shrink-0 no-print animate-pulse">
+            <div className="flex items-center gap-2">
+              <Loader2 size={14} className="animate-spin text-indigo-600" />
+              <span className="font-bold">
+                Exporting separate PDFs into customer & invoice folders (ZIP)... Please wait.
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Edit Mode Notification Banner */}
         {isEditMode && (
@@ -3097,10 +3476,7 @@ export default function BillGenerator({
                     id="bill-customer"
                     list="bill-customer-datalist"
                     value={selectedCustomer}
-                    onChange={(e) => {
-                      setSelectedCustomer(e.target.value);
-                      if (formError) setFormError('');
-                    }}
+                    onChange={(e) => handleSelectCustomer(e.target.value)}
                     placeholder="e.g. SELIMPEX, Sedimpex International, A.M. MER (PVT) LTD..."
                     className="mt-1 font-semibold"
                     autoComplete="off"
@@ -3112,24 +3488,42 @@ export default function BillGenerator({
                     ))}
                   </datalist>
 
-                  {/* Customer Address Preview Bar */}
+                  {/* Customer Address & Unit Preview Bar */}
                   {selectedCustomer && (
-                    <div className="mt-2 p-2 rounded bg-white border border-slate-200 text-[11px] text-slate-600 flex items-start justify-between">
-                      <div>
-                        <span className="font-bold text-slate-900">Bill To: </span>
+                    <div className="mt-2 p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-600 space-y-1.5 shadow-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-bold text-slate-900">Company Unit:</span>
+                          {currentCustomerProfile?.unit || currentCustomerProfile?.invoiceUnit ? (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded font-mono font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-300">
+                              Unit: {(currentCustomerProfile.unit || currentCustomerProfile.invoiceUnit).toUpperCase()} (Prefix: INV-{(currentCustomerProfile.unit || currentCustomerProfile.invoiceUnit).toUpperCase()}-1151+)
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={handleOpenProfileEditor}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition-colors cursor-pointer"
+                            >
+                              <span>⚠️ No Unit Set (+ Set Unit e.g. {suggestUnitFromCustomerName(selectedCustomer)})</span>
+                            </button>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleOpenProfileEditor}
+                          className="text-primary hover:underline font-bold text-[11px] shrink-0 cursor-pointer ml-auto"
+                        >
+                          Edit Profile
+                        </button>
+                      </div>
+                      <div className="text-[11px] text-slate-500 pt-1 border-t border-slate-100 truncate">
+                        <span className="font-bold text-slate-700">Bill To: </span>
                         <span>
                           {currentCustomerProfile?.address
                             ? currentCustomerProfile.address.replace(/\n/g, ', ')
                             : 'Plot # 20 Sector 12 - B NKIA, Karachi Pakistan'}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={handleOpenProfileEditor}
-                        className="text-primary hover:underline font-bold text-[10px] shrink-0 ml-2 cursor-pointer"
-                      >
-                        Edit
-                      </button>
                     </div>
                   )}
                 </div>
@@ -3521,7 +3915,8 @@ export default function BillGenerator({
                       variant="outline"
                       size="default"
                       onClick={() => {
-                        setBillsQueue([createNewBill(settings?.nextInvoiceNo || 'INV-001083')]);
+                        const nextInv = getNextInvoiceNoForCustomer(selectedCustomer, customerProfiles, savedBills);
+                        setBillsQueue([createNewBill(nextInv)]);
                         setFormError('');
                       }}
                       className="cursor-pointer"
@@ -3756,6 +4151,19 @@ export default function BillGenerator({
                 >
                   <Printer size={13} />
                   <span>Preview & Print Selected ({selectedBillIds.length})</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setExportSeparateZip(true);
+                    handleBatchPreviewSelected();
+                  }}
+                  className="text-xs gap-1.5 font-bold shadow-xs cursor-pointer bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200 hover:border-indigo-300"
+                  title="Selected invoices ko customer-wise folders aur ZIP me export karein"
+                >
+                  <Archive size={13} className="text-indigo-600" />
+                  <span>Export ZIP ({selectedBillIds.length})</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -4120,6 +4528,39 @@ export default function BillGenerator({
 
             <div className="space-y-3">
               <div>
+                <Label htmlFor="prof-unit" className="text-xs font-bold flex items-center justify-between">
+                  <span>Company Invoice Unit / Prefix *</span>
+                  <span className="text-[10px] text-muted-foreground font-normal">Starts at 1151 (e.g. INV-SI-1151)</span>
+                </Label>
+                <Input
+                  id="prof-unit"
+                  value={customerProfileModal.unit || ''}
+                  onChange={(e) => {
+                    const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+                    const owner = findUnitOwner(val, customerProfileModal.customer, customerProfiles);
+                    setCustomerProfileModal(prev => ({
+                      ...prev,
+                      unit: val,
+                      error: owner ? `Unit "${val}" is already used by "${owner}"!` : ''
+                    }));
+                  }}
+                  placeholder="e.g. SI"
+                  className="mt-1 text-xs font-bold uppercase tracking-wider font-mono"
+                  maxLength={8}
+                />
+                {customerProfileModal.error ? (
+                  <p className="mt-1 text-[11px] font-semibold text-rose-600 flex items-center gap-1">
+                    <AlertCircle size={12} />
+                    <span>{customerProfileModal.error}</span>
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[10px] text-muted-foreground">
+                    Har company ka Unit unique hona lazmi he. Invoices INV-{customerProfileModal.unit || 'UNIT'}-1151 se shuru hongi.
+                  </p>
+                )}
+              </div>
+
+              <div>
                 <Label htmlFor="prof-address" required className="text-xs">
                   Full Billing Address (Printed on Invoices)
                 </Label>
@@ -4172,10 +4613,68 @@ export default function BillGenerator({
                 variant="default"
                 size="sm"
                 onClick={handleSaveProfile}
+                disabled={Boolean(customerProfileModal.error)}
                 className="gap-1 font-bold"
               >
                 <Check size={14} />
                 <span>Save Profile</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL 3: DUPLICATE INVOICE NUMBER ERROR ALERT */}
+      {duplicateModalInfo.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-2xs animate-in fade-in">
+          <div className="w-full max-w-md bg-card border-2 border-rose-500/40 rounded-xl shadow-2xl p-5 space-y-4">
+            <div className="flex items-center gap-3 text-rose-600">
+              <div className="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                <AlertCircle size={22} className="text-rose-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-foreground">
+                  Duplicate Invoice Number!
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Invoice Number already exists and cannot be saved.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-lg text-xs space-y-1.5 text-rose-950">
+              <div className="flex items-center justify-between">
+                <span className="font-medium text-rose-700">Invoice Number:</span>
+                <span className="font-mono font-bold text-sm bg-rose-200/70 px-2 py-0.5 rounded text-rose-950">
+                  {duplicateModalInfo.invoiceNo}
+                </span>
+              </div>
+              {duplicateModalInfo.existingCustomer && (
+                <div className="flex items-center justify-between pt-1 border-t border-rose-200/60">
+                  <span className="text-rose-700">Already assigned to:</span>
+                  <span className="font-semibold text-rose-950">{duplicateModalInfo.existingCustomer}</span>
+                </div>
+              )}
+              {duplicateModalInfo.existingDate && (
+                <div className="flex items-center justify-between">
+                  <span className="text-rose-700">Invoice Date:</span>
+                  <span>{duplicateModalInfo.existingDate}</span>
+                </div>
+              )}
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Kissi bhi do bills ka Invoice Number same nahi ho sakta. Har company ka number uske apne Unit code ke mutabiq alag sequential chalega. Duplicate bill save hone se rok diya gaya he.
+            </p>
+
+            <div className="flex justify-end pt-2">
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => setDuplicateModalInfo(prev => ({ ...prev, isOpen: false }))}
+                className="font-bold px-4"
+              >
+                Theek Hai / Understood
               </Button>
             </div>
           </div>

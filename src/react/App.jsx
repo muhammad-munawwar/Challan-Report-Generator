@@ -332,24 +332,36 @@ function App() {
   const handleSaveBill = async (bill) => {
     try {
       if (window.api && window.api.saveBill) {
-        await window.api.saveBill(bill);
+        const res = await window.api.saveBill(bill);
+        if (res && res.success === false) {
+          showToast(res.error || 'Failed to save invoice', 'error');
+          return res;
+        }
         showToast(`Invoice #${bill.invoiceNo || ''} saved!`);
         await loadData();
+        return res || { success: true };
       }
     } catch (err) {
       showToast('Error saving invoice: ' + err.message, 'error');
+      return { success: false, error: err.message };
     }
   };
 
   const handleSaveBills = async (billsArray) => {
     try {
       if (window.api && window.api.saveBills) {
-        await window.api.saveBills(billsArray);
+        const res = await window.api.saveBills(billsArray);
+        if (res && res.success === false) {
+          showToast(res.error || 'Failed to save invoices', 'error');
+          return res;
+        }
         showToast(`${billsArray.length} Invoices saved to history!`);
         await loadData();
+        return res || { success: true };
       }
     } catch (err) {
       showToast('Error saving invoices: ' + err.message, 'error');
+      return { success: false, error: err.message };
     }
   };
 
@@ -376,12 +388,18 @@ function App() {
   const handleSaveCustomerProfile = async (name, profile) => {
     try {
       if (window.api && window.api.saveCustomerProfile) {
-        await window.api.saveCustomerProfile(name, profile);
+        const res = await window.api.saveCustomerProfile(name, profile);
+        if (res && res.success === false) {
+          showToast(res.error || 'Failed to save customer profile', 'error');
+          return res;
+        }
         showToast(`Billing profile saved for "${name}"!`);
         await loadData();
+        return res || { success: true };
       }
     } catch (err) {
       showToast('Error saving customer profile: ' + err.message, 'error');
+      return { success: false, error: err.message };
     }
   };
 

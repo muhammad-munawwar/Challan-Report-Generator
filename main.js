@@ -1,7 +1,8 @@
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const XLSX = require('xlsx');
+const ExcelJS = require('exceljs');
+const JSZip = require('jszip');
 
 app.commandLine.appendSwitch('disable-gpu-cache');
 app.commandLine.appendSwitch('no-sandbox');
@@ -345,24 +346,268 @@ ipcMain.handle('db:delete-bank', async (event, id) => {
   return { success: true, banks: db.banks };
 });
 
-ipcMain.handle('export:excel', async (event, { title, rows }) => {
-  const { filePath } = await dialog.showSaveDialog(mainWindow, {
+ipcMain.handle('export:excel', async (event, options = {}) => {
+  const {
+    title = 'Challan_Report',
+    sheetName = 'Report',
+    rows = [],
+    columnConfigs = [],
+    columnWidths = {}
+  } = options || {};
+
+  if (!rows || !Array.isArray(rows) || rows.length === 0) {
+    return { success: false, error: 'No data to export!' };
+  }
+
+  const cleanTitle = String(title || 'Challan_Report').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const defaultFileName = `${cleanTitle}_${new Date().toISOString().split('T')[0]}.xlsx`;
+
+  const { filePath, canceled } = await dialog.showSaveDialog(mainWindow, {
     title: 'Export Report to Excel',
-    defaultPath: `Challan_Report_${new Date().toISOString().split('T')[0]}.xlsx`,
-    filters: [{ name: 'Excel Workbook', extensions: ['xlsx'] }]
+    defaultPath: defaultFileName,
+    filters: [{ name: 'Excel Workbook (*.xlsx)', extensions: ['xlsx'] }]
   });
 
-  if (!filePath) return { canceled: true };
+  if (canceled || !filePath) {
+    return { canceled: true };
+  }
 
   try {
-    const worksheet = XLSX.utils.json_to_sheet(rows);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-    XLSX.writeFile(workbook, filePath);
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = 'Challan Manager';
+    workbook.lastModifiedBy = 'Challan Manager';
+    workbook.created = new Date();
+    workbook.modified = new Date();
+
+    const safeSheetName = String(sheetName || 'Report').substring(0, 31).replace(/[:\\\/\?\*\[\]]/g, '_');
+    const worksheet = workbook.addWorksheet(safeSheetName, {
+      views: [{ state: 'frozen', ySplit: 1 }]
+    });
+
+    // 1. Determine headers from columnConfigs or first row keys
+    let headers = [];
+    if (Array.isArray(columnConfigs) && columnConfigs.length > 0) {
+      headers = columnConfigs.map(c => c.header || c.key || c.name);
+    } else {
+      headers = Object.keys(rows[0] || {});
+    }
+
+    // 2. Build column configuration map
+    const colMap = {};
+    if (Array.isArray(columnConfigs)) {
+      columnConfigs.forEach(c => {
+        const key = c.header || c.key || c.name;
+        if (key) colMap[key] = c;
+      });
+    }
+
+    // Helper to safely parse dates into Date objects for Excel without timezone shift
+    const parseDateSafely = (val) => {
+      if (!val) return null;
+      if (val instanceof Date) return val;
+      const str = String(val).trim();
+      const m1 = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m1) {
+        return new Date(Date.UTC(parseInt(m1[1], 10), parseInt(m1[2], 10) - 1, parseInt(m1[3], 10), 12, 0, 0));
+      }
+      const m2 = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (m2) {
+        return new Date(Date.UTC(parseInt(m2[3], 10), parseInt(m2[2], 10) - 1, parseInt(m2[1], 10), 12, 0, 0));
+      }
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return d;
+      return null;
+    };
+
+    // 3. Prepare row values matrix for addTable
+    const tableDataRows = rows.map(r => {
+      return headers.map(h => {
+        const val = r[h];
+        if (val === null || val === undefined) return '';
+
+        const cfg = colMap[h];
+
+        // Date Column handling
+        const isDateCol = h === 'Date' || cfg?.type === 'date' || (cfg?.numFmt && /yy/i.test(cfg.numFmt));
+        if (isDateCol && val) {
+          const parsedDate = parseDateSafely(val);
+          if (parsedDate) return parsedDate;
+        }
+
+        // Numeric Column handling (Serial No, #, Amounts)
+        const isNumeric = h === 'Serial No' ||
+          h === '#' ||
+          cfg?.type === 'number' ||
+          h === 'Amount (Rs.)' ||
+          (cfg && cfg.numFmt && !/yy/i.test(cfg.numFmt)) ||
+          h.toLowerCase().includes('amount') ||
+          h.toLowerCase().includes('debit') ||
+          h.toLowerCase().includes('credit') ||
+          h.toLowerCase().includes('balance');
+
+        if (isNumeric && val !== '' && !isNaN(val)) {
+          return Number(val);
+        }
+        return val;
+      });
+    });
+
+    // 4. Create safe alphanumeric Table Name (Excel requires valid identifier without spaces/special chars)
+    let safeTableName = ('T_' + cleanTitle).replace(/[^a-zA-Z0-9_]/g, '_');
+    if (safeTableName.length > 30) safeTableName = safeTableName.substring(0, 30);
+    safeTableName = `${safeTableName}_${Date.now()}`;
+
+    // 5. Add Excel Table covering header and data rows with filter buttons & striped row style
+    worksheet.addTable({
+      name: safeTableName,
+      ref: 'A1',
+      headerRow: true,
+      totalsRow: false,
+      style: {
+        theme: 'TableStyleMedium2',
+        showRowStripes: false,
+        showColumnStripes: false
+      },
+      columns: headers.map(name => ({ name, filterButton: true })),
+      rows: tableDataRows
+    });
+
+    // 6. Set custom column widths (from columnWidths or columnConfigs, with smart fallback)
+    headers.forEach((h, idx) => {
+      const col = worksheet.getColumn(idx + 1);
+      const customWidth = columnWidths[h] || colMap[h]?.width;
+      if (customWidth && Number(customWidth) > 0) {
+        col.width = Number(customWidth);
+      } else {
+        let maxLen = h.length;
+        for (let i = 0; i < Math.min(rows.length, 50); i++) {
+          const v = rows[i][h];
+          if (v) {
+            const strLen = String(v).split('\n')[0].length;
+            if (strLen > maxLen) maxLen = strLen;
+          }
+        }
+        col.width = Math.min(Math.max(maxLen + 4, 12), 45);
+      }
+    });
+
+    // 7. Style Header Row (Row 1): Dark blue #1E3A8A, bold white text, center/middle, wrapText, borders
+    const headerRow = worksheet.getRow(1);
+    headerRow.height = 28;
+    headerRow.eachCell({ includeEmpty: true }, (cell) => {
+      cell.fill = {
+        type: 'pattern',
+        pattern: 'solid',
+        fgColor: { argb: 'FF1E3A8A' }
+      };
+      cell.font = {
+        name: 'Segoe UI',
+        size: 13,
+        bold: true,
+        color: { argb: 'FFFFFFFF' }
+      };
+      cell.alignment = {
+        vertical: 'middle',
+        horizontal: 'center',
+        wrapText: true
+      };
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        bottom: { style: 'medium', color: { argb: 'FF0F172A' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+      };
+    });
+
+    // 8. Style Data Cells (Rows 2 to rows.length + 1): borders, alignment, currency formatting, wrapText
+    const totalRows = rows.length;
+    for (let r = 2; r <= totalRows + 1; r++) {
+      const row = worksheet.getRow(r);
+      row.height = 40;
+
+      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+        const header = headers[colNumber - 1];
+        const cfg = colMap[header] || {};
+
+        // Clean cell borders
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+        };
+
+        // Font
+        cell.font = {
+          name: 'Segoe UI',
+          size: 13,
+          color: { argb: 'FF1E293B' }
+        };
+
+        // Formatting & alignment rules
+        const isDateCol = header === 'Date' || cfg?.type === 'date' || (cfg?.numFmt && /yy/i.test(cfg.numFmt));
+        const isSerialCol = header === 'Serial No' || (header === '#' && !cfg?.numFmt);
+        const isAmountCol = header === 'Amount (Rs.)' ||
+          Boolean(cfg.numFmt) ||
+          cfg.align === 'right' ||
+          header.toLowerCase().includes('amount') ||
+          header.toLowerCase().includes('debit') ||
+          header.toLowerCase().includes('credit') ||
+          header.toLowerCase().includes('balance');
+
+        const isLongTextCol = header === 'Breakdown / Details' ||
+          header === 'Customer / Party' ||
+          Boolean(cfg.wrapText) ||
+          header.toLowerCase().includes('details') ||
+          header.toLowerCase().includes('address') ||
+          header.toLowerCase().includes('description');
+
+        const isCenterCol = cfg.align === 'center' ||
+          ['#', 'date', 'time', 'serial no', 'challan no', 'department', 'unit', 'style #', 'bill status', 'bill number', 'voucher #', 'type'].includes(header.toLowerCase());
+
+        if (isDateCol) {
+          cell.numFmt = cfg.numFmt || 'DD-MMM-YYYY';
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: 'center'
+          };
+        } else if (isSerialCol) {
+          cell.numFmt = cfg.numFmt || '0';
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: 'center'
+          };
+        } else if (isAmountCol) {
+          cell.numFmt = cfg.numFmt || '#,##0.00';
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: 'right'
+          };
+        } else if (isLongTextCol) {
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: cfg.align || 'left',
+            wrapText: true
+          };
+        } else if (isCenterCol) {
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: 'center'
+          };
+        } else {
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: cfg.align || 'left'
+          };
+        }
+      });
+    }
+
+    await workbook.xlsx.writeFile(filePath);
     return { success: true, filePath };
   } catch (err) {
     console.error('Error exporting excel:', err);
-    return { error: err.message };
+    return { success: false, error: err.message };
   }
 });
 
@@ -411,6 +656,19 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
   if (!bill.id || String(bill.id).startsWith('temp_')) {
     bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
   }
+
+  // Duplicate Invoice Number Validation
+  if (bill.invoiceNo) {
+    const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
+    const dup = db.bills.find(b => b.id !== bill.id && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+    if (dup) {
+      return {
+        success: false,
+        error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+      };
+    }
+  }
+
   const idx = db.bills.findIndex(b => b.id === bill.id);
   if (idx >= 0) {
     // Existing bill — just update fields, do NOT touch nextInvoiceNo
@@ -422,15 +680,15 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
 
     // Only auto-increment if the new invoice number is ahead of current nextInvoiceNo
     if (bill.invoiceNo) {
-      const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+      const match = String(bill.invoiceNo).match(/^(.*?)(\d+)$/i);
       if (match) {
         const prefix = match[1];
         const num = parseInt(match[2], 10);
         if (!isNaN(num)) {
-          const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+          const nextNum = (num + 1).toString();
           const candidateNext = `${prefix}${nextNum}`;
           const currentNext = db.settings.nextInvoiceNo || '';
-          const curMatch = String(currentNext).match(/(INV-?)(\d+)/i);
+          const curMatch = String(currentNext).match(/^(.*?)(\d+)$/i);
           const curNum = curMatch ? parseInt(curMatch[2], 10) : 0;
           if (num + 1 > curNum) {
             db.settings.nextInvoiceNo = candidateNext;
@@ -447,6 +705,29 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
 ipcMain.handle('db:save-bills', async (event, billsArray) => {
   const db = readDatabase();
   db.bills = db.bills || [];
+
+  // Duplicate Invoice Number Validation for entire batch
+  for (let i = 0; i < (billsArray || []).length; i++) {
+    const bill = billsArray[i];
+    if (bill.invoiceNo) {
+      const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
+      const dup = db.bills.find(b => b.id !== bill.id && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+      if (dup) {
+        return {
+          success: false,
+          error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+        };
+      }
+      const queueDup = billsArray.find((b, idx) => idx !== i && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+      if (queueDup) {
+        return {
+          success: false,
+          error: `Duplicate invoice number "${bill.invoiceNo}" found multiple times in this batch!`
+        };
+      }
+    }
+  }
+
   (billsArray || []).forEach(bill => {
     if (!bill.id || String(bill.id).startsWith('temp_')) {
       bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
@@ -461,15 +742,15 @@ ipcMain.handle('db:save-bills', async (event, billsArray) => {
       db.bills.unshift(bill);
 
       if (bill.invoiceNo) {
-        const match = String(bill.invoiceNo).match(/(INV-?)(\d+)/i);
+        const match = String(bill.invoiceNo).match(/^(.*?)(\d+)$/i);
         if (match) {
           const prefix = match[1];
           const num = parseInt(match[2], 10);
           if (!isNaN(num)) {
-            const nextNum = (num + 1).toString().padStart(match[2].length, '0');
+            const nextNum = (num + 1).toString();
             const candidateNext = `${prefix}${nextNum}`;
             const currentNext = db.settings.nextInvoiceNo || '';
-            const curMatch = String(currentNext).match(/(INV-?)(\d+)/i);
+            const curMatch = String(currentNext).match(/^(.*?)(\d+)$/i);
             const curNum = curMatch ? parseInt(curMatch[2], 10) : 0;
             if (num + 1 > curNum) {
               db.settings.nextInvoiceNo = candidateNext;
@@ -494,9 +775,27 @@ ipcMain.handle('db:delete-bill', async (event, id) => {
 ipcMain.handle('db:save-customer-profile', async (event, { name, profile }) => {
   const db = readDatabase();
   db.customerProfiles = db.customerProfiles || {};
+
+  // Unique Unit Validation
+  const newUnit = String(profile?.unit || profile?.invoiceUnit || '').trim().toUpperCase();
+  if (newUnit) {
+    for (const [custName, existingProf] of Object.entries(db.customerProfiles)) {
+      if (custName.trim().toLowerCase() !== String(name || '').trim().toLowerCase()) {
+        const existingUnit = String(existingProf?.unit || existingProf?.invoiceUnit || '').trim().toUpperCase();
+        if (existingUnit && existingUnit === newUnit) {
+          return {
+            success: false,
+            error: `Unit code "${newUnit}" is already assigned to "${custName}". Each company must have a unique invoice unit code!`
+          };
+        }
+      }
+    }
+  }
+
   db.customerProfiles[name] = {
     ...(db.customerProfiles[name] || {}),
     ...profile,
+    unit: newUnit,
     updatedAt: new Date().toISOString()
   };
   writeDatabase(db);
@@ -567,6 +866,107 @@ ipcMain.handle('export:pdf', async (event, options) => {
       await mainWindow.webContents.executeJavaScript(`
         document.body.classList.remove('exporting-pdf');
         document.body.classList.remove('print-portrait');
+        const st = document.getElementById('dynamic-portrait-page-style');
+        if (st) st.remove();
+      `).catch(() => {});
+    } catch (_) {}
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('export:bills-zip', async (event, payload) => {
+  const defaultZipName = (payload && payload.defaultZipName)
+    ? payload.defaultZipName
+    : `Invoices_Separate_PDFs_${new Date().toISOString().split('T')[0]}.zip`;
+
+  const { filePath } = await dialog.showSaveDialog(mainWindow, {
+    title: 'Export Separate Invoices as ZIP',
+    defaultPath: defaultZipName,
+    filters: [{ name: 'ZIP Archive', extensions: ['zip'] }]
+  });
+
+  if (!filePath) return { canceled: true };
+
+  try {
+    const zip = new JSZip();
+
+    // Setup print styles and single sheet isolation
+    await mainWindow.webContents.executeJavaScript(`
+      document.body.classList.add('exporting-pdf', 'exporting-single-sheet', 'print-portrait');
+      let st = document.getElementById('dynamic-portrait-page-style');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'dynamic-portrait-page-style';
+        st.innerHTML = '@page { size: A4 portrait !important; margin: 0 !important; }';
+        document.head.appendChild(st);
+      }
+    `).catch(() => {});
+
+    const files = (payload && payload.files) || [];
+    for (let i = 0; i < files.length; i++) {
+      const item = files[i];
+
+      // Activate only this target sheet
+      await mainWindow.webContents.executeJavaScript(`
+        document.querySelectorAll('.invoice-sheet-container').forEach((el, idx) => {
+          if (idx === ${item.sheetIndex}) {
+            el.classList.add('sheet-active-export');
+            el.style.display = 'block';
+          } else {
+            el.classList.remove('sheet-active-export');
+            el.style.display = 'none';
+          }
+        });
+      `).catch(() => {});
+
+      // Settle layout
+      await new Promise(r => setTimeout(r, 60));
+
+      const pdfData = await mainWindow.webContents.printToPDF({
+        landscape: false,
+        displayHeaderFooter: false,
+        printBackground: true,
+        pageSize: 'A4',
+        preferCSSPageSize: true,
+        margins: {
+          marginType: 'none'
+        }
+      });
+
+      // Put into zip path: customerFolder/invoiceFolder/fileName
+      const zipPath = `${item.customerFolder}/${item.invoiceFolder}/${item.fileName}`;
+      zip.file(zipPath, pdfData);
+    }
+
+    // Reset styles
+    await mainWindow.webContents.executeJavaScript(`
+      document.body.classList.remove('exporting-pdf', 'exporting-single-sheet', 'print-portrait');
+      document.querySelectorAll('.invoice-sheet-container').forEach(el => {
+        el.classList.remove('sheet-active-export');
+        el.style.display = '';
+      });
+      const st = document.getElementById('dynamic-portrait-page-style');
+      if (st) st.remove();
+    `).catch(() => {});
+
+    // Generate zip buffer
+    const zipBuffer = await zip.generateAsync({
+      type: 'nodebuffer',
+      compression: 'DEFLATE',
+      compressionOptions: { level: 6 }
+    });
+
+    fs.writeFileSync(filePath, zipBuffer);
+    return { success: true, filePath, count: files.length };
+  } catch (err) {
+    console.error('Error generating bills ZIP:', err);
+    try {
+      await mainWindow.webContents.executeJavaScript(`
+        document.body.classList.remove('exporting-pdf', 'exporting-single-sheet', 'print-portrait');
+        document.querySelectorAll('.invoice-sheet-container').forEach(el => {
+          el.classList.remove('sheet-active-export');
+          el.style.display = '';
+        });
         const st = document.getElementById('dynamic-portrait-page-style');
         if (st) st.remove();
       `).catch(() => {});

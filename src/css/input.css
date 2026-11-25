@@ -232,10 +232,12 @@
   z-index: 50;
   background: #ffffff;
   border-bottom: 1px solid #cbd5e1;
-  padding: 10px 24px;
+  padding: 8px 16px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
