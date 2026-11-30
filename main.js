@@ -657,14 +657,19 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
     bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
   }
 
-  // Duplicate Invoice Number Validation
+  // Duplicate Invoice Number Validation (scoped to same company/customer)
   if (bill.invoiceNo) {
     const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
-    const dup = db.bills.find(b => b.id !== bill.id && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+    const cleanCust = String(bill.customer || '').trim().toLowerCase();
+    const dup = db.bills.find(b =>
+      b.id !== bill.id &&
+      String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
+      String(b.customer || '').trim().toLowerCase() === cleanCust
+    );
     if (dup) {
       return {
         success: false,
-        error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+        error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'this customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
       };
     }
   }
@@ -706,23 +711,32 @@ ipcMain.handle('db:save-bills', async (event, billsArray) => {
   const db = readDatabase();
   db.bills = db.bills || [];
 
-  // Duplicate Invoice Number Validation for entire batch
+  // Duplicate Invoice Number Validation for entire batch (scoped to same company/customer)
   for (let i = 0; i < (billsArray || []).length; i++) {
     const bill = billsArray[i];
     if (bill.invoiceNo) {
       const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
-      const dup = db.bills.find(b => b.id !== bill.id && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+      const cleanCust = String(bill.customer || '').trim().toLowerCase();
+      const dup = db.bills.find(b =>
+        b.id !== bill.id &&
+        String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
+        String(b.customer || '').trim().toLowerCase() === cleanCust
+      );
       if (dup) {
         return {
           success: false,
-          error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+          error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'this customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
         };
       }
-      const queueDup = billsArray.find((b, idx) => idx !== i && String(b.invoiceNo || '').trim().toUpperCase() === cleanInv);
+      const queueDup = billsArray.find((b, idx) =>
+        idx !== i &&
+        String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
+        String(b.customer || '').trim().toLowerCase() === cleanCust
+      );
       if (queueDup) {
         return {
           success: false,
-          error: `Duplicate invoice number "${bill.invoiceNo}" found multiple times in this batch!`
+          error: `Duplicate invoice number "${bill.invoiceNo}" found multiple times for ${bill.customer || 'this customer'} in this batch!`
         };
       }
     }
@@ -972,6 +986,346 @@ ipcMain.handle('export:bills-zip', async (event, payload) => {
       `).catch(() => {});
     } catch (_) {}
     return { error: err.message };
+  }
+});
+
+ipcMain.handle('export:bills-excel', async (event, payload = {}) => {
+  const { bills = [] } = payload || {};
+  if (!Array.isArray(bills) || bills.length === 0) {
+    return { success: false, error: 'No bills to export!' };
+  }
+
+  const defaultFileName = `Bills_Master_Export_${new Date().toISOString().split('T')[0]}.xlsx`;
+  const { filePath, canceled } = await dialog.showSaveDialog(mainWindow, {
+    title: 'Export Bills to Interactive Excel',
+    defaultPath: defaultFileName,
+    filters: [{ name: 'Excel Workbook (*.xlsx)', extensions: ['xlsx'] }]
+  });
+
+  if (canceled || !filePath) return { canceled: true };
+
+  try {
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = 'Challan Manager';
+    workbook.created = new Date();
+
+    // --- SHEET 1: Bills (Master List with Items Length + Edit/Delete columns) ---
+    const billsSheet = workbook.addWorksheet('Bills', {
+      views: [{ state: 'frozen', ySplit: 1 }]
+    });
+
+    const billHeaders = [
+      '#',
+      'Invoice #',
+      'Invoice Date',
+      'Created Date',
+      'Customer / Party',
+      'Items',
+      'Total Qty',
+      'Amount (Rs.)',
+      'Edit',
+      'Delete'
+    ];
+    const billWidths = [6, 16, 15, 15, 30, 10, 14, 18, 14, 12];
+    billWidths.forEach((w, idx) => {
+      billsSheet.getColumn(idx + 1).width = w;
+    });
+
+    const billRows = bills.map((b, idx) => {
+      const items = Array.isArray(b.items) ? b.items : [];
+      const totalQty = items.reduce((s, it) => s + (parseFloat(it.quantity) || 0), 0);
+      const invDate = b.invoiceDate ? new Date(b.invoiceDate) : null;
+      const crtDate = b.createdAt ? new Date(b.createdAt) : null;
+      return [
+        idx + 1,
+        b.invoiceNo || '',
+        invDate && !isNaN(invDate.getTime()) ? invDate : (b.invoiceDate || ''),
+        crtDate && !isNaN(crtDate.getTime()) ? crtDate : '',
+        b.customer || '',
+        items.length,
+        totalQty,
+        parseFloat(b.amount) || 0,
+        { text: 'Edit / View', hyperlink: '#Invoice_Print!A1' },
+        'Delete'
+      ];
+    });
+
+    billsSheet.addTable({
+      name: 'BillsTable',
+      ref: 'A1',
+      headerRow: true,
+      totalsRow: false,
+      style: {
+        theme: 'TableStyleMedium2',
+        showRowStripes: true
+      },
+      columns: billHeaders.map(h => ({ name: h, filterButton: true })),
+      rows: billRows
+    });
+
+    // Style Header Row
+    const headerRow = billsSheet.getRow(1);
+    headerRow.height = 28;
+    headerRow.eachCell((cell) => {
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+      cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+        right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+      };
+    });
+
+    // Style Data Rows
+    for (let r = 2; r <= billRows.length + 1; r++) {
+      const row = billsSheet.getRow(r);
+      row.height = 22;
+      row.eachCell((cell, colNum) => {
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          bottom: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+        };
+        if (colNum === 1 || colNum === 2 || colNum === 6) {
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        } else if (colNum === 3 || colNum === 4) {
+          cell.numFmt = 'DD-MMM-YYYY';
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        } else if (colNum === 7) {
+          cell.numFmt = '#,##0';
+          cell.alignment = { horizontal: 'right', vertical: 'middle' };
+        } else if (colNum === 8) {
+          cell.numFmt = '#,##0.00';
+          cell.alignment = { horizontal: 'right', vertical: 'middle' };
+          cell.font = { bold: true, color: { argb: 'FF047857' } };
+        } else if (colNum === 9) {
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+          cell.font = { bold: true, color: { argb: 'FF1D4ED8' }, underline: true };
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+        } else if (colNum === 10) {
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+          cell.font = { bold: true, color: { argb: 'FFDC2626' } };
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF2F2' } };
+        } else {
+          cell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true };
+        }
+      });
+    }
+
+    // --- SHEET 2: Bill_Items (All Line Items) ---
+    const itemsSheet = workbook.addWorksheet('Bill_Items', {
+      views: [{ state: 'frozen', ySplit: 1 }]
+    });
+
+    const itemHeaders = [
+      'Invoice #',
+      'Customer / Party',
+      'Sr #',
+      'Style / Description',
+      'Quantity',
+      'Unit',
+      'Rate',
+      'Amount (Rs.)'
+    ];
+    [16, 28, 8, 42, 14, 10, 14, 16].forEach((w, idx) => {
+      itemsSheet.getColumn(idx + 1).width = w;
+    });
+
+    const itemRows = [];
+    bills.forEach((b) => {
+      const items = Array.isArray(b.items) ? b.items : [];
+      if (items.length === 0) {
+        itemRows.push([
+          b.invoiceNo || '',
+          b.customer || '',
+          1,
+          b.description || '-',
+          parseFloat(b.quantity) || 0,
+          b.unit || 'PCS',
+          parseFloat(b.rate) || 0,
+          parseFloat(b.amount) || 0
+        ]);
+      } else {
+        items.forEach((it, idx) => {
+          const qty = parseFloat(it.quantity) || 0;
+          const rate = parseFloat(it.rate) || 0;
+          itemRows.push([
+            b.invoiceNo || '',
+            b.customer || '',
+            idx + 1,
+            it.description || it.style || '-',
+            qty,
+            it.unit || 'PCS',
+            rate,
+            parseFloat(it.amount) || (qty * rate)
+          ]);
+        });
+      }
+    });
+
+    if (itemRows.length > 0) {
+      itemsSheet.addTable({
+        name: 'BillItemsTable',
+        ref: 'A1',
+        headerRow: true,
+        totalsRow: false,
+        style: {
+          theme: 'TableStyleMedium2',
+          showRowStripes: true
+        },
+        columns: itemHeaders.map(h => ({ name: h, filterButton: true })),
+        rows: itemRows
+      });
+    } else {
+      itemsSheet.addRow(itemHeaders);
+    }
+
+    const itemHeaderRow = itemsSheet.getRow(1);
+    itemHeaderRow.height = 26;
+    itemHeaderRow.eachCell((cell) => {
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+      cell.alignment = { horizontal: 'center', vertical: 'middle' };
+    });
+
+    for (let r = 2; r <= itemRows.length + 1; r++) {
+      const row = itemsSheet.getRow(r);
+      row.eachCell((cell, colNum) => {
+        if (colNum === 1 || colNum === 3 || colNum === 6) {
+          cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        } else if (colNum === 5) {
+          cell.numFmt = '#,##0';
+          cell.alignment = { horizontal: 'right', vertical: 'middle' };
+        } else if (colNum === 7 || colNum === 8) {
+          cell.numFmt = '#,##0.00';
+          cell.alignment = { horizontal: 'right', vertical: 'middle' };
+        } else {
+          cell.alignment = { horizontal: 'left', vertical: 'middle', wrapText: true };
+        }
+      });
+    }
+
+    // --- SHEET 3: Invoice_Print (A4 Printable Form linked to Bills) ---
+    const printSheet = workbook.addWorksheet('Invoice_Print', {
+      pageSetup: {
+        paperSize: 9, // A4
+        orientation: 'portrait',
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 1
+      }
+    });
+
+    [6, 38, 14, 14, 18].forEach((w, idx) => {
+      printSheet.getColumn(idx + 1).width = w;
+    });
+
+    printSheet.mergeCells('A1:C2');
+    printSheet.getCell('A1').value = 'MODERN SCREEN PRINTING\nPlot No 58 Sector 12D North Karachi Industrial Area\n03323158939 | 202modrenprint@gmail.com';
+    printSheet.getCell('A1').font = { bold: true, size: 11, color: { argb: 'FF0F172A' } };
+    printSheet.getCell('A1').alignment = { vertical: 'middle', wrapText: true };
+    printSheet.getRow(1).height = 28;
+    printSheet.getRow(2).height = 28;
+
+    printSheet.mergeCells('D1:E1');
+    printSheet.getCell('D1').value = 'INVOICE';
+    printSheet.getCell('D1').font = { bold: true, size: 20, color: { argb: 'FF1E3A8A' } };
+    printSheet.getCell('D1').alignment = { horizontal: 'right', vertical: 'middle' };
+
+    printSheet.getCell('D2').value = 'Select Invoice #:';
+    printSheet.getCell('D2').font = { bold: true, size: 10 };
+    printSheet.getCell('D2').alignment = { horizontal: 'right', vertical: 'middle' };
+
+    const firstInv = bills[0]?.invoiceNo || '';
+    const invCell = printSheet.getCell('E2');
+    invCell.value = firstInv;
+    invCell.font = { bold: true, size: 11, color: { argb: 'FF1E3A8A' } };
+    invCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+    invCell.alignment = { horizontal: 'center', vertical: 'middle' };
+    invCell.border = {
+      top: { style: 'thin' }, left: { style: 'thin' },
+      bottom: { style: 'thin' }, right: { style: 'thin' }
+    };
+    invCell.dataValidation = {
+      type: 'list',
+      allowBlank: false,
+      formulae: [`=Bills!$B$2:$B$${bills.length + 1}`]
+    };
+
+    printSheet.getCell('A4').value = 'Bill To:';
+    printSheet.getCell('A4').font = { bold: true, size: 10, color: { argb: 'FF475569' } };
+    printSheet.mergeCells('B4:C4');
+    printSheet.getCell('B4').value = { formula: `IFERROR(INDEX(Bills!$E$2:$E$${bills.length + 1}, MATCH($E$2, Bills!$B$2:$B$${bills.length + 1}, 0)), "")` };
+    printSheet.getCell('B4').font = { bold: true, size: 12 };
+
+    printSheet.getCell('D4').value = 'Invoice Date:';
+    printSheet.getCell('D4').font = { bold: true, size: 10 };
+    printSheet.getCell('D4').alignment = { horizontal: 'right' };
+    printSheet.getCell('E4').value = { formula: `IFERROR(INDEX(Bills!$C$2:$C$${bills.length + 1}, MATCH($E$2, Bills!$B$2:$B$${bills.length + 1}, 0)), "")` };
+    printSheet.getCell('E4').numFmt = 'DD-MMM-YYYY';
+    printSheet.getCell('E4').alignment = { horizontal: 'center' };
+
+    // Table Header
+    const pHeaders = ['#', 'Item & Description', 'Qty', 'Rate', 'Amount (Rs.)'];
+    const pHeaderRow = printSheet.getRow(6);
+    pHeaderRow.height = 24;
+    pHeaders.forEach((h, idx) => {
+      const c = pHeaderRow.getCell(idx + 1);
+      c.value = h;
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      c.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10 };
+      c.alignment = { horizontal: idx === 1 ? 'left' : 'center', vertical: 'middle' };
+    });
+
+    // Populate first invoice's items as editable template rows (rows 7..21)
+    const firstItems = Array.isArray(bills[0]?.items) && bills[0].items.length > 0
+      ? bills[0].items
+      : [{ description: bills[0]?.description || '', quantity: bills[0]?.quantity || 0, rate: bills[0]?.rate || 0 }];
+
+    for (let i = 0; i < 15; i++) {
+      const rIdx = 7 + i;
+      const row = printSheet.getRow(rIdx);
+      row.height = 20;
+      const it = firstItems[i];
+      row.getCell(1).value = i + 1;
+      row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+      row.getCell(2).value = it ? (it.description || it.style || '') : '';
+      row.getCell(3).value = it ? (parseFloat(it.quantity) || 0) : null;
+      row.getCell(3).numFmt = '#,##0';
+      row.getCell(4).value = it ? (parseFloat(it.rate) || 0) : null;
+      row.getCell(4).numFmt = '#,##0.00';
+      row.getCell(5).value = { formula: `IF(AND(ISNUMBER(C${rIdx}), ISNUMBER(D${rIdx})), C${rIdx}*D${rIdx}, 0)` };
+      row.getCell(5).numFmt = '#,##0.00';
+
+      for (let c = 1; c <= 5; c++) {
+        row.getCell(c).border = {
+          top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+        };
+      }
+    }
+
+    // Total Row
+    const totalRow = printSheet.getRow(22);
+    totalRow.height = 26;
+    totalRow.getCell(4).value = 'Total (Rs.):';
+    totalRow.getCell(4).font = { bold: true, size: 11 };
+    totalRow.getCell(4).alignment = { horizontal: 'right', vertical: 'middle' };
+    totalRow.getCell(5).value = { formula: 'SUM(E7:E21)' };
+    totalRow.getCell(5).font = { bold: true, size: 12, color: { argb: 'FF1E3A8A' } };
+    totalRow.getCell(5).numFmt = '#,##0.00';
+    totalRow.getCell(5).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+
+    await workbook.xlsx.writeFile(filePath);
+    return { success: true, filePath, count: bills.length };
+  } catch (err) {
+    console.error('Error exporting bills to Excel:', err);
+    return { success: false, error: err.message };
   }
 });
 

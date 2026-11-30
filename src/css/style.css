@@ -5011,6 +5011,11 @@ body.print-portrait .invoice-a4-page {
   background-color: hsl(var(--destructive) / 0.9);
 }
 
+.hover\:bg-emerald-50:hover{
+  --tw-bg-opacity: 1;
+  background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1));
+}
+
 .hover\:bg-emerald-700:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(4 120 87 / var(--tw-bg-opacity, 1));

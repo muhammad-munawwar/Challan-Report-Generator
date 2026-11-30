@@ -115,11 +115,13 @@ export function getNextInvoiceNoForCustomer(customerName, customerProfiles = {},
  * Checks if an invoice number already exists in saved bills for a different bill ID.
  * Returns the conflicting bill object or null.
  */
-export function checkDuplicateInvoiceNo(invoiceNo, billId, savedBills = []) {
+export function checkDuplicateInvoiceNo(invoiceNo, billId, savedBills = [], customerName = null) {
   if (!invoiceNo || !String(invoiceNo).trim()) return null;
   const clean = String(invoiceNo).trim().toUpperCase();
+  const cleanCust = customerName ? String(customerName).trim().toLowerCase() : null;
   return (savedBills || []).find(b => {
     if (billId && b.id === billId) return false;
+    if (cleanCust !== null && String(b.customer || '').trim().toLowerCase() !== cleanCust) return false;
     return String(b.invoiceNo || '').trim().toUpperCase() === clean;
   }) || null;
 }

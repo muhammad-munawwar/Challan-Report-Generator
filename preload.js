@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('api', {
   addSupplier: (name) => ipcRenderer.invoke('db:add-supplier', name),
   deleteSupplier: (name) => ipcRenderer.invoke('db:delete-supplier', name),
   exportExcel: (reportData) => ipcRenderer.invoke('export:excel', reportData),
+  exportBillsExcel: (payload) => ipcRenderer.invoke('export:bills-excel', payload),
   exportPDF: (options) => ipcRenderer.invoke('export:pdf', options),
   exportBillsZip: (payload) => ipcRenderer.invoke('export:bills-zip', payload),
   exportBackup: () => ipcRenderer.invoke('dialog:save-backup'),

@@ -6,8 +6,8 @@
     "address": "Industrial Area, Karachi, Pakistan",
     "phone": "021-36993159 / 36991224",
     "defaultPreparedBy": "Muhammad Munawwar",
-    "nextSerial": "0972",
-    "nextInvoiceNo": "INV-001107",
+    "nextSerial": "0976",
+    "nextInvoiceNo": "INV-LS-1152",
     "companyBilling": {
       "name": "Modern Screen Printing",
       "companyId": "MSP",
@@ -36,7 +36,7 @@
     "Ibrahim Bhai",
     "Ibrahim Halai",
     "Ibrahim Qazali",
-    "Lali Fashion",
+    "Lali's Fashion",
     "Lucky Textile Mills",
     "Mortex",
     "Mr. Ayoub Bhai",
@@ -59,6 +59,317 @@
     "Shaqib Bhai"
   ],
   "challans": [
+    {
+      "id": "ch_1796017909854",
+      "serialNo": "0975",
+      "date": "2026-11-27",
+      "time": "05:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "6005",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "SWR-315",
+      "design": "Petrol",
+      "bodyColour": "Blue Bahama",
+      "yourChallanNo": "",
+      "totalQuantity": 594,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 594 Pcs | 34 Bundle | Total 03 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-11-30T05:51:49.854Z"
+    },
+    {
+      "id": "ch_1796017648187",
+      "serialNo": "0974",
+      "date": "2026-11-27",
+      "time": "05:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "6006",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "SWR-309",
+      "design": "Petrol",
+      "bodyColour": "Blue Bahama",
+      "yourChallanNo": "",
+      "totalQuantity": 78,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 78 Pcs | 07 Bundle | Total 1 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-11-30T05:47:28.187Z"
+    },
+    {
+      "id": "ch_1796014525889",
+      "serialNo": "0943",
+      "date": "2026-11-28",
+      "time": "12:40 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Ibrahim Qazali",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Ready Garments",
+      "styleNo": "",
+      "design": "GOOD THINGS",
+      "bodyColour": "olive Green",
+      "yourChallanNo": "",
+      "totalQuantity": 6,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 6 Pcs | 1 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-30T04:55:25.889Z"
+    },
+    {
+      "id": "ch_1795844819215",
+      "serialNo": "0973",
+      "date": "2026-11-27",
+      "time": "05:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "5956",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Short Panel",
+      "styleNo": "SH 0541",
+      "design": "Petrol (Boys)",
+      "bodyColour": "Blue Bhama",
+      "yourChallanNo": "",
+      "totalQuantity": 621,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Short = 621 pcs | 22 Bundle  | Total 1 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-11-28T05:46:59.215Z"
+    },
+    {
+      "id": "ch_1795844104813",
+      "serialNo": "0972",
+      "date": "2026-11-27",
+      "time": "04:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International ",
+      "unit": "02",
+      "challanNo": "7863",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "127532",
+      "design": "AM (ALVARO)",
+      "bodyColour": "Lime Mar",
+      "yourChallanNo": "",
+      "totalQuantity": 1948,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 1948 Pcs | 68 Bundle | Total 03 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-11-28T05:35:04.813Z"
+    },
+    {
+      "id": "ch_1795841063658",
+      "serialNo": "0944",
+      "date": "2026-11-27",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "SS",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 68",
+      "design": "SAN DIEGO",
+      "bodyColour": "White & Black",
+      "yourChallanNo": "",
+      "totalQuantity": 2400,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 1200 Sets | Black 1200 Sets | Total 2400 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-28T04:44:23.658Z",
+      "updatedAt": "2026-11-28T04:45:40.000Z"
+    },
+    {
+      "id": "ch_1795754054544",
+      "serialNo": "0942",
+      "date": "2026-11-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "SS",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 68",
+      "design": "SAN DIEGO",
+      "bodyColour": "Black & White",
+      "yourChallanNo": "",
+      "totalQuantity": 1000,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 500 Sets | Black 500 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-27T04:34:14.544Z"
+    },
+    {
+      "id": "ch_1795753930183",
+      "serialNo": "0941",
+      "date": "2026-11-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Amir Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "26/11/2026",
+      "design": "TEST FABRICS",
+      "bodyColour": "3 Color",
+      "yourChallanNo": "",
+      "totalQuantity": 3400,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "Total 3400 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-27T04:32:10.183Z"
+    },
+    {
+      "id": "ch_1795753851123",
+      "serialNo": "0940",
+      "date": "2026-11-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "6010",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "TSR-001",
+      "design": "Petrol",
+      "bodyColour": "Black",
+      "yourChallanNo": "",
+      "totalQuantity": 48,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "(PACK NO # 8125) 1. Back = 48 Pcs | 03 Bundle | Total 1 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-27T04:30:51.123Z"
+    },
+    {
+      "id": "ch_1795753701329",
+      "serialNo": "0939",
+      "date": "2026-11-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "6012",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "MLT-100",
+      "design": "Petrol",
+      "bodyColour": "Mint Lagon",
+      "yourChallanNo": "",
+      "totalQuantity": 21,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "(PACK NO # 8207) 1. Back = 21 Pcs | 02 Bundle | Total 1 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-11-27T04:28:21.329Z"
+    },
     {
       "id": "ch_1795668085955",
       "serialNo": "0938",
@@ -880,7 +1191,7 @@
       "department": "TB",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Lali Fashion",
+      "customer": "Lali's Fashion",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -892,7 +1203,7 @@
       "design": "Brave + Starex",
       "bodyColour": "MIX",
       "yourChallanNo": "",
-      "totalQuantity": 1800,
+      "totalQuantity": 600,
       "quantityUnit": "Pcs",
       "quantityDetails": "1. Pocket = 600 Pcs | 2. R/Side = 600 Pcs | L/Side = 600 Pcs | Total 1 Bag",
       "amount": 0,
@@ -14357,6 +14668,86 @@
   },
   "bills": [
     {
+      "id": "inv_1796015645943_0_wjap",
+      "invoiceNo": "INV-NC-1102",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "DSN : EVERLAST\nITEM : Front Panel\nSTY# EMOV 244 POLO",
+          "quantity": "2330",
+          "unit": "PCS",
+          "rate": "28",
+          "amount": 65240,
+          "selectedChallans": [
+            "ch_1794808251131",
+            "ch_1794808360229"
+          ]
+        }
+      ],
+      "quantity": 2330,
+      "amount": 65240,
+      "unit": "PCS",
+      "notes": "Thanks for your business.\nChallan Number: 0954, 0953",
+      "selectedChallans": [],
+      "itemDescription": "DSN : EVERLAST\nITEM : Front Panel\nSTY# EMOV 244 POLO",
+      "rate": "28",
+      "customer": "Noor Corporation",
+      "customerAddress": "Plot # 09 Sector 12-A North Karachi Industrial Area, \nKarachi, \nSindh 75850, PK ",
+      "invoiceDate": "2026-11-14",
+      "terms": "Net 90",
+      "dueDate": "2027-02-12",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-11-30T05:14:05.949Z"
+    },
+    {
+      "id": "inv_1795676527716_0_eha5",
+      "invoiceNo": "INV-LS-1151",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Pocket Print",
+          "quantity": "600",
+          "unit": "PCS",
+          "rate": "45",
+          "amount": 27000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 600,
+      "amount": 27000,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Pocket Print",
+      "rate": "45",
+      "customer": "Lali's Fashion",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-11-26",
+      "terms": "Cash",
+      "dueDate": "2027-02-24",
+      "showDueDate": false,
+      "showTerms": true,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-11-26T07:02:07.720Z",
+      "updatedAt": "2026-11-27T06:05:42.982Z"
+    },
+    {
       "id": "inv_1794979690699_0_ilax",
       "invoiceNo": "INV-001105",
       "items": [
@@ -14400,8 +14791,8 @@
       "invoiceDate": "2026-10-23",
       "terms": "Net 90",
       "dueDate": "2027-01-21",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "Heat transfer",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -14411,7 +14802,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-18T05:28:10.704Z",
-      "updatedAt": "2026-11-18T06:43:50.904Z"
+      "updatedAt": "2026-11-27T06:20:54.086Z"
     },
     {
       "id": "inv_1794636250350_0_fnh7",
@@ -14450,7 +14841,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T06:04:10.354Z",
-      "updatedAt": "2026-11-14T09:08:53.597Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794636134996_0_h92f",
@@ -14488,7 +14879,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-14T06:02:14.999Z"
+      "createdAt": "2026-11-14T06:02:14.999Z",
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794635836363_0_xe8y",
@@ -14526,7 +14918,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-14T05:57:16.364Z"
+      "createdAt": "2026-11-14T05:57:16.364Z",
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794635729024_0_z8f5",
@@ -14565,7 +14958,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:55:29.027Z",
-      "updatedAt": "2026-11-17T05:03:05.291Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794635591462_0_rqjm",
@@ -14603,7 +14996,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-14T05:53:11.465Z"
+      "createdAt": "2026-11-14T05:53:11.465Z",
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794634658588_0_3dfo",
@@ -14642,7 +15036,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:37:38.592Z",
-      "updatedAt": "2026-11-17T05:04:23.443Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794634229733_0_pe9l",
@@ -14681,7 +15075,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:30:29.738Z",
-      "updatedAt": "2026-11-14T05:37:45.974Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794634036194_0_32w6",
@@ -14720,7 +15114,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:27:16.196Z",
-      "updatedAt": "2026-11-14T12:18:48.095Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794633927164_0_lrxr",
@@ -14759,7 +15153,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:25:27.169Z",
-      "updatedAt": "2026-11-14T05:31:05.677Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794633770222_0_sfyo",
@@ -14798,7 +15192,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:22:50.225Z",
-      "updatedAt": "2026-11-14T05:31:13.894Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794633034447_0_9yke",
@@ -14837,7 +15231,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:10:34.449Z",
-      "updatedAt": "2026-11-23T07:15:13.904Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794632943014_0_qmd8",
@@ -14876,7 +15270,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:09:03.017Z",
-      "updatedAt": "2026-11-23T07:14:35.950Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794632815334_0_midf",
@@ -14915,7 +15309,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:06:55.337Z",
-      "updatedAt": "2026-11-14T12:18:06.588Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794632679291_0_717m",
@@ -14945,7 +15339,7 @@
       "dueDate": "2027-01-28",
       "showDueDate": true,
       "showTerms": true,
-      "departmentSubject": "TR",
+      "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
         "companyId": "MSP",
@@ -14954,7 +15348,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-14T05:04:39.297Z",
-      "updatedAt": "2026-11-23T07:14:08.957Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z"
     },
     {
       "id": "inv_1794551659566_0_6dkz",
@@ -14982,8 +15376,8 @@
       "invoiceDate": "2026-10-27",
       "terms": "Net 90",
       "dueDate": "2027-01-25",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -14992,7 +15386,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-13T06:34:19.571Z"
+      "createdAt": "2026-11-13T06:34:19.571Z",
+      "updatedAt": "2026-11-27T06:20:06.778Z"
     },
     {
       "id": "inv_1794548671049_0_gh0a",
@@ -15020,8 +15415,8 @@
       "invoiceDate": "2026-10-30",
       "terms": "Net 90",
       "dueDate": "2027-01-28",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -15031,7 +15426,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-13T05:44:31.054Z",
-      "updatedAt": "2026-11-14T12:17:26.629Z"
+      "updatedAt": "2026-11-27T06:20:06.778Z"
     },
     {
       "id": "inv_1794547071891_0_d73z",
@@ -15059,8 +15454,8 @@
       "invoiceDate": "2026-10-26",
       "terms": "Net 90",
       "dueDate": "2027-01-24",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -15070,7 +15465,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-11-13T05:17:51.894Z",
-      "updatedAt": "2026-11-13T05:46:24.181Z"
+      "updatedAt": "2026-11-27T06:20:06.778Z"
     },
     {
       "id": "inv_1794546940742_0_6yp3",
@@ -15098,8 +15493,8 @@
       "invoiceDate": "2026-10-30",
       "terms": "Net 90",
       "dueDate": "2027-01-28",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -15108,7 +15503,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-13T05:15:40.744Z"
+      "createdAt": "2026-11-13T05:15:40.744Z",
+      "updatedAt": "2026-11-27T06:20:06.778Z"
     },
     {
       "id": "inv_1794546712210_0_p1po",
@@ -15136,8 +15532,8 @@
       "invoiceDate": "2026-10-02",
       "terms": "Net 90",
       "dueDate": "2026-12-31",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -15146,7 +15542,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-11-13T05:11:52.214Z"
+      "createdAt": "2026-11-13T05:11:52.214Z",
+      "updatedAt": "2026-11-27T06:20:06.778Z"
     },
     {
       "id": "inv_1793080318530_0_hs60",
@@ -15174,8 +15571,8 @@
       "invoiceDate": "2026-10-27",
       "terms": "Net 90",
       "dueDate": "2027-01-25",
-      "showDueDate": true,
-      "showTerms": true,
+      "showDueDate": false,
+      "showTerms": false,
       "departmentSubject": "Heat transfer",
       "companyInfo": {
         "name": "Modern Screen Printing",
@@ -15184,7 +15581,8 @@
         "phone": "03323158939\n202modrenprint@gmail.com",
         "email": "202modrenprint@gmail.com"
       },
-      "createdAt": "2026-10-27T05:51:58.535Z"
+      "createdAt": "2026-10-27T05:51:58.535Z",
+      "updatedAt": "2026-11-27T06:20:54.086Z"
     },
     {
       "id": "inv_1793077235409_0_s2jd",
@@ -15230,9 +15628,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-27T05:00:35.410Z",
-      "showDueDate": true,
-      "showTerms": true,
-      "updatedAt": "2026-10-27T05:37:01.906Z"
+      "showDueDate": false,
+      "showTerms": false,
+      "updatedAt": "2026-11-27T06:20:54.086Z"
     },
     {
       "id": "inv_1791782357333_6_kimv",
@@ -15278,7 +15676,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:33:06.408Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_5_ju4k",
@@ -15315,7 +15715,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:29:30.083Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_4_ajhi",
@@ -15352,7 +15754,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:27:46.540Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_3_qoag",
@@ -15389,7 +15793,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:27:12.704Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_2_ec4l",
@@ -15426,7 +15832,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:26:54.116Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_1_f1a1",
@@ -15463,7 +15871,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:26:39.198Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791782357333_0_c682",
@@ -15500,7 +15910,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:19:17.329Z",
-      "updatedAt": "2026-10-14T05:26:27.241Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791781660563_1_gyi3",
@@ -15546,7 +15958,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:07:40.565Z",
-      "updatedAt": "2026-10-14T05:26:14.943Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791781660563_0_pyuf",
@@ -15583,7 +15997,9 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-10-12T05:07:40.565Z",
-      "updatedAt": "2026-10-14T05:25:40.621Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     },
     {
       "id": "inv_1791608491995_0_6qlk",
@@ -15600,7 +16016,7 @@
       "invoiceDate": "2026-09-22",
       "terms": "Net 90",
       "dueDate": "2026-12-21",
-      "departmentSubject": "TR",
+      "departmentSubject": "TB",
       "companyInfo": {
         "name": "Modern Screen Printing",
         "companyId": "MSP",
@@ -15620,7 +16036,9 @@
           "selectedChallans": []
         }
       ],
-      "updatedAt": "2026-10-14T05:36:19.494Z"
+      "updatedAt": "2026-11-27T06:19:25.165Z",
+      "showDueDate": true,
+      "showTerms": true
     }
   ],
   "customerProfiles": {
@@ -15631,7 +16049,7 @@
       "contactPerson": "Tariq Bhai",
       "unit": "SI",
       "invoiceUnit": "SI",
-      "updatedAt": "2026-11-24T05:23:25.154Z"
+      "updatedAt": "2026-11-27T06:19:24.982Z"
     },
     "Sedimpex International": {
       "name": "SELIMPEX",
@@ -15648,14 +16066,26 @@
     "SS Industries": {
       "name": "SS Industries",
       "address": "Plot # D P11 Sector 12/C NKIA, Karachi Pakistan\nKarachi\nSindh\nPakistan",
-      "updatedAt": "2026-11-18T06:44:23.739Z"
+      "updatedAt": "2026-11-27T06:20:54.048Z",
+      "unit": ""
     },
     "Noor Corporation": {
       "name": "Noor Corporation",
       "address": "Plot # 09 Sector 12-A North Karachi Industrial Area, \nKarachi, \nSindh 75850, PK ",
       "phone": "02136989681",
       "contactPerson": "Faheem",
-      "updatedAt": "2026-11-13T04:58:50.179Z"
+      "updatedAt": "2026-11-30T05:06:59.991Z",
+      "unit": "NC",
+      "invoiceUnit": "NC"
+    },
+    "Lali's Fashion": {
+      "name": "Lali's Fashion",
+      "address": "Karachi\nSindh\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "LF",
+      "invoiceUnit": "LF",
+      "updatedAt": "2026-11-27T06:05:42.951Z"
     }
   }
 }
