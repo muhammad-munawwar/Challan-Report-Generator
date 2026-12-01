@@ -24429,8 +24429,22 @@
   __iconData43.node;
   var Receipt = createLucideIcon(__iconData43);
 
-  // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
+  // node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
   var __iconData44 = {
+    name: "refresh-cw",
+    size: 24,
+    node: [
+      ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
+      ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
+      ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
+      ["path", { d: "M8 16H3v5", key: "1cv678" }]
+    ]
+  };
+  __iconData44.node;
+  var RefreshCw = createLucideIcon(__iconData44);
+
+  // node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
+  var __iconData45 = {
     name: "rotate-ccw",
     size: 24,
     node: [
@@ -24438,11 +24452,11 @@
       ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
     ]
   };
-  __iconData44.node;
-  var RotateCcw = createLucideIcon(__iconData44);
+  __iconData45.node;
+  var RotateCcw = createLucideIcon(__iconData45);
 
   // node_modules/lucide-react/dist/esm/icons/save.mjs
-  var __iconData45 = {
+  var __iconData46 = {
     name: "save",
     size: 24,
     node: [
@@ -24457,11 +24471,11 @@
       ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
     ]
   };
-  __iconData45.node;
-  var Save = createLucideIcon(__iconData45);
+  __iconData46.node;
+  var Save = createLucideIcon(__iconData46);
 
   // node_modules/lucide-react/dist/esm/icons/search.mjs
-  var __iconData46 = {
+  var __iconData47 = {
     name: "search",
     size: 24,
     node: [
@@ -24469,11 +24483,11 @@
       ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
     ]
   };
-  __iconData46.node;
-  var Search = createLucideIcon(__iconData46);
+  __iconData47.node;
+  var Search = createLucideIcon(__iconData47);
 
   // node_modules/lucide-react/dist/esm/icons/settings.mjs
-  var __iconData47 = {
+  var __iconData48 = {
     name: "settings",
     size: 24,
     node: [
@@ -24487,11 +24501,11 @@
       ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
     ]
   };
-  __iconData47.node;
-  var Settings = createLucideIcon(__iconData47);
+  __iconData48.node;
+  var Settings = createLucideIcon(__iconData48);
 
   // node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-  var __iconData48 = {
+  var __iconData49 = {
     name: "shield-check",
     size: 24,
     node: [
@@ -24505,11 +24519,11 @@
       ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
     ]
   };
-  __iconData48.node;
-  var ShieldCheck = createLucideIcon(__iconData48);
+  __iconData49.node;
+  var ShieldCheck = createLucideIcon(__iconData49);
 
   // node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-  var __iconData49 = {
+  var __iconData50 = {
     name: "sliders-horizontal",
     size: 24,
     node: [
@@ -24524,11 +24538,11 @@
       ["path", { d: "M8 12H3", key: "a7s4jb" }]
     ]
   };
-  __iconData49.node;
-  var SlidersHorizontal = createLucideIcon(__iconData49);
+  __iconData50.node;
+  var SlidersHorizontal = createLucideIcon(__iconData50);
 
   // node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-  var __iconData50 = {
+  var __iconData51 = {
     name: "sparkles",
     size: 24,
     node: [
@@ -24545,11 +24559,11 @@
     ],
     aliases: ["stars"]
   };
-  __iconData50.node;
-  var Sparkles = createLucideIcon(__iconData50);
+  __iconData51.node;
+  var Sparkles = createLucideIcon(__iconData51);
 
   // node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
-  var __iconData51 = {
+  var __iconData52 = {
     name: "square-check-big",
     size: 24,
     node: [
@@ -24561,20 +24575,20 @@
     ],
     aliases: ["check-square"]
   };
-  __iconData51.node;
-  var SquareCheckBig = createLucideIcon(__iconData51);
+  __iconData52.node;
+  var SquareCheckBig = createLucideIcon(__iconData52);
 
   // node_modules/lucide-react/dist/esm/icons/square.mjs
-  var __iconData52 = {
+  var __iconData53 = {
     name: "square",
     size: 24,
     node: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }]]
   };
-  __iconData52.node;
-  var Square = createLucideIcon(__iconData52);
+  __iconData53.node;
+  var Square = createLucideIcon(__iconData53);
 
   // node_modules/lucide-react/dist/esm/icons/trash.mjs
-  var __iconData53 = {
+  var __iconData54 = {
     name: "trash",
     size: 24,
     node: [
@@ -24586,11 +24600,11 @@
     ],
     aliases: ["trash-2"]
   };
-  __iconData53.node;
-  var Trash = createLucideIcon(__iconData53);
+  __iconData54.node;
+  var Trash = createLucideIcon(__iconData54);
 
   // node_modules/lucide-react/dist/esm/icons/triangle-alert.mjs
-  var __iconData54 = {
+  var __iconData55 = {
     name: "triangle-alert",
     size: 24,
     node: [
@@ -24606,11 +24620,11 @@
     ],
     aliases: ["alert-triangle"]
   };
-  __iconData54.node;
-  var TriangleAlert = createLucideIcon(__iconData54);
+  __iconData55.node;
+  var TriangleAlert = createLucideIcon(__iconData55);
 
   // node_modules/lucide-react/dist/esm/icons/truck.mjs
-  var __iconData55 = {
+  var __iconData56 = {
     name: "truck",
     size: 24,
     node: [
@@ -24627,11 +24641,11 @@
       ["circle", { cx: "7", cy: "18", r: "2", key: "19iecd" }]
     ]
   };
-  __iconData55.node;
-  var Truck = createLucideIcon(__iconData55);
+  __iconData56.node;
+  var Truck = createLucideIcon(__iconData56);
 
   // node_modules/lucide-react/dist/esm/icons/upload.mjs
-  var __iconData56 = {
+  var __iconData57 = {
     name: "upload",
     size: 24,
     node: [
@@ -24640,11 +24654,11 @@
       ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }]
     ]
   };
-  __iconData56.node;
-  var Upload = createLucideIcon(__iconData56);
+  __iconData57.node;
+  var Upload = createLucideIcon(__iconData57);
 
   // node_modules/lucide-react/dist/esm/icons/user-plus.mjs
-  var __iconData57 = {
+  var __iconData58 = {
     name: "user-plus",
     size: 24,
     node: [
@@ -24654,11 +24668,11 @@
       ["line", { x1: "22", x2: "16", y1: "11", y2: "11", key: "1shjgl" }]
     ]
   };
-  __iconData57.node;
-  var UserPlus = createLucideIcon(__iconData57);
+  __iconData58.node;
+  var UserPlus = createLucideIcon(__iconData58);
 
   // node_modules/lucide-react/dist/esm/icons/users.mjs
-  var __iconData58 = {
+  var __iconData59 = {
     name: "users",
     size: 24,
     node: [
@@ -24668,11 +24682,11 @@
       ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
     ]
   };
-  __iconData58.node;
-  var Users = createLucideIcon(__iconData58);
+  __iconData59.node;
+  var Users = createLucideIcon(__iconData59);
 
   // node_modules/lucide-react/dist/esm/icons/wallet.mjs
-  var __iconData59 = {
+  var __iconData60 = {
     name: "wallet",
     size: 24,
     node: [
@@ -24686,11 +24700,11 @@
       ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
     ]
   };
-  __iconData59.node;
-  var Wallet = createLucideIcon(__iconData59);
+  __iconData60.node;
+  var Wallet = createLucideIcon(__iconData60);
 
   // node_modules/lucide-react/dist/esm/icons/x.mjs
-  var __iconData60 = {
+  var __iconData61 = {
     name: "x",
     size: 24,
     node: [
@@ -24698,11 +24712,11 @@
       ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
     ]
   };
-  __iconData60.node;
-  var X = createLucideIcon(__iconData60);
+  __iconData61.node;
+  var X = createLucideIcon(__iconData61);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-in.mjs
-  var __iconData61 = {
+  var __iconData62 = {
     name: "zoom-in",
     size: 24,
     node: [
@@ -24712,11 +24726,11 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData61.node;
-  var ZoomIn = createLucideIcon(__iconData61);
+  __iconData62.node;
+  var ZoomIn = createLucideIcon(__iconData62);
 
   // node_modules/lucide-react/dist/esm/icons/zoom-out.mjs
-  var __iconData62 = {
+  var __iconData63 = {
     name: "zoom-out",
     size: 24,
     node: [
@@ -24725,8 +24739,8 @@
       ["line", { x1: "8", x2: "14", y1: "11", y2: "11", key: "durymu" }]
     ]
   };
-  __iconData62.node;
-  var ZoomOut = createLucideIcon(__iconData62);
+  __iconData63.node;
+  var ZoomOut = createLucideIcon(__iconData63);
 
   // src/react/NewChallanForm.jsx
   var import_react10 = __toESM(require_react());
@@ -36587,7 +36601,17 @@ Total Bills: ${res.count}`
 
   // src/react/Settings.jsx
   var import_react19 = __toESM(require_react());
-  function Settings2({ settings, onSaveSettings, onBackup, onRestore }) {
+  function Settings2({
+    settings,
+    onSaveSettings,
+    onBackup,
+    onRestore,
+    appVersion = "1.0.0",
+    updateState = { status: "idle" },
+    onCheckUpdates,
+    onDownloadUpdate,
+    onInstallUpdate
+  }) {
     const [formData, setFormData] = (0, import_react19.useState)({
       companyName: "",
       subtitle: "",
@@ -36677,7 +36701,37 @@ Total Bills: ${res.count}`
         onChange: handleChange,
         className: "font-mono"
       }
-    ))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react19.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react19.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react19.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react19.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react19.default.createElement(ShieldCheck, { className: "text-emerald-600 h-5 w-5" }), /* @__PURE__ */ import_react19.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Database Backup & Portability")), /* @__PURE__ */ import_react19.default.createElement(CardDescription, null, "Safeguard your challan records or transfer data to another computer in the company")), /* @__PURE__ */ import_react19.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex flex-wrap gap-3" }, /* @__PURE__ */ import_react19.default.createElement(Button, { variant: "outline", size: "default", onClick: onBackup }, /* @__PURE__ */ import_react19.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react19.default.createElement(Button, { variant: "outline", size: "default", onClick: onRestore }, /* @__PURE__ */ import_react19.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Restore from Backup File"))))));
+    ))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "pt-2" }, /* @__PURE__ */ import_react19.default.createElement(Button, { type: "submit", variant: "default", size: "default" }, /* @__PURE__ */ import_react19.default.createElement(Save, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Save Settings")))))), /* @__PURE__ */ import_react19.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react19.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react19.default.createElement(ShieldCheck, { className: "text-emerald-600 h-5 w-5" }), /* @__PURE__ */ import_react19.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "Database Backup & Portability")), /* @__PURE__ */ import_react19.default.createElement(CardDescription, null, "Safeguard your challan records or transfer data to another computer in the company")), /* @__PURE__ */ import_react19.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex flex-wrap gap-3" }, /* @__PURE__ */ import_react19.default.createElement(Button, { variant: "outline", size: "default", onClick: onBackup }, /* @__PURE__ */ import_react19.default.createElement(Download, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Download Backup File (.json)")), /* @__PURE__ */ import_react19.default.createElement(Button, { variant: "outline", size: "default", onClick: onRestore }, /* @__PURE__ */ import_react19.default.createElement(Upload, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Restore from Backup File"))))), /* @__PURE__ */ import_react19.default.createElement(Card, { className: "border border-border shadow-xs" }, /* @__PURE__ */ import_react19.default.createElement(CardHeader, { className: "pb-3 border-b border-border" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react19.default.createElement(RefreshCw, { className: "text-indigo-600 h-5 w-5" }), /* @__PURE__ */ import_react19.default.createElement(CardTitle, { className: "text-base font-bold text-foreground" }, "App Updates & Version")), /* @__PURE__ */ import_react19.default.createElement("span", { className: "text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200" }, "v", appVersion)), /* @__PURE__ */ import_react19.default.createElement(CardDescription, null, "Check for new releases from GitHub automatically when connected to Wi-Fi / Internet")), /* @__PURE__ */ import_react19.default.createElement(CardContent, { className: "pt-5" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-4" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "flex items-center gap-3" }, /* @__PURE__ */ import_react19.default.createElement(
+      Button,
+      {
+        variant: "outline",
+        size: "default",
+        onClick: onCheckUpdates,
+        disabled: updateState.status === "checking" || updateState.status === "downloading",
+        className: "gap-2 cursor-pointer"
+      },
+      updateState.status === "checking" ? /* @__PURE__ */ import_react19.default.createElement(import_react19.default.Fragment, null, /* @__PURE__ */ import_react19.default.createElement(LoaderCircle, { size: 15, className: "animate-spin text-indigo-600" }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Checking for Updates...")) : /* @__PURE__ */ import_react19.default.createElement(import_react19.default.Fragment, null, /* @__PURE__ */ import_react19.default.createElement(RefreshCw, { size: 15 }), /* @__PURE__ */ import_react19.default.createElement("span", null, "Check for Updates"))
+    ), updateState.status === "available" && /* @__PURE__ */ import_react19.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "default",
+        onClick: onDownloadUpdate,
+        className: "gap-2 bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+      },
+      /* @__PURE__ */ import_react19.default.createElement(Download, { size: 15 }),
+      /* @__PURE__ */ import_react19.default.createElement("span", null, "Download v", updateState.version)
+    ), updateState.status === "downloaded" && /* @__PURE__ */ import_react19.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "default",
+        onClick: onInstallUpdate,
+        className: "gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
+      },
+      /* @__PURE__ */ import_react19.default.createElement(RotateCcw, { size: 15 }),
+      /* @__PURE__ */ import_react19.default.createElement("span", null, "Restart to Update (v", updateState.version, ")")
+    )), /* @__PURE__ */ import_react19.default.createElement("div", { className: "text-xs font-medium" }, updateState.status === "not-available" && /* @__PURE__ */ import_react19.default.createElement("span", { className: "flex items-center gap-1.5 text-emerald-600 font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(CircleCheck, { size: 14 }), "You are on the latest version (v", appVersion, ")"), updateState.status === "downloading" && /* @__PURE__ */ import_react19.default.createElement("span", { className: "flex items-center gap-1.5 text-indigo-600 font-semibold" }, /* @__PURE__ */ import_react19.default.createElement(LoaderCircle, { size: 14, className: "animate-spin" }), "Downloading updates... ", updateState.percent || 0, "%"), updateState.status === "dev-mode" && /* @__PURE__ */ import_react19.default.createElement("span", { className: "text-slate-500" }, updateState.message), updateState.status === "error" && /* @__PURE__ */ import_react19.default.createElement("span", { className: "flex items-center gap-1.5 text-red-600" }, /* @__PURE__ */ import_react19.default.createElement(CircleAlert, { size: 14 }), updateState.message || "Update check failed"))))));
   }
 
   // src/react/SlipModal.jsx
@@ -39570,6 +39624,47 @@ Total Bills: ${res.count}`
     const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react27.useState)("");
     const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react27.useState)(false);
     const [toast, setToast] = (0, import_react27.useState)(null);
+    const [appVersion, setAppVersion] = (0, import_react27.useState)("1.0.0");
+    const [updateState, setUpdateState] = (0, import_react27.useState)({ status: "idle", percent: 0, version: "" });
+    const [updateToastDismissed, setUpdateToastDismissed] = (0, import_react27.useState)(false);
+    (0, import_react27.useEffect)(() => {
+      if (window.api && window.api.getAppVersion) {
+        window.api.getAppVersion().then((v) => {
+          if (v) setAppVersion(v);
+        }).catch(() => {
+        });
+      }
+      if (window.api && window.api.onUpdateStatus) {
+        const unsubscribe = window.api.onUpdateStatus((data) => {
+          if (!data) return;
+          setUpdateState(data);
+          if (data.status === "available" || data.status === "downloading" || data.status === "downloaded") {
+            setUpdateToastDismissed(false);
+          }
+        });
+        return unsubscribe;
+      }
+    }, []);
+    const handleCheckUpdates = async () => {
+      if (!window.api || !window.api.checkForUpdates) return;
+      setUpdateState({ status: "checking" });
+      const res = await window.api.checkForUpdates();
+      if (res && res.status === "dev-mode") {
+        setUpdateState({ status: "dev-mode", message: res.message });
+      } else if (res && res.error) {
+        setUpdateState({ status: "error", message: res.error });
+      }
+    };
+    const handleDownloadUpdate = async () => {
+      if (!window.api || !window.api.downloadUpdate) return;
+      setUpdateState((prev) => ({ ...prev, status: "downloading", percent: 0 }));
+      await window.api.downloadUpdate();
+    };
+    const handleInstallUpdate = () => {
+      if (window.api && window.api.installUpdate) {
+        window.api.installUpdate();
+      }
+    };
     const [confirmDialog, setConfirmDialog] = (0, import_react27.useState)({
       isOpen: false,
       title: "",
@@ -40068,7 +40163,12 @@ Total Bills: ${res.count}`
         settings: db.settings || {},
         onSaveSettings: handleSaveSettings,
         onBackup: handleBackup,
-        onRestore: handleRestore
+        onRestore: handleRestore,
+        appVersion,
+        updateState,
+        onCheckUpdates: handleCheckUpdates,
+        onDownloadUpdate: handleDownloadUpdate,
+        onInstallUpdate: handleInstallUpdate
       }
     ))), viewingSlip && /* @__PURE__ */ import_react27.default.createElement(
       SlipModal,
@@ -40110,7 +40210,48 @@ Total Bills: ${res.count}`
       },
       toast.type === "success" ? /* @__PURE__ */ import_react27.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react27.default.createElement(CircleAlert, { size: 16, className: "text-white shrink-0" }),
       /* @__PURE__ */ import_react27.default.createElement("span", null, toast.message)
-    )));
+    )), !updateToastDismissed && (updateState.status === "available" || updateState.status === "downloading" || updateState.status === "downloaded") && /* @__PURE__ */ import_react27.default.createElement("div", { className: "fixed bottom-4 right-4 z-[9999] w-80 bg-slate-900 text-white border border-slate-700 rounded-xl shadow-2xl p-3.5 no-print animate-in fade-in slide-in-from-bottom-4 duration-200" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-start justify-between gap-2" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, updateState.status === "downloading" ? /* @__PURE__ */ import_react27.default.createElement(LoaderCircle, { size: 16, className: "animate-spin text-indigo-400 shrink-0" }) : updateState.status === "downloaded" ? /* @__PURE__ */ import_react27.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react27.default.createElement(Download, { size: 16, className: "text-indigo-400 shrink-0" }), /* @__PURE__ */ import_react27.default.createElement("div", { className: "text-xs font-bold leading-tight" }, updateState.status === "available" && `New Update Released (v${updateState.version})`, updateState.status === "downloading" && `Downloading updates... ${updateState.percent || 0}%`, updateState.status === "downloaded" && `Update Ready (v${updateState.version})`)), updateState.status !== "downloading" && /* @__PURE__ */ import_react27.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setUpdateToastDismissed(true),
+        className: "text-slate-400 hover:text-white p-0.5 rounded cursor-pointer",
+        title: "Dismiss"
+      },
+      /* @__PURE__ */ import_react27.default.createElement(X, { size: 14 })
+    )), updateState.status === "downloading" && /* @__PURE__ */ import_react27.default.createElement("div", { className: "mt-2.5 w-full bg-slate-800 rounded-full h-1.5 overflow-hidden" }, /* @__PURE__ */ import_react27.default.createElement(
+      "div",
+      {
+        className: "bg-indigo-500 h-1.5 rounded-full transition-all duration-200",
+        style: { width: `${updateState.percent || 0}%` }
+      }
+    )), updateState.status === "available" && /* @__PURE__ */ import_react27.default.createElement("div", { className: "mt-2.5 flex items-center justify-end gap-2" }, /* @__PURE__ */ import_react27.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setUpdateToastDismissed(true),
+        className: "px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white rounded cursor-pointer"
+      },
+      "Later"
+    ), /* @__PURE__ */ import_react27.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleDownloadUpdate,
+        className: "px-3 py-1 text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-md flex items-center gap-1.5 cursor-pointer shadow-xs"
+      },
+      /* @__PURE__ */ import_react27.default.createElement(Download, { size: 12 }),
+      /* @__PURE__ */ import_react27.default.createElement("span", null, "Download")
+    )), updateState.status === "downloaded" && /* @__PURE__ */ import_react27.default.createElement("div", { className: "mt-2.5 flex items-center justify-end gap-2" }, /* @__PURE__ */ import_react27.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleInstallUpdate,
+        className: "px-3 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-md flex items-center gap-1.5 cursor-pointer shadow-xs"
+      },
+      /* @__PURE__ */ import_react27.default.createElement(RotateCcw, { size: 12 }),
+      /* @__PURE__ */ import_react27.default.createElement("span", null, "Restart to Update")
+    ))));
   }
   var rootElement = document.getElementById("root");
   if (rootElement) {
@@ -40219,6 +40360,7 @@ lucide-react/dist/esm/icons/pencil.mjs:
 lucide-react/dist/esm/icons/plus.mjs:
 lucide-react/dist/esm/icons/printer.mjs:
 lucide-react/dist/esm/icons/receipt.mjs:
+lucide-react/dist/esm/icons/refresh-cw.mjs:
 lucide-react/dist/esm/icons/rotate-ccw.mjs:
 lucide-react/dist/esm/icons/save.mjs:
 lucide-react/dist/esm/icons/search.mjs:

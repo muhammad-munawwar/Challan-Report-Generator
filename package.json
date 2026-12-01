@@ -1,6 +1,6 @@
 {
   "name": "challan-report-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "main.js",
   "scripts": {
     "build:css": "tailwindcss -i src/css/input.css -o src/css/style.css --minify",
@@ -9,6 +9,9 @@
     "dev": "node dev.js",
     "app": "electron .",
     "package": "npm run build:ui && electron-packager . \"Challan Manager\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=sample_challans --ignore=src/react",
+    "dist": "npm run build:ui && electron-builder --win",
+    "dist:win8": "npm run build:ui && electron-builder --win --x64 --ia32 -c.electronVersion=22.3.27 -c.win.artifactName=Challan-Manager-Win7-8-Setup-${version}-${arch}.${ext}",
+    "release": "npm run build:ui && electron-builder --win --publish always",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -18,11 +21,13 @@
   "devDependencies": {
     "@electron/packager": "^20.3.0",
     "electron": "^44.5.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "tailwindcss": "^3.4.19"
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "electron-updater": "^6.8.11",
     "exceljs": "^4.4.0",
     "jszip": "^3.10.2",
     "lucide-react": "^1.49.0",
@@ -30,5 +35,45 @@
     "react-dom": "^19.3.0",
     "tailwind-merge": "^3.7.0",
     "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.mptextile.challanmanager",
+    "productName": "Challan Manager",
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "src/**/*",
+      "assets/**/*",
+      "!src/react/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "artifactName": "Challan-Manager-Win10-11-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "muhammad-munawwar",
+        "repo": "Challan-Report-Generator"
+      }
+    ]
   }
 }

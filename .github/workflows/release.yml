@@ -1,0 +1,54 @@
+name: Build and Release Windows App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-win10-11:
+    name: Build Windows 10/11 (x64 & 32-bit)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build UI & Publish Win 10/11 Installers (x64 & ia32)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run release
+
+  release-win7-8:
+    name: Build Windows 7/8/8.1 (x64 & 32-bit)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Electron 22 for Windows 7/8/8.1 compatibility
+        run: npm install electron@22.3.27 --no-save
+
+      - name: Build UI & Publish Win 7/8/8.1 Installers (x64 & ia32)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build:ui && npx electron-builder --win --x64 --ia32 --publish always -c.electronVersion=22.3.27 -c.win.artifactName="Challan-Manager-Win7-8-Setup-${version}-${arch}.${ext}"

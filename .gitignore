@@ -8,9 +8,12 @@ lerna-debug.log*
 
 # Electron packaging & build artifacts
 dist/
+dist-release/
 build/
 out/
 *.exe
+*.blockmap
+latest*.yml
 *.dmg
 *.zip
 *.tar.gz

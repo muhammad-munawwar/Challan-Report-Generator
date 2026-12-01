@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const ExcelJS = require('exceljs');
 const JSZip = require('jszip');
+const { autoUpdater } = require('electron-updater');
 
 app.commandLine.appendSwitch('disable-gpu-cache');
 app.commandLine.appendSwitch('no-sandbox');
@@ -1366,5 +1367,105 @@ ipcMain.handle('dialog:restore-backup', async () => {
     return { success: true };
   } catch (err) {
     return { error: err.message };
+  }
+});
+
+// --- Electron Auto-Updater (GitHub Releases) ---
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = true;
+
+let isManualUpdateCheck = false;
+
+function sendUpdateStatus(payload) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('updater:status', payload);
+  }
+}
+
+autoUpdater.on('checking-for-update', () => {
+  sendUpdateStatus({ status: 'checking' });
+});
+
+autoUpdater.on('update-available', (info) => {
+  isManualUpdateCheck = false;
+  sendUpdateStatus({
+    status: 'available',
+    version: info.version,
+    releaseNotes: info.releaseNotes || ''
+  });
+});
+
+autoUpdater.on('update-not-available', (info) => {
+  if (isManualUpdateCheck) {
+    sendUpdateStatus({ status: 'not-available', version: info.version });
+  }
+  isManualUpdateCheck = false;
+});
+
+autoUpdater.on('download-progress', (progressObj) => {
+  sendUpdateStatus({
+    status: 'downloading',
+    percent: Math.round(progressObj.percent || 0),
+    transferred: progressObj.transferred,
+    total: progressObj.total
+  });
+});
+
+autoUpdater.on('update-downloaded', (info) => {
+  sendUpdateStatus({
+    status: 'downloaded',
+    version: info.version
+  });
+});
+
+autoUpdater.on('error', (err) => {
+  // Only show error to UI if user manually clicked "Check for Updates"
+  if (isManualUpdateCheck) {
+    sendUpdateStatus({
+      status: 'error',
+      message: err ? err.message : 'Failed to check for updates'
+    });
+  }
+  isManualUpdateCheck = false;
+});
+
+ipcMain.handle('app:get-version', () => app.getVersion());
+
+ipcMain.handle('updater:check', async () => {
+  if (!app.isPackaged) {
+    return {
+      status: 'dev-mode',
+      message: 'Auto-update works in the installed production app (.exe).'
+    };
+  }
+  try {
+    isManualUpdateCheck = true;
+    await autoUpdater.checkForUpdates();
+    return { success: true };
+  } catch (err) {
+    isManualUpdateCheck = false;
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('updater:download', async () => {
+  try {
+    await autoUpdater.downloadUpdate();
+    return { success: true };
+  } catch (err) {
+    sendUpdateStatus({ status: 'error', message: err.message });
+    return { error: err.message };
+  }
+});
+
+ipcMain.handle('updater:install', () => {
+  autoUpdater.quitAndInstall(false, true);
+});
+
+app.whenReady().then(() => {
+  if (app.isPackaged) {
+    setTimeout(() => {
+      autoUpdater.checkForUpdates().catch(() => {});
+    }, 4000);
   }
 });

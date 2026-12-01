@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { Save, Download, Upload, ShieldCheck, Building2 } from 'lucide-react';
+import { Save, Download, Upload, ShieldCheck, Building2, RefreshCw, Loader2, CheckCircle2, RotateCcw, AlertCircle } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from './ui/Card';
 import { Button } from './ui/Button';
 import { Input } from './ui/Input';
 import { Label } from './ui/Label';
 
-export default function Settings({ settings, onSaveSettings, onBackup, onRestore }) {
+export default function Settings({
+  settings,
+  onSaveSettings,
+  onBackup,
+  onRestore,
+  appVersion = '1.0.0',
+  updateState = { status: 'idle' },
+  onCheckUpdates,
+  onDownloadUpdate,
+  onInstallUpdate
+}) {
   const [formData, setFormData] = useState({
     companyName: '',
     subtitle: '',
@@ -161,6 +171,99 @@ export default function Settings({ settings, onSaveSettings, onBackup, onRestore
               <Upload size={15} />
               <span>Restore from Backup File</span>
             </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* App Updates & Version */}
+      <Card className="border border-border shadow-xs">
+        <CardHeader className="pb-3 border-b border-border">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <RefreshCw className="text-indigo-600 h-5 w-5" />
+              <CardTitle className="text-base font-bold text-foreground">App Updates & Version</CardTitle>
+            </div>
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              v{appVersion}
+            </span>
+          </div>
+          <CardDescription>
+            Check for new releases from GitHub automatically when connected to Wi-Fi / Internet
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                size="default"
+                onClick={onCheckUpdates}
+                disabled={updateState.status === 'checking' || updateState.status === 'downloading'}
+                className="gap-2 cursor-pointer"
+              >
+                {updateState.status === 'checking' ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin text-indigo-600" />
+                    <span>Checking for Updates...</span>
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw size={15} />
+                    <span>Check for Updates</span>
+                  </>
+                )}
+              </Button>
+
+              {updateState.status === 'available' && (
+                <Button
+                  variant="default"
+                  size="default"
+                  onClick={onDownloadUpdate}
+                  className="gap-2 bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+                >
+                  <Download size={15} />
+                  <span>Download v{updateState.version}</span>
+                </Button>
+              )}
+
+              {updateState.status === 'downloaded' && (
+                <Button
+                  variant="default"
+                  size="default"
+                  onClick={onInstallUpdate}
+                  className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
+                >
+                  <RotateCcw size={15} />
+                  <span>Restart to Update (v{updateState.version})</span>
+                </Button>
+              )}
+            </div>
+
+            <div className="text-xs font-medium">
+              {updateState.status === 'not-available' && (
+                <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
+                  <CheckCircle2 size={14} />
+                  You are on the latest version (v{appVersion})
+                </span>
+              )}
+              {updateState.status === 'downloading' && (
+                <span className="flex items-center gap-1.5 text-indigo-600 font-semibold">
+                  <Loader2 size={14} className="animate-spin" />
+                  Downloading updates... {updateState.percent || 0}%
+                </span>
+              )}
+              {updateState.status === 'dev-mode' && (
+                <span className="text-slate-500">
+                  {updateState.message}
+                </span>
+              )}
+              {updateState.status === 'error' && (
+                <span className="flex items-center gap-1.5 text-red-600">
+                  <AlertCircle size={14} />
+                  {updateState.message || 'Update check failed'}
+                </span>
+              )}
+            </div>
           </div>
         </CardContent>
       </Card>

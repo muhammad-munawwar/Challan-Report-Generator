@@ -24,5 +24,14 @@ contextBridge.exposeInMainWorld('api', {
   saveBill: (billData) => ipcRenderer.invoke('db:save-bill', billData),
   saveBills: (billsArray) => ipcRenderer.invoke('db:save-bills', billsArray),
   deleteBill: (id) => ipcRenderer.invoke('db:delete-bill', id),
-  saveCustomerProfile: (name, profile) => ipcRenderer.invoke('db:save-customer-profile', { name, profile })
+  saveCustomerProfile: (name, profile) => ipcRenderer.invoke('db:save-customer-profile', { name, profile }),
+  getAppVersion: () => ipcRenderer.invoke('app:get-version'),
+  checkForUpdates: () => ipcRenderer.invoke('updater:check'),
+  downloadUpdate: () => ipcRenderer.invoke('updater:download'),
+  installUpdate: () => ipcRenderer.invoke('updater:install'),
+  onUpdateStatus: (callback) => {
+    const listener = (_event, data) => callback(data);
+    ipcRenderer.on('updater:status', listener);
+    return () => ipcRenderer.removeListener('updater:status', listener);
+  }
 });

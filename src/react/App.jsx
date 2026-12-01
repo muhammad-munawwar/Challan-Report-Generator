@@ -12,7 +12,11 @@ import {
   AlertCircle,
   Layers,
   Sparkles,
-  Receipt
+  Receipt,
+  Download,
+  Loader2,
+  RotateCcw,
+  X
 } from 'lucide-react';
 import NewChallanForm from './NewChallanForm';
 import ChallanList from './ChallanList';
@@ -35,6 +39,50 @@ function App() {
   const [selectedCustomerReport, setSelectedCustomerReport] = useState('');
   const [isReportPreviewActive, setIsReportPreviewActive] = useState(false);
   const [toast, setToast] = useState(null);
+  const [appVersion, setAppVersion] = useState('1.0.0');
+  const [updateState, setUpdateState] = useState({ status: 'idle', percent: 0, version: '' });
+  const [updateToastDismissed, setUpdateToastDismissed] = useState(false);
+
+  useEffect(() => {
+    if (window.api && window.api.getAppVersion) {
+      window.api.getAppVersion().then((v) => {
+        if (v) setAppVersion(v);
+      }).catch(() => {});
+    }
+    if (window.api && window.api.onUpdateStatus) {
+      const unsubscribe = window.api.onUpdateStatus((data) => {
+        if (!data) return;
+        setUpdateState(data);
+        if (data.status === 'available' || data.status === 'downloading' || data.status === 'downloaded') {
+          setUpdateToastDismissed(false);
+        }
+      });
+      return unsubscribe;
+    }
+  }, []);
+
+  const handleCheckUpdates = async () => {
+    if (!window.api || !window.api.checkForUpdates) return;
+    setUpdateState({ status: 'checking' });
+    const res = await window.api.checkForUpdates();
+    if (res && res.status === 'dev-mode') {
+      setUpdateState({ status: 'dev-mode', message: res.message });
+    } else if (res && res.error) {
+      setUpdateState({ status: 'error', message: res.error });
+    }
+  };
+
+  const handleDownloadUpdate = async () => {
+    if (!window.api || !window.api.downloadUpdate) return;
+    setUpdateState((prev) => ({ ...prev, status: 'downloading', percent: 0 }));
+    await window.api.downloadUpdate();
+  };
+
+  const handleInstallUpdate = () => {
+    if (window.api && window.api.installUpdate) {
+      window.api.installUpdate();
+    }
+  };
 
   // Custom Shadcn Confirmation Modal State
   const [confirmDialog, setConfirmDialog] = useState({
@@ -627,6 +675,11 @@ function App() {
               onSaveSettings={handleSaveSettings}
               onBackup={handleBackup}
               onRestore={handleRestore}
+              appVersion={appVersion}
+              updateState={updateState}
+              onCheckUpdates={handleCheckUpdates}
+              onDownloadUpdate={handleDownloadUpdate}
+              onInstallUpdate={handleInstallUpdate}
             />
           )}
         </div>
@@ -684,6 +737,86 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* VS Code-Style Bottom-Right Auto-Update Notification */}
+      {!updateToastDismissed &&
+        (updateState.status === 'available' ||
+          updateState.status === 'downloading' ||
+          updateState.status === 'downloaded') && (
+          <div className="fixed bottom-4 right-4 z-[9999] w-80 bg-slate-900 text-white border border-slate-700 rounded-xl shadow-2xl p-3.5 no-print animate-in fade-in slide-in-from-bottom-4 duration-200">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {updateState.status === 'downloading' ? (
+                  <Loader2 size={16} className="animate-spin text-indigo-400 shrink-0" />
+                ) : updateState.status === 'downloaded' ? (
+                  <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                ) : (
+                  <Download size={16} className="text-indigo-400 shrink-0" />
+                )}
+                <div className="text-xs font-bold leading-tight">
+                  {updateState.status === 'available' &&
+                    `New Update Released (v${updateState.version})`}
+                  {updateState.status === 'downloading' &&
+                    `Downloading updates... ${updateState.percent || 0}%`}
+                  {updateState.status === 'downloaded' &&
+                    `Update Ready (v${updateState.version})`}
+                </div>
+              </div>
+              {updateState.status !== 'downloading' && (
+                <button
+                  type="button"
+                  onClick={() => setUpdateToastDismissed(true)}
+                  className="text-slate-400 hover:text-white p-0.5 rounded cursor-pointer"
+                  title="Dismiss"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            {updateState.status === 'downloading' && (
+              <div className="mt-2.5 w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div
+                  className="bg-indigo-500 h-1.5 rounded-full transition-all duration-200"
+                  style={{ width: `${updateState.percent || 0}%` }}
+                />
+              </div>
+            )}
+
+            {updateState.status === 'available' && (
+              <div className="mt-2.5 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setUpdateToastDismissed(true)}
+                  className="px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white rounded cursor-pointer"
+                >
+                  Later
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadUpdate}
+                  className="px-3 py-1 text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-md flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
+                  <Download size={12} />
+                  <span>Download</span>
+                </button>
+              </div>
+            )}
+
+            {updateState.status === 'downloaded' && (
+              <div className="mt-2.5 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={handleInstallUpdate}
+                  className="px-3 py-1 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-md flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
+                  <RotateCcw size={12} />
+                  <span>Restart to Update</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
     </div>
   );
 }
