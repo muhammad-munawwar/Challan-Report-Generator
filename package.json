@@ -10,7 +10,7 @@
     "app": "electron .",
     "package": "npm run build:ui && electron-packager . \"Challan Manager\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=sample_challans --ignore=src/react",
     "dist": "npm run build:ui && electron-builder --win",
-    "dist:win8": "npm run build:ui && electron-builder --win --x64 --ia32 -c.electronVersion=22.3.27 -c.win.artifactName=Challan-Manager-Win7-8-Setup-${version}-${arch}.${ext}",
+    "dist:win8": "npm run build:ui && electron-builder --win --x64 --ia32 --config electron-builder-win8.json",
     "release": "npm run build:ui && electron-builder --win --publish always",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

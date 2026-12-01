@@ -57,4 +57,4 @@ jobs:
       - name: Publish Win 7/8/8.1 Installers (x64 & ia32)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win --x64 --ia32 --publish always -c.electronVersion=22.3.27 '-c.win.artifactName=Challan-Manager-Win7-8-Setup-${version}-${arch}.${ext}'
+        run: npx electron-builder --win --x64 --ia32 --publish always --config electron-builder-win8.json

@@ -1,0 +1,39 @@
+{
+  "extends": null,
+  "appId": "com.mptextile.challanmanager",
+  "productName": "Challan Manager",
+  "electronVersion": "22.3.27",
+  "directories": {
+    "output": "dist-release"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "package.json",
+    "src/**/*",
+    "assets/**/*",
+    "!src/react/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64", "ia32"]
+      }
+    ],
+    "artifactName": "Challan-Manager-Win7-8-Setup-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "muhammad-munawwar",
+      "repo": "Challan-Report-Generator"
+    }
+  ]
+}
