@@ -14668,6 +14668,44 @@
   },
   "bills": [
     {
+      "id": "inv_1796111251407_0_yz07",
+      "invoiceNo": "INV-SS-1151",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "DSN : LOS ANGLES\nSTYLE : V # 67\nCLR : White & Black",
+          "quantity": "10800",
+          "unit": "PCS",
+          "rate": "19",
+          "amount": 205200,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 10800,
+      "amount": 205200,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "DSN : LOS ANGLES\nSTYLE : V # 67\nCLR : White & Black",
+      "rate": "19",
+      "customer": "SS",
+      "customerAddress": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+      "invoiceDate": "2026-11-30",
+      "terms": "Net 90",
+      "dueDate": "2027-02-28",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "Heat transfer",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-01T07:47:31.413Z"
+    },
+    {
       "id": "inv_1796015645943_0_wjap",
       "invoiceNo": "INV-NC-1102",
       "items": [
@@ -16086,6 +16124,15 @@
       "unit": "LF",
       "invoiceUnit": "LF",
       "updatedAt": "2026-11-27T06:05:42.951Z"
+    },
+    "SS": {
+      "name": "SS",
+      "address": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "SS",
+      "invoiceUnit": "SS",
+      "updatedAt": "2026-12-01T07:41:17.239Z"
     }
   }
 }
