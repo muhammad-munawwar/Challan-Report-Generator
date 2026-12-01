@@ -39648,11 +39648,23 @@ Total Bills: ${res.count}`
     const handleCheckUpdates = async () => {
       if (!window.api || !window.api.checkForUpdates) return;
       setUpdateState({ status: "checking" });
-      const res = await window.api.checkForUpdates();
-      if (res && res.status === "dev-mode") {
-        setUpdateState({ status: "dev-mode", message: res.message });
-      } else if (res && res.error) {
-        setUpdateState({ status: "error", message: res.error });
+      const timeoutId = setTimeout(() => {
+        setUpdateState(
+          (prev) => prev.status === "checking" ? { status: "error", message: "Update check timed out or no GitHub Release published yet." } : prev
+        );
+      }, 15e3);
+      try {
+        const res = await window.api.checkForUpdates();
+        if (res && res.status === "dev-mode") {
+          clearTimeout(timeoutId);
+          setUpdateState({ status: "dev-mode", message: res.message });
+        } else if (res && res.error) {
+          clearTimeout(timeoutId);
+          setUpdateState({ status: "error", message: res.error });
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        setUpdateState({ status: "error", message: err.message || "Failed to check for updates" });
       }
     };
     const handleDownloadUpdate = async () => {
@@ -40052,7 +40064,7 @@ Total Bills: ${res.count}`
           item.count
         )
       );
-    }))), /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react27.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react27.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v2.1"))), /* @__PURE__ */ import_react27.default.createElement("main", { className: cn("app-main-content flex-1 flex flex-col h-screen bg-background", isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto") }, !isReportPreviewActive && /* @__PURE__ */ import_react27.default.createElement("header", { className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement(
+    }))), /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react27.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react27.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v", appVersion))), /* @__PURE__ */ import_react27.default.createElement("main", { className: cn("app-main-content flex-1 flex flex-col h-screen bg-background", isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto") }, !isReportPreviewActive && /* @__PURE__ */ import_react27.default.createElement("header", { className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement(
       Button,
       {
         variant: "outline",

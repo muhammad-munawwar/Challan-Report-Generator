@@ -64,11 +64,25 @@ function App() {
   const handleCheckUpdates = async () => {
     if (!window.api || !window.api.checkForUpdates) return;
     setUpdateState({ status: 'checking' });
-    const res = await window.api.checkForUpdates();
-    if (res && res.status === 'dev-mode') {
-      setUpdateState({ status: 'dev-mode', message: res.message });
-    } else if (res && res.error) {
-      setUpdateState({ status: 'error', message: res.error });
+    const timeoutId = setTimeout(() => {
+      setUpdateState((prev) =>
+        prev.status === 'checking'
+          ? { status: 'error', message: 'Update check timed out or no GitHub Release published yet.' }
+          : prev
+      );
+    }, 15000);
+    try {
+      const res = await window.api.checkForUpdates();
+      if (res && res.status === 'dev-mode') {
+        clearTimeout(timeoutId);
+        setUpdateState({ status: 'dev-mode', message: res.message });
+      } else if (res && res.error) {
+        clearTimeout(timeoutId);
+        setUpdateState({ status: 'error', message: res.error });
+      }
+    } catch (err) {
+      clearTimeout(timeoutId);
+      setUpdateState({ status: 'error', message: err.message || 'Failed to check for updates' });
     }
   };
 
@@ -537,7 +551,7 @@ function App() {
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="text-xs font-medium text-muted-foreground">System Ready</span>
           </div>
-          <Badge variant="outline" className="text-[10px] font-mono">v2.1</Badge>
+          <Badge variant="outline" className="text-[10px] font-mono">v{appVersion}</Badge>
         </div>
       </aside>
 
