@@ -1,6 +1,6 @@
 {
   "name": "challan-report-generator",
-  "version": "v1.0.4",
+  "version": "v1.0.6",
   "main": "main.js",
   "scripts": {
     "build:css": "tailwindcss -i src/css/input.css -o src/css/style.css --minify",
@@ -55,8 +55,7 @@
         {
           "target": "nsis",
           "arch": [
-            "x64",
-            "ia32"
+            "x64"
           ]
         }
       ],
