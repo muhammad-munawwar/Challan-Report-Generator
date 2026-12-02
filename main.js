@@ -658,19 +658,25 @@ ipcMain.handle('db:save-bill', async (event, bill) => {
     bill.id = 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
   }
 
-  // Duplicate Invoice Number Validation (scoped to same company/customer)
+  // Global Duplicate Invoice Number Validation (checks exact match OR trailing number across all companies)
   if (bill.invoiceNo) {
     const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
-    const cleanCust = String(bill.customer || '').trim().toLowerCase();
-    const dup = db.bills.find(b =>
-      b.id !== bill.id &&
-      String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
-      String(b.customer || '').trim().toLowerCase() === cleanCust
-    );
+    const numMatch = cleanInv.match(/(\d+)$/);
+    const targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
+    const dup = db.bills.find(b => {
+      if (b.id === bill.id) return false;
+      const bInv = String(b.invoiceNo || '').trim().toUpperCase();
+      if (bInv === cleanInv) return true;
+      if (targetNum !== null) {
+        const bMatch = bInv.match(/(\d+)$/);
+        if (bMatch && parseInt(bMatch[1], 10) === targetNum) return true;
+      }
+      return false;
+    });
     if (dup) {
       return {
         success: false,
-        error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'this customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+        error: `Invoice number "${bill.invoiceNo}" conflicts with existing "${dup.invoiceNo}" for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
       };
     }
   }
@@ -712,32 +718,34 @@ ipcMain.handle('db:save-bills', async (event, billsArray) => {
   const db = readDatabase();
   db.bills = db.bills || [];
 
-  // Duplicate Invoice Number Validation for entire batch (scoped to same company/customer)
+  // Global Duplicate Invoice Number Validation for entire batch (exact match OR trailing number)
   for (let i = 0; i < (billsArray || []).length; i++) {
     const bill = billsArray[i];
     if (bill.invoiceNo) {
       const cleanInv = String(bill.invoiceNo).trim().toUpperCase();
-      const cleanCust = String(bill.customer || '').trim().toLowerCase();
-      const dup = db.bills.find(b =>
-        b.id !== bill.id &&
-        String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
-        String(b.customer || '').trim().toLowerCase() === cleanCust
-      );
+      const numMatch = cleanInv.match(/(\d+)$/);
+      const targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
+      const isSameInvOrNum = (otherInv) => {
+        const oInv = String(otherInv || '').trim().toUpperCase();
+        if (oInv === cleanInv) return true;
+        if (targetNum !== null) {
+          const oMatch = oInv.match(/(\d+)$/);
+          if (oMatch && parseInt(oMatch[1], 10) === targetNum) return true;
+        }
+        return false;
+      };
+      const dup = db.bills.find(b => b.id !== bill.id && isSameInvOrNum(b.invoiceNo));
       if (dup) {
         return {
           success: false,
-          error: `Invoice number "${bill.invoiceNo}" already exists for ${dup.customer || 'this customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
+          error: `Invoice number "${bill.invoiceNo}" conflicts with existing "${dup.invoiceNo}" for ${dup.customer || 'another customer'} (${dup.invoiceDate || ''})! Duplicate invoice cannot be saved.`
         };
       }
-      const queueDup = billsArray.find((b, idx) =>
-        idx !== i &&
-        String(b.invoiceNo || '').trim().toUpperCase() === cleanInv &&
-        String(b.customer || '').trim().toLowerCase() === cleanCust
-      );
+      const queueDup = billsArray.find((b, idx) => idx !== i && isSameInvOrNum(b.invoiceNo));
       if (queueDup) {
         return {
           success: false,
-          error: `Duplicate invoice number "${bill.invoiceNo}" found multiple times for ${bill.customer || 'this customer'} in this batch!`
+          error: `Duplicate invoice number "${bill.invoiceNo}" found multiple times in this batch!`
         };
       }
     }

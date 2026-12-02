@@ -64,45 +64,24 @@ export function suggestUnitFromCustomerName(name) {
 }
 
 /**
- * Calculates the next sequential invoice number for a specific company / customer.
- * Starts strictly at 1151 for each company/unit code.
- * Pattern: INV-{UNIT}-{NUMBER} (e.g. INV-SI-1151, INV-SS-1151)
+ * Calculates the next sequential invoice number globally across ALL companies.
+ * Starts strictly at 1151, and uses the selected company's unit prefix: INV-{UNIT}-{NUMBER}.
  */
 export function getNextInvoiceNoForCustomer(customerName, customerProfiles = {}, savedBills = []) {
-  const START_NUM = 1151;
-  if (!customerName || !String(customerName).trim()) {
-    return `INV-${START_NUM}`;
-  }
-
-  const trimmedCust = String(customerName).trim();
-  const prof = customerProfiles[trimmedCust] || {};
+  const START_NUM = 1200;
+  const trimmedCust = customerName ? String(customerName).trim() : '';
+  const prof = trimmedCust ? (customerProfiles[trimmedCust] || {}) : {};
   const unit = String(prof.unit || prof.invoiceUnit || '').trim().toUpperCase();
-
   const prefix = unit ? `INV-${unit}-` : 'INV-';
 
   let maxNum = 0;
   (savedBills || []).forEach(b => {
     const inv = String(b.invoiceNo || '').trim();
-    if (unit) {
-      // Must match INV-{unit}-{number} (e.g. INV-SI-1151)
-      const regex = new RegExp(`^INV-${unit}-(\\d+)`, 'i');
-      const match = inv.match(regex);
-      if (match) {
-        const num = parseInt(match[1], 10);
-        if (!isNaN(num) && num > maxNum) {
-          maxNum = num;
-        }
-      }
-    } else {
-      // If customer has no unit code, match bills belonging to this specific customer
-      if (b.customer && b.customer.trim().toLowerCase() === trimmedCust.toLowerCase()) {
-        const match = inv.match(/(\d+)$/);
-        if (match) {
-          const num = parseInt(match[1], 10);
-          if (!isNaN(num) && num > maxNum) {
-            maxNum = num;
-          }
-        }
+    const match = inv.match(/(\d+)$/);
+    if (match) {
+      const num = parseInt(match[1], 10);
+      if (!isNaN(num) && num > maxNum) {
+        maxNum = num;
       }
     }
   });
@@ -112,16 +91,23 @@ export function getNextInvoiceNoForCustomer(customerName, customerProfiles = {},
 }
 
 /**
- * Checks if an invoice number already exists in saved bills for a different bill ID.
- * Returns the conflicting bill object or null.
+ * Checks if an invoice number (or its trailing numeric sequence) already exists globally
+ * in saved bills for a different bill ID (e.g. INV-SI-1200 vs INV-NC-1200).
  */
-export function checkDuplicateInvoiceNo(invoiceNo, billId, savedBills = [], customerName = null) {
+export function checkDuplicateInvoiceNo(invoiceNo, billId, savedBills = []) {
   if (!invoiceNo || !String(invoiceNo).trim()) return null;
   const clean = String(invoiceNo).trim().toUpperCase();
-  const cleanCust = customerName ? String(customerName).trim().toLowerCase() : null;
+  const numMatch = clean.match(/(\d+)$/);
+  const targetNum = numMatch ? parseInt(numMatch[1], 10) : null;
+
   return (savedBills || []).find(b => {
     if (billId && b.id === billId) return false;
-    if (cleanCust !== null && String(b.customer || '').trim().toLowerCase() !== cleanCust) return false;
-    return String(b.invoiceNo || '').trim().toUpperCase() === clean;
+    const bInv = String(b.invoiceNo || '').trim().toUpperCase();
+    if (bInv === clean) return true;
+    if (targetNum !== null) {
+      const bMatch = bInv.match(/(\d+)$/);
+      if (bMatch && parseInt(bMatch[1], 10) === targetNum) return true;
+    }
+    return false;
   }) || null;
 }

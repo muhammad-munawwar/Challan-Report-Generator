@@ -7,7 +7,7 @@
     "phone": "021-36993159 / 36991224",
     "defaultPreparedBy": "Muhammad Munawwar",
     "nextSerial": "0976",
-    "nextInvoiceNo": "INV-LS-1152",
+    "nextInvoiceNo": "INV-CAP-1204",
     "companyBilling": {
       "name": "Modern Screen Printing",
       "companyId": "MSP",
@@ -14668,6 +14668,197 @@
   },
   "bills": [
     {
+      "id": "inv_1796195955966_0_qgbe",
+      "invoiceNo": "INV-CAP-1203",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Label \nDesign : Pearls Collection\nSize  : 36 to 44\nColor : Gray\nRefrence No: 17/10/2026",
+          "quantity": "35850",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 53775,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1796195795572_r9rh",
+          "itemDescription": "Item : Label \nDesign : Pearls Collection\nAdditional ",
+          "quantity": "2900",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 4350,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1796195921765_f8ql",
+          "itemDescription": "Item : Sizer Patch",
+          "quantity": "2400",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 3600,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 41150,
+      "amount": 61725,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Label \nDesign : Pearls Collection\nSize  : 36 to 44\nColor : Gray\nRefrence No: 17/10/2026\n---\nItem : Label \nDesign : Pearls Collection\nAdditional \n---\nItem : Sizer Patch",
+      "rate": "Multiple",
+      "customer": "Creative Apparels",
+      "customerAddress": "Karachi\nSind\nPakistan",
+      "invoiceDate": "2026-12-02",
+      "terms": "Net 90",
+      "dueDate": "2027-03-02",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-02T07:19:15.971Z",
+      "updatedAt": "2026-12-02T07:20:35.168Z"
+    },
+    {
+      "id": "inv_1796194962388_0_w0rt",
+      "invoiceNo": "INV-BT-1202",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Label \nDesign : Panda\nSize  : 2/3 to 18/24\nColor : Black\nRefrence No: 22/10/2026",
+          "quantity": "7500",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 11250,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1796194746210_jw5w",
+          "itemDescription": "Item : Label \nDesign : Panda\nSize  : 0/3 to 9/12\nColor : White & Black\nRefrence No: 29/10/2026",
+          "quantity": "6000",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 9000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 13500,
+      "amount": 20250,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Label \nDesign : Panda\nSize  : 2/3 to 18/24\nColor : Black\nRefrence No: 22/10/2026\n---\nItem : Label \nDesign : Panda\nSize  : 0/3 to 9/12\nColor : White & Black\nRefrence No: 29/10/2026",
+      "rate": "Multiple",
+      "customer": "Billal Tex",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-10-29",
+      "terms": "Net 90",
+      "dueDate": "2027-01-27",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-02T07:02:42.393Z"
+    },
+    {
+      "id": "inv_1796194090489_0_ba0e",
+      "invoiceNo": "INV-BT-1201",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Label\nDesign : Panda \nSize : 2/3 To 13/14\nColor : White & Black\nRefrence No : 29/9/26 ",
+          "quantity": "21000",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 31500,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1796193895131_58ns",
+          "itemDescription": "Item : Label\nDesign : Panda \nSize : 2/3 To 18/24\nColor : White & Black",
+          "quantity": "15000",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 22500,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 36000,
+      "amount": 54000,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Label\nDesign : Panda \nSize : 2/3 To 13/14\nColor : White & Black\nRefrence No : 29/9/26 \n---\nItem : Label\nDesign : Panda \nSize : 2/3 To 18/24\nColor : White & Black",
+      "rate": "Multiple",
+      "customer": "Billal Tex",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-09-25",
+      "terms": "Net 90",
+      "dueDate": "2026-12-24",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-02T06:48:10.493Z",
+      "updatedAt": "2026-12-02T06:49:20.500Z"
+    },
+    {
+      "id": "inv_1796193133170_0_xih3",
+      "invoiceNo": "INV-CA-1200",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Label\nDesign : 95% COTTON x  5% SPANDEX\nColor : White & Black",
+          "quantity": "10000",
+          "unit": "PCS",
+          "rate": "1.5",
+          "amount": 15000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 10000,
+      "amount": 15000,
+      "unit": "PCS",
+      "notes": "Thanks for your business.Challan Number: 0648",
+      "selectedChallans": [],
+      "itemDescription": "Item : Label\nDesign : 95% COTTON x  5% SPANDEX\nColor : White & Black",
+      "rate": "1.5",
+      "customer": "CAMBRIDGE",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-09-25",
+      "terms": "Net 90",
+      "dueDate": "2026-12-24",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-02T06:32:13.174Z",
+      "updatedAt": "2026-12-02T06:32:54.949Z"
+    },
+    {
       "id": "inv_1796111251407_0_yz07",
       "invoiceNo": "INV-SS-1151",
       "items": [
@@ -16133,6 +16324,33 @@
       "unit": "SS",
       "invoiceUnit": "SS",
       "updatedAt": "2026-12-01T07:41:17.239Z"
+    },
+    "CAMBRIDGE": {
+      "name": "CAMBRIDGE",
+      "address": "Karachi\nSindh\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "CA",
+      "invoiceUnit": "CA",
+      "updatedAt": "2026-12-02T06:20:13.045Z"
+    },
+    "Billal Tex": {
+      "name": "Billal Tex",
+      "address": "Karachi\nSindh\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "BT",
+      "invoiceUnit": "BT",
+      "updatedAt": "2026-12-02T06:43:07.451Z"
+    },
+    "Creative Apparels": {
+      "name": "Creative Apparels",
+      "address": "Karachi\nSind\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "CAP",
+      "invoiceUnit": "CAP",
+      "updatedAt": "2026-12-02T07:20:31.590Z"
     }
   }
 }
