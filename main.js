@@ -1486,7 +1486,7 @@ ipcMain.handle('updater:download', async () => {
 });
 
 ipcMain.handle('updater:install', () => {
-  autoUpdater.quitAndInstall(false, true);
+  autoUpdater.quitAndInstall(true, true);
 });
 
 app.whenReady().then(() => {
