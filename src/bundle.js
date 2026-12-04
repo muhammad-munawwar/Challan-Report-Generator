@@ -34837,7 +34837,7 @@ Total separate PDFs generated: ${res.count}`
               },
               isDuplicate ? "DUPLICATE COPY" : "ORIGINAL (REAL)"
             ))),
-            /* @__PURE__ */ import_react18.default.createElement("div", { className: "invoice-a4-page shadow-2xl" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-between items-start pb-4" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col items-start w-[52%]" }, /* @__PURE__ */ import_react18.default.createElement(
+            /* @__PURE__ */ import_react18.default.createElement("div", { className: "invoice-a4-page shadow-2xl" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "report-top-section" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex justify-between items-start pb-2" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex flex-col items-start w-[52%]" }, /* @__PURE__ */ import_react18.default.createElement(
               "img",
               {
                 src: "assets/logo.png",
@@ -35017,10 +35017,10 @@ Total separate PDFs generated: ${res.count}`
                   val
                 )
               }
-            ))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-3" }, /* @__PURE__ */ import_react18.default.createElement("table", { className: "invoice-table" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement(
+            ))))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-1" }, /* @__PURE__ */ import_react18.default.createElement("table", { className: "invoice-table" }, /* @__PURE__ */ import_react18.default.createElement("thead", null, /* @__PURE__ */ import_react18.default.createElement("tr", null, /* @__PURE__ */ import_react18.default.createElement(
               "th",
               {
-                style: { width: "40px", textAlign: "center" }
+                style: { width: "50px", textAlign: "center" }
               },
               "#"
             ), /* @__PURE__ */ import_react18.default.createElement("th", { style: { textAlign: "left" } }, "Item & Description"), /* @__PURE__ */ import_react18.default.createElement(
@@ -35029,7 +35029,7 @@ Total separate PDFs generated: ${res.count}`
                 style: { width: "120px", textAlign: "right" }
               },
               "Qty"
-            ), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "90px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react18.default.createElement(
+            ), /* @__PURE__ */ import_react18.default.createElement("th", { style: { width: "85px", textAlign: "right" } }, "Rate"), /* @__PURE__ */ import_react18.default.createElement(
               "th",
               {
                 style: { width: "120px", textAlign: "right" }
@@ -35041,7 +35041,9 @@ Total separate PDFs generated: ${res.count}`
                 {
                   style: {
                     textAlign: "center",
-                    fontWeight: "semibold"
+                    fontWeight: "bold",
+                    borderRight: "1px solid #bcbec1",
+                    borderLeft: "1px solid #bcbec1"
                   }
                 },
                 /* @__PURE__ */ import_react18.default.createElement(
@@ -35051,13 +35053,13 @@ Total separate PDFs generated: ${res.count}`
                     value: itemIdx + 1
                   }
                 )
-              ), /* @__PURE__ */ import_react18.default.createElement("td", null, /* @__PURE__ */ import_react18.default.createElement(
+              ), /* @__PURE__ */ import_react18.default.createElement("td", { className: "border-r border-[#bcbec1]" }, /* @__PURE__ */ import_react18.default.createElement(
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemDesc_${itemIdx}`,
                   value: item.itemDescription || "",
                   as: "div",
-                  className: "font-mono text-xs font-semibold text-slate-900 whitespace-pre-line leading-relaxed",
+                  className: "font-mono text-xs font-semibold text-slate-900 whitespace-pre-line ",
                   onValueChange: (val) => {
                     handleUpdateItemField(
                       billIndex,
@@ -35067,7 +35069,7 @@ Total separate PDFs generated: ${res.count}`
                     );
                   }
                 }
-              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "qty-col" }, /* @__PURE__ */ import_react18.default.createElement(
+              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "qty-col border-r border-[#bcbec1]" }, /* @__PURE__ */ import_react18.default.createElement(
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemQty_${itemIdx}`,
@@ -35085,7 +35087,7 @@ Total separate PDFs generated: ${res.count}`
                     );
                   }
                 }
-              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "rate-col" }, /* @__PURE__ */ import_react18.default.createElement(
+              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "rate-col border-r border-[#bcbec1]" }, /* @__PURE__ */ import_react18.default.createElement(
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemRate_${itemIdx}`,
@@ -35103,7 +35105,7 @@ Total separate PDFs generated: ${res.count}`
                     );
                   }
                 }
-              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "amount-col" }, /* @__PURE__ */ import_react18.default.createElement(
+              )), /* @__PURE__ */ import_react18.default.createElement("td", { className: "amount-col border-r border-[#bcbec1]" }, /* @__PURE__ */ import_react18.default.createElement(
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemAmount_${itemIdx}`,
@@ -39608,14 +39610,24 @@ Total Bills: ${res.count}`
   // src/react/App.jsx
   function App() {
     const [activeTab, setActiveTab] = (0, import_react27.useState)("new");
-    const [db, setDb] = (0, import_react27.useState)({ settings: {}, customers: [], challans: [], suppliers: [], supplierEntries: [] });
+    const [db, setDb] = (0, import_react27.useState)({
+      settings: {},
+      customers: [],
+      challans: [],
+      suppliers: [],
+      supplierEntries: []
+    });
     const [editingChallan, setEditingChallan] = (0, import_react27.useState)(null);
     const [viewingSlip, setViewingSlip] = (0, import_react27.useState)(null);
     const [selectedCustomerReport, setSelectedCustomerReport] = (0, import_react27.useState)("");
     const [isReportPreviewActive, setIsReportPreviewActive] = (0, import_react27.useState)(false);
     const [toast, setToast] = (0, import_react27.useState)(null);
     const [appVersion, setAppVersion] = (0, import_react27.useState)("1.0.0");
-    const [updateState, setUpdateState] = (0, import_react27.useState)({ status: "idle", percent: 0, version: "" });
+    const [updateState, setUpdateState] = (0, import_react27.useState)({
+      status: "idle",
+      percent: 0,
+      version: ""
+    });
     const [updateToastDismissed, setUpdateToastDismissed] = (0, import_react27.useState)(false);
     (0, import_react27.useEffect)(() => {
       if (window.api && window.api.getAppVersion) {
@@ -39640,7 +39652,10 @@ Total Bills: ${res.count}`
       setUpdateState({ status: "checking" });
       const timeoutId = setTimeout(() => {
         setUpdateState(
-          (prev) => prev.status === "checking" ? { status: "error", message: "Update check timed out or no GitHub Release published yet." } : prev
+          (prev) => prev.status === "checking" ? {
+            status: "error",
+            message: "Update check timed out or no GitHub Release published yet."
+          } : prev
         );
       }, 15e3);
       try {
@@ -39654,7 +39669,10 @@ Total Bills: ${res.count}`
         }
       } catch (err) {
         clearTimeout(timeoutId);
-        setUpdateState({ status: "error", message: err.message || "Failed to check for updates" });
+        setUpdateState({
+          status: "error",
+          message: err.message || "Failed to check for updates"
+        });
       }
     };
     const handleDownloadUpdate = async () => {
@@ -39803,7 +39821,9 @@ Total Bills: ${res.count}`
             const isArr = Array.isArray(entry);
             const count = isArr ? entry.length : 1;
             const sName = isArr ? entry[0]?.supplierName || "supplier" : entry.supplierName || "supplier";
-            showToast(count > 1 ? `${count} inward entries saved for ${sName}!` : `Supplier entry saved for ${sName}!`);
+            showToast(
+              count > 1 ? `${count} inward entries saved for ${sName}!` : `Supplier entry saved for ${sName}!`
+            );
             await loadData();
             return res;
           }
@@ -40008,24 +40028,76 @@ Total Bills: ${res.count}`
       }
     };
     const titles = {
-      new: { title: "Delivery Challan / Gate Pass", subtitle: "Create, print, and record outward dispatch challans" },
-      list: { title: "All Delivery Challans", subtitle: "Search, filter, view, edit, and reprint recorded slips" },
-      bills: { title: "Customer Bills & Invoices Generator", subtitle: "Item-wise monthly billing, batch invoices, and A4 print engine" },
-      reports: { title: "Customer Statements & Reports", subtitle: "Comprehensive statements with amounts and landscape PDF/Print" },
-      customers: { title: "Customer & Party Directory", subtitle: "Manage customers and view their delivery history" },
-      suppliers: { title: "Suppliers & Mal Inward Management", subtitle: "Track purchases, weights/units, payments, and print khata reports" },
-      settings: { title: "Settings & Data Backup", subtitle: "Company header configuration and local database management" }
+      new: {
+        title: "Delivery Challan / Gate Pass",
+        subtitle: "Create, print, and record outward dispatch challans"
+      },
+      list: {
+        title: "All Delivery Challans",
+        subtitle: "Search, filter, view, edit, and reprint recorded slips"
+      },
+      bills: {
+        title: "Customer Bills & Invoices Generator",
+        subtitle: "Item-wise monthly billing, batch invoices, and A4 print engine"
+      },
+      reports: {
+        title: "Customer Statements & Reports",
+        subtitle: "Comprehensive statements with amounts and landscape PDF/Print"
+      },
+      customers: {
+        title: "Customer & Party Directory",
+        subtitle: "Manage customers and view their delivery history"
+      },
+      suppliers: {
+        title: "Suppliers & Mal Inward Management",
+        subtitle: "Track purchases, weights/units, payments, and print khata reports"
+      },
+      settings: {
+        title: "Settings & Data Backup",
+        subtitle: "Company header configuration and local database management"
+      }
     };
     const navItems = [
       { id: "new", label: "New Challan", icon: CirclePlus },
-      { id: "list", label: "All Challans", icon: FileText, count: db.challans?.length },
-      { id: "bills", label: "Bill Generator", icon: Receipt, count: db.bills?.length },
+      {
+        id: "list",
+        label: "All Challans",
+        icon: FileText,
+        count: db.challans?.length
+      },
+      {
+        id: "bills",
+        label: "Bill Generator",
+        icon: Receipt,
+        count: db.bills?.length
+      },
       { id: "reports", label: "Reports & Print", icon: ChartColumn },
-      { id: "customers", label: "Customers / Parties", icon: Users, count: db.customers?.length },
-      { id: "suppliers", label: "Suppliers & Khata", icon: Truck, count: db.suppliers?.length },
+      {
+        id: "customers",
+        label: "Customers / Parties",
+        icon: Users,
+        count: db.customers?.length
+      },
+      {
+        id: "suppliers",
+        label: "Suppliers & Khata",
+        icon: Truck,
+        count: db.suppliers?.length
+      },
       { id: "settings", label: "Settings & Backup", icon: Settings }
     ];
-    return /* @__PURE__ */ import_react27.default.createElement("div", { className: "app-layout-root flex h-screen w-screen overflow-hidden bg-background" }, /* @__PURE__ */ import_react27.default.createElement("aside", { className: "app-sidebar no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-5 border-b border-border flex items-center gap-3" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "h-10 w-10 rounded-xl bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-primary/20" }, "MP"), /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h1", { className: "text-sm font-bold text-foreground leading-tight tracking-tight" }, "Challan Manager"), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-[11px] text-muted-foreground font-medium" }, "Textile & Printing"))), /* @__PURE__ */ import_react27.default.createElement("nav", { className: "p-3 space-y-1" }, navItems.map((item) => {
+    return /* @__PURE__ */ import_react27.default.createElement("div", { className: "app-layout-root flex h-screen w-screen overflow-hidden bg-background" }, /* @__PURE__ */ import_react27.default.createElement("aside", { className: "app-sidebar no-print w-64 border-r border-border bg-card flex flex-col justify-between h-screen shrink-0 select-none" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex flex-col" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-5 border-b border-border flex items-center gap-3" }, /* @__PURE__ */ import_react27.default.createElement(
+      "img",
+      {
+        src: "assets/sidebar-logo.png",
+        alt: "Vantix ChallanFlow",
+        className: "h-11 w-11 rounded-lg object-contain border border-slate-200 bg-gray-100 shrink-0",
+        onError: (e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = "../assets/sidebar-logo.png";
+        }
+      }
+    ), /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h1", { className: "text-sm font-bold text-foreground leading-tight tracking-tight" }, "Vantix ChallanFlow"), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-[11px] text-muted-foreground font-medium" }, "by Vantix Dev"))), /* @__PURE__ */ import_react27.default.createElement("nav", { className: "p-3 space-y-1" }, navItems.map((item) => {
       const Icon2 = item.icon;
       const isActive = activeTab === item.id;
       return /* @__PURE__ */ import_react27.default.createElement(
@@ -40042,7 +40114,13 @@ Total Bills: ${res.count}`
             isActive ? "bg-primary text-primary-foreground shadow-xs font-bold" : "text-muted-foreground hover:bg-accent hover:text-foreground"
           )
         },
-        /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react27.default.createElement(Icon2, { size: 16, className: isActive ? "text-primary-foreground" : "text-muted-foreground" }), /* @__PURE__ */ import_react27.default.createElement("span", null, item.label)),
+        /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react27.default.createElement(
+          Icon2,
+          {
+            size: 16,
+            className: isActive ? "text-primary-foreground" : "text-muted-foreground"
+          }
+        ), /* @__PURE__ */ import_react27.default.createElement("span", null, item.label)),
         item.count !== void 0 && item.count > 0 && /* @__PURE__ */ import_react27.default.createElement(
           "span",
           {
@@ -40054,125 +40132,132 @@ Total Bills: ${res.count}`
           item.count
         )
       );
-    }))), /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react27.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react27.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v", appVersion))), /* @__PURE__ */ import_react27.default.createElement("main", { className: cn("app-main-content flex-1 flex flex-col h-screen bg-background", isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto") }, !isReportPreviewActive && /* @__PURE__ */ import_react27.default.createElement("header", { className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4" }, /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle)), /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement(
-      Button,
+    }))), /* @__PURE__ */ import_react27.default.createElement("div", { className: "p-4 border-t border-border flex items-center justify-between bg-muted/20" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ import_react27.default.createElement("span", { className: "h-2 w-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ import_react27.default.createElement("span", { className: "text-xs font-medium text-muted-foreground" }, "System Ready")), /* @__PURE__ */ import_react27.default.createElement(Badge, { variant: "outline", className: "text-[10px] font-mono" }, "v", appVersion))), /* @__PURE__ */ import_react27.default.createElement(
+      "main",
       {
-        variant: "outline",
-        size: "sm",
-        onClick: () => {
-          setEditingChallan(null);
-          setActiveTab("new");
-          setIsReportPreviewActive(false);
-        }
+        className: cn(
+          "app-main-content flex-1 flex flex-col h-screen bg-background",
+          isReportPreviewActive ? "overflow-hidden" : "overflow-y-auto"
+        )
       },
-      /* @__PURE__ */ import_react27.default.createElement(Plus, { size: 14 }),
-      /* @__PURE__ */ import_react27.default.createElement("span", null, "New Challan")
-    ), /* @__PURE__ */ import_react27.default.createElement(
-      Button,
-      {
-        variant: "default",
-        size: "sm",
-        onClick: () => {
-          setActiveTab("reports");
-          setIsReportPreviewActive(false);
-        }
-      },
-      /* @__PURE__ */ import_react27.default.createElement(ChartColumn, { size: 14 }),
-      /* @__PURE__ */ import_react27.default.createElement("span", null, "Reports")
-    ))), /* @__PURE__ */ import_react27.default.createElement("div", { className: cn("app-content-view flex-1 min-h-0 flex flex-col", isReportPreviewActive ? "p-0 h-full overflow-hidden" : "p-6") }, activeTab === "new" && /* @__PURE__ */ import_react27.default.createElement(
-      NewChallanForm,
-      {
-        initialChallan: editingChallan,
-        customers: db.customers || [],
-        challans: db.challans || [],
-        settings: db.settings || {},
-        onSave: handleSaveChallan,
-        onCancelEdit: () => setEditingChallan(null)
-      }
-    ), activeTab === "list" && /* @__PURE__ */ import_react27.default.createElement(
-      ChallanList,
-      {
-        challans: db.challans || [],
-        customers: db.customers || [],
-        settings: db.settings || {},
-        onSaveChallan: handleSaveChallan,
-        onEdit: (challan) => {
-          setEditingChallan(challan);
-          setActiveTab("new");
+      !isReportPreviewActive && /* @__PURE__ */ import_react27.default.createElement(
+        "header",
+        {
+          className: "app-top-header no-print sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/90 backdrop-blur-md px-6 py-4 pr-36 select-none",
+          style: { WebkitAppRegion: "drag" }
         },
-        onDelete: handleDeleteChallan,
-        onViewSlip: (challan) => setViewingSlip(challan)
-      }
-    ), activeTab === "reports" && /* @__PURE__ */ import_react27.default.createElement(
-      Reports,
-      {
-        challans: db.challans || [],
-        customers: db.customers || [],
-        settings: db.settings || {},
-        selectedCustomer: selectedCustomerReport,
-        onSelectCustomer: (cust) => setSelectedCustomerReport(cust),
-        onViewSlip: (challan) => setViewingSlip(challan),
-        onPreviewToggle: (active) => setIsReportPreviewActive(active)
-      }
-    ), activeTab === "bills" && /* @__PURE__ */ import_react27.default.createElement(
-      BillGenerator,
-      {
-        customers: db.customers || [],
-        customerProfiles: db.customerProfiles || {},
-        challans: db.challans || [],
-        savedBills: db.bills || [],
-        settings: db.settings || {},
-        onSaveBill: handleSaveBill,
-        onSaveBills: handleSaveBills,
-        onDeleteBill: handleDeleteBill,
-        onSaveCustomerProfile: handleSaveCustomerProfile,
-        onPreviewToggle: (active) => setIsReportPreviewActive(active)
-      }
-    ), activeTab === "customers" && /* @__PURE__ */ import_react27.default.createElement(
-      Customers,
-      {
-        customers: db.customers || [],
-        customerProfiles: db.customerProfiles || {},
-        challans: db.challans || [],
-        onAddCustomer: handleAddCustomer,
-        onDeleteCustomer: handleDeleteCustomer,
-        onViewStatement: (cust) => {
-          setSelectedCustomerReport(cust);
-          setActiveTab("reports");
+        /* @__PURE__ */ import_react27.default.createElement("div", null, /* @__PURE__ */ import_react27.default.createElement("h2", { className: "text-lg font-bold text-foreground tracking-tight" }, titles[activeTab]?.title), /* @__PURE__ */ import_react27.default.createElement("p", { className: "text-xs text-muted-foreground mt-0.5" }, titles[activeTab]?.subtitle))
+      ),
+      /* @__PURE__ */ import_react27.default.createElement(
+        "div",
+        {
+          className: cn(
+            "app-content-view flex-1 min-h-0 flex flex-col",
+            isReportPreviewActive ? "p-0 h-full overflow-hidden" : "p-6"
+          )
         },
-        onSaveCustomerProfile: handleSaveCustomerProfile
-      }
-    ), activeTab === "suppliers" && /* @__PURE__ */ import_react27.default.createElement(
-      SupplierModule,
-      {
-        suppliers: db.suppliers || [],
-        supplierEntries: db.supplierEntries || [],
-        supplierProfiles: db.supplierProfiles || {},
-        banks: db.banks || [],
-        settings: db.settings || {},
-        onSaveEntry: handleSaveSupplierEntry,
-        onDeleteEntry: handleDeleteSupplierEntry,
-        onAddSupplier: handleAddSupplier,
-        onDeleteSupplier: handleDeleteSupplier,
-        onSaveSupplierProfile: handleSaveSupplierProfile,
-        onSaveBank: handleSaveBank,
-        onDeleteBank: handleDeleteBank,
-        onPreviewToggle: (active) => setIsReportPreviewActive(active)
-      }
-    ), activeTab === "settings" && /* @__PURE__ */ import_react27.default.createElement(
-      Settings2,
-      {
-        settings: db.settings || {},
-        onSaveSettings: handleSaveSettings,
-        onBackup: handleBackup,
-        onRestore: handleRestore,
-        appVersion,
-        updateState,
-        onCheckUpdates: handleCheckUpdates,
-        onDownloadUpdate: handleDownloadUpdate,
-        onInstallUpdate: handleInstallUpdate
-      }
-    ))), viewingSlip && /* @__PURE__ */ import_react27.default.createElement(
+        activeTab === "new" && /* @__PURE__ */ import_react27.default.createElement(
+          NewChallanForm,
+          {
+            initialChallan: editingChallan,
+            customers: db.customers || [],
+            challans: db.challans || [],
+            settings: db.settings || {},
+            onSave: handleSaveChallan,
+            onCancelEdit: () => setEditingChallan(null)
+          }
+        ),
+        activeTab === "list" && /* @__PURE__ */ import_react27.default.createElement(
+          ChallanList,
+          {
+            challans: db.challans || [],
+            customers: db.customers || [],
+            settings: db.settings || {},
+            onSaveChallan: handleSaveChallan,
+            onEdit: (challan) => {
+              setEditingChallan(challan);
+              setActiveTab("new");
+            },
+            onDelete: handleDeleteChallan,
+            onViewSlip: (challan) => setViewingSlip(challan)
+          }
+        ),
+        activeTab === "reports" && /* @__PURE__ */ import_react27.default.createElement(
+          Reports,
+          {
+            challans: db.challans || [],
+            customers: db.customers || [],
+            settings: db.settings || {},
+            selectedCustomer: selectedCustomerReport,
+            onSelectCustomer: (cust) => setSelectedCustomerReport(cust),
+            onViewSlip: (challan) => setViewingSlip(challan),
+            onPreviewToggle: (active) => setIsReportPreviewActive(active)
+          }
+        ),
+        activeTab === "bills" && /* @__PURE__ */ import_react27.default.createElement(
+          BillGenerator,
+          {
+            customers: db.customers || [],
+            customerProfiles: db.customerProfiles || {},
+            challans: db.challans || [],
+            savedBills: db.bills || [],
+            settings: db.settings || {},
+            onSaveBill: handleSaveBill,
+            onSaveBills: handleSaveBills,
+            onDeleteBill: handleDeleteBill,
+            onSaveCustomerProfile: handleSaveCustomerProfile,
+            onPreviewToggle: (active) => setIsReportPreviewActive(active)
+          }
+        ),
+        activeTab === "customers" && /* @__PURE__ */ import_react27.default.createElement(
+          Customers,
+          {
+            customers: db.customers || [],
+            customerProfiles: db.customerProfiles || {},
+            challans: db.challans || [],
+            onAddCustomer: handleAddCustomer,
+            onDeleteCustomer: handleDeleteCustomer,
+            onViewStatement: (cust) => {
+              setSelectedCustomerReport(cust);
+              setActiveTab("reports");
+            },
+            onSaveCustomerProfile: handleSaveCustomerProfile
+          }
+        ),
+        activeTab === "suppliers" && /* @__PURE__ */ import_react27.default.createElement(
+          SupplierModule,
+          {
+            suppliers: db.suppliers || [],
+            supplierEntries: db.supplierEntries || [],
+            supplierProfiles: db.supplierProfiles || {},
+            banks: db.banks || [],
+            settings: db.settings || {},
+            onSaveEntry: handleSaveSupplierEntry,
+            onDeleteEntry: handleDeleteSupplierEntry,
+            onAddSupplier: handleAddSupplier,
+            onDeleteSupplier: handleDeleteSupplier,
+            onSaveSupplierProfile: handleSaveSupplierProfile,
+            onSaveBank: handleSaveBank,
+            onDeleteBank: handleDeleteBank,
+            onPreviewToggle: (active) => setIsReportPreviewActive(active)
+          }
+        ),
+        activeTab === "settings" && /* @__PURE__ */ import_react27.default.createElement(
+          Settings2,
+          {
+            settings: db.settings || {},
+            onSaveSettings: handleSaveSettings,
+            onBackup: handleBackup,
+            onRestore: handleRestore,
+            appVersion,
+            updateState,
+            onCheckUpdates: handleCheckUpdates,
+            onDownloadUpdate: handleDownloadUpdate,
+            onInstallUpdate: handleInstallUpdate
+          }
+        )
+      )
+    ), viewingSlip && /* @__PURE__ */ import_react27.default.createElement(
       SlipModal,
       {
         challan: viewingSlip,
@@ -40212,7 +40297,19 @@ Total Bills: ${res.count}`
       },
       toast.type === "success" ? /* @__PURE__ */ import_react27.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react27.default.createElement(CircleAlert, { size: 16, className: "text-white shrink-0" }),
       /* @__PURE__ */ import_react27.default.createElement("span", null, toast.message)
-    )), !updateToastDismissed && (updateState.status === "available" || updateState.status === "downloading" || updateState.status === "downloaded") && /* @__PURE__ */ import_react27.default.createElement("div", { className: "fixed bottom-4 right-4 z-[9999] w-80 bg-slate-900 text-white border border-slate-700 rounded-xl shadow-2xl p-3.5 no-print animate-in fade-in slide-in-from-bottom-4 duration-200" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-start justify-between gap-2" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, updateState.status === "downloading" ? /* @__PURE__ */ import_react27.default.createElement(LoaderCircle, { size: 16, className: "animate-spin text-indigo-400 shrink-0" }) : updateState.status === "downloaded" ? /* @__PURE__ */ import_react27.default.createElement(CircleCheck, { size: 16, className: "text-emerald-400 shrink-0" }) : /* @__PURE__ */ import_react27.default.createElement(Download, { size: 16, className: "text-indigo-400 shrink-0" }), /* @__PURE__ */ import_react27.default.createElement("div", { className: "text-xs font-bold leading-tight" }, updateState.status === "available" && `New Update Released (v${updateState.version})`, updateState.status === "downloading" && `Downloading updates... ${updateState.percent || 0}%`, updateState.status === "downloaded" && `Update Ready (v${updateState.version})`)), updateState.status !== "downloading" && /* @__PURE__ */ import_react27.default.createElement(
+    )), !updateToastDismissed && (updateState.status === "available" || updateState.status === "downloading" || updateState.status === "downloaded") && /* @__PURE__ */ import_react27.default.createElement("div", { className: "fixed bottom-4 right-4 z-[9999] w-80 bg-slate-900 text-white border border-slate-700 rounded-xl shadow-2xl p-3.5 no-print animate-in fade-in slide-in-from-bottom-4 duration-200" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-start justify-between gap-2" }, /* @__PURE__ */ import_react27.default.createElement("div", { className: "flex items-center gap-2" }, updateState.status === "downloading" ? /* @__PURE__ */ import_react27.default.createElement(
+      LoaderCircle,
+      {
+        size: 16,
+        className: "animate-spin text-indigo-400 shrink-0"
+      }
+    ) : updateState.status === "downloaded" ? /* @__PURE__ */ import_react27.default.createElement(
+      CircleCheck,
+      {
+        size: 16,
+        className: "text-emerald-400 shrink-0"
+      }
+    ) : /* @__PURE__ */ import_react27.default.createElement(Download, { size: 16, className: "text-indigo-400 shrink-0" }), /* @__PURE__ */ import_react27.default.createElement("div", { className: "text-xs font-bold leading-tight" }, updateState.status === "available" && `New Update Released (v${updateState.version})`, updateState.status === "downloading" && `Downloading updates... ${updateState.percent || 0}%`, updateState.status === "downloaded" && `Update Ready (v${updateState.version})`)), updateState.status !== "downloading" && /* @__PURE__ */ import_react27.default.createElement(
       "button",
       {
         type: "button",

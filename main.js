@@ -109,16 +109,35 @@ function createWindow() {
     height: 900,
     minWidth: 1050,
     minHeight: 700,
-    title: "Delivery Challan & Gate Pass Management System",
+    title: "Vantix ChallanFlow — By Vantix Dev",
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true
     },
-    autoHideMenuBar: false
+    titleBarStyle: 'hidden',
+    titleBarOverlay: {
+      color: '#ffffff',
+      symbolColor: '#0f172a',
+      height: 40
+    },
+    autoHideMenuBar: true
   });
+  mainWindow.setMenuBarVisibility(false);
 
   mainWindow.loadFile(path.join(__dirname, 'src', 'index.html'));
+
+  // Enable DevTools toggle (F12 or Ctrl+Shift+I) in both Dev and Production
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (
+      input.key === 'F12' ||
+      (input.control && input.shift && input.key.toLowerCase() === 'i')
+    ) {
+      mainWindow.webContents.toggleDevTools();
+      event.preventDefault();
+    }
+  });
 
   // Development Auto-Reload and Developer Shortcuts
   if (!app.isPackaged) {

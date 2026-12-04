@@ -3174,7 +3174,7 @@ export default function BillGenerator({
                     {/* Calculated Top Section: Header + Table + Totals */}
                     <div className="report-top-section">
                       {/* Header Row: Left (Logo + Company + Bill To + Subject) & Right (Badge + Invoice # + Balance + Dates) */}
-                      <div className="flex justify-between items-start pb-4">
+                      <div className="flex justify-between items-start pb-2">
                         {/* Left Column */}
                         <div className="flex flex-col items-start w-[52%]">
                           {/* Official MSP Round Logo in Grayscale / Black & White */}
@@ -3422,12 +3422,12 @@ export default function BillGenerator({
                       </div>
 
                       {/* Main Data Table */}
-                      <div className="mt-3">
+                      <div className="mt-1">
                         <table className="invoice-table">
                           <thead>
                             <tr>
                               <th
-                                style={{ width: "40px", textAlign: "center" }}
+                                style={{ width: "50px", textAlign: "center" }}
                               >
                                 #
                               </th>
@@ -3439,7 +3439,7 @@ export default function BillGenerator({
                               >
                                 Qty
                               </th>
-                              <th style={{ width: "90px", textAlign: "right" }}>
+                              <th style={{ width: "85px", textAlign: "right" }}>
                                 Rate
                               </th>
                               <th
@@ -3456,7 +3456,9 @@ export default function BillGenerator({
                                   <td
                                     style={{
                                       textAlign: "center",
-                                      fontWeight: "semibold",
+                                      fontWeight: "bold",
+                                      borderRight: "1px solid #bcbec1",
+                                      borderLeft: "1px solid #bcbec1",
                                     }}
                                   >
                                     <EditableText
@@ -3464,12 +3466,12 @@ export default function BillGenerator({
                                       value={itemIdx + 1}
                                     />
                                   </td>
-                                  <td>
+                                  <td className="border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemDesc_${itemIdx}`}
                                       value={item.itemDescription || ""}
                                       as="div"
-                                      className="font-mono text-xs font-semibold text-slate-900 whitespace-pre-line leading-relaxed"
+                                      className="font-mono text-xs font-semibold text-slate-900 whitespace-pre-line "
                                       onValueChange={(val) => {
                                         handleUpdateItemField(
                                           billIndex,
@@ -3480,7 +3482,7 @@ export default function BillGenerator({
                                       }}
                                     />
                                   </td>
-                                  <td className="qty-col">
+                                  <td className="qty-col border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemQty_${itemIdx}`}
                                       value={formatNumber(item.quantity)}
@@ -3499,7 +3501,7 @@ export default function BillGenerator({
                                       }}
                                     />
                                   </td>
-                                  <td className="rate-col">
+                                  <td className="rate-col border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemRate_${itemIdx}`}
                                       value={formatNumber(item.rate)}
@@ -3518,7 +3520,7 @@ export default function BillGenerator({
                                       }}
                                     />
                                   </td>
-                                  <td className="amount-col">
+                                  <td className="amount-col border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemAmount_${itemIdx}`}
                                       value={formatNumber(item.amount)}
