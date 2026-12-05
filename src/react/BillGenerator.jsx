@@ -138,9 +138,14 @@ export default function BillGenerator({
     let totalAmount = 0;
     list.forEach((it) => {
       const q = parseFloat(it.quantity) || 0;
+      const r = parseFloat(it.rate) || 0;
+      const hasQty =
+        it.quantity !== "" &&
+        it.quantity !== null &&
+        it.quantity !== undefined &&
+        q > 0;
       const a =
-        parseFloat(it.amount) ||
-        Math.round(q * (parseFloat(it.rate) || 0) * 100) / 100;
+        parseFloat(it.amount) || Math.round((hasQty ? q * r : r) * 100) / 100;
       totalQty += q;
       totalAmount += a;
     });
@@ -369,9 +374,12 @@ export default function BillGenerator({
       if (!items[itemIdx]) return prev;
       items[itemIdx] = { ...items[itemIdx], [field]: val };
       if (field === "quantity" || field === "rate") {
-        const q = parseFloat(items[itemIdx].quantity) || 0;
+        const qtyVal = items[itemIdx].quantity;
+        const q = parseFloat(qtyVal) || 0;
         const r = parseFloat(items[itemIdx].rate) || 0;
-        items[itemIdx].amount = Math.round(q * r * 100) / 100;
+        const hasQty =
+          qtyVal !== "" && qtyVal !== null && qtyVal !== undefined && q > 0;
+        items[itemIdx].amount = Math.round((hasQty ? q * r : r) * 100) / 100;
       }
       const { totalQty, totalAmount } = calculateBillTotals(items);
       target.items = items;
@@ -385,9 +393,13 @@ export default function BillGenerator({
       if (currentItems[itemIdx]) {
         currentItems[itemIdx] = { ...currentItems[itemIdx], [field]: val };
         if (field === "quantity" || field === "rate") {
-          const q = parseFloat(currentItems[itemIdx].quantity) || 0;
+          const qtyVal = currentItems[itemIdx].quantity;
+          const q = parseFloat(qtyVal) || 0;
           const r = parseFloat(currentItems[itemIdx].rate) || 0;
-          currentItems[itemIdx].amount = Math.round(q * r * 100) / 100;
+          const hasQty =
+            qtyVal !== "" && qtyVal !== null && qtyVal !== undefined && q > 0;
+          currentItems[itemIdx].amount =
+            Math.round((hasQty ? q * r : r) * 100) / 100;
         }
         const { totalQty, totalAmount } = calculateBillTotals(currentItems);
         setEditablePreviewData((prev) => ({
@@ -1312,10 +1324,13 @@ export default function BillGenerator({
       const targetItem = { ...currentItems[itemIndex], [field]: value };
 
       if (field === "quantity" || field === "rate") {
-        const q =
-          parseFloat(field === "quantity" ? value : targetItem.quantity) || 0;
-        const r = parseFloat(field === "rate" ? value : targetItem.rate) || 0;
-        targetItem.amount = Math.round(q * r * 100) / 100;
+        const qtyVal = field === "quantity" ? value : targetItem.quantity;
+        const rateVal = field === "rate" ? value : targetItem.rate;
+        const q = parseFloat(qtyVal) || 0;
+        const r = parseFloat(rateVal) || 0;
+        const hasQty =
+          qtyVal !== "" && qtyVal !== null && qtyVal !== undefined && q > 0;
+        targetItem.amount = Math.round((hasQty ? q * r : r) * 100) / 100;
       }
 
       currentItems[itemIndex] = targetItem;
@@ -1617,15 +1632,9 @@ export default function BillGenerator({
           );
           return;
         }
-        if (!it.quantity || parseFloat(it.quantity) <= 0) {
-          setFormError(
-            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Quantity!`,
-          );
-          return;
-        }
         if (!it.rate || parseFloat(it.rate) <= 0) {
           setFormError(
-            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Rate!`,
+            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Price / Rate!`,
           );
           return;
         }
@@ -1710,15 +1719,9 @@ export default function BillGenerator({
           );
           return;
         }
-        if (!it.quantity || parseFloat(it.quantity) <= 0) {
-          setFormError(
-            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Quantity!`,
-          );
-          return;
-        }
         if (!it.rate || parseFloat(it.rate) <= 0) {
           setFormError(
-            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Rate!`,
+            `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Price / Rate!`,
           );
           return;
         }
@@ -3485,13 +3488,23 @@ export default function BillGenerator({
                                   <td className="qty-col border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemQty_${itemIdx}`}
-                                      value={formatNumber(item.quantity)}
+                                      value={
+                                        item.quantity !== "" &&
+                                        item.quantity !== null &&
+                                        item.quantity !== undefined &&
+                                        parseFloat(item.quantity) > 0
+                                          ? formatNumber(item.quantity)
+                                          : "-"
+                                      }
                                       className="font-mono font-bold text-slate-900"
                                       onValueChange={(val) => {
+                                        const cleaned = String(val)
+                                          .replace(/,/g, "")
+                                          .trim();
                                         const q =
-                                          parseFloat(
-                                            String(val).replace(/,/g, ""),
-                                          ) || 0;
+                                          cleaned === "" || cleaned === "-"
+                                            ? ""
+                                            : parseFloat(cleaned) || 0;
                                         handleUpdateItemField(
                                           billIndex,
                                           itemIdx,
@@ -3504,7 +3517,11 @@ export default function BillGenerator({
                                   <td className="rate-col border-r border-[#bcbec1]">
                                     <EditableText
                                       editKey={`${editPrefix}_itemRate_${itemIdx}`}
-                                      value={formatNumber(item.rate)}
+                                      value={
+                                        parseFloat(item.quantity) > 0
+                                          ? formatNumber(item.rate)
+                                          : "-"
+                                      }
                                       className="font-mono font-bold text-slate-900"
                                       onValueChange={(val) => {
                                         const r =
@@ -4870,10 +4887,9 @@ export default function BillGenerator({
                                 <div className="md:col-span-2">
                                   <Label
                                     htmlFor={`qty-${index}-${itemIdx}`}
-                                    required
                                     className="text-[11px] font-semibold"
                                   >
-                                    Quantity *
+                                    Quantity (Optional)
                                   </Label>
                                   <Input
                                     type="number"
@@ -4887,11 +4903,10 @@ export default function BillGenerator({
                                         e.target.value,
                                       )
                                     }
-                                    placeholder="e.g. 27268"
+                                    placeholder="Optional"
                                     min="0"
                                     step="any"
                                     className="mt-1 font-mono font-bold text-xs"
-                                    required
                                   />
                                 </div>
 
@@ -4929,7 +4944,7 @@ export default function BillGenerator({
                                     required
                                     className="text-[11px] font-semibold"
                                   >
-                                    Rate (Rs.) *
+                                    Rate / Price (Rs.) *
                                   </Label>
                                   <Input
                                     type="number"
@@ -5612,7 +5627,9 @@ export default function BillGenerator({
                           )}
                         </td>
                         <td className="py-2.5 px-4 text-right font-mono font-semibold whitespace-nowrap">
-                          {formatNumber(bill.quantity)} {bill.unit || "PCS"}
+                          {parseFloat(bill.quantity) > 0
+                            ? `${formatNumber(bill.quantity)} ${bill.unit || "PCS"}`
+                            : "-"}
                         </td>
                         <td className="py-2.5 px-4 text-right font-mono whitespace-nowrap">
                           {isMultiItem && !allSameRate ? (

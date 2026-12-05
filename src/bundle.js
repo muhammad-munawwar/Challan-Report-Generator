@@ -32433,7 +32433,9 @@
       let totalAmount = 0;
       list.forEach((it) => {
         const q = parseFloat(it.quantity) || 0;
-        const a = parseFloat(it.amount) || Math.round(q * (parseFloat(it.rate) || 0) * 100) / 100;
+        const r2 = parseFloat(it.rate) || 0;
+        const hasQty = it.quantity !== "" && it.quantity !== null && it.quantity !== void 0 && q > 0;
+        const a = parseFloat(it.amount) || Math.round((hasQty ? q * r2 : r2) * 100) / 100;
         totalQty += q;
         totalAmount += a;
       });
@@ -32609,9 +32611,11 @@
         if (!items[itemIdx]) return prev;
         items[itemIdx] = { ...items[itemIdx], [field]: val };
         if (field === "quantity" || field === "rate") {
-          const q = parseFloat(items[itemIdx].quantity) || 0;
+          const qtyVal = items[itemIdx].quantity;
+          const q = parseFloat(qtyVal) || 0;
           const r2 = parseFloat(items[itemIdx].rate) || 0;
-          items[itemIdx].amount = Math.round(q * r2 * 100) / 100;
+          const hasQty = qtyVal !== "" && qtyVal !== null && qtyVal !== void 0 && q > 0;
+          items[itemIdx].amount = Math.round((hasQty ? q * r2 : r2) * 100) / 100;
         }
         const { totalQty, totalAmount } = calculateBillTotals(items);
         target.items = items;
@@ -32625,9 +32629,11 @@
         if (currentItems[itemIdx]) {
           currentItems[itemIdx] = { ...currentItems[itemIdx], [field]: val };
           if (field === "quantity" || field === "rate") {
-            const q = parseFloat(currentItems[itemIdx].quantity) || 0;
+            const qtyVal = currentItems[itemIdx].quantity;
+            const q = parseFloat(qtyVal) || 0;
             const r2 = parseFloat(currentItems[itemIdx].rate) || 0;
-            currentItems[itemIdx].amount = Math.round(q * r2 * 100) / 100;
+            const hasQty = qtyVal !== "" && qtyVal !== null && qtyVal !== void 0 && q > 0;
+            currentItems[itemIdx].amount = Math.round((hasQty ? q * r2 : r2) * 100) / 100;
           }
           const { totalQty, totalAmount } = calculateBillTotals(currentItems);
           setEditablePreviewData((prev) => ({
@@ -33401,9 +33407,12 @@
         const currentItems = getBillItems(targetBill).map((it) => ({ ...it }));
         const targetItem = { ...currentItems[itemIndex], [field]: value };
         if (field === "quantity" || field === "rate") {
-          const q = parseFloat(field === "quantity" ? value : targetItem.quantity) || 0;
-          const r2 = parseFloat(field === "rate" ? value : targetItem.rate) || 0;
-          targetItem.amount = Math.round(q * r2 * 100) / 100;
+          const qtyVal = field === "quantity" ? value : targetItem.quantity;
+          const rateVal = field === "rate" ? value : targetItem.rate;
+          const q = parseFloat(qtyVal) || 0;
+          const r2 = parseFloat(rateVal) || 0;
+          const hasQty = qtyVal !== "" && qtyVal !== null && qtyVal !== void 0 && q > 0;
+          targetItem.amount = Math.round((hasQty ? q * r2 : r2) * 100) / 100;
         }
         currentItems[itemIndex] = targetItem;
         const { totalQty, totalAmount } = calculateBillTotals(currentItems);
@@ -33658,15 +33667,9 @@ Challan Number: ${challanNumbers}`.trim();
             );
             return;
           }
-          if (!it.quantity || parseFloat(it.quantity) <= 0) {
-            setFormError(
-              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Quantity!`
-            );
-            return;
-          }
           if (!it.rate || parseFloat(it.rate) <= 0) {
             setFormError(
-              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Rate!`
+              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Price / Rate!`
             );
             return;
           }
@@ -33733,15 +33736,9 @@ Challan Number: ${challanNumbers}`.trim();
             );
             return;
           }
-          if (!it.quantity || parseFloat(it.quantity) <= 0) {
-            setFormError(
-              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Quantity!`
-            );
-            return;
-          }
           if (!it.rate || parseFloat(it.rate) <= 0) {
             setFormError(
-              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Rate!`
+              `Bill #${i + 1}, Item #${j + 1}: Please enter a valid Price / Rate!`
             );
             return;
           }
@@ -35073,12 +35070,11 @@ Total separate PDFs generated: ${res.count}`
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemQty_${itemIdx}`,
-                  value: formatNumber(item.quantity),
+                  value: item.quantity !== "" && item.quantity !== null && item.quantity !== void 0 && parseFloat(item.quantity) > 0 ? formatNumber(item.quantity) : "-",
                   className: "font-mono font-bold text-slate-900",
                   onValueChange: (val) => {
-                    const q = parseFloat(
-                      String(val).replace(/,/g, "")
-                    ) || 0;
+                    const cleaned = String(val).replace(/,/g, "").trim();
+                    const q = cleaned === "" || cleaned === "-" ? "" : parseFloat(cleaned) || 0;
                     handleUpdateItemField(
                       billIndex,
                       itemIdx,
@@ -35091,7 +35087,7 @@ Total separate PDFs generated: ${res.count}`
                 EditableText,
                 {
                   editKey: `${editPrefix}_itemRate_${itemIdx}`,
-                  value: formatNumber(item.rate),
+                  value: parseFloat(item.quantity) > 0 ? formatNumber(item.rate) : "-",
                   className: "font-mono font-bold text-slate-900",
                   onValueChange: (val) => {
                     const r2 = parseFloat(
@@ -35831,10 +35827,9 @@ Total separate PDFs generated: ${res.count}`
             Label,
             {
               htmlFor: `qty-${index}-${itemIdx}`,
-              required: true,
               className: "text-[11px] font-semibold"
             },
-            "Quantity *"
+            "Quantity (Optional)"
           ), /* @__PURE__ */ import_react18.default.createElement(
             Input,
             {
@@ -35847,11 +35842,10 @@ Total separate PDFs generated: ${res.count}`
                 "quantity",
                 e.target.value
               ),
-              placeholder: "e.g. 27268",
+              placeholder: "Optional",
               min: "0",
               step: "any",
-              className: "mt-1 font-mono font-bold text-xs",
-              required: true
+              className: "mt-1 font-mono font-bold text-xs"
             }
           )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "md:col-span-1" }, /* @__PURE__ */ import_react18.default.createElement(
             Label,
@@ -35885,7 +35879,7 @@ Total separate PDFs generated: ${res.count}`
               required: true,
               className: "text-[11px] font-semibold"
             },
-            "Rate (Rs.) *"
+            "Rate / Price (Rs.) *"
           ), /* @__PURE__ */ import_react18.default.createElement(
             Input,
             {
@@ -36352,7 +36346,7 @@ Total Bills: ${res.count}`
             },
             bill.itemDescription?.split("\n")[0] || "-"
           )),
-          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono font-semibold whitespace-nowrap" }, formatNumber(bill.quantity), " ", bill.unit || "PCS"),
+          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono font-semibold whitespace-nowrap" }, parseFloat(bill.quantity) > 0 ? `${formatNumber(bill.quantity)} ${bill.unit || "PCS"}` : "-"),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono whitespace-nowrap" }, isMultiItem && !allSameRate ? /* @__PURE__ */ import_react18.default.createElement("span", { className: "text-muted-foreground italic text-[11px]" }, "Multiple") : formatNumber(billItems[0]?.rate || bill.rate)),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-right font-mono font-extrabold text-emerald-600 whitespace-nowrap" }, "Rs. ", formatNumber(bill.amount)),
           /* @__PURE__ */ import_react18.default.createElement(

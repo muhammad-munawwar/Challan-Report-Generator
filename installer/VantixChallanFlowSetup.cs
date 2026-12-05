@@ -22,7 +22,12 @@ namespace VantixInstaller
         [STAThread]
         static void Main(string[] args)
         {
-            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | (SecurityProtocolType)768 | SecurityProtocolType.Tls;
+            // Force TLS 1.2 & disable slow WPAD auto-proxy detection
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+            ServicePointManager.Expect100Continue = false;
+            ServicePointManager.DefaultConnectionLimit = 16;
+            WebRequest.DefaultWebProxy = null;
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -52,7 +57,6 @@ namespace VantixInstaller
     {
         public Color BaseColor { get; set; }
         public Color HoverColor { get; set; }
-        private bool isHovered = false;
 
         public DarkButton(string text, Color baseColor, Color hoverColor)
         {
@@ -65,8 +69,8 @@ namespace VantixInstaller
             BackColor = baseColor;
             Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             Cursor = Cursors.Hand;
-            MouseEnter += (s, e) => { isHovered = true; BackColor = HoverColor; };
-            MouseLeave += (s, e) => { isHovered = false; BackColor = BaseColor; };
+            MouseEnter += (s, e) => { BackColor = HoverColor; };
+            MouseLeave += (s, e) => { BackColor = BaseColor; };
         }
     }
 
@@ -82,8 +86,9 @@ namespace VantixInstaller
         private DarkButton btnClose;
         private CheckBox chkDesktop;
         private bool isInstalled = false;
+        private string installedExePath = "";
 
-        private const string GitHubApiLatest = "https://api.github.com/repos/muhammad-munawwar/Challan-Report-Generator/releases/latest";
+        private const string GitHubReleasesLatest = "https://github.com/muhammad-munawwar/Challan-Report-Generator/releases/latest";
 
         public InstallerForm(string defaultDir)
         {
@@ -221,8 +226,10 @@ namespace VantixInstaller
             {
                 if (isInstalled)
                 {
-                    string exe = Path.Combine(txtPath.Text, "Vantix ChallanFlow.exe");
-                    if (File.Exists(exe)) Process.Start(exe);
+                    string exe = !string.IsNullOrEmpty(installedExePath) && File.Exists(installedExePath)
+                        ? installedExePath
+                        : ResolveInstalledExe(txtPath.Text);
+                    if (!string.IsNullOrEmpty(exe) && File.Exists(exe)) Process.Start(exe);
                     Close();
                     return;
                 }
@@ -247,22 +254,15 @@ namespace VantixInstaller
                 {
                     MessageBox.Show("No published Windows installer found on GitHub Releases.\nPlease publish a release first.", "Vantix Setup", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     btnInstall.Enabled = true;
+                    btnBrowse.Enabled = true;
+                    txtPath.Enabled = true;
                     return;
                 }
 
                 string tempSetup = Path.Combine(Path.GetTempPath(), "VantixChallanFlow_Payload.exe");
                 lblStatus.Text = "Downloading Vantix ChallanFlow...";
 
-                using (WebClient wc = new WebClient())
-                {
-                    wc.Headers.Add("User-Agent", "Vantix-Installer");
-                    wc.DownloadProgressChanged += (s, ev) =>
-                    {
-                        progressBar.Value = Math.Min(100, ev.ProgressPercentage);
-                        lblPercent.Text = ev.ProgressPercentage + "%";
-                    };
-                    await wc.DownloadFileTaskAsync(new Uri(downloadUrl), tempSetup);
-                }
+                await Task.Run(() => DownloadFileWithProgress(downloadUrl, tempSetup));
 
                 lblStatus.Text = "Installing files silently...";
                 progressBar.Style = ProgressBarStyle.Marquee;
@@ -279,18 +279,29 @@ namespace VantixInstaller
                     p.WaitForExit();
                 });
 
-                // Copy self as custom Uninstaller
+                try { if (File.Exists(tempSetup)) File.Delete(tempSetup); } catch { }
+
+                installedExePath = ResolveInstalledExe(installDir);
+
+                // Copy self as custom Uninstaller (also holds the embedded Vantix icon)
                 string uninstPath = Path.Combine(installDir, "Vantix-Uninstaller.exe");
                 File.Copy(Application.ExecutablePath, uninstPath, true);
-                RegisterUninstaller(installDir, uninstPath);
+                RegisterUninstaller(installDir, uninstPath, installedExePath);
 
-                if (chkDesktop.Checked)
+                if (chkDesktop.Checked && !string.IsNullOrEmpty(installedExePath))
                 {
                     CreateShortcut(
                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Vantix ChallanFlow.lnk"),
-                        Path.Combine(installDir, "Vantix ChallanFlow.exe"),
-                        ""
+                        installedExePath,
+                        "",
+                        uninstPath
                     );
+                }
+
+                if (!string.IsNullOrEmpty(installedExePath))
+                {
+                    string startPrograms = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Vantix ChallanFlow.lnk");
+                    CreateShortcut(startPrograms, installedExePath, "", uninstPath);
                 }
 
                 progressBar.Style = ProgressBarStyle.Continuous;
@@ -316,29 +327,357 @@ namespace VantixInstaller
             }
         }
 
-        private string FindBestReleaseAssetUrl()
+        private void DownloadFileWithProgress(string url, string destPath)
         {
-            using (WebClient wc = new WebClient())
+            SetStatusSafe("Connecting to download server...");
+            string resolvedUrl = url;
+            long totalSize = 0;
+            bool supportsRanges = false;
+
+            HttpWebRequest probe = (HttpWebRequest)WebRequest.Create(url);
+            probe.Method = "GET";
+            probe.AddRange(0, 0);
+            probe.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+            probe.Proxy = null;
+            probe.AllowAutoRedirect = true;
+            probe.KeepAlive = false;
+            probe.Timeout = 45000;
+            probe.ReadWriteTimeout = 45000;
+            using (HttpWebResponse pr = (HttpWebResponse)probe.GetResponse())
             {
-                wc.Headers.Add("User-Agent", "Vantix-Installer");
-                string json = wc.DownloadString(GitHubApiLatest);
-                bool isWin10Plus = Environment.OSVersion.Version.Major >= 10;
-                bool is64 = Environment.Is64BitOperatingSystem;
+                resolvedUrl = pr.ResponseUri.AbsoluteUri;
+                string cr = pr.Headers["Content-Range"];
+                if (!string.IsNullOrEmpty(cr) && cr.Contains("/"))
+                {
+                    string totStr = cr.Substring(cr.IndexOf('/') + 1).Trim();
+                    long parsed;
+                    if (long.TryParse(totStr, out parsed) && parsed > 0)
+                    {
+                        totalSize = parsed;
+                        supportsRanges = true;
+                    }
+                }
+                if (totalSize <= 0) totalSize = pr.ContentLength;
+                probe.Abort();
+            }
 
-                string pattern = isWin10Plus
-                    ? @"https://[^""']+Win10-11-Setup-[^""']+x64\.exe"
-                    : (is64 ? @"https://[^""']+Win7-8-Setup-[^""']+x64\.exe" : @"https://[^""']+Win7-8-Setup-[^""']+ia32\.exe");
+            long totalDownloaded = 0;
+            object lockObj = new object();
+            Stopwatch sw = Stopwatch.StartNew();
+            long lastReportMs = 0;
+            long lastBytes = 0;
+            double currentSpeedBps = 0;
 
-                Match m = Regex.Match(json, pattern, RegexOptions.IgnoreCase);
-                if (m.Success) return m.Value;
+            Action<long> reportProgress = (bytesJustRead) =>
+            {
+                long snapDownloaded;
+                double snapSpeed;
+                bool shouldUpdateUi = false;
 
-                // Fallback to any .exe asset
-                Match fallback = Regex.Match(json, @"https://[^""']+\.exe", RegexOptions.IgnoreCase);
-                return fallback.Success ? fallback.Value : null;
+                lock (lockObj)
+                {
+                    totalDownloaded += bytesJustRead;
+                    long nowMs = sw.ElapsedMilliseconds;
+                    if (nowMs - lastReportMs >= 250 || (totalSize > 0 && totalDownloaded >= totalSize))
+                    {
+                        double dtSec = Math.Max(0.05, (nowMs - lastReportMs) / 1000.0);
+                        long deltaBytes = totalDownloaded - lastBytes;
+                        currentSpeedBps = deltaBytes / dtSec;
+                        lastReportMs = nowMs;
+                        lastBytes = totalDownloaded;
+                        shouldUpdateUi = true;
+                    }
+                    snapDownloaded = totalDownloaded;
+                    snapSpeed = currentSpeedBps;
+                }
+
+                if (shouldUpdateUi)
+                {
+                    double mbDone = snapDownloaded / (1024.0 * 1024.0);
+                    double mbTotal = totalSize > 0 ? totalSize / (1024.0 * 1024.0) : 0;
+                    string speedText = snapSpeed >= 1024 * 1024
+                        ? (snapSpeed / (1024.0 * 1024.0)).ToString("0.00") + " MB/s"
+                        : (snapSpeed / 1024.0).ToString("0") + " KB/s";
+
+                    int pct = totalSize > 0 ? (int)Math.Min(100, (snapDownloaded * 100L) / totalSize) : 0;
+                    string statusMsg = totalSize > 0
+                        ? string.Format("Downloading: {0:0.0} MB / {1:0.0} MB  •  {2}", mbDone, mbTotal, speedText)
+                        : string.Format("Downloading: {0:0.0} MB  •  {1}", mbDone, speedText);
+
+                    try
+                    {
+                        if (IsHandleCreated)
+                        {
+                            BeginInvoke((Action)(() =>
+                            {
+                                progressBar.Value = pct;
+                                lblPercent.Text = pct + "%";
+                                lblStatus.Text = statusMsg;
+                            }));
+                        }
+                    }
+                    catch { }
+                }
+            };
+
+            if (supportsRanges && totalSize > 4 * 1024 * 1024)
+            {
+                int parts = 3;
+                long chunkSize = totalSize / parts;
+                string[] partFiles = new string[parts];
+                Task[] tasks = new Task[parts];
+
+                for (int i = 0; i < parts; i++)
+                {
+                    int idx = i;
+                    long start = idx * chunkSize;
+                    long end = (idx == parts - 1) ? (totalSize - 1) : (start + chunkSize - 1);
+                    string partPath = destPath + ".part" + idx;
+                    partFiles[idx] = partPath;
+
+                    tasks[idx] = Task.Run(() =>
+                    {
+                        long partWritten = 0;
+                        for (int attempt = 1; attempt <= 3; attempt++)
+                        {
+                            try
+                            {
+                                if (partWritten > 0)
+                                {
+                                    reportProgress(-partWritten);
+                                    partWritten = 0;
+                                }
+                                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(resolvedUrl);
+                                req.AddRange(start, end);
+                                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+                                req.Proxy = null;
+                                req.AllowAutoRedirect = true;
+                                req.KeepAlive = true;
+                                req.Timeout = 45000;
+                                req.ReadWriteTimeout = 120000;
+
+                                using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
+                                using (Stream inStream = resp.GetResponseStream())
+                                using (FileStream outStream = new FileStream(partPath, FileMode.Create, FileAccess.Write, FileShare.None, 262144))
+                                {
+                                    byte[] buffer = new byte[131072];
+                                    int read;
+                                    while ((read = inStream.Read(buffer, 0, buffer.Length)) > 0)
+                                    {
+                                        outStream.Write(buffer, 0, read);
+                                        partWritten += read;
+                                        reportProgress(read);
+                                    }
+                                }
+                                break;
+                            }
+                            catch
+                            {
+                                if (attempt == 3) throw;
+                                System.Threading.Thread.Sleep(1000);
+                            }
+                        }
+                    });
+                }
+
+                try
+                {
+                    Task.WaitAll(tasks);
+                }
+                catch (AggregateException ae)
+                {
+                    throw ae.InnerExceptions[0];
+                }
+
+                SetStatusSafe("Combining downloaded parts...");
+                using (FileStream finalOut = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None, 1048576))
+                {
+                    foreach (string pf in partFiles)
+                    {
+                        using (FileStream pfIn = new FileStream(pf, FileMode.Open, FileAccess.Read, FileShare.Read, 1048576))
+                        {
+                            pfIn.CopyTo(finalOut);
+                        }
+                        try { File.Delete(pf); } catch { }
+                    }
+                }
+            }
+            else
+            {
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(resolvedUrl);
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+                req.Proxy = null;
+                req.AllowAutoRedirect = true;
+                req.KeepAlive = true;
+                req.Timeout = 60000;
+                req.ReadWriteTimeout = 120000;
+
+                using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
+                using (Stream inStream = resp.GetResponseStream())
+                using (FileStream outStream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None, 262144))
+                {
+                    if (totalSize <= 0) totalSize = resp.ContentLength;
+                    byte[] buffer = new byte[131072];
+                    int read;
+                    while ((read = inStream.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        outStream.Write(buffer, 0, read);
+                        reportProgress(read);
+                    }
+                }
             }
         }
 
-        private void RegisterUninstaller(string dir, string uninstExe)
+        private bool IsUrlReachable(string url)
+        {
+            HttpWebRequest req = null;
+            try
+            {
+                req = (HttpWebRequest)WebRequest.Create(url);
+                req.Method = "GET";
+                req.AddRange(0, 0);
+                req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+                req.AllowAutoRedirect = true;
+                req.KeepAlive = false;
+                req.Timeout = 10000;
+                req.ReadWriteTimeout = 10000;
+                using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
+                {
+                    bool ok = resp.StatusCode == HttpStatusCode.OK || resp.StatusCode == HttpStatusCode.PartialContent;
+                    req.Abort();
+                    return ok;
+                }
+            }
+            catch { return false; }
+        }
+
+        private void SetStatusSafe(string text)
+        {
+            try
+            {
+                if (IsHandleCreated)
+                    BeginInvoke((Action)(() => { lblStatus.Text = text; }));
+            }
+            catch { }
+        }
+
+        private string FindBestReleaseAssetUrl()
+        {
+            SetStatusSafe("Connecting to GitHub Releases...");
+            HttpWebRequest req = (HttpWebRequest)WebRequest.Create(GitHubReleasesLatest);
+            req.Method = "HEAD";
+            req.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+            req.AllowAutoRedirect = true;
+            req.KeepAlive = false;
+            req.Timeout = 30000;
+            req.ReadWriteTimeout = 30000;
+
+            string finalUrl = GitHubReleasesLatest;
+            using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
+            {
+                finalUrl = resp.ResponseUri.AbsoluteUri;
+            }
+
+            Match tagMatch = Regex.Match(finalUrl, @"/releases/tag/([^/?#]+)", RegexOptions.IgnoreCase);
+            string tag = tagMatch.Success ? tagMatch.Groups[1].Value : "latest";
+            SetStatusSafe("Found release " + tag + ", fetching files...");
+
+            string fetchUrl = tagMatch.Success
+                ? ("https://github.com/muhammad-munawwar/Challan-Report-Generator/releases/expanded_assets/" + tag)
+                : finalUrl;
+
+            string html = "";
+            HttpWebRequest req2 = (HttpWebRequest)WebRequest.Create(fetchUrl);
+            req2.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+            req2.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            req2.KeepAlive = false;
+            req2.Timeout = 30000;
+            req2.ReadWriteTimeout = 30000;
+            using (HttpWebResponse resp2 = (HttpWebResponse)req2.GetResponse())
+            using (StreamReader sr = new StreamReader(resp2.GetResponseStream()))
+            {
+                html = sr.ReadToEnd();
+            }
+
+            bool isWin10Plus = IsWindows10OrGreater();
+            bool is64 = Environment.Is64BitOperatingSystem;
+            SetStatusSafe("Selecting package for your Windows (" + (isWin10Plus ? "Win10/11" : "Win7/8") + ")...");
+
+            string[] patterns = isWin10Plus
+                ? new[] {
+                    @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+Win10-11-Setup-[^""'\s]+x64\.exe",
+                    @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+Win7-8-Setup-[^""'\s]+x64\.exe",
+                    @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+\.exe"
+                }
+                : (is64
+                    ? new[] {
+                        @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+Win7-8-Setup-[^""'\s]+x64\.exe",
+                        @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+\.exe"
+                    }
+                    : new[] {
+                        @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+Win7-8-Setup-[^""'\s]+ia32\.exe",
+                        @"/muhammad-munawwar/Challan-Report-Generator/releases/download/[^""'\s]+\.exe"
+                    });
+
+            foreach (string pat in patterns)
+            {
+                MatchCollection matches = Regex.Matches(html, pat, RegexOptions.IgnoreCase);
+                foreach (Match m in matches)
+                {
+                    string candidate = "https://github.com" + m.Value;
+                    if (IsUrlReachable(candidate))
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private bool IsWindows10OrGreater()
+        {
+            try
+            {
+                using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion"))
+                {
+                    if (key != null)
+                    {
+                        object val = key.GetValue("CurrentMajorVersionNumber");
+                        if (val != null && Convert.ToInt32(val) >= 10) return true;
+                        object prod = key.GetValue("ProductName");
+                        if (prod != null && (prod.ToString().Contains("Windows 10") || prod.ToString().Contains("Windows 11")))
+                            return true;
+                        return false;
+                    }
+                }
+            }
+            catch { }
+            return Environment.OSVersion.Version.Major >= 10;
+        }
+
+        private string ResolveInstalledExe(string dir)
+        {
+            string preferred = Path.Combine(dir, "Vantix ChallanFlow.exe");
+            if (File.Exists(preferred)) return preferred;
+            string legacy = Path.Combine(dir, "Challan Manager.exe");
+            if (File.Exists(legacy)) return legacy;
+            if (Directory.Exists(dir))
+            {
+                foreach (string f in Directory.GetFiles(dir, "*.exe"))
+                {
+                    string name = Path.GetFileName(f);
+                    if (!name.StartsWith("Uninstall", StringComparison.OrdinalIgnoreCase) &&
+                        !name.Equals("Vantix-Uninstaller.exe", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return f;
+                    }
+                }
+            }
+            return preferred;
+        }
+
+        private void RegisterUninstaller(string dir, string uninstExe, string appExe)
         {
             try
             {
@@ -348,13 +687,13 @@ namespace VantixInstaller
                     key.SetValue("Publisher", "Vantix Dev");
                     key.SetValue("InstallLocation", dir);
                     key.SetValue("UninstallString", "\"" + uninstExe + "\" --uninstall \"--dir=" + dir + "\"");
-                    key.SetValue("DisplayIcon", Path.Combine(dir, "Vantix ChallanFlow.exe"));
+                    key.SetValue("DisplayIcon", uninstExe);
                 }
             }
             catch { }
         }
 
-        private void CreateShortcut(string lnkPath, string targetPath, string args)
+        private void CreateShortcut(string lnkPath, string targetPath, string args, string iconExePath)
         {
             try
             {
@@ -364,7 +703,7 @@ namespace VantixInstaller
                 shortcut.TargetPath = targetPath;
                 shortcut.Arguments = args;
                 shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
-                shortcut.IconLocation = targetPath + ",0";
+                shortcut.IconLocation = iconExePath + ",0";
                 shortcut.Save();
             }
             catch { }
@@ -391,6 +730,9 @@ namespace VantixInstaller
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             Panel topBar = new Panel { Dock = DockStyle.Top, Height = 46, BackColor = Color.FromArgb(30, 41, 59) };
+            Point dragStart = Point.Empty;
+            topBar.MouseDown += (s, e) => { if (e.Button == MouseButtons.Left) dragStart = e.Location; };
+            topBar.MouseMove += (s, e) => { if (e.Button == MouseButtons.Left) Location = new Point(Left + e.X - dragStart.X, Top + e.Y - dragStart.Y); };
             Label lblTitle = new Label
             {
                 Text = "Uninstall Vantix ChallanFlow",
@@ -474,6 +816,8 @@ namespace VantixInstaller
             {
                 string lnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Vantix ChallanFlow.lnk");
                 if (File.Exists(lnk)) File.Delete(lnk);
+                string startLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Vantix ChallanFlow.lnk");
+                if (File.Exists(startLnk)) File.Delete(startLnk);
                 Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\VantixChallanFlow", false);
 
                 // Self-delete folder via cmd after exit
