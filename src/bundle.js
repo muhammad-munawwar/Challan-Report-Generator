@@ -32505,7 +32505,7 @@
     const lastMousePosRef = (0, import_react18.useRef)({ x: 0, y: 0 });
     const [printMode, setPrintMode] = (0, import_react18.useState)("both");
     const [previewSource, setPreviewSource] = (0, import_react18.useState)("create");
-    const [historySortBy, setHistorySortBy] = (0, import_react18.useState)("date_desc");
+    const [historySortBy, setHistorySortBy] = (0, import_react18.useState)("invoice_desc");
     const [summarySortBy, setSummarySortBy] = (0, import_react18.useState)("invoice_asc");
     const [dateFilterType, setDateFilterType] = (0, import_react18.useState)("invoiceDate");
     const [datePreset, setDatePreset] = (0, import_react18.useState)("all");
@@ -32891,80 +32891,62 @@
       }
       return String(bill.invoiceDate);
     };
+    const extractTrailingInvoiceNum = (invNo) => {
+      const match = String(invNo || "").trim().match(/(\d+)$/);
+      return match ? parseInt(match[1], 10) : 0;
+    };
     const sortBills = (billsList, sortBy) => {
       if (!Array.isArray(billsList)) return [];
       const list = [...billsList];
+      const compareInvAsc = (a, b) => {
+        const diff = extractTrailingInvoiceNum(a.invoiceNo) - extractTrailingInvoiceNum(b.invoiceNo);
+        if (diff !== 0) return diff;
+        return String(a.invoiceNo || "").localeCompare(
+          String(b.invoiceNo || ""),
+          void 0,
+          { numeric: true, sensitivity: "base" }
+        );
+      };
+      const compareInvDesc = (a, b) => -compareInvAsc(a, b);
       return list.sort((a, b) => {
         switch (sortBy) {
           case "invoice_asc":
-            return String(a.invoiceNo || "").localeCompare(
-              String(b.invoiceNo || ""),
-              void 0,
-              { numeric: true, sensitivity: "base" }
-            );
+            return compareInvAsc(a, b);
           case "invoice_desc":
-            return String(b.invoiceNo || "").localeCompare(
-              String(a.invoiceNo || ""),
-              void 0,
-              { numeric: true, sensitivity: "base" }
-            );
+            return compareInvDesc(a, b);
           case "date_desc": {
             const da = new Date(a.invoiceDate || 0).getTime() || 0;
             const db = new Date(b.invoiceDate || 0).getTime() || 0;
             if (db !== da) return db - da;
-            return String(b.invoiceNo || "").localeCompare(
-              String(a.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvDesc(a, b);
           }
           case "date_asc": {
             const da = new Date(a.invoiceDate || 0).getTime() || 0;
             const db = new Date(b.invoiceDate || 0).getTime() || 0;
             if (da !== db) return da - db;
-            return String(a.invoiceNo || "").localeCompare(
-              String(b.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvAsc(a, b);
           }
           case "created_desc": {
             const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
             const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
             if (db !== da) return db - da;
-            return String(b.invoiceNo || "").localeCompare(
-              String(a.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvDesc(a, b);
           }
           case "created_asc": {
             const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
             const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
             if (da !== db) return da - db;
-            return String(a.invoiceNo || "").localeCompare(
-              String(b.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvAsc(a, b);
           }
           case "amount_desc": {
             const diff = (parseFloat(b.amount) || 0) - (parseFloat(a.amount) || 0);
             if (diff !== 0) return diff;
-            return String(b.invoiceNo || "").localeCompare(
-              String(a.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvDesc(a, b);
           }
           case "amount_asc": {
             const diff = (parseFloat(a.amount) || 0) - (parseFloat(b.amount) || 0);
             if (diff !== 0) return diff;
-            return String(a.invoiceNo || "").localeCompare(
-              String(b.invoiceNo || ""),
-              void 0,
-              { numeric: true }
-            );
+            return compareInvAsc(a, b);
           }
           case "customer_asc":
             return String(a.customer || "").localeCompare(

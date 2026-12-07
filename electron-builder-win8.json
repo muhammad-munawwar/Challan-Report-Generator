@@ -15,6 +15,7 @@
     "!src/react/**/*"
   ],
   "win": {
+    "icon": "assets/icon.ico",
     "target": [
       {
         "target": "nsis",

@@ -237,7 +237,7 @@ export default function BillGenerator({
   const [previewSource, setPreviewSource] = useState("create"); // 'create' or 'history'
 
   // Sorting States for History List & Summary Report
-  const [historySortBy, setHistorySortBy] = useState("date_desc"); // 'date_desc', 'date_asc', 'created_desc', 'created_asc', 'invoice_asc', 'invoice_desc', 'amount_desc', 'amount_asc', 'customer_asc', 'customer_desc'
+  const [historySortBy, setHistorySortBy] = useState("invoice_desc"); // Default strictly by Invoice Number (Highest first)
   const [summarySortBy, setSummarySortBy] = useState("invoice_asc"); // Default Invoice Number wise as requested
 
   // Date Range & Date Type Filtering States (Invoice Date vs Created Date)
@@ -719,83 +719,68 @@ export default function BillGenerator({
     return String(bill.invoiceDate);
   };
 
+  // Extract trailing numeric value from invoice number (e.g. INV-SI-1111 -> 1111, INV-2000 -> 2000)
+  const extractTrailingInvoiceNum = (invNo) => {
+    const match = String(invNo || "").trim().match(/(\d+)$/);
+    return match ? parseInt(match[1], 10) : 0;
+  };
+
   // Robust multi-criteria sorter for bills (Invoice #, Dates, Amount, Customer)
   const sortBills = (billsList, sortBy) => {
     if (!Array.isArray(billsList)) return [];
     const list = [...billsList];
+    const compareInvAsc = (a, b) => {
+      const diff = extractTrailingInvoiceNum(a.invoiceNo) - extractTrailingInvoiceNum(b.invoiceNo);
+      if (diff !== 0) return diff;
+      return String(a.invoiceNo || "").localeCompare(
+        String(b.invoiceNo || ""),
+        undefined,
+        { numeric: true, sensitivity: "base" },
+      );
+    };
+    const compareInvDesc = (a, b) => -compareInvAsc(a, b);
+
     return list.sort((a, b) => {
       switch (sortBy) {
         case "invoice_asc":
-          return String(a.invoiceNo || "").localeCompare(
-            String(b.invoiceNo || ""),
-            undefined,
-            { numeric: true, sensitivity: "base" },
-          );
+          return compareInvAsc(a, b);
         case "invoice_desc":
-          return String(b.invoiceNo || "").localeCompare(
-            String(a.invoiceNo || ""),
-            undefined,
-            { numeric: true, sensitivity: "base" },
-          );
+          return compareInvDesc(a, b);
         case "date_desc": {
           const da = new Date(a.invoiceDate || 0).getTime() || 0;
           const db = new Date(b.invoiceDate || 0).getTime() || 0;
           if (db !== da) return db - da;
-          return String(b.invoiceNo || "").localeCompare(
-            String(a.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvDesc(a, b);
         }
         case "date_asc": {
           const da = new Date(a.invoiceDate || 0).getTime() || 0;
           const db = new Date(b.invoiceDate || 0).getTime() || 0;
           if (da !== db) return da - db;
-          return String(a.invoiceNo || "").localeCompare(
-            String(b.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvAsc(a, b);
         }
         case "created_desc": {
           const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
           const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
           if (db !== da) return db - da;
-          return String(b.invoiceNo || "").localeCompare(
-            String(a.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvDesc(a, b);
         }
         case "created_asc": {
           const da = new Date(a.createdAt || a.invoiceDate || 0).getTime() || 0;
           const db = new Date(b.createdAt || b.invoiceDate || 0).getTime() || 0;
           if (da !== db) return da - db;
-          return String(a.invoiceNo || "").localeCompare(
-            String(b.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvAsc(a, b);
         }
         case "amount_desc": {
           const diff =
             (parseFloat(b.amount) || 0) - (parseFloat(a.amount) || 0);
           if (diff !== 0) return diff;
-          return String(b.invoiceNo || "").localeCompare(
-            String(a.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvDesc(a, b);
         }
         case "amount_asc": {
           const diff =
             (parseFloat(a.amount) || 0) - (parseFloat(b.amount) || 0);
           if (diff !== 0) return diff;
-          return String(a.invoiceNo || "").localeCompare(
-            String(b.invoiceNo || ""),
-            undefined,
-            { numeric: true },
-          );
+          return compareInvAsc(a, b);
         }
         case "customer_asc":
           return String(a.customer || "").localeCompare(

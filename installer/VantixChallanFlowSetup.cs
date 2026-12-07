@@ -283,6 +283,9 @@ namespace VantixInstaller
 
                 installedExePath = ResolveInstalledExe(installDir);
 
+                // Clean up duplicate shortcuts created by inner NSIS installer (e.g. old Challan Manager shortcut)
+                CleanupDuplicateNsisArtifacts();
+
                 // Copy self as custom Uninstaller (also holds the embedded Vantix icon)
                 string uninstPath = Path.Combine(installDir, "Vantix-Uninstaller.exe");
                 File.Copy(Application.ExecutablePath, uninstPath, true);
@@ -675,6 +678,53 @@ namespace VantixInstaller
                 }
             }
             return preferred;
+        }
+
+        private void CleanupDuplicateNsisArtifacts()
+        {
+            try
+            {
+                string[] desktopDirs = new[] {
+                    Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                    Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory),
+                    Environment.GetFolderPath(Environment.SpecialFolder.Programs),
+                    Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms)
+                };
+                string[] namesToRemove = new[] {
+                    "Challan Manager.lnk",
+                    "Vantix ChallanFlow.lnk"
+                };
+                foreach (string d in desktopDirs)
+                {
+                    if (string.IsNullOrEmpty(d) || !Directory.Exists(d)) continue;
+                    foreach (string n in namesToRemove)
+                    {
+                        string p = Path.Combine(d, n);
+                        if (File.Exists(p)) { try { File.Delete(p); } catch { } }
+                    }
+                }
+                // Remove inner NSIS Uninstall registry entries so only Vantix-Uninstaller appears
+                using (RegistryKey uninstRoot = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall", true))
+                {
+                    if (uninstRoot != null)
+                    {
+                        foreach (string sub in uninstRoot.GetSubKeyNames())
+                        {
+                            if (sub.Equals("VantixChallanFlow", StringComparison.OrdinalIgnoreCase)) continue;
+                            using (RegistryKey sk = uninstRoot.OpenSubKey(sub))
+                            {
+                                string dn = sk != null ? Convert.ToString(sk.GetValue("DisplayName")) : "";
+                                if (dn.IndexOf("Challan Manager", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    dn.IndexOf("Vantix ChallanFlow", StringComparison.OrdinalIgnoreCase) >= 0)
+                                {
+                                    try { uninstRoot.DeleteSubKeyTree(sub, false); } catch { }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
         }
 
         private void RegisterUninstaller(string dir, string uninstExe, string appExe)
