@@ -28442,7 +28442,20 @@
       try {
         const parts = dateStr.split("-");
         if (parts.length === 3) {
-          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const months = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ];
           const mIdx = parseInt(parts[1], 10) - 1;
           const mName = months[mIdx] || parts[1];
           return `${parts[2]}-${mName}-${parts[0]} (${parts[2]}/${parts[1]}/${parts[0]})`;
@@ -28519,11 +28532,19 @@
     const showOtherDeptInput = formData.department !== "TR" && formData.department !== "TB";
     const { customerItemSuggestions, customerStyles, customerDesigns } = (0, import_react10.useMemo)(() => {
       if (!challans || challans.length === 0) {
-        return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+        return {
+          customerItemSuggestions: [],
+          customerStyles: [],
+          customerDesigns: []
+        };
       }
       const cust = (formData.customer || "").trim().toLowerCase();
       if (!cust) {
-        return { customerItemSuggestions: [], customerStyles: [], customerDesigns: [] };
+        return {
+          customerItemSuggestions: [],
+          customerStyles: [],
+          customerDesigns: []
+        };
       }
       const matched = challans.filter((c) => {
         const cCust = (c.customer || "").trim().toLowerCase();
@@ -28590,7 +28611,7 @@
       const validQty = !isNaN(numQty) ? numQty : 0;
       const qUnit = (formData.quantityUnit || "Pcs").trim();
       const details = (formData.quantityDetails || "").trim() || (validQty > 0 ? `Total = ${validQty} ${qUnit}` : "");
-      const types = formData.processTypes && formData.processTypes.length > 0 ? formData.processTypes : ["Printing Heat Transfer"];
+      const types = formData.processTypes && formData.processTypes.length > 0 ? formData.processTypes : [""];
       const payload = {
         ...formData,
         unit: (formData.unit || "").trim(),
@@ -28671,78 +28692,114 @@
         onChange: handleChange,
         placeholder: "e.g. 127 or blank"
       }
-    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: `grid grid-cols-1 ${formData.billType === "Cash Payment" ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-4 p-3.5 bg-muted/30 border border-border rounded-lg transition-all` }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "department", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(BuildingComplex, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Department *")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "mt-1.5 grid grid-cols-3 gap-2" }, /* @__PURE__ */ import_react10.default.createElement(
-      "button",
+    ))), /* @__PURE__ */ import_react10.default.createElement(
+      "div",
       {
-        type: "button",
-        onClick: () => setFormData((prev) => ({ ...prev, department: "TR" })),
-        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        className: `grid grid-cols-1 ${formData.billType === "Cash Payment" ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-4 p-3.5 bg-muted/30 border border-border rounded-lg transition-all`
       },
-      "TR"
-    ), /* @__PURE__ */ import_react10.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: () => setFormData((prev) => ({ ...prev, department: "TB" })),
-        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
-      },
-      "TB"
-    ), /* @__PURE__ */ import_react10.default.createElement(
-      "button",
-      {
-        type: "button",
-        onClick: () => setFormData((prev) => ({ ...prev, department: "" })),
-        className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${showOtherDeptInput ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
-      },
-      "Others"
-    )), showOtherDeptInput && /* @__PURE__ */ import_react10.default.createElement("div", { className: "mt-2 animate-in fade-in" }, /* @__PURE__ */ import_react10.default.createElement(
-      "input",
-      {
-        type: "text",
-        name: "department",
-        list: "dept-other-datalist",
-        value: formData.department,
-        onChange: handleChange,
-        placeholder: "e.g. Finishing, Packing, Dispatch...",
-        autoComplete: "off",
-        className: "w-full h-8 text-xs font-semibold border border-input rounded-md px-2.5 bg-background text-foreground"
-      }
-    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "dept-other-datalist" }, otherDeptSuggestions.map((d, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: d }))))), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "billType", required: true, className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(Receipt, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Bill Status *")), /* @__PURE__ */ import_react10.default.createElement(
-      "select",
-      {
-        id: "billType",
-        name: "billType",
-        value: formData.billType,
-        onChange: handleChange,
-        className: `w-full mt-1.5 text-xs font-semibold border rounded-md h-9 px-2.5 transition-colors cursor-pointer ${formData.billType === "Cash Payment" ? "border-emerald-500 bg-emerald-50 text-emerald-800 font-bold" : formData.billType === "Bill Done" ? "border-blue-400 bg-blue-50/50 text-blue-900 font-bold" : "border-input bg-background text-foreground"}`
-      },
-      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Pending" }, "Bill Pending"),
-      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Done" }, "Bill Done"),
-      /* @__PURE__ */ import_react10.default.createElement("option", { value: "Cash Payment" }, "Cash Payment (\u0646\u0642\u062F\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC)")
-    )), formData.billType === "Cash Payment" && /* @__PURE__ */ import_react10.default.createElement("div", { className: "animate-in fade-in duration-150" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "cashAmount", className: "flex items-center gap-1.5 text-emerald-700 font-bold" }, /* @__PURE__ */ import_react10.default.createElement(Coins, { size: 13, className: "text-emerald-600" }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Cash Amount (Rs.)"), /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
-      Input,
-      {
-        type: "number",
-        id: "cashAmount",
-        name: "amount",
-        value: formData.amount,
-        onChange: handleChange,
-        placeholder: "e.g. 5000",
-        min: "0",
-        step: "any",
-        className: "mt-1.5 text-xs h-9 font-mono font-bold text-emerald-800 bg-emerald-50/70 border-emerald-300 focus:border-emerald-500"
-      }
-    )), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "billNo", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(FileText, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, formData.billType === "Cash Payment" ? "Receipt / Memo #" : "Bill Number"), formData.billType !== "Bill Done" && /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal ml-0.5" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
-      Input,
-      {
-        id: "billNo",
-        name: "billNo",
-        value: formData.billNo,
-        onChange: handleChange,
-        placeholder: formData.billType === "Cash Payment" ? "Optional (e.g. REC-102)" : formData.billType === "Bill Done" ? "e.g. INV-001081" : "Optional (if billed)",
-        className: `mt-1.5 text-xs h-9 font-mono font-medium ${formData.billType === "Bill Done" && !formData.billNo ? "border-amber-400 bg-amber-50/30" : ""}`
-      }
-    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-4" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "md:col-span-6" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(
+        Label,
+        {
+          htmlFor: "department",
+          required: true,
+          className: "flex items-center gap-1.5"
+        },
+        /* @__PURE__ */ import_react10.default.createElement(BuildingComplex, { size: 13, className: "text-primary" }),
+        /* @__PURE__ */ import_react10.default.createElement("span", null, "Department *")
+      ), /* @__PURE__ */ import_react10.default.createElement("div", { className: "mt-1.5 grid grid-cols-3 gap-2" }, /* @__PURE__ */ import_react10.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setFormData((prev) => ({ ...prev, department: "TR" })),
+          className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TR" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        },
+        "TR"
+      ), /* @__PURE__ */ import_react10.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setFormData((prev) => ({ ...prev, department: "TB" })),
+          className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${formData.department === "TB" ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        },
+        "TB"
+      ), /* @__PURE__ */ import_react10.default.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setFormData((prev) => ({ ...prev, department: "" })),
+          className: `h-9 px-3 text-xs font-bold rounded-md border transition-all cursor-pointer ${showOtherDeptInput ? "bg-primary text-primary-foreground border-primary shadow-xs" : "bg-background hover:bg-muted text-muted-foreground border-input"}`
+        },
+        "Others"
+      )), showOtherDeptInput && /* @__PURE__ */ import_react10.default.createElement("div", { className: "mt-2 animate-in fade-in" }, /* @__PURE__ */ import_react10.default.createElement(
+        "input",
+        {
+          type: "text",
+          name: "department",
+          list: "dept-other-datalist",
+          value: formData.department,
+          onChange: handleChange,
+          placeholder: "e.g. Finishing, Packing, Dispatch...",
+          autoComplete: "off",
+          className: "w-full h-8 text-xs font-semibold border border-input rounded-md px-2.5 bg-background text-foreground"
+        }
+      ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "dept-other-datalist" }, otherDeptSuggestions.map((d, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: d }))))),
+      /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(
+        Label,
+        {
+          htmlFor: "billType",
+          required: true,
+          className: "flex items-center gap-1.5"
+        },
+        /* @__PURE__ */ import_react10.default.createElement(Receipt, { size: 13, className: "text-primary" }),
+        /* @__PURE__ */ import_react10.default.createElement("span", null, "Bill Status *")
+      ), /* @__PURE__ */ import_react10.default.createElement(
+        "select",
+        {
+          id: "billType",
+          name: "billType",
+          value: formData.billType,
+          onChange: handleChange,
+          className: `w-full mt-1.5 text-xs font-semibold border rounded-md h-9 px-2.5 transition-colors cursor-pointer ${formData.billType === "Cash Payment" ? "border-emerald-500 bg-emerald-50 text-emerald-800 font-bold" : formData.billType === "Bill Done" ? "border-blue-400 bg-blue-50/50 text-blue-900 font-bold" : "border-input bg-background text-foreground"}`
+        },
+        /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Pending" }, "Bill Pending"),
+        /* @__PURE__ */ import_react10.default.createElement("option", { value: "Bill Done" }, "Bill Done"),
+        /* @__PURE__ */ import_react10.default.createElement("option", { value: "Cash Payment" }, "Cash Payment (\u0646\u0642\u062F\u06CC \u0627\u062F\u0627\u0626\u06CC\u06AF\u06CC)")
+      )),
+      formData.billType === "Cash Payment" && /* @__PURE__ */ import_react10.default.createElement("div", { className: "animate-in fade-in duration-150" }, /* @__PURE__ */ import_react10.default.createElement(
+        Label,
+        {
+          htmlFor: "cashAmount",
+          className: "flex items-center gap-1.5 text-emerald-700 font-bold"
+        },
+        /* @__PURE__ */ import_react10.default.createElement(Coins, { size: 13, className: "text-emerald-600" }),
+        /* @__PURE__ */ import_react10.default.createElement("span", null, "Cash Amount (Rs.)"),
+        /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")
+      ), /* @__PURE__ */ import_react10.default.createElement(
+        Input,
+        {
+          type: "number",
+          id: "cashAmount",
+          name: "amount",
+          value: formData.amount,
+          onChange: handleChange,
+          placeholder: "e.g. 5000",
+          min: "0",
+          step: "any",
+          className: "mt-1.5 text-xs h-9 font-mono font-bold text-emerald-800 bg-emerald-50/70 border-emerald-300 focus:border-emerald-500"
+        }
+      )),
+      /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "billNo", className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react10.default.createElement(FileText, { size: 13, className: "text-primary" }), /* @__PURE__ */ import_react10.default.createElement("span", null, formData.billType === "Cash Payment" ? "Receipt / Memo #" : "Bill Number"), formData.billType !== "Bill Done" && /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal ml-0.5" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
+        Input,
+        {
+          id: "billNo",
+          name: "billNo",
+          value: formData.billNo,
+          onChange: handleChange,
+          placeholder: formData.billType === "Cash Payment" ? "Optional (e.g. REC-102)" : formData.billType === "Bill Done" ? "e.g. INV-001081" : "Optional (if billed)",
+          className: `mt-1.5 text-xs h-9 font-mono font-medium ${formData.billType === "Bill Done" && !formData.billNo ? "border-amber-400 bg-amber-50/30" : ""}`
+        }
+      ))
+    ), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-4" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "md:col-span-6" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "customer", required: true }, "Customer / Party Name"), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "customer",
@@ -28754,7 +28811,7 @@
         autoComplete: "off",
         required: true
       }
-    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "unit" }, "Unit ", /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
+    ), /* @__PURE__ */ import_react10.default.createElement("datalist", { id: "customer-datalist" }, customers.map((c, i) => /* @__PURE__ */ import_react10.default.createElement("option", { key: i, value: c })))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "unit" }, "Unit", " ", /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         id: "unit",
@@ -28832,7 +28889,16 @@
         placeholder: "e.g. 09/Yellow, Navy, White, 1-Black",
         autoComplete: "off"
       }
-    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary/5 border border-primary/20 rounded-lg" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(Label, { htmlFor: "totalQuantity", className: "flex items-center gap-1.5 font-bold text-primary" }, /* @__PURE__ */ import_react10.default.createElement(Hash, { size: 13 }), /* @__PURE__ */ import_react10.default.createElement("span", null, "Total Quantity"), /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")), /* @__PURE__ */ import_react10.default.createElement(
+    ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary/5 border border-primary/20 rounded-lg" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(
+      Label,
+      {
+        htmlFor: "totalQuantity",
+        className: "flex items-center gap-1.5 font-bold text-primary"
+      },
+      /* @__PURE__ */ import_react10.default.createElement(Hash, { size: 13 }),
+      /* @__PURE__ */ import_react10.default.createElement("span", null, "Total Quantity"),
+      /* @__PURE__ */ import_react10.default.createElement("span", { className: "text-[10px] text-muted-foreground font-normal" }, "(Optional)")
+    ), /* @__PURE__ */ import_react10.default.createElement(
       Input,
       {
         type: "number",
