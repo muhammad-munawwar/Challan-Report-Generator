@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Search,
   Printer,
@@ -14,7 +14,12 @@ import {
   Clock,
   Coins,
   Banknote,
-  Plus
+  Plus,
+  ChevronDown,
+  Check,
+  CheckSquare,
+  Square,
+  X
 } from 'lucide-react';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
@@ -60,7 +65,6 @@ export default function ChallanList({
   onViewSlip
 }) {
   const [search, setSearch] = useState('');
-  const [filterCustomer, setFilterCustomer] = useState('');
   const [filterDepartment, setFilterDepartment] = useState('all'); // 'all', 'TR', 'TB'
   const [filterBillType, setFilterBillType] = useState('all'); // 'all', 'Bill Done', 'Bill Pending', 'Cash Payment'
   const [filterProcess, setFilterProcess] = useState('');
@@ -71,6 +75,87 @@ export default function ChallanList({
   const [selectedMonth, setSelectedMonth] = useState(String(new Date().getMonth() + 1));
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
+
+  const allPartyList = useMemo(() => {
+    const partyNames = new Set();
+    (customers || []).forEach((customer) => {
+      const name = typeof customer === 'string' ? customer : (customer?.name || '');
+      if (name && name.trim()) partyNames.add(name.trim());
+    });
+    (challans || []).forEach((challan) => {
+      if (challan.customer && typeof challan.customer === 'string' && challan.customer.trim()) {
+        partyNames.add(challan.customer.trim());
+      }
+    });
+    return Array.from(partyNames).sort((a, b) => a.localeCompare(b));
+  }, [customers, challans]);
+
+  const partySlipCounts = useMemo(() => {
+    const counts = Object.create(null);
+    (challans || []).forEach((challan) => {
+      const party = (challan.customer || '').trim();
+      if (party) counts[party] = (counts[party] || 0) + 1;
+    });
+    return counts;
+  }, [challans]);
+
+  const [selectedParties, setSelectedParties] = useState([]);
+  const [partyDropdownOpen, setPartyDropdownOpen] = useState(false);
+  const [partySearch, setPartySearch] = useState('');
+  const partyDropdownRef = useRef(null);
+  const hasInitializedPartiesRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasInitializedPartiesRef.current && allPartyList.length > 0) {
+      setSelectedParties([...allPartyList]);
+      hasInitializedPartiesRef.current = true;
+    }
+  }, [allPartyList]);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (partyDropdownRef.current && !partyDropdownRef.current.contains(event.target)) {
+        setPartyDropdownOpen(false);
+        setPartySearch('');
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setPartyDropdownOpen(false);
+        setPartySearch('');
+      }
+    };
+    if (partyDropdownOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+      document.addEventListener('keydown', handleKeyDown);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [partyDropdownOpen]);
+
+  const isAllPartiesSelected = allPartyList.length > 0 && selectedParties.length === allPartyList.length;
+  const isNoPartySelected = selectedParties.length === 0;
+
+  const handleSelectAllParties = () => setSelectedParties([...allPartyList]);
+  const handleClearParties = () => setSelectedParties([]);
+  const handleToggleParty = (party) => {
+    setSelectedParties((previous) => previous.includes(party)
+      ? previous.filter((selectedParty) => selectedParty !== party)
+      : [...previous, party]);
+  };
+  const handleSelectOnlyParty = (party, event) => {
+    event.stopPropagation();
+    setSelectedParties([party]);
+  };
+
+  const filteredPartyList = useMemo(() => {
+    const query = partySearch.trim().toLowerCase();
+    return query
+      ? allPartyList.filter((party) => party.toLowerCase().includes(query))
+      : allPartyList;
+  }, [allPartyList, partySearch]);
 
   // In-page Modal State for Add / Edit Challan
   const [formModalOpen, setFormModalOpen] = useState(false);
@@ -159,8 +244,9 @@ export default function ChallanList({
         if (!matchesSearch) return false;
       }
 
-      // 2. Customer
-      if (filterCustomer && c.customer !== filterCustomer) return false;
+      // 2. Customer / Party
+      if (isNoPartySelected) return false;
+      if (!isAllPartiesSelected && !selectedParties.includes((c.customer || '').trim())) return false;
 
       // 3. Department
       if (filterDepartment !== 'all' && c.department !== filterDepartment) return false;
@@ -187,7 +273,9 @@ export default function ChallanList({
   }, [
     challans,
     search,
-    filterCustomer,
+    selectedParties,
+    isAllPartiesSelected,
+    isNoPartySelected,
     filterDepartment,
     filterBillType,
     filterProcess,
@@ -228,7 +316,7 @@ export default function ChallanList({
 
   const handleResetFilters = () => {
     setSearch('');
-    setFilterCustomer('');
+    setSelectedParties([...allPartyList]);
     setFilterDepartment('all');
     setFilterBillType('all');
     setFilterProcess('');
@@ -571,19 +659,166 @@ export default function ChallanList({
             </div>
           </div>
 
-          {/* Customer / Party */}
-          <div className="md:col-span-2">
-            <Label htmlFor="filter-cust" className="text-xs font-semibold mb-1 block">
-              Customer / Party
-            </Label>
-            <Select
+          {/* Customer / Party Multi-Select */}
+          <div className="md:col-span-2 relative" ref={partyDropdownRef}>
+            <div className="flex items-center justify-between mb-1">
+              <Label className="text-xs font-semibold">Customer / Party</Label>
+              <div className="flex items-center gap-1.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={handleSelectAllParties}
+                  className="text-primary hover:underline font-semibold cursor-pointer"
+                  title="Select all customers"
+                >
+                  All
+                </button>
+                <span className="text-muted-foreground/60">•</span>
+                <button
+                  type="button"
+                  onClick={handleClearParties}
+                  className="text-muted-foreground hover:text-foreground font-semibold cursor-pointer"
+                  title="Clear customer selection"
+                >
+                  Clear
+                </button>
+                <span className="text-muted-foreground/50 font-mono text-[10px]">
+                  ({selectedParties.length}/{allPartyList.length})
+                </span>
+              </div>
+            </div>
+
+            <button
               id="filter-cust"
-              value={filterCustomer}
-              onChange={(val) => setFilterCustomer(val)}
-              options={[{ value: '', label: 'All Customers' }, ...customers]}
-              placeholder="All Customers"
-              className="text-xs h-9"
-            />
+              type="button"
+              onClick={() => setPartyDropdownOpen(!partyDropdownOpen)}
+              className={`w-full text-xs border rounded-md h-9 px-2.5 bg-background text-foreground flex items-center justify-between transition-colors focus:outline-none focus:ring-1 focus:ring-ring ${
+                partyDropdownOpen ? 'border-primary ring-1 ring-ring' : 'border-input'
+              }`}
+            >
+              <span className="truncate flex-1 pr-2 text-left font-medium">
+                {isAllPartiesSelected ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                    <span className="truncate">All Customers ({allPartyList.length})</span>
+                  </span>
+                ) : isNoPartySelected ? (
+                  <span className="text-destructive font-semibold">No Customer Selected (0)</span>
+                ) : selectedParties.length === 1 ? (
+                  <span className="truncate text-primary font-semibold">{selectedParties[0]}</span>
+                ) : (
+                  <span className="truncate">[{selectedParties.length}] {selectedParties.slice(0, 2).join(', ')}{selectedParties.length > 2 ? ` +${selectedParties.length - 2}` : ''}</span>
+                )}
+              </span>
+              <ChevronDown
+                size={14}
+                className={`text-muted-foreground transition-transform duration-200 shrink-0 ${partyDropdownOpen ? 'rotate-180 text-primary' : ''}`}
+              />
+            </button>
+
+            {partyDropdownOpen && (
+              <div className="absolute left-0 top-[calc(100%+4px)] z-50 w-full min-w-[300px] rounded-lg border border-border bg-popover text-popover-foreground shadow-xl flex flex-col max-h-[360px]">
+                <div className="p-2 border-b border-border bg-muted/40 space-y-2">
+                  <div className="relative">
+                    <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <input
+                      type="text"
+                      placeholder="Search customer name..."
+                      value={partySearch}
+                      onChange={(event) => setPartySearch(event.target.value)}
+                      className="w-full pl-7 pr-7 py-1.5 text-xs rounded border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring text-foreground"
+                      autoFocus
+                    />
+                    {partySearch && (
+                      <button
+                        type="button"
+                        onClick={() => setPartySearch('')}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                        title="Clear search"
+                      >
+                        <X size={12} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleSelectAllParties}
+                        className="px-2 py-1 text-[11px] font-semibold rounded bg-primary/10 text-primary hover:bg-primary/20 flex items-center gap-1 cursor-pointer"
+                      >
+                        <CheckSquare size={12} />
+                        <span>Select All</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleClearParties}
+                        className="px-2 py-1 text-[11px] font-semibold rounded bg-muted text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+                      >
+                        <Square size={12} />
+                        <span>Deselect All</span>
+                      </button>
+                    </div>
+                    <span className="text-[11px] text-muted-foreground font-mono">
+                      {selectedParties.length} of {allPartyList.length}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="overflow-y-auto p-1 flex-1 space-y-0.5">
+                  {filteredPartyList.length === 0 ? (
+                    <div className="py-6 text-center text-xs text-muted-foreground">
+                      No customer matches "{partySearch}"
+                    </div>
+                  ) : filteredPartyList.map((party) => {
+                    const isSelected = selectedParties.includes(party);
+                    const slipCount = partySlipCounts[party] || 0;
+                    return (
+                      <div
+                        key={party}
+                        onClick={() => handleToggleParty(party)}
+                        className={`group flex items-center justify-between px-2.5 py-1.5 rounded text-xs cursor-pointer select-none transition-colors ${isSelected ? 'bg-primary/10 text-foreground font-medium' : 'hover:bg-muted text-foreground'}`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0 pr-1">
+                          <span className={`w-4 h-4 rounded-xs flex items-center justify-center border shrink-0 ${isSelected ? 'bg-primary border-primary text-primary-foreground' : 'border-muted-foreground/40 bg-background'}`}>
+                            {isSelected && <Check size={11} strokeWidth={3} />}
+                          </span>
+                          <span className={`truncate ${isSelected ? 'font-semibold text-primary' : 'text-foreground'}`}>
+                            {party}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0 ml-1">
+                          <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${slipCount > 0 ? 'bg-muted text-muted-foreground font-semibold' : 'text-muted-foreground/40'}`}>
+                            {slipCount} {slipCount === 1 ? 'slip' : 'slips'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(event) => handleSelectOnlyParty(party, event)}
+                            className="opacity-0 group-hover:opacity-100 text-[10px] text-primary hover:underline px-1 py-0.5 rounded cursor-pointer font-medium"
+                            title={`Select only ${party}`}
+                          >
+                            Only
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="p-2 border-t border-border bg-muted/20 flex items-center justify-between text-xs">
+                  <span className="text-[11px] text-muted-foreground truncate mr-2">
+                    {isNoPartySelected ? '0 customers selected' : isAllPartiesSelected ? 'All customers included' : `${selectedParties.length} customers selected`}
+                  </span>
+                  <Button
+                    variant="default"
+                    size="sm"
+                    className="h-6 px-3 text-xs"
+                    onClick={() => setPartyDropdownOpen(false)}
+                  >
+                    Done
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Department */}

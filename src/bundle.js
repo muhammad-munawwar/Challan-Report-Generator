@@ -29310,7 +29310,6 @@
     onViewSlip
   }) {
     const [search, setSearch] = (0, import_react14.useState)("");
-    const [filterCustomer, setFilterCustomer] = (0, import_react14.useState)("");
     const [filterDepartment, setFilterDepartment] = (0, import_react14.useState)("all");
     const [filterBillType, setFilterBillType] = (0, import_react14.useState)("all");
     const [filterProcess, setFilterProcess] = (0, import_react14.useState)("");
@@ -29319,6 +29318,75 @@
     const [selectedMonth, setSelectedMonth] = (0, import_react14.useState)(String((/* @__PURE__ */ new Date()).getMonth() + 1));
     const [fromDate, setFromDate] = (0, import_react14.useState)("");
     const [toDate, setToDate] = (0, import_react14.useState)("");
+    const allPartyList = (0, import_react14.useMemo)(() => {
+      const partyNames = /* @__PURE__ */ new Set();
+      (customers || []).forEach((customer) => {
+        const name = typeof customer === "string" ? customer : customer?.name || "";
+        if (name && name.trim()) partyNames.add(name.trim());
+      });
+      (challans || []).forEach((challan) => {
+        if (challan.customer && typeof challan.customer === "string" && challan.customer.trim()) {
+          partyNames.add(challan.customer.trim());
+        }
+      });
+      return Array.from(partyNames).sort((a, b) => a.localeCompare(b));
+    }, [customers, challans]);
+    const partySlipCounts = (0, import_react14.useMemo)(() => {
+      const counts = /* @__PURE__ */ Object.create(null);
+      (challans || []).forEach((challan) => {
+        const party = (challan.customer || "").trim();
+        if (party) counts[party] = (counts[party] || 0) + 1;
+      });
+      return counts;
+    }, [challans]);
+    const [selectedParties, setSelectedParties] = (0, import_react14.useState)([]);
+    const [partyDropdownOpen, setPartyDropdownOpen] = (0, import_react14.useState)(false);
+    const [partySearch, setPartySearch] = (0, import_react14.useState)("");
+    const partyDropdownRef = (0, import_react14.useRef)(null);
+    const hasInitializedPartiesRef = (0, import_react14.useRef)(false);
+    (0, import_react14.useEffect)(() => {
+      if (!hasInitializedPartiesRef.current && allPartyList.length > 0) {
+        setSelectedParties([...allPartyList]);
+        hasInitializedPartiesRef.current = true;
+      }
+    }, [allPartyList]);
+    (0, import_react14.useEffect)(() => {
+      const handleOutsideClick = (event) => {
+        if (partyDropdownRef.current && !partyDropdownRef.current.contains(event.target)) {
+          setPartyDropdownOpen(false);
+          setPartySearch("");
+        }
+      };
+      const handleKeyDown = (event) => {
+        if (event.key === "Escape") {
+          setPartyDropdownOpen(false);
+          setPartySearch("");
+        }
+      };
+      if (partyDropdownOpen) {
+        document.addEventListener("mousedown", handleOutsideClick);
+        document.addEventListener("keydown", handleKeyDown);
+      }
+      return () => {
+        document.removeEventListener("mousedown", handleOutsideClick);
+        document.removeEventListener("keydown", handleKeyDown);
+      };
+    }, [partyDropdownOpen]);
+    const isAllPartiesSelected = allPartyList.length > 0 && selectedParties.length === allPartyList.length;
+    const isNoPartySelected = selectedParties.length === 0;
+    const handleSelectAllParties = () => setSelectedParties([...allPartyList]);
+    const handleClearParties = () => setSelectedParties([]);
+    const handleToggleParty = (party) => {
+      setSelectedParties((previous) => previous.includes(party) ? previous.filter((selectedParty) => selectedParty !== party) : [...previous, party]);
+    };
+    const handleSelectOnlyParty = (party, event) => {
+      event.stopPropagation();
+      setSelectedParties([party]);
+    };
+    const filteredPartyList = (0, import_react14.useMemo)(() => {
+      const query = partySearch.trim().toLowerCase();
+      return query ? allPartyList.filter((party) => party.toLowerCase().includes(query)) : allPartyList;
+    }, [allPartyList, partySearch]);
     const [formModalOpen, setFormModalOpen] = (0, import_react14.useState)(false);
     const [editingChallanItem, setEditingChallanItem] = (0, import_react14.useState)(null);
     const formatDateDisplay = (dateStr) => {
@@ -29382,7 +29450,8 @@
           const matchesSearch = c.serialNo && c.serialNo.toLowerCase().includes(q) || c.challanNo && c.challanNo.toLowerCase().includes(q) || c.customer && c.customer.toLowerCase().includes(q) || c.item && c.item.toLowerCase().includes(q) || c.design && c.design.toLowerCase().includes(q) || c.styleNo && c.styleNo.toLowerCase().includes(q) || c.billNo && c.billNo.toLowerCase().includes(q) || c.quantityDetails && c.quantityDetails.toLowerCase().includes(q);
           if (!matchesSearch) return false;
         }
-        if (filterCustomer && c.customer !== filterCustomer) return false;
+        if (isNoPartySelected) return false;
+        if (!isAllPartiesSelected && !selectedParties.includes((c.customer || "").trim())) return false;
         if (filterDepartment !== "all" && c.department !== filterDepartment) return false;
         if (filterBillType !== "all") {
           const bType = c.billType || "Bill Pending";
@@ -29398,7 +29467,9 @@
     }, [
       challans,
       search,
-      filterCustomer,
+      selectedParties,
+      isAllPartiesSelected,
+      isNoPartySelected,
       filterDepartment,
       filterBillType,
       filterProcess,
@@ -29434,7 +29505,7 @@
     }, [filteredChallans]);
     const handleResetFilters = () => {
       setSearch("");
-      setFilterCustomer("");
+      setSelectedParties([...allPartyList]);
       setFilterDepartment("all");
       setFilterBillType("all");
       setFilterProcess("");
@@ -29615,17 +29686,109 @@
         onChange: (e) => setSearch(e.target.value),
         className: "pl-8 text-xs h-9 bg-background"
       }
-    ))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-2" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "filter-cust", className: "text-xs font-semibold mb-1 block" }, "Customer / Party"), /* @__PURE__ */ import_react14.default.createElement(
-      Select,
+    ))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-2 relative", ref: partyDropdownRef }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between mb-1" }, /* @__PURE__ */ import_react14.default.createElement(Label, { className: "text-xs font-semibold" }, "Customer / Party"), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-1.5 text-[11px]" }, /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleSelectAllParties,
+        className: "text-primary hover:underline font-semibold cursor-pointer",
+        title: "Select all customers"
+      },
+      "All"
+    ), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-muted-foreground/60" }, "\u2022"), /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleClearParties,
+        className: "text-muted-foreground hover:text-foreground font-semibold cursor-pointer",
+        title: "Clear customer selection"
+      },
+      "Clear"
+    ), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-muted-foreground/50 font-mono text-[10px]" }, "(", selectedParties.length, "/", allPartyList.length, ")"))), /* @__PURE__ */ import_react14.default.createElement(
+      "button",
       {
         id: "filter-cust",
-        value: filterCustomer,
-        onChange: (val) => setFilterCustomer(val),
-        options: [{ value: "", label: "All Customers" }, ...customers],
-        placeholder: "All Customers",
-        className: "text-xs h-9"
+        type: "button",
+        onClick: () => setPartyDropdownOpen(!partyDropdownOpen),
+        className: `w-full text-xs border rounded-md h-9 px-2.5 bg-background text-foreground flex items-center justify-between transition-colors focus:outline-none focus:ring-1 focus:ring-ring ${partyDropdownOpen ? "border-primary ring-1 ring-ring" : "border-input"}`
+      },
+      /* @__PURE__ */ import_react14.default.createElement("span", { className: "truncate flex-1 pr-2 text-left font-medium" }, isAllPartiesSelected ? /* @__PURE__ */ import_react14.default.createElement("span", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0" }), /* @__PURE__ */ import_react14.default.createElement("span", { className: "truncate" }, "All Customers (", allPartyList.length, ")")) : isNoPartySelected ? /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-destructive font-semibold" }, "No Customer Selected (0)") : selectedParties.length === 1 ? /* @__PURE__ */ import_react14.default.createElement("span", { className: "truncate text-primary font-semibold" }, selectedParties[0]) : /* @__PURE__ */ import_react14.default.createElement("span", { className: "truncate" }, "[", selectedParties.length, "] ", selectedParties.slice(0, 2).join(", "), selectedParties.length > 2 ? ` +${selectedParties.length - 2}` : "")),
+      /* @__PURE__ */ import_react14.default.createElement(
+        ChevronDown,
+        {
+          size: 14,
+          className: `text-muted-foreground transition-transform duration-200 shrink-0 ${partyDropdownOpen ? "rotate-180 text-primary" : ""}`
+        }
+      )
+    ), partyDropdownOpen && /* @__PURE__ */ import_react14.default.createElement("div", { className: "absolute left-0 top-[calc(100%+4px)] z-50 w-full min-w-[300px] rounded-lg border border-border bg-popover text-popover-foreground shadow-xl flex flex-col max-h-[360px]" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "p-2 border-b border-border bg-muted/40 space-y-2" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "relative" }, /* @__PURE__ */ import_react14.default.createElement(Search, { size: 13, className: "absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" }), /* @__PURE__ */ import_react14.default.createElement(
+      "input",
+      {
+        type: "text",
+        placeholder: "Search customer name...",
+        value: partySearch,
+        onChange: (event) => setPartySearch(event.target.value),
+        className: "w-full pl-7 pr-7 py-1.5 text-xs rounded border border-input bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring text-foreground",
+        autoFocus: true
       }
-    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-1" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "filter-dept", className: "text-xs font-semibold mb-1 block" }, "Dept"), /* @__PURE__ */ import_react14.default.createElement(
+    ), partySearch && /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setPartySearch(""),
+        className: "absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer",
+        title: "Clear search"
+      },
+      /* @__PURE__ */ import_react14.default.createElement(X, { size: 12 })
+    )), /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center justify-between gap-1.5" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleSelectAllParties,
+        className: "px-2 py-1 text-[11px] font-semibold rounded bg-primary/10 text-primary hover:bg-primary/20 flex items-center gap-1 cursor-pointer"
+      },
+      /* @__PURE__ */ import_react14.default.createElement(SquareCheckBig, { size: 12 }),
+      /* @__PURE__ */ import_react14.default.createElement("span", null, "Select All")
+    ), /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleClearParties,
+        className: "px-2 py-1 text-[11px] font-semibold rounded bg-muted text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+      },
+      /* @__PURE__ */ import_react14.default.createElement(Square, { size: 12 }),
+      /* @__PURE__ */ import_react14.default.createElement("span", null, "Deselect All")
+    )), /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-[11px] text-muted-foreground font-mono" }, selectedParties.length, " of ", allPartyList.length))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "overflow-y-auto p-1 flex-1 space-y-0.5" }, filteredPartyList.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("div", { className: "py-6 text-center text-xs text-muted-foreground" }, 'No customer matches "', partySearch, '"') : filteredPartyList.map((party) => {
+      const isSelected = selectedParties.includes(party);
+      const slipCount = partySlipCounts[party] || 0;
+      return /* @__PURE__ */ import_react14.default.createElement(
+        "div",
+        {
+          key: party,
+          onClick: () => handleToggleParty(party),
+          className: `group flex items-center justify-between px-2.5 py-1.5 rounded text-xs cursor-pointer select-none transition-colors ${isSelected ? "bg-primary/10 text-foreground font-medium" : "hover:bg-muted text-foreground"}`
+        },
+        /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-2 min-w-0 pr-1" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: `w-4 h-4 rounded-xs flex items-center justify-center border shrink-0 ${isSelected ? "bg-primary border-primary text-primary-foreground" : "border-muted-foreground/40 bg-background"}` }, isSelected && /* @__PURE__ */ import_react14.default.createElement(Check, { size: 11, strokeWidth: 3 })), /* @__PURE__ */ import_react14.default.createElement("span", { className: `truncate ${isSelected ? "font-semibold text-primary" : "text-foreground"}` }, party)),
+        /* @__PURE__ */ import_react14.default.createElement("div", { className: "flex items-center gap-1.5 shrink-0 ml-1" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: `text-[10px] font-mono px-1.5 py-0.5 rounded ${slipCount > 0 ? "bg-muted text-muted-foreground font-semibold" : "text-muted-foreground/40"}` }, slipCount, " ", slipCount === 1 ? "slip" : "slips"), /* @__PURE__ */ import_react14.default.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: (event) => handleSelectOnlyParty(party, event),
+            className: "opacity-0 group-hover:opacity-100 text-[10px] text-primary hover:underline px-1 py-0.5 rounded cursor-pointer font-medium",
+            title: `Select only ${party}`
+          },
+          "Only"
+        ))
+      );
+    })), /* @__PURE__ */ import_react14.default.createElement("div", { className: "p-2 border-t border-border bg-muted/20 flex items-center justify-between text-xs" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "text-[11px] text-muted-foreground truncate mr-2" }, isNoPartySelected ? "0 customers selected" : isAllPartiesSelected ? "All customers included" : `${selectedParties.length} customers selected`), /* @__PURE__ */ import_react14.default.createElement(
+      Button,
+      {
+        variant: "default",
+        size: "sm",
+        className: "h-6 px-3 text-xs",
+        onClick: () => setPartyDropdownOpen(false)
+      },
+      "Done"
+    )))), /* @__PURE__ */ import_react14.default.createElement("div", { className: "md:col-span-1" }, /* @__PURE__ */ import_react14.default.createElement(Label, { htmlFor: "filter-dept", className: "text-xs font-semibold mb-1 block" }, "Dept"), /* @__PURE__ */ import_react14.default.createElement(
       Select,
       {
         id: "filter-dept",
@@ -32522,6 +32685,7 @@
     const createNewBill = (invNo = settings?.nextInvoiceNo || "INV-001083", id = null) => ({
       id: id || "temp_" + Date.now() + "_" + Math.random().toString(36).substring(2, 5),
       invoiceNo: invNo,
+      isManual: false,
       items: [createNewItem("item_1")],
       quantity: 0,
       amount: 0,
@@ -33669,6 +33833,7 @@ Challan Number: ${challanNumbers}`.trim();
         {
           id: bill.id,
           invoiceNo: bill.invoiceNo || "INV-001083",
+          isManual: Boolean(bill.isManual),
           notes: bill.notes || "Thanks for your business.\nChallan Number: ",
           items: items.map((it, idx) => ({
             ...it,
@@ -34974,7 +35139,7 @@ Total separate PDFs generated: ${res.count}`
                   val
                 )
               }
-            )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-4 text-sm flex items-center gap-1.5 text-slate-700" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-slate-600" }, "Subject :"), /* @__PURE__ */ import_react18.default.createElement(
+            )), /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-4 text-sm flex items-center gap-1.5 text-slate-700" }, /* @__PURE__ */ import_react18.default.createElement("span", { className: "font-medium text-slate-600" }, "Department :"), /* @__PURE__ */ import_react18.default.createElement(
               EditableText,
               {
                 editKey: `${editPrefix}_departmentSubject`,
@@ -35017,6 +35182,18 @@ Total separate PDFs generated: ${res.count}`
                 onValueChange: (val) => handleUpdateBillField(
                   billIndex,
                   "invoiceNo",
+                  val
+                )
+              }
+            )), Boolean(bill.isManual) && /* @__PURE__ */ import_react18.default.createElement("div", { className: "mt-1.5 inline-block border border-slate-900 bg-slate-800 rounded px-2.5" }, /* @__PURE__ */ import_react18.default.createElement(
+              EditableText,
+              {
+                editKey: `${editPrefix}_manualTag`,
+                value: bill.manualLabel || "MANUAL",
+                className: "text-[12px] font-bold text-slate-50 uppercase tracking-widest",
+                onValueChange: (val) => handleUpdateBillField(
+                  billIndex,
+                  "manualLabel",
                   val
                 )
               }
@@ -35773,6 +35950,28 @@ Total separate PDFs generated: ${res.count}`
             ),
             className: "h-7 w-36 text-xs font-mono font-bold bg-primary/5 border-primary/20 text-primary"
           }
+        ), /* @__PURE__ */ import_react18.default.createElement(
+          "label",
+          {
+            htmlFor: `manual-${index}`,
+            className: `inline-flex items-center gap-1.5 h-7 px-2.5 rounded border text-xs cursor-pointer transition-colors select-none ${bill.isManual ? "bg-slate-100 border-slate-400 text-slate-900 font-bold" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"}`,
+            title: "Optional: Invoice Preview/Print me Invoice Number ke niche Manual box show karein"
+          },
+          /* @__PURE__ */ import_react18.default.createElement(
+            "input",
+            {
+              id: `manual-${index}`,
+              type: "checkbox",
+              checked: Boolean(bill.isManual),
+              onChange: (e) => handleBillChange(
+                index,
+                "isManual",
+                e.target.checked
+              ),
+              className: "w-3.5 h-3.5 rounded cursor-pointer accent-slate-800"
+            }
+          ),
+          /* @__PURE__ */ import_react18.default.createElement("span", null, "Manual")
         ))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "flex items-center gap-2" }, !editingBillId && billsQueue.length > 1 && /* @__PURE__ */ import_react18.default.createElement(
           Button,
           {
@@ -36361,7 +36560,7 @@ Total Bills: ${res.count}`
             )
           ),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 text-center font-mono text-muted-foreground" }, idx + 1),
-          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-primary" }, bill.invoiceNo || "INV-001081"),
+          /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 font-mono font-bold text-primary" }, /* @__PURE__ */ import_react18.default.createElement("div", null, bill.invoiceNo || "INV-001081"), Boolean(bill.isManual) && /* @__PURE__ */ import_react18.default.createElement("span", { className: "inline-block mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-sans font-bold uppercase tracking-wider border border-slate-900 bg-slate-800 text-slate-50" }, "Manual")),
           /* @__PURE__ */ import_react18.default.createElement("td", { className: "py-2.5 px-4 whitespace-nowrap" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "font-semibold text-foreground" }, formatVerboseDateDisplay(bill.invoiceDate) || "-"), bill.createdAt && /* @__PURE__ */ import_react18.default.createElement(
             "div",
             {

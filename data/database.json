@@ -6,8 +6,8 @@
     "address": "Industrial Area, Karachi, Pakistan",
     "phone": "021-36993159 / 36991224",
     "defaultPreparedBy": "Muhammad Munawwar",
-    "nextSerial": "0984",
-    "nextInvoiceNo": "INV-SI-1223",
+    "nextSerial": "1028",
+    "nextInvoiceNo": "INV-SP-1229",
     "companyBilling": {
       "name": "Modern Screen Printing",
       "companyId": "MSP",
@@ -21,10 +21,14 @@
     "Abdul Rehman",
     "Acer Bhai",
     "Adil Bhai (عادل بھائی)",
+    "Ahsan B.J",
     "Akram Bhai",
     "Al-Karam Textile",
+    "Ali Bhai Sami",
+    "Aman Print",
     "Amir Bhai",
     "Asim Bhai",
+    "Azaf Shop",
     "Billal Bhai",
     "Billal Tex",
     "Bliss Textile",
@@ -41,6 +45,8 @@
     "Lucky Textile Mills",
     "Mortex",
     "Mr Nooruddin",
+    "Mr. Asif",
+    "Mr. Asim Bhai",
     "Mr. Ayoub Bhai",
     "Mr. Chandan",
     "Mr. Faqeer . Mohd",
@@ -50,18 +56,1147 @@
     "Reagal Textile",
     "Regal Textile",
     "Rehman Bhai",
-    "S.S INIL",
-    "SS",
+    "Rudoff Pakistan",
+    "S.S International",
     "Sahid Transfer",
     "Sail Imperx",
     "Samad Bhai",
     "Saqib Bhai",
     "Sedimpex C/O Creative",
+    "Sel",
     "Selimpex  International",
     "Shabnam",
-    "Shaqib Bhai"
+    "Shaqib Bhai",
+    "Shayan Painter"
   ],
   "challans": [
+    {
+      "id": "ch_1798524057950",
+      "serialNo": "1103",
+      "date": "2026-12-28",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "02",
+      "challanNo": "1801",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "STW-542k",
+      "design": "SURF VIBS",
+      "bodyColour": "C-65 (Orange)",
+      "yourChallanNo": "",
+      "totalQuantity": 810,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 810 Pcs | Bundle = 15 | Total 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-29T06:00:57.950Z",
+      "updatedAt": "2026-12-29T06:01:32.315Z"
+    },
+    {
+      "id": "ch_1798523969377",
+      "serialNo": "1102",
+      "date": "2026-12-26",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "02",
+      "challanNo": "1801",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "STW-542k",
+      "design": "SURF VIBS",
+      "bodyColour": "C-65 (Orange)",
+      "yourChallanNo": "",
+      "totalQuantity": 1890,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 1890 Pcs | Bundle = 35 Pcs | Total 04 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-29T05:59:29.377Z",
+      "updatedAt": "2026-12-29T06:01:10.823Z"
+    },
+    {
+      "id": "ch_1798523768236",
+      "serialNo": "1101",
+      "date": "2026-12-26",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Noor Corporation",
+      "unit": "",
+      "challanNo": "155",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Ready Garments",
+      "styleNo": "",
+      "design": "EVERLAST",
+      "bodyColour": "1. Navy | 2. Chorcool",
+      "yourChallanNo": "",
+      "totalQuantity": 324,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 324 Pcs | Total 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-29T05:56:08.236Z",
+      "updatedAt": "2026-12-29T05:59:38.848Z"
+    },
+    {
+      "id": "ch_1798523545031",
+      "serialNo": "1027",
+      "date": "2026-12-28",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Shayan Painter",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "I. Sticker",
+      "styleNo": "",
+      "design": "AUTHENTICITY ISMAGNETIC H.D",
+      "bodyColour": "Pink / Gray",
+      "yourChallanNo": "",
+      "totalQuantity": 530,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Pink 265 Pcs | 2. Gray 265 Pcs | Total 530 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:52:25.031Z",
+      "updatedAt": "2026-12-29T06:08:03.164Z"
+    },
+    {
+      "id": "ch_1798523416108",
+      "serialNo": "1026",
+      "date": "2026-12-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Acer Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "",
+      "design": "PrRS CHE CAR",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 1224,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front Panel = 1224 Pcs | 1 Poly Bag | (Sticker)",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:50:16.108Z"
+    },
+    {
+      "id": "ch_1798523317130",
+      "serialNo": "1025",
+      "date": "2026-12-26",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "BAY AREA",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 500 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:48:37.130Z"
+    },
+    {
+      "id": "ch_1798523244226",
+      "serialNo": "1024",
+      "date": "2026-12-24",
+      "time": "04:00 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Azaf Shop",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Garments",
+      "styleNo": "",
+      "design": "",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 1,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "ONE Pcs HOOD",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:47:24.226Z"
+    },
+    {
+      "id": "ch_1798522982424",
+      "serialNo": "1023",
+      "date": "2026-12-24",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "BAY AREA",
+      "bodyColour": "White/Black",
+      "yourChallanNo": "",
+      "totalQuantity": 1000,
+      "quantityUnit": "Set",
+      "quantityDetails": "White = 500 Pcs \\ Black 500 Pcs | Total 1000 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:43:02.424Z"
+    },
+    {
+      "id": "ch_1798522825160",
+      "serialNo": "1022",
+      "date": "2026-12-22",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Rudoff Pakistan",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "",
+      "design": "1 Dram 200 KG HSE 25KG",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 175,
+      "quantityUnit": "Kg",
+      "quantityDetails": "Wind Dream 1. 1 Dream = 175 KG",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:40:25.160Z"
+    },
+    {
+      "id": "ch_1798522705294",
+      "serialNo": "1021",
+      "date": "2026-12-22",
+      "time": "05:00 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Acer Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Ready Garments / Front",
+      "styleNo": "",
+      "design": "KIDS SQUAD I.D",
+      "bodyColour": "Yellow Print",
+      "yourChallanNo": "",
+      "totalQuantity": 3,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front =3 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:38:25.294Z"
+    },
+    {
+      "id": "ch_1798522656002",
+      "serialNo": "1020",
+      "date": "2026-12-22",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Acer Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Ready Garments / Front",
+      "styleNo": "",
+      "design": "KIDS SQUAD I.D",
+      "bodyColour": "Yellow Print",
+      "yourChallanNo": "",
+      "totalQuantity": 850,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = I.D = 850, 2. ## Sticker = 850 Pcs | Total 03 Bags | Total 850 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:37:36.002Z"
+    },
+    {
+      "id": "ch_1798522523454",
+      "serialNo": "1019",
+      "date": "2026-12-22",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "BAY AREA",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 2000,
+      "quantityUnit": "Set",
+      "quantityDetails": "2000 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:35:23.454Z"
+    },
+    {
+      "id": "ch_1798522468119",
+      "serialNo": "1018",
+      "date": "2026-12-21",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "BAY AREA",
+      "bodyColour": "Black",
+      "yourChallanNo": "",
+      "totalQuantity": 1500,
+      "quantityUnit": "Set",
+      "quantityDetails": "Black 1500 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:34:28.119Z"
+    },
+    {
+      "id": "ch_1798522263198",
+      "serialNo": "1017",
+      "date": "2026-12-21",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "SAN FANCISO",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
+      "quantityDetails": "White = 500 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:31:03.198Z",
+      "updatedAt": "2026-12-29T05:32:13.199Z"
+    },
+    {
+      "id": "ch_1798522196525",
+      "serialNo": "1016",
+      "date": "2026-12-19",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "CAMBRIDGE",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Label",
+      "styleNo": "",
+      "design": "CAMBRIDGE",
+      "bodyColour": "Garaar",
+      "yourChallanNo": "",
+      "totalQuantity": 1900,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "28/30=200, 32/34=700, 36/38=600, 40/42=300, 44/46=100 | Total 1900 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:29:56.525Z",
+      "updatedAt": "2026-12-29T05:32:07.905Z"
+    },
+    {
+      "id": "ch_1798522003809",
+      "serialNo": "1015",
+      "date": "2026-12-19",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Side Sheet",
+      "styleNo": "V # 69",
+      "design": "SAN FANCISO",
+      "bodyColour": "White /Black",
+      "yourChallanNo": "",
+      "totalQuantity": 1000,
+      "quantityUnit": "Set",
+      "quantityDetails": "White = 500 ,  Black = 500 | Total 1000 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:26:43.809Z"
+    },
+    {
+      "id": "ch_1798521579297",
+      "serialNo": "1014",
+      "date": "2026-12-18",
+      "time": "05:40 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Ali Bhai Sami",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        ""
+      ],
+      "otherProcess": "",
+      "item": "Ready Garments",
+      "styleNo": "",
+      "design": "Revaldi",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 10,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Hood Top Front = 10 Pcs",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "",
+      "createdAt": "2026-12-29T05:19:39.297Z"
+    },
+    {
+      "id": "ch_1798521474255",
+      "serialNo": "1013",
+      "date": "2026-12-18",
+      "time": "04:00 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Sheets",
+      "styleNo": "V # 69",
+      "design": "SAN FANCISO",
+      "bodyColour": "White / Black",
+      "yourChallanNo": "",
+      "totalQuantity": 1300,
+      "quantityUnit": "Set",
+      "quantityDetails": "White = 300 ,  Black = 1000 | Total 1300 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-29T05:17:54.255Z",
+      "updatedAt": "2026-12-29T05:26:55.636Z"
+    },
+    {
+      "id": "ch_1797573623068",
+      "serialNo": "0994",
+      "date": "2026-12-17",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "02",
+      "challanNo": "1619",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "127121",
+      "design": "MEDITERRANEAN Beach Club",
+      "bodyColour": "Bla",
+      "yourChallanNo": "",
+      "totalQuantity": 3680,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 3680 Pcs (81 Bundle) | Total 12 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-18T06:00:23.068Z"
+    },
+    {
+      "id": "ch_1797573455502",
+      "serialNo": "0993",
+      "date": "2026-12-18",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Ahsan B.J",
+      "unit": "",
+      "challanNo": "47",
+      "processTypes": [
+        "Other / Sticker / Return"
+      ],
+      "otherProcess": "Only Curing",
+      "item": "Ready Garments",
+      "styleNo": "",
+      "design": "Only Curing",
+      "bodyColour": "MIX",
+      "yourChallanNo": "",
+      "totalQuantity": 2400,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. D.1 = 1200 Pcs | 2. D.2 = 1200 Pcs | Total 2400 Pcs & 05 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Other / Sticker / Return",
+      "createdAt": "2026-12-18T05:57:35.502Z"
+    },
+    {
+      "id": "ch_1797573284975",
+      "serialNo": "0992",
+      "date": "2026-12-16",
+      "time": "04:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "5518",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "127092",
+      "design": "AM (ALVARO)",
+      "bodyColour": "SOFT IVO",
+      "yourChallanNo": "",
+      "totalQuantity": 2292,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Front = 2292 Pcs (76 Bundle) | Total 09 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-18T05:54:44.975Z"
+    },
+    {
+      "id": "ch_1797573101689",
+      "serialNo": "0991",
+      "date": "2026-12-16",
+      "time": "04:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "5520",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "TLR-192",
+      "design": "Petrol (Bullstag)",
+      "bodyColour": "Sea Cell",
+      "yourChallanNo": "",
+      "totalQuantity": 80,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Sea Shell Front = 80 Pcs (7 Bundle) | Total 01 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-18T05:51:41.689Z"
+    },
+    {
+      "id": "ch_1797572975373",
+      "serialNo": "0990",
+      "date": "2026-12-16",
+      "time": "04:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "6252",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Front Panel",
+      "styleNo": "TLR-666",
+      "design": "Petrol (Bullstag Boy)",
+      "bodyColour": "1. Sea Cell | 2. Neavy Blue ",
+      "yourChallanNo": "",
+      "totalQuantity": 803,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Sea Shell Front = 419 Pcs (16 Bundle) | 2. Neavy Blue = 384 Pcs (14 Bundle) | Total 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-18T05:49:35.373Z",
+      "updatedAt": "2026-12-18T05:50:08.879Z"
+    },
+    {
+      "id": "ch_1797572704771",
+      "serialNo": "0989",
+      "date": "2026-12-15",
+      "time": "05:30 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Asim Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Other / Sticker / Return"
+      ],
+      "otherProcess": "Only Curing",
+      "item": "Ready Garments",
+      "styleNo": "",
+      "design": "Curing",
+      "bodyColour": "ff - White",
+      "yourChallanNo": "",
+      "totalQuantity": 86,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "Ready Garments Front = 86 PCs | Total 01 Bag",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Other / Sticker / Return",
+      "createdAt": "2026-12-18T05:45:04.771Z",
+      "updatedAt": "2026-12-18T05:45:44.741Z"
+    },
+    {
+      "id": "ch_1797572477073",
+      "serialNo": "0988",
+      "date": "2026-12-15",
+      "time": "03:15 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Mr. Asif",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Other / Sticker / Return"
+      ],
+      "otherProcess": "Only Curing",
+      "item": "Sheet",
+      "styleNo": "",
+      "design": "Curing",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 550,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "Charry Print = 550 Sheet | 03152510080",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Other / Sticker / Return",
+      "createdAt": "2026-12-18T05:41:17.073Z"
+    },
+    {
+      "id": "ch_1797572265279",
+      "serialNo": "0987",
+      "date": "2026-12-15",
+      "time": "05:15 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "5518",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "127092",
+      "design": "AM (ALVARO)",
+      "bodyColour": "SOFT CELL",
+      "yourChallanNo": "",
+      "totalQuantity": 2292,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Back = 2292 Pcs | 76 Bundle | Total 09 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-18T05:37:45.279Z"
+    },
+    {
+      "id": "ch_1797572065205",
+      "serialNo": "1012",
+      "date": "2026-12-16",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "SAN FANCISO",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 500,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 500 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-18T05:34:25.205Z"
+    },
+    {
+      "id": "ch_1797572000661",
+      "serialNo": "1011",
+      "date": "2026-12-16",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "CAMBRIDGE",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "16/12/2026",
+      "design": "CAMBRIDGE",
+      "bodyColour": "Black",
+      "yourChallanNo": "",
+      "totalQuantity": 5400,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "S=400, M=1600, L=2200, XL=800, XXL=400 | Total 5400",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-18T05:33:20.661Z"
+    },
+    {
+      "id": "ch_1797571890801",
+      "serialNo": "1010",
+      "date": "2026-12-15",
+      "time": "05:30 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Rehman Bhai",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "",
+      "design": "",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 0,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "Gun Machine 1 Pcs | Returnable",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-18T05:31:30.801Z"
+    },
+    {
+      "id": "ch_1797571758283",
+      "serialNo": "1009",
+      "date": "2026-12-15",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "",
+      "styleNo": "V # 69",
+      "design": "SAN DIEGO",
+      "bodyColour": "Black & White",
+      "yourChallanNo": "",
+      "totalQuantity": 2500,
+      "quantityUnit": "Set",
+      "quantityDetails": "White 1000 Sets | Black 1500 Sets | Total 2500 Sets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-18T05:29:18.283Z",
+      "updatedAt": "2026-12-18T05:29:44.806Z"
+    },
+    {
+      "id": "ch_1797317335799",
+      "serialNo": "0986",
+      "date": "2026-12-14",
+      "time": "06:00 PM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "5519",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "127092",
+      "design": "AM (ALVARO)",
+      "bodyColour": "SOFT CELL",
+      "yourChallanNo": "",
+      "totalQuantity": 728,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Back = 728 Pcs (19 Bundle) | Total 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-15T06:48:55.799Z",
+      "updatedAt": "2026-12-15T06:50:18.398Z"
+    },
+    {
+      "id": "ch_1797316987319",
+      "serialNo": "0985",
+      "date": "2026-12-14",
+      "time": "",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Selimpex  International",
+      "unit": "01",
+      "challanNo": "551",
+      "processTypes": [
+        "Direct Print"
+      ],
+      "otherProcess": "",
+      "item": "Back Panel",
+      "styleNo": "127092",
+      "design": "AM (ALVARO)",
+      "bodyColour": "SOFT CELL",
+      "yourChallanNo": "",
+      "totalQuantity": 1900,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Back = 1900 Pcs (50 Bundle) | Total 05 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Direct Print",
+      "createdAt": "2026-12-15T06:43:07.319Z"
+    },
+    {
+      "id": "ch_1797316913732",
+      "serialNo": "0984",
+      "date": "2026-12-14",
+      "time": "11:00 AM",
+      "department": "TB",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Aman Print",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Other / Sticker / Return"
+      ],
+      "otherProcess": "Only Curing",
+      "item": "Back Panel",
+      "styleNo": "",
+      "design": "Only Curing",
+      "bodyColour": "Black",
+      "yourChallanNo": "",
+      "totalQuantity": 540,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Back = 540 Pcs | Total # 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Other / Sticker / Return",
+      "createdAt": "2026-12-15T06:41:53.732Z"
+    },
+    {
+      "id": "ch_1797315804935",
+      "serialNo": "1008",
+      "date": "2026-12-14",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "Mr Nooruddin",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Front & Paint",
+      "styleNo": "",
+      "design": "BEVERAGE",
+      "bodyColour": "Pink",
+      "yourChallanNo": "",
+      "totalQuantity": 178,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "1. Paint = 88 Pcs | 2. Pink Front = 90 Pcs | Total 02 Bags",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-15T06:23:24.935Z"
+    },
+    {
+      "id": "ch_1797315694170",
+      "serialNo": "1007",
+      "date": "2026-12-14",
+      "time": "",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "CAMBRIDGE",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Label",
+      "styleNo": "",
+      "design": "CAMBRIDGE",
+      "bodyColour": "",
+      "yourChallanNo": "",
+      "totalQuantity": 894,
+      "quantityUnit": "Pcs",
+      "quantityDetails": "S=77, M=316, L=266, XL=135, 2XL=100 | Total = 894 Pcs | One Packet",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-15T06:21:34.170Z"
+    },
+    {
+      "id": "ch_1797315595578",
+      "serialNo": "1006",
+      "date": "2026-12-12",
+      "time": "05:00 PM",
+      "department": "TR",
+      "billType": "Bill Pending",
+      "billNo": "",
+      "customer": "S.S International",
+      "unit": "",
+      "challanNo": "",
+      "processTypes": [
+        "Printing Heat Transfer"
+      ],
+      "otherProcess": "",
+      "item": "Sticker Sheet",
+      "styleNo": "V # 69",
+      "design": "S. FRANSICO",
+      "bodyColour": "White",
+      "yourChallanNo": "",
+      "totalQuantity": 1200,
+      "quantityUnit": "Set",
+      "quantityDetails": "Total 1200 Sheets",
+      "amount": 0,
+      "preparedBy": "Muhammad Munawwar",
+      "vehicleNo": "",
+      "receivedBy": "",
+      "remarks": "",
+      "processType": "Printing Heat Transfer",
+      "createdAt": "2026-12-15T06:19:55.578Z"
+    },
     {
       "id": "ch_1797058037714",
       "serialNo": "0983",
@@ -382,8 +1517,8 @@
       "date": "2026-12-04",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1205",
       "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
@@ -406,7 +1541,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-12-05T06:16:22.395Z",
-      "updatedAt": "2026-12-05T06:18:50.788Z"
+      "updatedAt": "2026-12-17T07:04:53.671Z"
     },
     {
       "id": "ch_1796451268818",
@@ -416,7 +1551,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -447,7 +1582,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -478,7 +1613,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -540,7 +1675,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -569,9 +1704,9 @@
       "date": "2026-11-30",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1223",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -592,7 +1727,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-12-05T06:07:14.955Z"
+      "createdAt": "2026-12-05T06:07:14.955Z",
+      "updatedAt": "2026-12-28T05:56:22.554Z"
     },
     {
       "id": "ch_1796450748463",
@@ -631,9 +1767,9 @@
       "date": "2026-11-27",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1223",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -654,7 +1790,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-12-05T06:03:36.042Z"
+      "createdAt": "2026-12-05T06:03:36.042Z",
+      "updatedAt": "2026-12-28T05:56:39.713Z"
     },
     {
       "id": "ch_1796017909854",
@@ -662,8 +1799,8 @@
       "date": "2026-11-27",
       "time": "05:00 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1219",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "6005",
@@ -685,7 +1822,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-30T05:51:49.854Z"
+      "createdAt": "2026-11-30T05:51:49.854Z",
+      "updatedAt": "2026-12-28T05:46:56.882Z"
     },
     {
       "id": "ch_1796017648187",
@@ -693,8 +1831,8 @@
       "date": "2026-11-27",
       "time": "05:00 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1219",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "6006",
@@ -716,7 +1854,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-30T05:47:28.187Z"
+      "createdAt": "2026-11-30T05:47:28.187Z",
+      "updatedAt": "2026-12-28T05:46:33.099Z"
     },
     {
       "id": "ch_1796014525889",
@@ -726,7 +1865,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Ibrahim Kazali",
+      "customer": "Ibrahim Halai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -748,7 +1887,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-30T04:55:25.889Z",
-      "updatedAt": "2026-12-05T06:02:22.440Z"
+      "updatedAt": "2026-12-17T05:51:52.330Z"
     },
     {
       "id": "ch_1795844819215",
@@ -756,8 +1895,8 @@
       "date": "2026-11-27",
       "time": "05:00 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1219",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5956",
@@ -779,7 +1918,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-28T05:46:59.215Z"
+      "createdAt": "2026-11-28T05:46:59.215Z",
+      "updatedAt": "2026-12-28T05:46:20.097Z"
     },
     {
       "id": "ch_1795844104813",
@@ -787,8 +1927,8 @@
       "date": "2026-11-27",
       "time": "04:00 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1221",
       "customer": "Selimpex  International ",
       "unit": "02",
       "challanNo": "7863",
@@ -810,7 +1950,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-28T05:35:04.813Z"
+      "createdAt": "2026-11-28T05:35:04.813Z",
+      "updatedAt": "2026-12-28T05:48:32.525Z"
     },
     {
       "id": "ch_1795841063658",
@@ -818,9 +1959,9 @@
       "date": "2026-11-27",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1223",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -842,7 +1983,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-28T04:44:23.658Z",
-      "updatedAt": "2026-11-28T04:45:40.000Z"
+      "updatedAt": "2026-12-28T05:56:33.203Z"
     },
     {
       "id": "ch_1795754054544",
@@ -850,9 +1991,9 @@
       "date": "2026-11-26",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1223",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -873,7 +2014,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-27T04:34:14.544Z"
+      "createdAt": "2026-11-27T04:34:14.544Z",
+      "updatedAt": "2026-12-28T05:56:27.647Z"
     },
     {
       "id": "ch_1795753930183",
@@ -881,9 +2023,9 @@
       "date": "2026-11-26",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "Amir Bhai",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1210",
+      "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -904,7 +2046,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-27T04:32:10.183Z"
+      "createdAt": "2026-11-27T04:32:10.183Z",
+      "updatedAt": "2026-12-28T06:02:13.788Z"
     },
     {
       "id": "ch_1795753851123",
@@ -912,8 +2055,8 @@
       "date": "2026-11-26",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "6010",
@@ -935,7 +2078,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-27T04:30:51.123Z"
+      "createdAt": "2026-11-27T04:30:51.123Z",
+      "updatedAt": "2026-12-28T05:29:02.812Z"
     },
     {
       "id": "ch_1795753701329",
@@ -943,8 +2087,8 @@
       "date": "2026-11-26",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "6012",
@@ -966,7 +2110,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-27T04:28:21.329Z"
+      "createdAt": "2026-11-27T04:28:21.329Z",
+      "updatedAt": "2026-12-28T05:29:23.271Z"
     },
     {
       "id": "ch_1795668085955",
@@ -974,9 +2119,9 @@
       "date": "2026-11-25",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "Amir Bhai",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1210",
+      "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -997,7 +2142,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-26T04:41:25.955Z"
+      "createdAt": "2026-11-26T04:41:25.955Z",
+      "updatedAt": "2026-12-28T06:02:18.718Z"
     },
     {
       "id": "ch_1795581251035",
@@ -1005,8 +2151,8 @@
       "date": "2026-11-25",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1222",
       "customer": "Sedimpex C/O Creative",
       "unit": "02",
       "challanNo": "7269",
@@ -1029,7 +2175,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-25T04:34:11.035Z",
-      "updatedAt": "2026-11-26T05:00:27.785Z"
+      "updatedAt": "2026-12-28T05:49:10.005Z"
     },
     {
       "id": "ch_1795581052248",
@@ -1037,9 +2183,9 @@
       "date": "2026-11-24",
       "time": "03:15 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -1061,7 +2207,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-25T04:30:52.248Z",
-      "updatedAt": "2026-11-25T04:34:31.973Z"
+      "updatedAt": "2026-12-17T06:13:02.320Z"
     },
     {
       "id": "ch_1795495849632",
@@ -1069,8 +2215,8 @@
       "date": "2026-11-25",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1221",
       "customer": "Sedimpex C/O Creative",
       "unit": "02",
       "challanNo": "7863",
@@ -1093,7 +2239,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-24T04:50:49.632Z",
-      "updatedAt": "2026-11-26T04:57:38.603Z"
+      "updatedAt": "2026-12-28T05:48:23.328Z"
     },
     {
       "id": "ch_1795495724998",
@@ -1101,9 +2247,9 @@
       "date": "2026-11-23",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "Amir Bhai",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1210",
+      "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -1124,7 +2270,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-24T04:48:44.998Z"
+      "createdAt": "2026-11-24T04:48:44.998Z",
+      "updatedAt": "2026-12-28T06:02:03.408Z"
     },
     {
       "id": "ch_1795495621516",
@@ -1132,9 +2279,9 @@
       "date": "2026-11-21",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -1155,7 +2302,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-24T04:47:01.516Z"
+      "createdAt": "2026-11-24T04:47:01.516Z",
+      "updatedAt": "2026-12-17T06:12:54.055Z"
     },
     {
       "id": "ch_1795495550780",
@@ -1165,7 +2313,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Ibrahim Qazali",
+      "customer": "Ibrahim Halai",
       "unit": "",
       "challanNo": "111",
       "processTypes": [
@@ -1186,7 +2334,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-24T04:45:50.780Z"
+      "createdAt": "2026-11-24T04:45:50.780Z",
+      "updatedAt": "2026-12-17T05:51:45.640Z"
     },
     {
       "id": "ch_1795410492397",
@@ -1194,9 +2343,9 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "Amir Bhai",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1210",
+      "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -1217,7 +2366,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-23T05:08:12.397Z"
+      "createdAt": "2026-11-23T05:08:12.397Z",
+      "updatedAt": "2026-12-28T06:01:57.427Z"
     },
     {
       "id": "ch_1795410368541",
@@ -1225,8 +2375,8 @@
       "date": "2026-11-21",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5598",
@@ -1248,7 +2398,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-23T05:06:08.541Z"
+      "createdAt": "2026-11-23T05:06:08.541Z",
+      "updatedAt": "2026-12-28T05:29:39.096Z"
     },
     {
       "id": "ch_1795410174636",
@@ -1256,8 +2407,8 @@
       "date": "2026-11-25",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1222",
       "customer": "Sedimpex C/O Creative",
       "unit": "02",
       "challanNo": "7269",
@@ -1280,7 +2431,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-23T05:02:54.636Z",
-      "updatedAt": "2026-11-26T04:55:57.019Z"
+      "updatedAt": "2026-12-28T05:49:03.211Z"
     },
     {
       "id": "ch_1795410069052",
@@ -1288,8 +2439,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1224",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "464",
@@ -1312,7 +2463,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-23T05:01:09.052Z",
-      "updatedAt": "2026-11-26T04:48:15.525Z"
+      "updatedAt": "2026-12-28T05:51:38.421Z"
     },
     {
       "id": "ch_1795409936949",
@@ -1320,8 +2471,8 @@
       "date": "2026-11-21",
       "time": "12:20 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1215",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "7398",
@@ -1344,7 +2495,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-23T04:58:56.949Z",
-      "updatedAt": "2026-11-26T04:47:50.897Z"
+      "updatedAt": "2026-12-28T05:43:16.303Z"
     },
     {
       "id": "ch_1795409734839",
@@ -1352,8 +2503,8 @@
       "date": "2026-11-20",
       "time": "12:30 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1224",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "465",
@@ -1375,7 +2526,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-23T04:55:34.839Z"
+      "createdAt": "2026-11-23T04:55:34.839Z",
+      "updatedAt": "2026-12-28T05:53:30.953Z"
     },
     {
       "id": "ch_1795409613848",
@@ -1383,8 +2535,8 @@
       "date": "2026-11-19",
       "time": "03:30 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1214",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "3430",
@@ -1406,7 +2558,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-23T04:53:33.848Z"
+      "createdAt": "2026-11-23T04:53:33.848Z",
+      "updatedAt": "2026-12-28T05:42:23.935Z"
     },
     {
       "id": "ch_1795408980828",
@@ -1414,8 +2567,8 @@
       "date": "2026-11-19",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1224",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "463",
@@ -1437,7 +2590,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-23T04:43:00.828Z"
+      "createdAt": "2026-11-23T04:43:00.828Z",
+      "updatedAt": "2026-12-28T05:51:28.167Z"
     },
     {
       "id": "ch_1795241982165",
@@ -1445,8 +2599,8 @@
       "date": "2026-11-20",
       "time": "05:00 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5586",
@@ -1468,7 +2622,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T06:19:42.165Z"
+      "createdAt": "2026-11-21T06:19:42.165Z",
+      "updatedAt": "2026-12-28T05:29:54.515Z"
     },
     {
       "id": "ch_1795241855361",
@@ -1476,8 +2631,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5589",
@@ -1499,7 +2654,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T06:17:35.361Z"
+      "createdAt": "2026-11-21T06:17:35.361Z",
+      "updatedAt": "2026-12-28T05:30:02.698Z"
     },
     {
       "id": "ch_1795241790187",
@@ -1507,8 +2663,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5586",
@@ -1530,7 +2686,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T06:16:30.187Z"
+      "createdAt": "2026-11-21T06:16:30.187Z",
+      "updatedAt": "2026-12-28T05:30:17.255Z"
     },
     {
       "id": "ch_1795241267382",
@@ -1538,8 +2695,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5594",
@@ -1561,7 +2718,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T06:07:47.382Z"
+      "createdAt": "2026-11-21T06:07:47.382Z",
+      "updatedAt": "2026-12-28T05:30:26.456Z"
     },
     {
       "id": "ch_1795240337374",
@@ -1569,8 +2727,8 @@
       "date": "2026-11-20",
       "time": "11:30 AM ",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "",
@@ -1592,7 +2750,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T05:52:17.374Z"
+      "createdAt": "2026-11-21T05:52:17.374Z",
+      "updatedAt": "2026-12-28T05:28:44.850Z"
     },
     {
       "id": "ch_1795238238476",
@@ -1600,8 +2759,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -1623,7 +2782,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T05:17:18.476Z"
+      "createdAt": "2026-11-21T05:17:18.476Z",
+      "updatedAt": "2026-12-17T06:30:39.529Z"
     },
     {
       "id": "ch_1795238086775",
@@ -1631,8 +2791,8 @@
       "date": "2026-11-20",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5582",
@@ -1655,7 +2815,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-21T05:14:46.775Z",
-      "updatedAt": "2026-11-21T05:15:07.146Z"
+      "updatedAt": "2026-12-28T05:30:34.514Z"
     },
     {
       "id": "ch_1795237960348",
@@ -1663,8 +2823,8 @@
       "date": "2026-11-19",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5594",
@@ -1686,7 +2846,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T05:12:40.348Z"
+      "createdAt": "2026-11-21T05:12:40.348Z",
+      "updatedAt": "2026-12-28T05:33:22.401Z"
     },
     {
       "id": "ch_1795237635730",
@@ -1694,8 +2855,8 @@
       "date": "2026-11-19",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "",
@@ -1717,7 +2878,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T05:07:15.730Z"
+      "createdAt": "2026-11-21T05:07:15.730Z",
+      "updatedAt": "2026-12-28T05:33:32.132Z"
     },
     {
       "id": "ch_1795237104876",
@@ -1725,8 +2887,8 @@
       "date": "2026-11-19",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5577",
@@ -1748,7 +2910,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T04:58:24.876Z"
+      "createdAt": "2026-11-21T04:58:24.876Z",
+      "updatedAt": "2026-12-28T05:33:43.810Z"
     },
     {
       "id": "ch_1795236032131",
@@ -1756,8 +2919,8 @@
       "date": "2026-11-19",
       "time": "12:00 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5590",
@@ -1779,7 +2942,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-21T04:40:32.131Z"
+      "createdAt": "2026-11-21T04:40:32.131Z",
+      "updatedAt": "2026-12-28T05:33:52.538Z"
     },
     {
       "id": "ch_1795068765684",
@@ -1787,8 +2951,8 @@
       "date": "2026-11-18",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-LS-1151",
       "customer": "Lali's Fashion",
       "unit": "",
       "challanNo": "",
@@ -1810,7 +2974,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-19T06:12:45.684Z"
+      "createdAt": "2026-11-19T06:12:45.684Z",
+      "updatedAt": "2026-12-17T06:33:37.572Z"
     },
     {
       "id": "ch_1795068543488",
@@ -1818,8 +2983,8 @@
       "date": "2026-11-18",
       "time": "02:40 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1220",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "402",
@@ -1842,7 +3007,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-19T06:09:03.488Z",
-      "updatedAt": "2026-11-19T06:09:30.356Z"
+      "updatedAt": "2026-12-28T05:47:35.993Z"
     },
     {
       "id": "ch_1795068096737",
@@ -1881,8 +3046,8 @@
       "date": "2026-11-18",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5578",
@@ -1904,7 +3069,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:58:31.718Z"
+      "createdAt": "2026-11-19T05:58:31.718Z",
+      "updatedAt": "2026-12-28T05:34:27.847Z"
     },
     {
       "id": "ch_1795067823595",
@@ -1912,8 +3078,8 @@
       "date": "2026-11-18",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5569",
@@ -1935,7 +3101,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:57:03.595Z"
+      "createdAt": "2026-11-19T05:57:03.595Z",
+      "updatedAt": "2026-12-28T05:34:36.220Z"
     },
     {
       "id": "ch_1795067564288",
@@ -1943,8 +3110,8 @@
       "date": "2026-11-18",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5575",
@@ -1966,7 +3133,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:52:44.288Z"
+      "createdAt": "2026-11-19T05:52:44.288Z",
+      "updatedAt": "2026-12-28T05:34:54.260Z"
     },
     {
       "id": "ch_1795067483737",
@@ -1974,9 +3142,9 @@
       "date": "2026-11-17",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -1997,7 +3165,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:51:23.737Z"
+      "createdAt": "2026-11-19T05:51:23.737Z",
+      "updatedAt": "2026-12-17T06:12:49.036Z"
     },
     {
       "id": "ch_1795067334054",
@@ -2005,8 +3174,8 @@
       "date": "2026-11-17",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5566",
@@ -2028,7 +3197,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:48:54.054Z"
+      "createdAt": "2026-11-19T05:48:54.054Z",
+      "updatedAt": "2026-12-28T05:35:16.123Z"
     },
     {
       "id": "ch_1795067219426",
@@ -2036,8 +3206,8 @@
       "date": "2026-11-17",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5564",
@@ -2059,7 +3229,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-19T05:46:59.426Z"
+      "createdAt": "2026-11-19T05:46:59.426Z",
+      "updatedAt": "2026-12-28T05:35:30.207Z"
     },
     {
       "id": "ch_1794980825075",
@@ -2067,8 +3238,8 @@
       "date": "2026-11-17",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-MI-1207",
       "customer": "Mortex",
       "unit": "",
       "challanNo": "",
@@ -2090,7 +3261,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-18T05:47:05.075Z"
+      "createdAt": "2026-11-18T05:47:05.075Z",
+      "updatedAt": "2026-12-17T06:35:27.825Z"
     },
     {
       "id": "ch_1794977059950",
@@ -2098,8 +3270,8 @@
       "date": "2026-11-17",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1218",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5241",
@@ -2121,7 +3293,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-18T04:44:19.950Z"
+      "createdAt": "2026-11-18T04:44:19.950Z",
+      "updatedAt": "2026-12-28T05:45:57.674Z"
     },
     {
       "id": "ch_1794893277826",
@@ -2129,8 +3302,8 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1218",
       "customer": "Selimpex  International",
       "unit": "",
       "challanNo": "5241",
@@ -2152,7 +3325,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-17T05:27:57.826Z"
+      "createdAt": "2026-11-17T05:27:57.826Z",
+      "updatedAt": "2026-12-28T05:45:28.873Z"
     },
     {
       "id": "ch_1794892925490",
@@ -2160,9 +3334,9 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -2183,7 +3357,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-17T05:22:05.490Z"
+      "createdAt": "2026-11-17T05:22:05.490Z",
+      "updatedAt": "2026-12-17T06:12:44.086Z"
     },
     {
       "id": "ch_1794892857226",
@@ -2191,8 +3366,8 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5563",
@@ -2214,7 +3389,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-17T05:20:57.226Z"
+      "createdAt": "2026-11-17T05:20:57.226Z",
+      "updatedAt": "2026-12-28T05:35:43.312Z"
     },
     {
       "id": "ch_1794892631264",
@@ -2222,8 +3398,8 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5558",
@@ -2245,7 +3421,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-17T05:17:11.264Z"
+      "createdAt": "2026-11-17T05:17:11.264Z",
+      "updatedAt": "2026-12-28T05:36:10.518Z"
     },
     {
       "id": "ch_1794892491456",
@@ -2253,8 +3430,8 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5560",
@@ -2276,7 +3453,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-17T05:14:51.456Z"
+      "createdAt": "2026-11-17T05:14:51.456Z",
+      "updatedAt": "2026-12-28T05:36:23.861Z"
     },
     {
       "id": "ch_1794892361255",
@@ -2284,8 +3462,8 @@
       "date": "2026-11-16",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5554",
@@ -2307,7 +3485,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-17T05:12:41.256Z"
+      "createdAt": "2026-11-17T05:12:41.256Z",
+      "updatedAt": "2026-12-28T05:36:30.512Z"
     },
     {
       "id": "ch_1794808914045",
@@ -2315,8 +3494,8 @@
       "date": "2026-11-14",
       "time": "12:40 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1215",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "7378",
@@ -2338,7 +3517,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-16T06:01:54.045Z"
+      "createdAt": "2026-11-16T06:01:54.045Z",
+      "updatedAt": "2026-12-28T05:43:03.316Z"
     },
     {
       "id": "ch_1794808486265",
@@ -2377,8 +3557,8 @@
       "date": "2026-11-14",
       "time": "12:15 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1102",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "459",
@@ -2400,7 +3580,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-16T05:52:40.229Z"
+      "createdAt": "2026-11-16T05:52:40.229Z",
+      "updatedAt": "2026-12-17T05:33:18.197Z"
     },
     {
       "id": "ch_1794808251131",
@@ -2408,8 +3589,8 @@
       "date": "2026-11-14",
       "time": "12:15 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1102",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "454",
@@ -2431,7 +3612,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-16T05:50:51.131Z"
+      "createdAt": "2026-11-16T05:50:51.131Z",
+      "updatedAt": "2026-12-17T05:33:09.404Z"
     },
     {
       "id": "ch_1794808116374",
@@ -2470,8 +3652,8 @@
       "date": "2026-11-12",
       "time": "06:00 PM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1217",
       "customer": "Selimpex  International",
       "unit": "",
       "challanNo": "7421",
@@ -2493,7 +3675,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-16T05:46:47.637Z"
+      "createdAt": "2026-11-16T05:46:47.637Z",
+      "updatedAt": "2026-12-28T05:44:27.957Z"
     },
     {
       "id": "ch_1794807820500",
@@ -2501,8 +3684,8 @@
       "date": "2026-11-12",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1218",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5236",
@@ -2524,7 +3707,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-16T05:43:40.500Z"
+      "createdAt": "2026-11-16T05:43:40.500Z",
+      "updatedAt": "2026-12-28T05:45:04.411Z"
     },
     {
       "id": "ch_1794807506816",
@@ -2532,9 +3716,9 @@
       "date": "2026-11-14",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -2555,7 +3739,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:38:26.816Z"
+      "createdAt": "2026-11-16T05:38:26.816Z",
+      "updatedAt": "2026-12-17T06:12:39.045Z"
     },
     {
       "id": "ch_1794807452367",
@@ -2563,8 +3748,8 @@
       "date": "2026-11-14",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5552",
@@ -2586,7 +3771,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:37:32.367Z"
+      "createdAt": "2026-11-16T05:37:32.367Z",
+      "updatedAt": "2026-12-28T05:36:40.791Z"
     },
     {
       "id": "ch_1794806682516",
@@ -2594,8 +3780,8 @@
       "date": "2026-11-14",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5556",
@@ -2617,7 +3803,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:24:42.516Z"
+      "createdAt": "2026-11-16T05:24:42.516Z",
+      "updatedAt": "2026-12-28T05:36:50.838Z"
     },
     {
       "id": "ch_1794806535336",
@@ -2625,9 +3812,9 @@
       "date": "2026-11-13",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -2648,7 +3835,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:22:15.336Z"
+      "createdAt": "2026-11-16T05:22:15.336Z",
+      "updatedAt": "2026-12-17T06:12:34.120Z"
     },
     {
       "id": "ch_1794806475125",
@@ -2656,8 +3844,8 @@
       "date": "2026-11-12",
       "time": "06:00 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "8511",
@@ -2679,7 +3867,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:21:15.125Z"
+      "createdAt": "2026-11-16T05:21:15.125Z",
+      "updatedAt": "2026-12-28T05:38:55.596Z"
     },
     {
       "id": "ch_1794806056147",
@@ -2687,9 +3876,9 @@
       "date": "2026-11-12",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -2710,7 +3899,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-16T05:14:16.147Z"
+      "createdAt": "2026-11-16T05:14:16.147Z",
+      "updatedAt": "2026-12-17T06:12:28.427Z"
     },
     {
       "id": "ch_1794459952052",
@@ -2718,8 +3908,8 @@
       "date": "2026-11-11",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1218",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5236",
@@ -2741,7 +3931,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-12T05:05:52.052Z"
+      "createdAt": "2026-11-12T05:05:52.052Z",
+      "updatedAt": "2026-12-28T05:44:54.713Z"
     },
     {
       "id": "ch_1794459774228",
@@ -2749,8 +3940,8 @@
       "date": "2026-11-11",
       "time": "10:30 AM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1216",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "4776",
@@ -2772,7 +3963,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-12T05:02:54.228Z"
+      "createdAt": "2026-11-12T05:02:54.228Z",
+      "updatedAt": "2026-12-28T05:43:43.337Z"
     },
     {
       "id": "ch_1794459537002",
@@ -2780,9 +3972,9 @@
       "date": "2026-11-11",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
-      "customer": "SS",
+      "billType": "Bill Done",
+      "billNo": "INV-SS-1151",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -2803,7 +3995,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-12T04:58:57.002Z"
+      "createdAt": "2026-11-12T04:58:57.002Z",
+      "updatedAt": "2026-12-17T06:12:23.506Z"
     },
     {
       "id": "ch_1794459463415",
@@ -2811,8 +4004,8 @@
       "date": "2026-11-11",
       "time": "03:50 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-ACB-1208",
       "customer": "Acer Bhai",
       "unit": "",
       "challanNo": "",
@@ -2834,7 +4027,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-12T04:57:43.415Z"
+      "createdAt": "2026-11-12T04:57:43.415Z",
+      "updatedAt": "2026-12-17T06:37:51.641Z"
     },
     {
       "id": "ch_1794459390949",
@@ -2842,8 +4036,8 @@
       "date": "2026-11-11",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -2865,7 +4059,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-12T04:56:30.949Z"
+      "createdAt": "2026-11-12T04:56:30.949Z",
+      "updatedAt": "2026-12-17T06:28:41.179Z"
     },
     {
       "id": "ch_1794372395759",
@@ -3028,8 +4223,8 @@
       "date": "2026-11-06",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1221",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "8033",
@@ -3051,7 +4246,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-07T04:23:54.780Z"
+      "createdAt": "2026-11-07T04:23:54.780Z",
+      "updatedAt": "2026-12-28T05:48:15.263Z"
     },
     {
       "id": "ch_1794025069058",
@@ -3090,8 +4286,8 @@
       "date": "2026-11-05",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1214",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "7414",
@@ -3113,7 +4309,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-06T04:52:29.091Z"
+      "createdAt": "2026-11-06T04:52:29.091Z",
+      "updatedAt": "2026-12-28T05:42:08.797Z"
     },
     {
       "id": "ch_1793940401214",
@@ -3121,8 +4318,8 @@
       "date": "2026-11-05",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1220",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "723",
@@ -3144,7 +4341,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-06T04:46:41.214Z"
+      "createdAt": "2026-11-06T04:46:41.214Z",
+      "updatedAt": "2026-12-28T05:47:24.779Z"
     },
     {
       "id": "ch_1793940156190",
@@ -3152,8 +4350,8 @@
       "date": "2026-11-05",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1222",
       "customer": "Selimpex  International",
       "unit": "02",
       "challanNo": "8028",
@@ -3176,7 +4374,7 @@
       "remarks": "",
       "processType": "Direct Print",
       "createdAt": "2026-11-06T04:42:36.190Z",
-      "updatedAt": "2026-11-06T04:44:20.351Z"
+      "updatedAt": "2026-12-28T05:48:56.833Z"
     },
     {
       "id": "ch_1793940081129",
@@ -3247,8 +4445,8 @@
       "date": "2026-11-04",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-IH-1204",
       "customer": "Ibrahim Halai",
       "unit": "",
       "challanNo": "",
@@ -3271,7 +4469,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-05T05:09:00.210Z",
-      "updatedAt": "2026-12-03T05:53:13.963Z"
+      "updatedAt": "2026-12-17T05:51:26.884Z"
     },
     {
       "id": "ch_1793855060990",
@@ -3312,7 +4510,7 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "Amir Bhai",
+      "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -3333,7 +4531,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-05T04:58:22.192Z"
+      "createdAt": "2026-11-05T04:58:22.192Z",
+      "updatedAt": "2026-12-28T06:00:47.689Z"
     },
     {
       "id": "ch_1793854499121",
@@ -3343,7 +4542,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001107",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -3373,8 +4572,8 @@
       "date": "2026-11-05",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1205",
       "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
@@ -3396,7 +4595,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-05T04:50:50.600Z"
+      "createdAt": "2026-11-05T04:50:50.600Z",
+      "updatedAt": "2026-12-17T06:16:17.041Z"
     },
     {
       "id": "ch_1793770207501",
@@ -3404,8 +4604,8 @@
       "date": "2026-11-03",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1221",
       "customer": "Sedimpex C/O Creative",
       "unit": "",
       "challanNo": "8033",
@@ -3427,7 +4627,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-04T05:30:07.501Z"
+      "createdAt": "2026-11-04T05:30:07.501Z",
+      "updatedAt": "2026-12-28T05:48:07.094Z"
     },
     {
       "id": "ch_1793770105608",
@@ -3435,8 +4636,8 @@
       "date": "2026-11-03",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1222",
       "customer": "Sedimpex C/O Creative",
       "unit": "",
       "challanNo": "8028",
@@ -3458,7 +4659,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-04T05:28:25.608Z"
+      "createdAt": "2026-11-04T05:28:25.608Z",
+      "updatedAt": "2026-12-28T05:48:50.400Z"
     },
     {
       "id": "ch_1793769945512",
@@ -3466,8 +4668,8 @@
       "date": "2026-11-03",
       "time": "",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1217",
       "customer": "Selimpex  International",
       "unit": "",
       "challanNo": "7402",
@@ -3489,7 +4691,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-11-04T05:25:45.512Z"
+      "createdAt": "2026-11-04T05:25:45.512Z",
+      "updatedAt": "2026-12-28T05:44:18.246Z"
     },
     {
       "id": "ch_1793769728462",
@@ -3655,8 +4858,8 @@
       "date": "2026-11-03",
       "time": "12;10 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5293",
@@ -3679,7 +4882,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-03T04:48:55.469Z",
-      "updatedAt": "2026-11-04T04:48:52.163Z"
+      "updatedAt": "2026-12-28T05:38:08.182Z"
     },
     {
       "id": "ch_1793681238218",
@@ -3687,8 +4890,8 @@
       "date": "2026-10-31",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1205",
       "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
@@ -3710,7 +4913,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-03T04:47:18.218Z"
+      "createdAt": "2026-11-03T04:47:18.218Z",
+      "updatedAt": "2026-12-17T07:04:21.786Z"
     },
     {
       "id": "ch_1793681051203",
@@ -3718,8 +4922,8 @@
       "date": "2026-11-01",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -3741,7 +4945,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-03T04:44:11.203Z"
+      "createdAt": "2026-11-03T04:44:11.203Z",
+      "updatedAt": "2026-12-17T06:30:24.042Z"
     },
     {
       "id": "ch_1793680912765",
@@ -3749,8 +4954,8 @@
       "date": "2026-11-03",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5290",
@@ -3772,7 +4977,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-03T04:41:52.765Z"
+      "createdAt": "2026-11-03T04:41:52.765Z",
+      "updatedAt": "2026-12-28T05:38:43.770Z"
     },
     {
       "id": "ch_1793680749156",
@@ -3811,8 +5017,8 @@
       "date": "2026-11-01",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-BG-1206",
       "customer": "Adil Bhai (عادل بھائی)",
       "unit": "",
       "challanNo": "",
@@ -3834,7 +5040,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-02T05:07:37.294Z"
+      "createdAt": "2026-11-02T05:07:37.294Z",
+      "updatedAt": "2026-12-17T06:53:10.891Z"
     },
     {
       "id": "ch_1793595959088",
@@ -3842,8 +5049,8 @@
       "date": "2026-10-31",
       "time": "06:00 PM",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-AB-1205",
       "customer": "Asim Bhai",
       "unit": "",
       "challanNo": "",
@@ -3865,7 +5072,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-02T05:05:59.088Z"
+      "createdAt": "2026-11-02T05:05:59.088Z",
+      "updatedAt": "2026-12-17T07:04:37.846Z"
     },
     {
       "id": "ch_1793595789075",
@@ -3906,7 +5114,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001107",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -3938,7 +5146,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001107",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -3968,8 +5176,8 @@
       "date": "2026-10-31",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "PO-325",
@@ -3991,7 +5199,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-11-02T04:58:41.631Z"
+      "createdAt": "2026-11-02T04:58:41.631Z",
+      "updatedAt": "2026-12-17T06:30:16.349Z"
     },
     {
       "id": "ch_1793595336009",
@@ -3999,8 +5208,8 @@
       "date": "2026-11-02",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5297",
@@ -4023,7 +5232,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-02T04:55:36.009Z",
-      "updatedAt": "2026-11-03T04:35:29.701Z"
+      "updatedAt": "2026-12-28T05:38:21.090Z"
     },
     {
       "id": "ch_1793595241827",
@@ -4062,8 +5271,8 @@
       "date": "2026-11-02",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-SI-1212",
       "customer": "Selimpex  International",
       "unit": "01",
       "challanNo": "5291",
@@ -4086,7 +5295,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-11-02T04:49:49.957Z",
-      "updatedAt": "2026-11-03T04:34:37.771Z"
+      "updatedAt": "2026-12-28T05:38:31.637Z"
     },
     {
       "id": "ch_1793427325755",
@@ -4285,8 +5494,8 @@
       "date": "2026-10-29",
       "time": "11:20 AM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1088",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "2233",
@@ -4308,7 +5517,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-31T05:52:30.086Z"
+      "createdAt": "2026-10-31T05:52:30.086Z",
+      "updatedAt": "2026-12-17T05:44:21.406Z"
     },
     {
       "id": "ch_1793424967650",
@@ -4318,7 +5528,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001107",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -4412,8 +5622,8 @@
       "date": "2026-10-29",
       "time": "11:20 AM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1101",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "2236",
@@ -4435,7 +5645,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Direct Print",
-      "createdAt": "2026-10-30T04:53:07.438Z"
+      "createdAt": "2026-10-30T04:53:07.438Z",
+      "updatedAt": "2026-12-17T05:47:35.328Z"
     },
     {
       "id": "ch_1793335584764",
@@ -4476,7 +5687,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001106",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -4572,7 +5783,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001106",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -4634,8 +5845,8 @@
       "date": "2026-10-28",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -4657,7 +5868,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-29T04:56:55.641Z"
+      "createdAt": "2026-10-29T04:56:55.641Z",
+      "updatedAt": "2026-12-17T06:30:11.455Z"
     },
     {
       "id": "ch_1793249631923",
@@ -4667,7 +5879,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001106",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -4761,8 +5973,8 @@
       "date": "2026-10-28",
       "time": "10:00 AM",
       "department": "TB",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-NC-1088",
       "customer": "Noor Corporation",
       "unit": "",
       "challanNo": "2233",
@@ -4784,7 +5996,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-29T04:30:40.101Z"
+      "createdAt": "2026-10-29T04:30:40.101Z",
+      "updatedAt": "2026-12-17T05:44:10.310Z"
     },
     {
       "id": "ch_1793162058025",
@@ -4888,8 +6101,8 @@
       "date": "2026-10-27",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -4911,7 +6124,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-28T04:22:23.097Z"
+      "createdAt": "2026-10-28T04:22:23.097Z",
+      "updatedAt": "2026-12-17T06:30:07.079Z"
     },
     {
       "id": "ch_1793077721715",
@@ -4952,7 +6166,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001106",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -5016,7 +6230,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001105",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -5272,7 +6486,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001105",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -5464,7 +6678,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001105",
-      "customer": "SS",
+      "customer": "S.S International",
       "unit": "",
       "challanNo": "",
       "processTypes": [
@@ -5653,8 +6867,8 @@
       "date": "2026-10-21",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "",
@@ -5676,7 +6890,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-21T04:45:25.935Z"
+      "createdAt": "2026-10-21T04:45:25.935Z",
+      "updatedAt": "2026-12-17T06:30:02.549Z"
     },
     {
       "id": "ch_1792557748374",
@@ -6129,8 +7344,8 @@
       "date": "2026-10-19",
       "time": "",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CAP-1203",
       "customer": "Creative Apparels",
       "unit": "",
       "challanNo": "PO # 325",
@@ -6152,7 +7367,8 @@
       "receivedBy": "",
       "remarks": "",
       "processType": "Printing Heat Transfer",
-      "createdAt": "2026-10-20T04:46:05.305Z"
+      "createdAt": "2026-10-20T04:46:05.305Z",
+      "updatedAt": "2026-12-17T06:29:58.145Z"
     },
     {
       "id": "ch_1792471224074",
@@ -6480,8 +7696,8 @@
       "date": "2026-10-16",
       "time": "09:21",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CA-1200",
       "customer": "CAMBRIDGE",
       "challanNo": "",
       "processTypes": [
@@ -6503,7 +7719,8 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-17T04:22:38.537Z",
-      "unit": ""
+      "unit": "",
+      "updatedAt": "2026-12-17T06:57:31.597Z"
     },
     {
       "id": "ch_1792210874817",
@@ -6543,8 +7760,8 @@
       "date": "2026-10-16",
       "time": "09:12",
       "department": "TR",
-      "billType": "Bill Pending",
-      "billNo": "",
+      "billType": "Bill Done",
+      "billNo": "INV-CA-1200",
       "customer": "CAMBRIDGE",
       "challanNo": "",
       "processTypes": [
@@ -6566,7 +7783,8 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-17T04:16:34.334Z",
-      "unit": ""
+      "unit": "",
+      "updatedAt": "2026-12-17T06:57:39.706Z"
     },
     {
       "id": "ch_1792124793451",
@@ -6991,7 +8209,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001085",
-      "customer": "SS",
+      "customer": "S.S International",
       "challanNo": "",
       "processTypes": [
         "Printing Heat Transfer"
@@ -7210,14 +8428,14 @@
       "department": "TR",
       "billType": "Bill Pending",
       "billNo": "",
-      "customer": "S.S INIL",
+      "customer": "S.S International",
       "challanNo": "",
       "processTypes": [
         "Printing Heat Transfer"
       ],
       "otherProcess": "",
       "item": "Sheets",
-      "styleNo": "V 3 65",
+      "styleNo": "V # 65",
       "design": "Los Angles",
       "bodyColour": "Black",
       "yourChallanNo": "",
@@ -7231,7 +8449,7 @@
       "remarks": "",
       "processType": "Printing Heat Transfer",
       "createdAt": "2026-10-09T04:27:32.046Z",
-      "updatedAt": "2026-11-24T06:56:42.010Z",
+      "updatedAt": "2026-12-18T06:23:55.426Z",
       "unit": ""
     },
     {
@@ -7529,7 +8747,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001085",
-      "customer": "SS",
+      "customer": "S.S International",
       "processTypes": [
         "Printing Heat Transfer"
       ],
@@ -7586,7 +8804,7 @@
       "department": "TR",
       "billType": "Bill Done",
       "billNo": "INV-001085",
-      "customer": "SS",
+      "customer": "S.S International",
       "processTypes": [
         "Printing Heat Transfer"
       ],
@@ -15267,6 +16485,370 @@
   },
   "bills": [
     {
+      "id": "inv_1798529385370_0_5f0o",
+      "invoiceNo": "INV-NC-88",
+      "isManual": true,
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Design : Everlast\nStyle : EMOV 234\nShort Panel",
+          "quantity": "2160",
+          "unit": "PCS",
+          "rate": "28",
+          "amount": 60480,
+          "selectedChallans": [
+            "ch_1794808116374",
+            "ch_1793427325755",
+            "ch_1793426989297",
+            "ch_1793335987438"
+          ]
+        }
+      ],
+      "quantity": 2160,
+      "amount": 60480,
+      "unit": "PCS",
+      "notes": "Thanks for your business.\nChallan Number: 0952, 0778, 0777, 0771",
+      "selectedChallans": [],
+      "itemDescription": "Design : Everlast\nStyle : EMOV 234\nShort Panel",
+      "rate": "28",
+      "customer": "Noor Corporation",
+      "customerAddress": "Plot # 09 Sector 12-A North Karachi Industrial Area, \nKarachi, \nSindh 75850, PK ",
+      "invoiceDate": "2026-11-28",
+      "terms": "Net 90",
+      "dueDate": "2027-02-26",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-29T07:29:45.375Z"
+    },
+    {
+      "id": "inv_1798529243709_0_jncr",
+      "invoiceNo": "INV-NC-89",
+      "isManual": true,
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Design : Everlast\nStyle : EMOV 246",
+          "quantity": 2263,
+          "unit": "PCS",
+          "rate": "45",
+          "amount": 101835,
+          "selectedChallans": [
+            "ch_1795409734839",
+            "ch_1794285866901",
+            "ch_1794808486265"
+          ]
+        }
+      ],
+      "quantity": 2263,
+      "amount": 101835,
+      "unit": "PCS",
+      "notes": "Thanks for your business.Challan Number: 0963, 0955, 0796",
+      "selectedChallans": [],
+      "itemDescription": "Design : Everlast\nStyle : EMOV 246",
+      "rate": "45",
+      "customer": "Noor Corporation",
+      "customerAddress": "Plot # 09 Sector 12-A North Karachi Industrial Area, \nKarachi, \nSindh 75850, PK ",
+      "invoiceDate": "2026-11-28",
+      "terms": "Net 90",
+      "dueDate": "2027-02-26",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-29T07:27:23.701Z",
+      "updatedAt": "2026-12-29T07:31:29.987Z"
+    },
+    {
+      "id": "inv_1798524744217_0_4pym",
+      "invoiceNo": "INV-SP-1228",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : H.D Sticker\nColor : Two Color Combo\nOnly Sticker",
+          "quantity": "480",
+          "unit": "PCS",
+          "rate": "16.666666",
+          "amount": 8000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 480,
+      "amount": 8000,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : H.D Sticker\nColor : Two Color Combo\nOnly Sticker",
+      "rate": "16.666666",
+      "customer": "Shayan Painter",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-12-29",
+      "terms": "Net 90",
+      "dueDate": "2027-03-29",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-29T06:12:24.221Z"
+    },
+    {
+      "id": "inv_1798263805512_0_uljy",
+      "invoiceNo": "INV-ACB-1227",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : H.D Sticker\nDesign : ERK K Squad\nColor : Silver Metalic\nONLY Sticker",
+          "quantity": "800",
+          "unit": "PCS",
+          "rate": "18",
+          "amount": 14400,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 800,
+      "amount": 14400,
+      "unit": "PCS",
+      "notes": "Thanks for your business.Challan Number: 1003",
+      "selectedChallans": [],
+      "itemDescription": "Item : H.D Sticker\nDesign : ERK K Squad\nColor : Silver Metalic\nONLY Sticker",
+      "rate": "18",
+      "customer": "Acer Bhai",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-12-26",
+      "terms": "Net 90",
+      "dueDate": "2027-03-26",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-26T05:43:25.519Z",
+      "updatedAt": "2026-12-26T06:26:04.822Z"
+    },
+    {
+      "id": "inv_1798086781616_0_afz4",
+      "invoiceNo": "INV-MN-1226",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Front Panel\nDesign : All Over Flower\nColor : 2 Color",
+          "quantity": "275",
+          "unit": "PCS",
+          "rate": "50",
+          "amount": 13750,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1798086627055_9sni",
+          "itemDescription": "Item : Front Panel\nDesign : H & M Puff",
+          "quantity": "200",
+          "unit": "PCS",
+          "rate": "30",
+          "amount": 6000,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1798086670850_36xx",
+          "itemDescription": "Item : Front Panel\nDesign : Addidas / Nike / Under ormor\nColor : 2 Color",
+          "quantity": "700",
+          "unit": "PCS",
+          "rate": "40",
+          "amount": 28000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 1175,
+      "amount": 47750,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Front Panel\nDesign : All Over Flower\nColor : 2 Color\n---\nItem : Front Panel\nDesign : H & M Puff\n---\nItem : Front Panel\nDesign : Addidas / Nike / Under ormor\nColor : 2 Color",
+      "rate": "Multiple",
+      "customer": "Mr Nooruddin",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-12-24",
+      "terms": "Net 90",
+      "dueDate": "2027-03-24",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-24T04:33:01.622Z"
+    },
+    {
+      "id": "inv_1798086255017_0_paqe",
+      "invoiceNo": "INV-MN-1225",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Item : Dhap\nDesign : Double H.D Sticker",
+          "quantity": "1300",
+          "unit": "PCS",
+          "rate": "5",
+          "amount": 6500,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1798086077398_iehx",
+          "itemDescription": "Item : Dhap\nDesign :  H.D Effective Sticker",
+          "quantity": "1500",
+          "unit": "PCS",
+          "rate": "5",
+          "amount": 7500,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1798086102420_d9qj",
+          "itemDescription": "Item : Beverage H.D with Transfer",
+          "quantity": "375",
+          "unit": "PCS",
+          "rate": "40",
+          "amount": 15000,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 3175,
+      "amount": 29000,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Item : Dhap\nDesign : Double H.D Sticker\n---\nItem : Dhap\nDesign :  H.D Effective Sticker\n---\nItem : Beverage H.D with Transfer",
+      "rate": "Multiple",
+      "customer": "Mr Nooruddin",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-12-24",
+      "terms": "Net 90",
+      "dueDate": "2027-03-24",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-24T04:24:15.027Z",
+      "updatedAt": "2026-12-24T04:33:33.701Z"
+    },
+    {
+      "id": "inv_1797914812410_0_yz3v",
+      "invoiceNo": "INV-NC-1224",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Design : Everlast\nStyle : EMOV 243\nT-Shirt",
+          "quantity": "2150",
+          "unit": "PCS",
+          "rate": "45",
+          "amount": 96750,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 2150,
+      "amount": 96750,
+      "unit": "PCS",
+      "notes": "Thanks for your business.Challan Number: 0961, 0966",
+      "selectedChallans": [],
+      "itemDescription": "Design : Everlast\nStyle : EMOV 243\nT-Shirt",
+      "rate": "45",
+      "customer": "Noor Corporation",
+      "customerAddress": "Plot # 09 Sector 12-A North Karachi Industrial Area, \nKarachi, \nSindh 75850, PK ",
+      "invoiceDate": "2026-11-20",
+      "terms": "Net 90",
+      "dueDate": "2027-02-18",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TB",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-22T04:46:52.417Z"
+    },
+    {
+      "id": "inv_1797573927824_0_ty4g",
+      "invoiceNo": "INV-SS-1223",
+      "items": [
+        {
+          "id": "item_1",
+          "itemDescription": "Design : SAN DIEGO\nStyle :  Value # 68\nColor : White & Black",
+          "quantity": "4000",
+          "unit": "PCS",
+          "rate": "19",
+          "amount": 76000,
+          "selectedChallans": []
+        },
+        {
+          "id": "item_1797573797899_oexh",
+          "itemDescription": "Design : NASH VELLVY\nStyle :  Value # 68\nColor : White & Black",
+          "quantity": "4500",
+          "unit": "PCS",
+          "rate": "28.53",
+          "amount": 128385,
+          "selectedChallans": []
+        }
+      ],
+      "quantity": 8500,
+      "amount": 204385,
+      "unit": "PCS",
+      "notes": "Thanks for your business.",
+      "selectedChallans": [],
+      "itemDescription": "Design : SAN DIEGO\nStyle :  Value # 68\nColor : White & Black\n---\nDesign : NASH VELLVY\nStyle :  Value # 68\nColor : White & Black",
+      "rate": "Multiple",
+      "customer": "S.S International",
+      "customerAddress": "Karachi\nSindh\nPakistan",
+      "invoiceDate": "2026-12-17",
+      "terms": "Net 90",
+      "dueDate": "2027-03-17",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "HEAT TRANSFER",
+      "companyInfo": {
+        "name": "Modern Screen Printing",
+        "companyId": "MSP",
+        "address": "Plot No 58 Sector 12D North Karachi Industrial Area\nKarachi Sindh\nPakistan",
+        "phone": "03323158939\n202modrenprint@gmail.com",
+        "email": "202modrenprint@gmail.com"
+      },
+      "createdAt": "2026-12-18T06:05:27.828Z",
+      "updatedAt": "2026-12-18T06:26:36.566Z"
+    },
+    {
       "id": "inv_1797229076993_0_xj2l",
       "invoiceNo": "INV-SI-1222",
       "items": [
@@ -15654,7 +17236,7 @@
       "items": [
         {
           "id": "item_1",
-          "itemDescription": "Style : MLT-100 (8207)\nMLT-100 (8205)\nTSR-001 (8125)\nTSR-001 (8167)\nTSR-100 (8206)\nTSR-100 (8205)\nDesign : Petrol\nUNIT 01",
+          "itemDescription": "Style : MLT-100 (8207)\nMLT-100 (8205)\nTSR-001 (8125)\nTSR-001 (8167)\nMLT-100 (8206)\nMLT-100 (8205)\nDesign : Petrol\nUNIT 01",
           "quantity": "15802",
           "unit": "PCS",
           "rate": "4.50",
@@ -15667,7 +17249,7 @@
       "unit": "PCS",
       "notes": "Thanks for your business.Challan Number: 0927, 0940, 0939, 0932, 0931, 0930, 0929, 0928, 0925, 0924, 0923, 0922, 0921, 0919, 0918, 0917, 0915, 0914, 0911, 0910, 0909, 0908, 0906, 0905, 0840, 0829, 0827, 0802, 0837, 0903 ",
       "selectedChallans": [],
-      "itemDescription": "Style : MLT-100 (8207)\nMLT-100 (8205)\nTSR-001 (8125)\nTSR-001 (8167)\nTSR-100 (8206)\nTSR-100 (8205)\nDesign : Petrol\nUNIT 01",
+      "itemDescription": "Style : MLT-100 (8207)\nMLT-100 (8205)\nTSR-001 (8125)\nTSR-001 (8167)\nMLT-100 (8206)\nMLT-100 (8205)\nDesign : Petrol\nUNIT 01",
       "rate": "4.50",
       "customer": "Selimpex  International",
       "customerAddress": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSindh\nPakistan",
@@ -15685,7 +17267,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-12-14T05:30:43.537Z",
-      "updatedAt": "2026-12-14T05:31:58.142Z"
+      "updatedAt": "2026-12-14T07:46:08.369Z"
     },
     {
       "id": "inv_1796796381631_0_a9eo",
@@ -15752,9 +17334,9 @@
       "invoiceDate": "2026-12-09",
       "terms": "Net 90",
       "dueDate": "2027-03-09",
-      "showDueDate": true,
-      "showTerms": true,
-      "departmentSubject": "",
+      "showDueDate": false,
+      "showTerms": false,
+      "departmentSubject": "TR",
       "companyInfo": {
         "name": "Modern Screen Printing",
         "companyId": "MSP",
@@ -15763,7 +17345,7 @@
         "email": "202modrenprint@gmail.com"
       },
       "createdAt": "2026-12-09T05:59:12.306Z",
-      "updatedAt": "2026-12-12T05:36:07.590Z"
+      "updatedAt": "2026-12-15T05:14:47.554Z"
     },
     {
       "id": "inv_1796450160228_0_07wq",
@@ -16285,7 +17867,7 @@
       "selectedChallans": [],
       "itemDescription": "DSN : LOS ANGLES\nSTYLE : V # 67\nCLR : White & Black",
       "rate": "19",
-      "customer": "SS",
+      "customer": "S.S International",
       "customerAddress": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
       "invoiceDate": "2026-11-30",
       "terms": "Net 90",
@@ -17722,14 +19304,14 @@
       "invoiceUnit": "LF",
       "updatedAt": "2026-11-27T06:05:42.951Z"
     },
-    "SS": {
-      "name": "SS",
-      "address": "Plot # 20 Sector 12 - B NKIA, Karachi Pakistan\nKarachi\nSind\nPakistan",
+    "S.S International": {
+      "name": "S.S International",
+      "address": "Karachi\nSindh\nPakistan",
       "phone": "",
       "contactPerson": "",
       "unit": "SS",
       "invoiceUnit": "SS",
-      "updatedAt": "2026-12-01T07:41:17.239Z"
+      "updatedAt": "2026-12-18T06:26:36.538Z"
     },
     "CAMBRIDGE": {
       "name": "CAMBRIDGE",
@@ -17774,7 +19356,7 @@
       "contactPerson": "",
       "unit": "AB",
       "invoiceUnit": "AB",
-      "updatedAt": "2026-12-05T05:17:01.354Z"
+      "updatedAt": "2026-12-15T05:14:47.526Z"
     },
     "Billal Garments": {
       "name": "Billal Garments",
@@ -17811,6 +19393,15 @@
       "unit": "MN",
       "invoiceUnit": "MN",
       "updatedAt": "2026-12-09T06:07:57.059Z"
+    },
+    "Shayan Painter": {
+      "name": "Shayan Painter",
+      "address": "Karachi\nSindh\nPakistan",
+      "phone": "",
+      "contactPerson": "",
+      "unit": "SP",
+      "invoiceUnit": "SP",
+      "updatedAt": "2026-12-29T06:08:52.835Z"
     }
   }
 }

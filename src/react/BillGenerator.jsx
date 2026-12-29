@@ -174,6 +174,7 @@ export default function BillGenerator({
       id ||
       "temp_" + Date.now() + "_" + Math.random().toString(36).substring(2, 5),
     invoiceNo: invNo,
+    isManual: false,
     items: [createNewItem("item_1")],
     quantity: 0,
     amount: 0,
@@ -1565,6 +1566,7 @@ export default function BillGenerator({
       {
         id: bill.id,
         invoiceNo: bill.invoiceNo || "INV-001083",
+        isManual: Boolean(bill.isManual),
         notes: bill.notes || "Thanks for your business.\nChallan Number: ",
         items: items.map((it, idx) => ({
           ...it,
@@ -3267,7 +3269,7 @@ export default function BillGenerator({
                           {/* Subject Section */}
                           <div className="mt-4 text-sm flex items-center gap-1.5 text-slate-700">
                             <span className="font-medium text-slate-600">
-                              Subject :
+                              Department :
                             </span>
                             <EditableText
                               editKey={`${editPrefix}_departmentSubject`}
@@ -3324,6 +3326,22 @@ export default function BillGenerator({
                               }
                             />
                           </div>
+                          {Boolean(bill.isManual) && (
+                            <div className="mt-1.5 inline-block border border-slate-900 bg-slate-800 rounded px-2.5">
+                              <EditableText
+                                editKey={`${editPrefix}_manualTag`}
+                                value={bill.manualLabel || "MANUAL"}
+                                className="text-[12px] font-bold text-slate-50 uppercase tracking-widest"
+                                onValueChange={(val) =>
+                                  handleUpdateBillField(
+                                    billIndex,
+                                    "manualLabel",
+                                    val,
+                                  )
+                                }
+                              />
+                            </div>
+                          )}
 
                           <div className="mt-4 text-right">
                             <span className="text-xs font-medium text-slate-500 block">
@@ -4717,6 +4735,30 @@ export default function BillGenerator({
                               }
                               className="h-7 w-36 text-xs font-mono font-bold bg-primary/5 border-primary/20 text-primary"
                             />
+                            <label
+                              htmlFor={`manual-${index}`}
+                              className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded border text-xs cursor-pointer transition-colors select-none ${
+                                bill.isManual
+                                  ? "bg-slate-100 border-slate-400 text-slate-900 font-bold"
+                                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 font-medium"
+                              }`}
+                              title="Optional: Invoice Preview/Print me Invoice Number ke niche Manual box show karein"
+                            >
+                              <input
+                                id={`manual-${index}`}
+                                type="checkbox"
+                                checked={Boolean(bill.isManual)}
+                                onChange={(e) =>
+                                  handleBillChange(
+                                    index,
+                                    "isManual",
+                                    e.target.checked,
+                                  )
+                                }
+                                className="w-3.5 h-3.5 rounded cursor-pointer accent-slate-800"
+                              />
+                              <span>Manual</span>
+                            </label>
                           </div>
                         </div>
 
@@ -5565,7 +5607,12 @@ export default function BillGenerator({
                           {idx + 1}
                         </td>
                         <td className="py-2.5 px-4 font-mono font-bold text-primary">
-                          {bill.invoiceNo || "INV-001081"}
+                          <div>{bill.invoiceNo || "INV-001081"}</div>
+                          {Boolean(bill.isManual) && (
+                            <span className="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-sans font-bold uppercase tracking-wider border border-slate-900 bg-slate-800 text-slate-50">
+                              Manual
+                            </span>
+                          )}
                         </td>
                         <td className="py-2.5 px-4 whitespace-nowrap">
                           <div className="font-semibold text-foreground">
